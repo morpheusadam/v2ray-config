@@ -52,6 +52,7 @@ https://github.com/activebook/clash_forge
 https://github.com/acurofobia/subscription-ui-server
 https://github.com/Adan03ac/ADAN-V2Ray-Free-Pack
 https://github.com/adop1344-bot/LetoVPN-Config-Checker
+https://github.com/Aethersailor/Custom_OpenClash_Rules
 https://github.com/Aethersailor/SubConverter-Extended
 https://github.com/afighter-ops/FEYZLAP
 https://github.com/afshinshakibaa-tech/V2ray-Configs
@@ -554,6 +555,7 @@ https://github.com/Gbin1989/v2ray_configs_hy
 https://github.com/geek-spot/Free-Config
 https://github.com/Geeroro/v2ray-subscription
 https://github.com/gege-circle/.github
+https://github.com/geraldolee/V2ray-subscription
 https://github.com/gfpcom/free-proxy-list
 https://github.com/gfw-killer/Free-v2Ray-Nodes
 https://github.com/Givonar/v2rayconfig2xrayjson
@@ -648,6 +650,7 @@ https://github.com/htfy96/v2ray-config-gen
 https://github.com/HUA503/vps-subscription-converter
 https://github.com/huangjibbing/edgetunnel-expiry
 https://github.com/huuthang799/vpn-hysteria2
+https://github.com/huzgnm/oxray
 https://github.com/hzw1688/nodes-subscription
 https://github.com/iaghapour/v2ray-converter
 https://github.com/iamiralpha/v2ray-desk
@@ -903,6 +906,7 @@ https://github.com/massooti/V2ray-fpm
 https://github.com/masterqii/xray-subscription
 https://github.com/Matin-mohebi/zeusvpn
 https://github.com/MatinGhanbari/v2ray-configs
+https://github.com/matinm4/new_forwarder_config
 https://github.com/matinm4/v2ray-config-sender
 https://github.com/matintoraby55-debug/V2ray-config
 https://github.com/Max-609/v2ray-configs
@@ -938,6 +942,7 @@ https://github.com/mewshiam/Nahan-Prisma
 https://github.com/mezdiagit/vless-worker
 https://github.com/MhdiTaheri/V2rayCollector
 https://github.com/MhdiTaheri/V2rayCollector_Py
+https://github.com/mhsb/au2ray-releases
 https://github.com/mhyrv/v2ray-stash
 https://github.com/mhyrzt/xrat
 https://github.com/mianfeidingyue/clash
@@ -947,6 +952,9 @@ https://github.com/miiiladmo1378/xray-cyber-toolkit-pro
 https://github.com/mikezzx2009/vpn-subscription-kit
 https://github.com/Mikita-ala/MARZBAN-SETTINGS
 https://github.com/mikop63/sublink
+https://github.com/miladjahani/Milivonfigos4-1
+https://github.com/miladjahani/Mizetusi
+https://github.com/miladjahani/Simsimi23
 https://github.com/miladtahanian/Config-Collector
 https://github.com/milixbot/-XGvpn
 https://github.com/MinimaxFlora/Sing-Box-Template
@@ -1221,6 +1229,7 @@ https://github.com/RealCuf/VCG-Script
 https://github.com/realfreevpn/free-nodes
 https://github.com/reallpha/Harimman-Proxy
 https://github.com/Realmec21/Xer0x-vless-hub
+https://github.com/realMisakaMikoto/clash-exit-modes
 https://github.com/realSamy/NarnixVPNBot
 https://github.com/redcorexx/ConfigHub-V2Ray
 https://github.com/redcorexx/Red
@@ -1461,6 +1470,7 @@ https://github.com/thisara0810/V2Ray-Render
 https://github.com/Thordata/awesome-free-proxy-list
 https://github.com/ThunderRonin/xhttp-sub-worker
 https://github.com/ThzxxArt/Ostium
+https://github.com/tianjun588/PH-Globe-DITO-No-Load-Free-VPN-Config-2026
 https://github.com/TigerVpnGit/TigerVpn-Sup-Free
 https://github.com/Timcuan/Oracle-create-script-
 https://github.com/timlu1024/v2rayN-linux
@@ -1474,6 +1484,7 @@ https://github.com/TooCould/vless-to-singbox
 https://github.com/toolbbs/codew
 https://github.com/topv2raynode/topv2raynode.github.io
 https://github.com/torguardvpn/tgv2ray
+https://github.com/Trashfallen/Mejgorod
 https://github.com/TrionoAK/RyxoPanel
 https://github.com/trm8g466d4-source/v2ray-sub
 https://github.com/Trueness04/cfradar-worker
@@ -1481,6 +1492,8 @@ https://github.com/Tsimbalist/3X-UI-HWID
 https://github.com/TuftaTech/ShellShift
 https://github.com/TuftyTech/ShellShift
 https://github.com/tunmerreclop/Proxify-PWA
+https://github.com/tvbs8366-glitch/all-sub
+https://github.com/tvbs8366-glitch/cloudzy-sub
 https://github.com/tvbs8366-glitch/liberclaw-sub
 https://github.com/TwilgateLabs/inhive
 https://github.com/twinpigs/hidemy-socks-gateway
@@ -1537,6 +1550,7 @@ https://github.com/VistaNovin/daily-v2ray-subscription
 https://github.com/vladbogun1/tunneldeck
 https://github.com/VLOD-ZDOV/vless-extractor
 https://github.com/VoidStudioos/sub-link
+https://github.com/vomw/Epodonios-v2ray-configs
 https://github.com/vorlocsev/3xui-manager
 https://github.com/vorz1k/v2box
 https://github.com/VovaplusEXP/p-configs
@@ -1598,8 +1612,8 @@ https://github.com/xLyouLx/Filter-duplicates-key
 https://github.com/xLyouLx/SNI-sub-filter
 https://github.com/xmeng-cx/ipv6-socks-panelv3
 https://github.com/xmwengxing/CFPilot
-https://github.com/xno1n/nexora
 https://github.com/xno1n/NEXORA
+https://github.com/xno1n/nexora
 https://github.com/xpersian/zarib-config
 https://github.com/Xpos587/vless-sub-server
 https://github.com/xsmac/ClashX-V2Ray-TopFreeProxy
@@ -1639,6 +1653,8 @@ https://github.com/Yue2u/xray-client
 https://github.com/YuHaiA/infrlo-proxy
 https://github.com/Yuiffy/v2raya-failover
 https://github.com/yun8811/natwebui
+https://github.com/YuriiKP/jkh
+https://github.com/YuriiKP/jkh_app
 https://github.com/yxhpy/v2ray-subscription-manager
 https://github.com/yys9253462-gif/cfedge
 https://github.com/Z-ikko/ZikkO-Vpn-configs
