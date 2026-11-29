@@ -987,6 +987,7 @@ https://github.com/Mokafela/Co-Killer
 https://github.com/Mokafela/Config-Finder
 https://github.com/momaek/patato
 https://github.com/momimamadrar/Config_v2ray
+https://github.com/moncishi/gg
 https://github.com/monochenx-creator/gist-node-manager-for-Clash
 https://github.com/MoonlessWanderer/v2uptime
 https://github.com/morning-verlu/gemini-warp-unlock
