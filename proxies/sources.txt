@@ -35,3 +35,5 @@ https://raw.githubusercontent.com/sunny9577/proxy-scraper/master/generated/http_
 # https://raw.githubusercontent.com/MuRongPIG/Proxy-Master/main/http.txt
 # https://raw.githubusercontent.com/MuRongPIG/Proxy-Master/main/socks4.txt
 # https://raw.githubusercontent.com/MuRongPIG/Proxy-Master/main/socks5.txt
+# Roughly 1.7 million lines (checked 2026-12-01), same rule as above. Suggested in PR #3.
+# https://rcloak.com/api/proxies/raw?protocol=all
