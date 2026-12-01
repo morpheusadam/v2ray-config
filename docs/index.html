@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free V2Ray Subscription Links, tested daily: VLESS, VMess, Trojan, Reality, Hysteria2</title>
+<meta name="description" content="Free V2Ray, Xray and sing-box subscription links rebuilt from measurement every day. Copy a link or scan a QR code into v2rayNG, v2rayN, NekoBox, Hiddify or Streisand. No signup, no tracking.">
+<link rel="canonical" href="https://morpheusadam.github.io/v2ray-config/">
+<meta property="og:title" content="Free V2Ray subscription links, rebuilt every day">
+<meta property="og:description" content="Copy one link into your client. Every config was fetched, decoded and tested before it was published.">
+<meta property="og:image" content="https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/docs/banner.svg">
+<meta name="theme-color" content="#141416">
+<style>
+:root{--bg:#141416;--card:#1f1f22;--line:#2e2e33;--fg:#ececf1;--muted:#a3a3ad;--green:#00c27a;--violet:#8b72ff;--radius:14px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--green)}
+.wrap{max-width:880px;margin:0 auto;padding:32px 18px 64px}
+header h1{font-size:clamp(1.6rem,4.5vw,2.4rem);line-height:1.2;margin:0 0 10px}
+header p{color:var(--muted);margin:0 0 6px}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.stats img{height:20px}
+h2{font-size:1.25rem;margin:36px 0 12px}
+.grid{display:grid;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.card.primary{border-color:var(--green)}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.name{font-weight:700}
+.tag{font-size:.8rem;color:var(--bg);background:var(--green);border-radius:99px;padding:2px 9px;font-weight:700}
+.desc{color:var(--muted);font-size:.92rem;margin:4px 0 10px}
+code.url{display:block;overflow-x:auto;white-space:nowrap;background:#111113;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:.85rem;color:#d7d7e0}
+.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+button{min-height:44px;min-width:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:#2a2a30;color:var(--fg);font:inherit;font-weight:600;cursor:pointer;transition:background .15s}
+button:hover{background:#34343b}
+button:focus-visible,select:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+button.copy{background:var(--green);color:#06140e;border-color:var(--green)}
+button.copy:hover{background:#19d68e}
+.qr{display:none;margin-top:12px;background:#fff;border-radius:10px;padding:12px;width:max-content;max-width:100%}
+.qr.show{display:block}
+.qr img{display:block;width:220px;height:220px;image-rendering:pixelated}
+label{font-weight:600;margin-right:8px}
+select{min-height:44px;background:#2a2a30;color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+td,th{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+footer{margin-top:48px;color:var(--muted);font-size:.85rem}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--green);color:#06140e;font-weight:700;padding:10px 18px;border-radius:99px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Free V2Ray subscription links, rebuilt every day</h1>
+<p>VLESS, VMess, Trojan, Shadowsocks, Reality, Hysteria2 and TUIC configs for v2rayNG, v2rayN, NekoBox, Hiddify, sing-box and Streisand.</p>
+<p>Every link was fetched, decoded and proved to carry working configs before it was published. No signup, no tracking.</p>
+<div class="stats">
+<img alt="Live subscriptions" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmorpheusadam%2Fv2ray-config%2Fmain%2Fsubs%2Fbadge.json&style=flat-square&color=00c853">
+<img alt="Daily rebuild" src="https://img.shields.io/github/actions/workflow/status/morpheusadam/v2ray-config/daily.yml?style=flat-square&label=daily%20rebuild">
+<img alt="Last update" src="https://img.shields.io/github/last-commit/morpheusadam/v2ray-config?style=flat-square&label=last%20update&color=blue">
+<img alt="GitHub stars" src="https://img.shields.io/github/stars/morpheusadam/v2ray-config?style=flat-square">
+</div>
+</header>
+
+<main>
+<h2>1. Pick a link</h2>
+<p>
+<label for="host">Host</label>
+<select id="host">
+<option value="https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/">GitHub raw (default)</option>
+<option value="https://cdn.jsdelivr.net/gh/morpheusadam/v2ray-config@main/">jsDelivr mirror (if GitHub is blocked)</option>
+<option value="https://raw.githack.com/morpheusadam/v2ray-config/main/">raw.githack mirror</option>
+</select>
+</p>
+<div class="grid" id="links"></div>
+
+<h2>2. Add it to your client</h2>
+<table>
+<tr><th>Client</th><th>Platform</th><th>Where to paste</th></tr>
+<tr><td><a href="https://github.com/morpheusadam/v2rayV">v2rayV</a></td><td>Android</td><td>Built for this list: press power once, it imports, tests and connects.</td></tr>
+<tr><td><a href="https://github.com/2dust/v2rayNG">v2rayNG</a></td><td>Android</td><td>Subscription group settings → + → paste the link (or scan the QR)</td></tr>
+<tr><td><a href="https://github.com/2dust/v2rayN">v2rayN</a></td><td>Windows, macOS, Linux</td><td>Subscription group → Add → paste</td></tr>
+<tr><td><a href="https://github.com/MatsuriDayo/NekoBoxForAndroid">NekoBox</a></td><td>Android</td><td>Groups → + → Subscription</td></tr>
+<tr><td><a href="https://github.com/hiddify/hiddify-next">Hiddify</a></td><td>All</td><td>New profile → From URL / clipboard</td></tr>
+<tr><td>Streisand, V2Box</td><td>iOS</td><td>Add subscription → paste</td></tr>
+</table>
+<p>Then update the subscription and run a latency/real-delay test; keep the servers that answer.</p>
+
+<h2>Why this list</h2>
+<p>Sources are scored on how many configs they carry, how many actually connect, and whether they keep updating. A source that stops changing for 12 days is retired. The full method, live standings and the source code are on <a href="https://github.com/morpheusadam/v2ray-config">GitHub</a>.</p>
+</main>
+
+<footer>
+<p>None of these servers are operated by this project; they are public configs published by others, collected and tested automatically. Assume a free public server can see your traffic and use end-to-end encryption. MIT licensed. Want a source added? <a href="https://github.com/morpheusadam/v2ray-config/issues/new/choose">Suggest it</a>.</p>
+</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script>
+const LINKS=[
+ ["best","subs/bundles/best.txt","Recommended: the configs from the best-scoring sources.",true],
+ ["iran","subs/bundles/iran.txt","Tuned for heavily censored networks."],
+ ["lite","subs/bundles/lite.txt","300 configs, for slow lines and phones."],
+ ["mini","subs/bundles/mini.txt","100 configs, the smallest bundle."],
+ ["reality","subs/bundles/reality.txt","VLESS Reality only."],
+ ["vless","subs/bundles/vless.txt","All VLESS configs."],
+ ["hysteria2","subs/bundles/hysteria2.txt","Hysteria2 only (UDP based)."],
+ ["all","subs/bundles/all.txt","Everything, deduplicated. Large."],
+ ["proxies","proxies/all.txt","HTTP/SOCKS proxies proved to reach GitHub. Not a V2Ray subscription."]
+];
+const box=document.getElementById('links'),host=document.getElementById('host'),toast=document.getElementById('toast');
+function say(t){toast.textContent=t;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1600)}
+function render(){
+ box.innerHTML='';
+ for(const [name,path,desc,primary] of LINKS){
+  const url=host.value+path,c=document.createElement('div');
+  c.className='card'+(primary?' primary':'');
+  c.innerHTML=`<div class="top"><span class="name">${name}</span>${primary?'<span class="tag">start here</span>':''}</div><div class="desc">${desc}</div><code class="url">${url}</code><div class="row"><button class="copy" type="button">Copy link</button><button type="button" aria-expanded="false">Show QR</button></div><div class="qr"></div>`;
+  const [copy,qrb]=c.querySelectorAll('button'),q=c.querySelector('.qr');
+  copy.onclick=async()=>{try{await navigator.clipboard.writeText(url)}catch(e){const r=document.createRange();r.selectNode(c.querySelector('code'));getSelection().removeAllRanges();getSelection().addRange(r);document.execCommand('copy')}say('Copied: '+name)};
+  qrb.onclick=()=>{if(!q.firstChild&&window.qrcode){const g=qrcode(0,'M');g.addData(url);g.make();q.innerHTML=g.createImgTag(6,0,'QR code for the '+name+' link')}q.classList.toggle('show');const o=q.classList.contains('show');qrb.setAttribute('aria-expanded',o);qrb.textContent=o?'Hide QR':'Show QR'};
+  box.appendChild(c);
+ }
+}
+host.onchange=render;render();
+</script>
+</body>
+</html>

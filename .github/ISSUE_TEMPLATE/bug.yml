@@ -1,0 +1,27 @@
+name: Something is broken
+description: A bundle is empty, a link returns an error, the daily rebuild failed, or harvest.py crashes.
+labels: ["bug"]
+body:
+  - type: input
+    id: link
+    attributes:
+      label: Which link or command
+      placeholder: https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/best.txt
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: Client and version (if it is about importing)
+      placeholder: v2rayNG 1.9.x on Android 14
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Error message or log
+      render: text

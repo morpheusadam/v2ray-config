@@ -1,0 +1,33 @@
+name: Suggest a source
+description: A GitHub repository or URL that publishes free V2Ray/Xray configs or proxy lists.
+title: "Source: "
+labels: ["source"]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Repository or raw URL
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What does it publish?
+      options:
+        - Subscription links / V2Ray configs
+        - HTTP / SOCKS proxy list
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything we should know
+      description: How often it updates, protocols, size.
+  - type: checkboxes
+    id: free
+    attributes:
+      label: Check
+      options:
+        - label: The configs are free and public (no login, payment or bot needed).
+          required: true

@@ -10,6 +10,8 @@ a real TLS tunnel to GitHub before it was allowed in. Nothing is in these files 
 
 <p><b>Copy one link into your client. That is the whole setup.</b></p>
 
+<p><a href="https://morpheusadam.github.io/v2ray-config/"><b>Open the one-page version</b></a> with copy buttons and QR codes for every link.</p>
+
 <p>
 <img alt="Protocols" src="https://img.shields.io/badge/VLESS%20%C2%B7%20VMess%20%C2%B7%20Trojan%20%C2%B7%20SS%20%C2%B7%20Hysteria2-1f1f22?style=for-the-badge&labelColor=00A868&label=protocols">
 <img alt="Rebuilt daily" src="https://img.shields.io/badge/every%2024%20hours-1f1f22?style=for-the-badge&labelColor=6C4EF5&label=rebuilt">
@@ -459,7 +461,7 @@ Two plain text files, both hand-editable:
   `https://github.com/owner/repo` per line.
 - [`proxies/sources.txt`](proxies/sources.txt) — proxy lists to pull, one URL per line.
 
-Add a line, open a pull request. The next daily run picks it up, proves it, and ranks it
+Add a line, open a pull request (see [CONTRIBUTING.md](CONTRIBUTING.md)), or use the [*Suggest a source*](../../issues/new/choose) form. The next daily run picks it up, proves it, and ranks it
 alongside everything else. A source that stops working is reported per-source in
 [proxies/STATUS.md](proxies/STATUS.md) rather than failing silently, which is how three dead
 sources were caught the first time this ran.
@@ -495,8 +497,9 @@ between one day and the next. That is exactly why this rebuilds daily.
 <details>
 <summary><b>How often does it update?</b></summary>
 
-Once every 24 hours, at 03:20 UTC, automatically. The badge at the top reads live from the
-last run, so if it is stale, the job is broken and you can see it.
+Once a day, automatically, plus a second proxy-only pass a few hours later (GitHub may delay
+scheduled runs, so the exact minute varies). The badges at the top read live from the last
+run, so if they are stale, the job is broken and you can see it.
 </details>
 
 <details>
@@ -553,6 +556,8 @@ Obey the laws that apply to you. Licensed under [MIT](LICENSE).
 that reads this list and connects itself in one press.
 
 If this saved you an afternoon, a ⭐ helps other people find it.
+
+<a href="https://star-history.com/#morpheusadam/v2ray-config&Date"><img alt="Star history" src="https://api.star-history.com/svg?repos=morpheusadam/v2ray-config&type=Date" width="560"></a>
 
 <sub>Keywords: free v2ray config · v2ray subscription link · vless subscription · vmess free
 config · trojan config · shadowsocks free · hysteria2 subscription · reality config ·

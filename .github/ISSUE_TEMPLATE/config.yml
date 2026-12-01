@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: How to add a link to my client
+    url: https://github.com/morpheusadam/v2ray-config#which-client
+    about: Client-by-client import steps (v2rayNG, v2rayN, NekoBox, Hiddify, Streisand).
+  - name: Questions people actually ask
+    url: https://github.com/morpheusadam/v2ray-config#questions-people-actually-ask
+    about: Read this first if your client imports nothing.

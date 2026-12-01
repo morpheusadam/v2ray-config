@@ -85,7 +85,7 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add subs proxies rapo.txt
+          git add subs proxies rapo.txt README*.md docs/stats.svg
           if git diff --cached --quiet; then
             echo "nothing changed"
             exit 0
