@@ -1010,6 +1010,7 @@ https://github.com/momimamadrar/Config_v2ray
 https://github.com/moncishi/gg
 https://github.com/monochenx-creator/gist-node-manager-for-Clash
 https://github.com/MoonlessWanderer/v2uptime
+https://github.com/MoriNoise/Noise-VPN
 https://github.com/morning-verlu/gemini-warp-unlock
 https://github.com/morpheusadam/SpoonBoy
 https://github.com/morpheusadam/v2ray-config
@@ -1257,6 +1258,7 @@ https://github.com/realSamy/NarnixVPNBot
 https://github.com/redcorexx/ConfigHub-V2Ray
 https://github.com/redcorexx/Red
 https://github.com/RedpoQ/cdn-mesh
+https://github.com/RedpoQ/cdn-mesh-router
 https://github.com/rekt0ro/ProxyRift
 https://github.com/remmchik/v2raya-xhwid-openwrt
 https://github.com/remnashop/remnashop
@@ -1641,8 +1643,8 @@ https://github.com/xLyouLx/Filter-duplicates-key
 https://github.com/xLyouLx/SNI-sub-filter
 https://github.com/xmeng-cx/ipv6-socks-panelv3
 https://github.com/xmwengxing/CFPilot
-https://github.com/xno1n/nexora
 https://github.com/xno1n/NEXORA
+https://github.com/xno1n/nexora
 https://github.com/xpersian/zarib-config
 https://github.com/Xpos587/vless-sub-server
 https://github.com/xsmac/ClashX-V2Ray-TopFreeProxy
