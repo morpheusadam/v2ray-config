@@ -161,6 +161,7 @@ https://github.com/AmirrezaFarnamTaheri/HUNTX
 https://github.com/amirrhmni/v2ray-subscription-Amir
 https://github.com/amirtala1983/v2ray
 https://github.com/AMIRTHRI/OrcaNet-Clientv3
+https://github.com/AmirVoid12/Free-Configs
 https://github.com/Amirzamani1l/WRAITH
 https://github.com/amirzariin1978-afk/AZSMART-CONFIG-2026
 https://github.com/Amn021/telegram-config-bot
@@ -391,6 +392,7 @@ https://github.com/DgekStr/FocusVPN
 https://github.com/DiamondTeamOfficial/v2ray-zitel
 https://github.com/Dima198987/vless-neko-subscription
 https://github.com/DisruptorProxy/Core
+https://github.com/dj8dddzy96-sys/nodegong-nodes
 https://github.com/djshxjsh233/cfnode
 https://github.com/Dkveron/SubBridge
 https://github.com/Dmitriy129/self-variants
@@ -630,6 +632,7 @@ https://github.com/Harryleft/codex-v2rayN-config
 https://github.com/HasanMfar/whats-up-google
 https://github.com/hasanz74/V2rayConfigz
 https://github.com/hassanvfx/openRAXT
+https://github.com/hassyliu/xray-config-studio
 https://github.com/hekaquna02-tech/tst
 https://github.com/heliataromi/ConfigHub
 https://github.com/hellcat443/hellsub-decoder
@@ -795,12 +798,14 @@ https://github.com/kitaraw/happ-incy-smproxy-guide
 https://github.com/kitewright-dev/Panther-VPN
 https://github.com/KJGX66F/FreeNodePanel
 https://github.com/kltk/v2ray-tools
+https://github.com/KnifelfStudio/3s-ui
 https://github.com/KnowSky404/SubMan
 https://github.com/kobokers/v2ray-subsfilter
 https://github.com/koffecito/Kneta
 https://github.com/kofukuDESU/cautious-memory
 https://github.com/Kokomi-maomeng/Material-Design-CastoriceUI
 https://github.com/komoterdon/free-sub
+https://github.com/kongjie0325-art/proxy-mac-intel
 https://github.com/Konton022/proxy-balacer
 https://github.com/Korrabin/Vpn-subscription-parser
 https://github.com/korsetov007-arch/vless-rus-subscriptions
@@ -1174,6 +1179,7 @@ https://github.com/pandaincloud/cf-tunnel
 https://github.com/panelgozargah/gozargah
 https://github.com/PaPerseller/chn-iplist
 https://github.com/Paquereauman/cu-bootstrap
+https://github.com/Paquereauman/panda-unlocker
 https://github.com/paradiseduo/subweb
 https://github.com/ParanodiaProject/-CONFIGURATIONS-FOR-HAPP-AND-V2RAYTUN
 https://github.com/parsa-vxt/minimal-v2rayn-routing
@@ -1215,6 +1221,7 @@ https://github.com/Postlog/subgen
 https://github.com/PouriaDRD/drd-network-manager
 https://github.com/pouriyaahmadii/Gemini_NodeGuard
 https://github.com/pouyawhite/config
+https://github.com/powerballtax/sing-box-nosla
 https://github.com/powerlew/my-v2ray-configs
 https://github.com/primejud/configraw
 https://github.com/primejud/configweb
@@ -1225,6 +1232,7 @@ https://github.com/ProblemTheCode/SylphNet-public
 https://github.com/procrastinando/mindbloat-bot
 https://github.com/prodkot/kot
 https://github.com/ProNetworkEngineer/VPN-all-types-guide
+https://github.com/pronitar/hidevp-panel
 https://github.com/properr/remnawave-installer
 https://github.com/ProxyaAnty/proxy-to-vless
 https://github.com/PSN71-crypto/https-raw.githubusercontent.com-Syavar-V2ray-Configs-refs-heads-main-OK_TLS_activision.com.txt
@@ -1503,6 +1511,7 @@ https://github.com/therewasluna/umiji
 https://github.com/theskanthunt42/emergency-toolbox-bot
 https://github.com/thethtwe-dev/v2flare
 https://github.com/thevladoss/vpn_osin
+https://github.com/TheWeeeen/ProxyFlow
 https://github.com/thisara0810/V2Ray-Render
 https://github.com/Thordata/awesome-free-proxy-list
 https://github.com/ThunderRonin/xhttp-sub-worker
@@ -1568,6 +1577,7 @@ https://github.com/VadimAib/proxy-curator
 https://github.com/VadimOnix/xray-decky
 https://github.com/vahed20004/V2ray-Config
 https://github.com/vahoryfifa-design/vless-subscription-generator
+https://github.com/vaindeg/lanes-zero-leak-router
 https://github.com/ValenokMC/SvoRay
 https://github.com/Vantray/panel
 https://github.com/var017986-ship-it/free-vpn-bot
@@ -1653,8 +1663,8 @@ https://github.com/xLyouLx/Filter-duplicates-key
 https://github.com/xLyouLx/SNI-sub-filter
 https://github.com/xmeng-cx/ipv6-socks-panelv3
 https://github.com/xmwengxing/CFPilot
-https://github.com/xno1n/nexora
 https://github.com/xno1n/NEXORA
+https://github.com/xno1n/nexora
 https://github.com/xpersian/zarib-config
 https://github.com/Xpos587/vless-sub-server
 https://github.com/xsmac/ClashX-V2Ray-TopFreeProxy
