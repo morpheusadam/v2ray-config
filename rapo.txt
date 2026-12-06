@@ -193,6 +193,7 @@ https://github.com/arefbhrn/ProxyChainGen
 https://github.com/arg9244/V2R-Subs
 https://github.com/Argh94/Subify
 https://github.com/Argh94/V2RayAutoConfig
+https://github.com/arghamzahi/hypevpn
 https://github.com/Arianlavi/PingRay
 https://github.com/Arianlavi/RebeldevConfig
 https://github.com/arifulcrypto/vps-deploy-skill
@@ -610,6 +611,7 @@ https://github.com/GuoBing1989100/v2ray_configs
 https://github.com/GurovNA/Veil
 https://github.com/gvcgo/nekos
 https://github.com/GZJ/v2sub
+https://github.com/h-asadkhanipour/stable-v2ray
 https://github.com/h382110229/hawkcdnproxy
 https://github.com/H3mnz/bug_vpn
 https://github.com/HaamiData/Telegram-v2Ray-Crawler
@@ -682,6 +684,7 @@ https://github.com/iamiralpha/v2ray-desk
 https://github.com/ianm6855/v2rayn-desktop
 https://github.com/iArshman/hollow-vpn
 https://github.com/ib0lit/SubParser
+https://github.com/ibooplay/Over-Panel
 https://github.com/iboxz/free-v2ray-collector
 https://github.com/icecompany-tech/iceslab
 https://github.com/icho53/TelegramV2rayCollector
@@ -747,6 +750,7 @@ https://github.com/JavidanNet-V2rayng/v2ray-config
 https://github.com/javpower/residential-ip-manager
 https://github.com/Jawon-95/one-click-proxy-sub
 https://github.com/jeet8200/CDN-SNI-Scanner-PLUS-for-V2Ray-xray
+https://github.com/jessiisip0/openair-vpn
 https://github.com/jetwalk/japan-sub
 https://github.com/jiaowei94/cf-vless-subscription
 https://github.com/jichangtuijian-vpn/JiChangTuiJian
@@ -906,6 +910,7 @@ https://github.com/m43126053-cmd/subscription-v2ray-
 https://github.com/m4574608-cyber/Vanta-VPN
 https://github.com/mablue/MariaRay
 https://github.com/mablue/v2ray-filtered-subs
+https://github.com/Maestix/Bliss
 https://github.com/Maestix/bliss
 https://github.com/magicdawn/clash-config-manager
 https://github.com/Mahan-Imanian/tunray
@@ -1088,6 +1093,7 @@ https://github.com/nari7ay-dj/SulgX-Panel
 https://github.com/narvinIR/shtil-vpn
 https://github.com/narvinIR/shtil-vpn-desktop
 https://github.com/Narwa1ly/vpn-config-checker
+https://github.com/nasyamelia64/velvet-vpn
 https://github.com/NazifyYummy/ConfiGodZilla--rename-configs-title
 https://github.com/nckpln/v2ray-conf
 https://github.com/neadev/clashverge_config_generator
@@ -1208,6 +1214,7 @@ https://github.com/Pawdroid/Free-servers
 https://github.com/pctaha501-create/FreeVPN-Subscription-Mirror
 https://github.com/pekanshowroom-arch/v2ray-best10
 https://github.com/penhandev/AutoAiVPN
+https://github.com/penij/v2ray
 https://github.com/petersb888/clash-local-vless-subscription
 https://github.com/Phnx28/conf
 https://github.com/Phoenix15049/Phi2ray
@@ -1245,6 +1252,7 @@ https://github.com/prodkot/kot
 https://github.com/ProNetworkEngineer/VPN-all-types-guide
 https://github.com/pronitar/hidevp-panel
 https://github.com/properr/remnawave-installer
+https://github.com/prorok210/waygate
 https://github.com/ProxyaAnty/proxy-to-vless
 https://github.com/PSN71-crypto/https-raw.githubusercontent.com-Syavar-V2ray-Configs-refs-heads-main-OK_TLS_activision.com.txt
 https://github.com/psndydhamyrly64-beep/V2ray-Config-jVGV
@@ -1386,6 +1394,7 @@ https://github.com/seramo/v2ray-config-modifier
 https://github.com/SergeyFromMariupol/VPN
 https://github.com/sevcator/5ubscrpt10n
 https://github.com/Seyedhub/Subscription
+https://github.com/SeyedZellollahi/MasterDNS-Config-Generator
 https://github.com/Sfedfcv/redesigned-pancake
 https://github.com/shabane/kamaji
 https://github.com/shahradelahi/node-v2ray
@@ -1433,6 +1442,7 @@ https://github.com/Skr0ls/linkspool
 https://github.com/skxxxkx666/freeport-manifest
 https://github.com/skymun016/hysteria2-subscription
 https://github.com/slahzhysadq806-cmyk/https-raw.githubusercontent.com-SoliSpirit-v2ray-configs-refs-heads-main-all_configs.txt
+https://github.com/slametdarwani21/nordfree-vpn
 https://github.com/sliva-name/ultimaVLESS
 https://github.com/slxkware/Vless-list
 https://github.com/smakotta/V2rey-cfg
@@ -1550,6 +1560,7 @@ https://github.com/Trashfallen/Mejgorod
 https://github.com/TrionoAK/RyxoPanel
 https://github.com/trm8g466d4-source/v2ray-sub
 https://github.com/Trueness04/cfradar-worker
+https://github.com/truezardarul/freenet-vpn
 https://github.com/Tsimbalist/3X-UI-HWID
 https://github.com/TuftaTech/ShellShift
 https://github.com/TuftyTech/ShellShift
@@ -1678,8 +1689,8 @@ https://github.com/xLyouLx/Filter-duplicates-key
 https://github.com/xLyouLx/SNI-sub-filter
 https://github.com/xmeng-cx/ipv6-socks-panelv3
 https://github.com/xmwengxing/CFPilot
-https://github.com/xno1n/nexora
 https://github.com/xno1n/NEXORA
+https://github.com/xno1n/nexora
 https://github.com/xpersian/zarib-config
 https://github.com/Xpos587/vless-sub-server
 https://github.com/xsmac/ClashX-V2Ray-TopFreeProxy
