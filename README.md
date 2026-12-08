@@ -158,10 +158,10 @@ these.
 <!-- PROXY-STATS:START -->
 | | |
 |---|---|
-| **Proxies in the list** | 3015 |
-| **Reached GitHub on re-check** | 16% (98 of 600 drawn at random) |
-| **Protocols** | http 2757, socks5 253, socks4 5 |
-| **Last rebuild** | 2026-12-08T02:57:37Z |
+| **Proxies in the list** | 2924 |
+| **Reached GitHub on re-check** | 28% (168 of 600 drawn at random) |
+| **Protocols** | http 2674, socks5 248, socks4 2 |
+| **Last rebuild** | 2026-12-08T06:32:27Z |
 <!-- PROXY-STATS:END -->
 
 Full standings, with per-link history and dates: [subs/STATUS.md](subs/STATUS.md) ·
