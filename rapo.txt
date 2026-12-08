@@ -711,6 +711,7 @@ https://github.com/imraywang/proxy-fleet
 https://github.com/imrui/xray-pilot
 https://github.com/indelingDanil/MyAppVPN
 https://github.com/indelingDanil/MyAppVPN-subs
+https://github.com/indexeralder947/v2rayn-singbox-tun-core-pro-portable
 https://github.com/infinitymood/config-bridge
 https://github.com/InJeCTrL/V2SubsCombinator
 https://github.com/IntellsGamer/manus-xray
@@ -910,8 +911,8 @@ https://github.com/m43126053-cmd/subscription-v2ray-
 https://github.com/m4574608-cyber/Vanta-VPN
 https://github.com/mablue/MariaRay
 https://github.com/mablue/v2ray-filtered-subs
-https://github.com/Maestix/Bliss
 https://github.com/Maestix/bliss
+https://github.com/Maestix/Bliss
 https://github.com/magicdawn/clash-config-manager
 https://github.com/Mahan-Imanian/tunray
 https://github.com/mahan403/v2ray
@@ -1125,6 +1126,7 @@ https://github.com/Nima-Monajjemy/v2ray-configs
 https://github.com/Nima-Monajjemy/v2ray-configs-nofolter
 https://github.com/Nima136-kian/Iran-v2ray-subscription
 https://github.com/nimah79/v2ray-subscription-monitor
+https://github.com/NimaHaji/NCore
 https://github.com/nimamohtasham95-dev/V2ray_Config
 https://github.com/nimannji/Cloudflare_worker_panel
 https://github.com/nimazolfaghari66-sketch/iran-vpn-radar
@@ -1648,6 +1650,7 @@ https://github.com/WayhomeZ/v2ray_to_Clash
 https://github.com/WAYK-A/xray-vpn-decky
 https://github.com/WayneFX36/XNetwork-Client
 https://github.com/Web-Panel-Sing-Box/shilka-web-panel
+https://github.com/webmoders/UnlockedConfig
 https://github.com/wendy926/aikayla
 https://github.com/Wgetux/SailVless
 https://github.com/WhereChixiaMeet/NetProbe
