@@ -203,6 +203,7 @@ https://github.com/AriyanD/subscription-config-manager
 https://github.com/AriyanMLZM/github-v2ray-configs
 https://github.com/arjeyproject/NewVpn
 https://github.com/arminmokri/v2ray2json
+https://github.com/arsalan-codes/configx2ray-singbox
 https://github.com/ArsamuX/sublink
 https://github.com/Arsham1ho/telegram-bale-proxy-agent
 https://github.com/ARSHANONY/V2sub
@@ -287,6 +288,7 @@ https://github.com/c1rcle-xy/cf-sub
 https://github.com/CAA-Family/CAA_V2ray
 https://github.com/caiguanhao/subman
 https://github.com/callmeartan/LinkQuota
+https://github.com/cannykorea102030-wq/best-v2ray-sub
 https://github.com/CaptchaQ/vless-servers
 https://github.com/CattMurr/FREE-VPN-VIA-PLANET
 https://github.com/cavalier-king/mahmoud-config-tool
@@ -438,6 +440,8 @@ https://github.com/echohorizon614/gucci-3x-ui
 https://github.com/Edsel-Rahimi/Ariston
 https://github.com/Efration/ZerondOne
 https://github.com/egor-muindor/submix
+https://github.com/Egor09390/all-vpn-sub
+https://github.com/Egor09390/v2ray-all-authors-sub
 https://github.com/ehsanghaffar/config-sub-platform
 https://github.com/ehsanh4/3x-ui-theme
 https://github.com/Einsfier/v2ray-subscription-patcher
@@ -677,6 +681,7 @@ https://github.com/hsls65651-eng/v2ray-config
 https://github.com/htfy96/v2ray-config-gen
 https://github.com/HUA503/vps-subscription-converter
 https://github.com/huangjibbing/edgetunnel-expiry
+https://github.com/hudsonparker87-cmd/for-me
 https://github.com/huuthang799/vpn-hysteria2
 https://github.com/huzgnm/oxray
 https://github.com/hzw1688/nodes-subscription
@@ -684,6 +689,7 @@ https://github.com/iaghapour/v2ray-converter
 https://github.com/iamiralpha/v2ray-desk
 https://github.com/ianm6855/v2rayn-desktop
 https://github.com/iArshman/hollow-vpn
+https://github.com/iArshman/nothing-vpn
 https://github.com/ib0lit/SubParser
 https://github.com/ibooplay/Over-Panel
 https://github.com/iboxz/free-v2ray-collector
@@ -1154,6 +1160,7 @@ https://github.com/nodesradar/nodesradar-vi
 https://github.com/nodesradar/nodesradar-zh
 https://github.com/nonamedd324-netizen/FHC
 https://github.com/NONPLAYT/xctrl
+https://github.com/NotDev83/NotDev-VPN
 https://github.com/NottDevv/SUB-Manager
 https://github.com/Nubian353/podkop-subscription-addon
 https://github.com/nukcrow/black-crow
@@ -1270,6 +1277,8 @@ https://github.com/qaderizadeh/v2ray-docker-win
 https://github.com/qanatpanel/qanat
 https://github.com/qilaidev/anyreality-resi-stack
 https://github.com/quargelk/easy-vless
+https://github.com/qubertuwu/Free_VPN_Aggregator
+https://github.com/qubertuwu/whitelist
 https://github.com/quonaro/Volok
 https://github.com/qzh200/ipscan
 https://github.com/R3ZARAHIMI/tg-v2ray-configs-every2h
@@ -1368,6 +1377,7 @@ https://github.com/saman059/sub
 https://github.com/saman14641364-ux/Saman
 https://github.com/samimifar/marzban-template
 https://github.com/SamNet-dev/cfray
+https://github.com/samsampour/panjereh
 https://github.com/samur005/free-subs
 https://github.com/SAMURAI-007/V2ray-shop-bot
 https://github.com/SapaAtayev/key-finder
@@ -1691,6 +1701,7 @@ https://github.com/xiaohuirong/txt2sub
 https://github.com/xiaoji235/airport-free
 https://github.com/xiaoyifan1000/Lxray
 https://github.com/xifan001-lab/clash-sub
+https://github.com/xiluobo/cf-worker-quota
 https://github.com/xingxingmofashu/v2s
 https://github.com/xiphiidaeequinox80/mihomo-upstream-proxy-setup
 https://github.com/xlucn/ssr-decode
