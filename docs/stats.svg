@@ -9,12 +9,12 @@
 <rect x="40" y="66" width="200" height="2" rx="1" fill="url(#hair)"/>
 <rect x="40" y="96" width="283" height="130" rx="14" fill="#0d1b16" stroke="#17352b" stroke-width="1"/>
 <circle cx="58" cy="118" r="4" fill="#00e08a" filter="url(#soft)"/>
-<text x="66" y="136" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="44" font-weight="700" fill="#f2fbf7">3,636</text>
+<text x="66" y="136" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="44" font-weight="700" fill="#f2fbf7">3,654</text>
 <text x="66" y="166" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="15" fill="#7fb3a3" letter-spacing="1.5">LIVE SOURCES</text>
-<text x="66" y="196" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#4d7568">of 25,767 ever seen</text>
+<text x="66" y="196" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#4d7568">of 25,655 ever seen</text>
 <rect x="345" y="96" width="283" height="130" rx="14" fill="#0d1b16" stroke="#17352b" stroke-width="1"/>
 <circle cx="363" cy="118" r="4" fill="#00e08a" filter="url(#soft)"/>
-<text x="371" y="136" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="44" font-weight="700" fill="#f2fbf7">893k+</text>
+<text x="371" y="136" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="44" font-weight="700" fill="#f2fbf7">890k+</text>
 <text x="371" y="166" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="15" fill="#7fb3a3" letter-spacing="1.5">CONFIGS BEHIND THEM</text>
 <text x="371" y="196" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#4d7568">counted in a 64 KB window</text>
 <rect x="650" y="96" width="283" height="130" rx="14" fill="#0d1b16" stroke="#17352b" stroke-width="1"/>
@@ -24,8 +24,8 @@
 <text x="676" y="196" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#4d7568">one link, returns servers</text>
 <rect x="955" y="96" width="283" height="130" rx="14" fill="#0d1b16" stroke="#17352b" stroke-width="1"/>
 <circle cx="973" cy="118" r="4" fill="#00e08a" filter="url(#soft)"/>
-<text x="981" y="136" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="44" font-weight="700" fill="#f2fbf7">9,798</text>
+<text x="981" y="136" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="44" font-weight="700" fill="#f2fbf7">9,750</text>
 <text x="981" y="166" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="15" fill="#7fb3a3" letter-spacing="1.5">PROVEN PROXIES</text>
-<text x="981" y="196" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#4d7568">74/600 on re-check</text>
-<text x="40" y="266" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="14" fill="#00e08a" opacity="0.85">generated 2026-12-10T03:54:33Z  ·  every entry fetched, decoded and dialled before it was published</text>
+<text x="981" y="196" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#4d7568">104/600 on re-check</text>
+<text x="40" y="266" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="14" fill="#00e08a" opacity="0.85">generated 2026-12-11T06:33:24Z  ·  every entry fetched, decoded and dialled before it was published</text>
 </svg>

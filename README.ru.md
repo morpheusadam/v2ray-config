@@ -68,19 +68,19 @@ https://raw.githack.com/morpheusadam/v2ray-config/main/subs/all.txt
 <!-- SUBS-STATS:START -->
 | | |
 |---|---|
-| **Live subscription links** | 3636 |
-| **Links on record** | 25767 |
-| **Configs behind them** | 893,731+ |
-| **Last rebuild** | 2026-12-10T03:54:33Z |
+| **Live subscription links** | 3654 |
+| **Links on record** | 25655 |
+| **Configs behind them** | 890,264+ |
+| **Last rebuild** | 2026-12-11T06:33:24Z |
 <!-- SUBS-STATS:END -->
 
 <!-- PROXY-STATS:START -->
 | | |
 |---|---|
-| **Proxies in the list** | 1986 |
-| **Reached GitHub on re-check** | 17% (104 of 600 drawn at random) |
-| **Protocols** | http 1686, socks5 299, socks4 1 |
-| **Last rebuild** | 2026-12-10T08:34:31Z |
+| **Proxies in the list** | 1955 |
+| **Reached GitHub on re-check** | 22% (134 of 600 drawn at random) |
+| **Protocols** | http 1629, socks5 322, socks4 4 |
+| **Last rebuild** | 2026-12-11T06:33:24Z |
 <!-- PROXY-STATS:END -->
 
 Полные таблицы с историей и датами по каждой ссылке: [subs/STATUS.md](subs/STATUS.md) ·
@@ -111,21 +111,21 @@ https://raw.githack.com/morpheusadam/v2ray-config/main/subs/all.txt
 <!-- SUBS-TOP:START -->
 | # | Score | Subscription link | Configs | Reachable |
 |---|---|---|---|---|
-| 1 | **96** | `https://raw.githubusercontent.com/coldwater-10/V2ray-Config/main/Splitted-By-Protocol/trojan.txt` | 324 | 100% |
-| 2 | **95** | `https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/data/githubmirror/clean/trojan.txt` | 316 | 100% |
-| 3 | **94** | `https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/normal/10ium-telegram-configs-collector-trojan` | 336 | 100% |
-| 4 | **94** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/lite.txt` | 300 | 100% |
-| 5 | **94** | `https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/data/githubmirror/clean/ss.txt` | 149 | 100% |
-| 6 | **93** | `https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/10ium-telegram-configs-collector-trojan` | 250 | 100% |
-| 7 | **93** | `https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/mini/m1n1-5ub-16.txt` | 592 | 100% |
-| 8 | **93** | `https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/mini/m1n1-5ub-20.txt` | 464 | 100% |
-| 9 | **93** | `https://raw.githubusercontent.com/Leon406/SubCrawler/master/sub/share/vless` | 422 | 100% |
-| 10 | **93** | `https://raw.githubusercontent.com/freenodess/freenodess/refs/heads/main/output/v2ray-base64.txt` | 199 | 100% |
-| 11 | **92** | `https://raw.githubusercontent.com/thealiiakbarii-ai/VCC/main/configs/vless.txt` | 502 | 100% |
-| 12 | **92** | `https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/split/protocols/trojan.txt` | 239 | 100% |
-| 13 | **92** | `https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/refs/heads/main/configs/USA.txt` | 273 | 92% |
-| 14 | **92** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/shadowsocks.txt` | 225 | 92% |
-| 15 | **92** | `https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/output/vless.txt` | 480 | 100% |
+| 1 | **96** | `https://raw.githubusercontent.com/thealiiakbarii-ai/VCC/main/configs/all.txt` | 329 | 100% |
+| 2 | **95** | `https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/1000/008.txt` | 657 | 100% |
+| 3 | **95** | `https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/1000/009.txt` | 555 | 100% |
+| 4 | **94** | `https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/data/githubmirror/clean/trojan.txt` | 327 | 100% |
+| 5 | **94** | `https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/normal/10ium-telegram-configs-collector-trojan` | 336 | 100% |
+| 6 | **94** | `https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/1000/007.txt` | 432 | 100% |
+| 7 | **94** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/vless.txt` | 600 | 100% |
+| 8 | **93** | `https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/10ium-telegram-configs-collector-trojan` | 257 | 100% |
+| 9 | **93** | `https://raw.githubusercontent.com/Leon406/SubCrawler/master/sub/share/vless` | 416 | 100% |
+| 10 | **93** | `https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/1000/029.txt` | 758 | 100% |
+| 11 | **93** | `https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/data/githubmirror/clean/ss.txt` | 154 | 100% |
+| 12 | **93** | `https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/mini/m1n1-5ub-16.txt` | 540 | 100% |
+| 13 | **93** | `https://raw.githubusercontent.com/MahanKenway/Freedom-V2Ray/main/configs/trojan_sub.txt` | 252 | 100% |
+| 14 | **93** | `https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/1000/033.txt` | 552 | 100% |
+| 15 | **93** | `https://raw.githubusercontent.com/komoterdon/free-sub/HEAD/sub.txt` | 332 | 100% |
 <!-- SUBS-TOP:END -->
 
 Полный ранжированный список всех источников — в [`subs/all.txt`](subs/all.txt).
