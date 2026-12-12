@@ -1,12 +1,12 @@
 # Proxy status
 
-Generated 2026-12-11T09:51:25Z by `harvest.py`.
+Generated 2026-12-12T06:31:50Z by `harvest.py`.
 
-- **912** endpoints opened a TLS tunnel to `raw.githubusercontent.com` this run
-- **1934** entries in `all.txt` (a proxy is kept until it fails 3 runs running)
-- **24525** endpoints on record
+- **878** endpoints opened a TLS tunnel to `raw.githubusercontent.com` this run
+- **1982** entries in `all.txt` (a proxy is kept until it fails 3 runs running)
+- **23969** endpoints on record
 - retirement age: **12 days** with no successful request
-- **density: 131/600 (22%)** — of a random sample of the shipped file, how many worked on a second pass
+- **density: 128/600 (21%)** — of a random sample of the shipped file, how many worked on a second pass
 
 The test is the app's own: handshake, TLS with SNI, `Range: bytes=0-15`, HTTP 206
 or 200, non-empty body, all inside eight seconds. A proxy that answers a generic
@@ -19,37 +19,37 @@ order is chosen to make the daily diff readable instead.
 
 | protocol | entries |
 |---|---|
-| http | 1606 |
-| socks5 | 325 |
-| socks4 | 3 |
+| http | 1631 |
+| socks5 | 341 |
+| socks4 | 10 |
 
 | country | entries |
 |---|---|
-| ID | 481 |
-| US | 122 |
-| MX | 98 |
-| CO | 92 |
-| PH | 69 |
-| RU | 66 |
-| VE | 61 |
-| BR | 60 |
-| TH | 57 |
-| IN | 53 |
-| CN | 51 |
-| CA | 38 |
-| BD | 37 |
-| DO | 35 |
-| EC | 34 |
-| TR | 34 |
-| AR | 25 |
-| DE | 25 |
-| AU | 24 |
-| VN | 22 |
-| UA | 20 |
+| ID | 492 |
+| US | 116 |
+| ?? | 106 |
+| MX | 93 |
+| CO | 85 |
+| PH | 71 |
+| RU | 64 |
+| VE | 62 |
+| BR | 61 |
+| TH | 53 |
+| IN | 43 |
+| BD | 41 |
+| CA | 35 |
+| CN | 35 |
+| EC | 33 |
+| TR | 33 |
+| DO | 28 |
+| AU | 25 |
+| PK | 25 |
+| AR | 23 |
+| ZA | 20 |
+| EG | 19 |
+| KE | 19 |
 | SG | 19 |
-| ZA | 19 |
-| PE | 18 |
-| JP | 17 |
+| UA | 19 |
 
 ## Sources
 
@@ -58,32 +58,32 @@ exactly like a quiet day. Anything reading **0 usable** here is worth replacing.
 
 | source | http | lines | usable | new this run | last yielded |
 |---|---|---|---|---|---|
-| https://raw.githubusercontent.com/roosterkid/openproxylist/main/SOCKS5_RAW.txt | 206 | 3 | 3 | 0 | 2026-12-11 |
-| https://raw.githubusercontent.com/vakhov/fresh-proxy-list/master/socks5.txt | 206 | 21 | 21 | 0 | 2026-12-11 |
-| https://raw.githubusercontent.com/roosterkid/openproxylist/main/HTTPS_RAW.txt | 206 | 61 | 61 | 15 | 2026-12-11 |
-| https://raw.githubusercontent.com/zloi-user/hideip.me/main/http.txt | 206 | 85 | 85 | 12 | 2026-12-11 |
-| https://raw.githubusercontent.com/prxchk/proxy-list/main/all.txt | 206 | 100 | 100 | 83 | 2026-12-11 |
-| https://raw.githubusercontent.com/roosterkid/openproxylist/main/SOCKS4_RAW.txt | 206 | 150 | 150 | 68 | 2026-12-11 |
-| https://raw.githubusercontent.com/vakhov/fresh-proxy-list/master/socks4.txt | 206 | 168 | 168 | 0 | 2026-12-11 |
-| https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/socks5.txt | 206 | 197 | 197 | 56 | 2026-12-11 |
-| https://raw.githubusercontent.com/rdavydov/proxy-list/main/proxies/socks5.txt | 206 | 247 | 247 | 105 | 2026-12-11 |
-| https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/socks4.txt | 206 | 394 | 394 | 289 | 2026-12-11 |
-| https://raw.githubusercontent.com/clarketm/proxy-list/master/proxy-list-raw.txt | 206 | 400 | 400 | 0 | 2026-12-11 |
-| https://raw.githubusercontent.com/jetkai/proxy-list/main/online-proxies/txt/proxies-socks5.txt | 206 | 405 | 405 | 160 | 2026-12-11 |
-| https://raw.githubusercontent.com/vakhov/fresh-proxy-list/master/http.txt | 206 | 528 | 528 | 0 | 2026-12-11 |
-| https://raw.githubusercontent.com/rdavydov/proxy-list/main/proxies/http.txt | 206 | 554 | 554 | 530 | 2026-12-11 |
-| https://raw.githubusercontent.com/rdavydov/proxy-list/main/proxies/socks4.txt | 206 | 630 | 630 | 449 | 2026-12-11 |
-| https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/http.txt | 206 | 664 | 664 | 164 | 2026-12-11 |
-| https://raw.githubusercontent.com/zloi-user/hideip.me/main/socks5.txt | 206 | 721 | 721 | 68 | 2026-12-11 |
-| https://raw.githubusercontent.com/zloi-user/hideip.me/main/socks4.txt | 206 | 1007 | 1007 | 395 | 2026-12-11 |
-| https://raw.githubusercontent.com/sunny9577/proxy-scraper/master/generated/http_proxies.txt | 206 | 1591 | 1591 | 157 | 2026-12-11 |
-| https://raw.githubusercontent.com/jetkai/proxy-list/main/online-proxies/txt/proxies-socks4.txt | 206 | 1603 | 1603 | 1109 | 2026-12-11 |
-| https://raw.githubusercontent.com/jetkai/proxy-list/main/online-proxies/txt/proxies-http.txt | 206 | 1801 | 1801 | 1586 | 2026-12-11 |
-| https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/socks5.txt | 206 | 2075 | 2075 | 201 | 2026-12-11 |
-| https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/http.txt | 206 | 2296 | 2296 | 1590 | 2026-12-11 |
-| https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/socks4.txt | 206 | 2348 | 2348 | 711 | 2026-12-11 |
-| https://raw.githubusercontent.com/hookzof/socks5_list/master/proxy.txt | 206 | 6351 | 6351 | 5048 | 2026-12-11 |
-| https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/all/data.txt | 206 | 11954 | 11954 | 2194 | 2026-12-11 |
+| https://raw.githubusercontent.com/roosterkid/openproxylist/main/SOCKS5_RAW.txt | 206 | 4 | 4 | 0 | 2026-12-12 |
+| https://raw.githubusercontent.com/vakhov/fresh-proxy-list/master/socks5.txt | 206 | 21 | 21 | 0 | 2026-12-12 |
+| https://raw.githubusercontent.com/roosterkid/openproxylist/main/HTTPS_RAW.txt | 206 | 47 | 47 | 11 | 2026-12-12 |
+| https://raw.githubusercontent.com/zloi-user/hideip.me/main/http.txt | 206 | 55 | 55 | 7 | 2026-12-12 |
+| https://raw.githubusercontent.com/prxchk/proxy-list/main/all.txt | 206 | 100 | 100 | 81 | 2026-12-12 |
+| https://raw.githubusercontent.com/roosterkid/openproxylist/main/SOCKS4_RAW.txt | 206 | 150 | 150 | 55 | 2026-12-12 |
+| https://raw.githubusercontent.com/vakhov/fresh-proxy-list/master/socks4.txt | 206 | 168 | 168 | 0 | 2026-12-12 |
+| https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/socks5.txt | 206 | 203 | 203 | 56 | 2026-12-12 |
+| https://raw.githubusercontent.com/rdavydov/proxy-list/main/proxies/socks5.txt | 206 | 247 | 247 | 105 | 2026-12-12 |
+| https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/socks4.txt | 206 | 310 | 310 | 216 | 2026-12-12 |
+| https://raw.githubusercontent.com/clarketm/proxy-list/master/proxy-list-raw.txt | 206 | 400 | 400 | 0 | 2026-12-12 |
+| https://raw.githubusercontent.com/jetkai/proxy-list/main/online-proxies/txt/proxies-socks5.txt | 206 | 405 | 405 | 160 | 2026-12-12 |
+| https://raw.githubusercontent.com/vakhov/fresh-proxy-list/master/http.txt | 206 | 528 | 528 | 0 | 2026-12-12 |
+| https://raw.githubusercontent.com/rdavydov/proxy-list/main/proxies/http.txt | 206 | 554 | 554 | 529 | 2026-12-12 |
+| https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/http.txt | 206 | 609 | 609 | 122 | 2026-12-12 |
+| https://raw.githubusercontent.com/rdavydov/proxy-list/main/proxies/socks4.txt | 206 | 630 | 630 | 452 | 2026-12-12 |
+| https://raw.githubusercontent.com/zloi-user/hideip.me/main/socks5.txt | 206 | 712 | 712 | 39 | 2026-12-12 |
+| https://raw.githubusercontent.com/zloi-user/hideip.me/main/socks4.txt | 206 | 884 | 884 | 361 | 2026-12-12 |
+| https://raw.githubusercontent.com/sunny9577/proxy-scraper/master/generated/http_proxies.txt | 206 | 1582 | 1582 | 181 | 2026-12-12 |
+| https://raw.githubusercontent.com/jetkai/proxy-list/main/online-proxies/txt/proxies-socks4.txt | 206 | 1603 | 1603 | 1112 | 2026-12-12 |
+| https://raw.githubusercontent.com/jetkai/proxy-list/main/online-proxies/txt/proxies-http.txt | 206 | 1801 | 1801 | 1586 | 2026-12-12 |
+| https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/socks5.txt | 206 | 2019 | 2019 | 189 | 2026-12-12 |
+| https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/socks4.txt | 206 | 2273 | 2273 | 653 | 2026-12-12 |
+| https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/http.txt | 206 | 2288 | 2288 | 1495 | 2026-12-12 |
+| https://raw.githubusercontent.com/hookzof/socks5_list/master/proxy.txt | 206 | 6469 | 6469 | 5121 | 2026-12-12 |
+| https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/all/data.txt | 206 | 12655 | 12655 | 2112 | 2026-12-12 |
 
 ## Longest-running entries
 
@@ -91,103 +91,103 @@ Consecutive successful runs is the only signal here that predicts tomorrow.
 
 | proxy | country | ms | streak | successes/checks |
 |---|---|---|---|---|
-| http://176.111.37.5:39811 | HK | 2399 | 113 | 223/242 |
-| http://15.229.149.81:3128 | BR | 2859 | 25 | 108/152 |
-| http://45.186.6.104:3128 | EC | 744 | 23 | 209/220 |
-| socks5://101.36.104.46:10808 | JP | 2061 | 18 | 200/242 |
-| http://20.235.56.94:8080 | IN | 1158 | 17 | 27/28 |
-| http://213.131.85.28:1976 | EG | 991 | 10 | 36/56 |
-| http://103.163.80.181:8085 | ID | 1475 | 10 | 34/38 |
-| socks5://123.58.219.171:10808 | HK | 4213 | 8 | 181/242 |
-| http://187.102.219.64:999 | AR | 6667 | 7 | 108/181 |
-| http://45.65.137.218:999 | CO | 4872 | 7 | 117/207 |
-| http://15.229.149.81:1080 | BR | 1767 | 6 | 90/144 |
-| http://91.134.141.4:3128 | FR | 1234 | 6 | 29/44 |
-| http://16.28.101.55:2080 | ZA | 2248 | 6 | 65/182 |
-| http://13.239.253.213:16186 | AU | 2463 | 5 | 7/26 |
-| http://13.239.253.213:29050 | AU | 2417 | 5 | 43/154 |
-| http://16.51.53.116:23517 | AU | 3075 | 5 | 59/158 |
-| http://15.223.187.219:35507 | CA | 854 | 5 | 44/155 |
-| http://15.223.187.219:55865 | CA | 778 | 5 | 64/156 |
-| http://108.131.152.118:2996 | IE | 837 | 5 | 36/202 |
-| http://51.85.44.162:31819 | IL | 1835 | 5 | 55/94 |
-| http://3.26.199.107:1234 | AU | 2368 | 4 | 49/155 |
-| http://13.239.253.213:3128 | AU | 2461 | 4 | 63/207 |
-| http://18.231.126.121:15444 | BR | 1943 | 4 | 49/182 |
-| http://15.223.187.219:15039 | CA | 789 | 4 | 10/17 |
-| http://35.183.29.62:8181 | CA | 893 | 4 | 68/210 |
-| http://40.177.104.199:48086 | CA | 2404 | 4 | 61/209 |
-| http://197.164.101.11:1976 | EG | 6563 | 4 | 28/42 |
-| http://52.214.92.206:34783 | IE | 1115 | 4 | 36/96 |
-| http://52.214.92.206:5014 | IE | 1059 | 4 | 39/117 |
-| http://108.131.152.118:10000 | IE | 1198 | 4 | 55/207 |
-| http://51.16.4.39:1461 | IL | 1477 | 4 | 56/226 |
-| http://51.16.4.39:47142 | IL | 1562 | 4 | 41/158 |
-| http://40.192.70.191:11223 | IN | 2197 | 4 | 33/86 |
-| http://78.12.246.160:15479 | MX | 1854 | 4 | 5/26 |
-| http://78.12.246.160:52360 | MX | 1982 | 4 | 5/19 |
-| http://18.142.95.213:8095 | SG | 1952 | 4 | 51/202 |
-| http://18.222.28.236:1256 | US | 917 | 4 | 43/114 |
-| http://18.222.28.236:46232 | US | 932 | 4 | 38/113 |
-| http://34.43.46.91:443 | US | 996 | 4 | 222/242 |
-| http://98.94.14.234:8181 | US | 770 | 4 | 10/48 |
-| http://16.28.101.55:20298 | ZA | 2084 | 4 | 8/46 |
-| http://16.28.101.55:8480 | ZA | 2022 | 4 | 45/159 |
-| socks5://43.156.115.101:1080 | SG | 3124 | 4 | 4/4 |
-| socks5://180.93.202.202:1080 | VN | 2296 | 4 | 4/4 |
-| http://13.239.253.213:20000 | AU | 2503 | 3 | 4/14 |
-| http://35.183.78.223:8084 | CA | 1000 | 3 | 7/19 |
-| http://181.174.228.175:999 | CO | 6556 | 3 | 21/82 |
-| http://15.217.214.40:35102 | ES | 1062 | 3 | 5/38 |
-| http://45.198.10.53:9191 | ID | 2623 | 3 | 27/93 |
-| http://52.214.92.206:3199 | IE | 1156 | 3 | 4/19 |
-| http://108.131.152.118:6296 | IE | 3348 | 3 | 9/36 |
-| http://51.16.4.39:4097 | IL | 3592 | 3 | 4/7 |
-| http://13.208.246.143:46557 | JP | 3377 | 3 | 62/202 |
-| http://43.202.114.177:7428 | KR | 2518 | 3 | 71/156 |
-| http://78.14.19.3:3125 | MX | 1508 | 3 | 32/102 |
-| http://78.14.19.3:3128 | MX | 1434 | 3 | 61/202 |
-| http://13.215.184.250:3128 | SG | 2093 | 3 | 56/128 |
-| http://13.215.184.250:55059 | SG | 2528 | 3 | 33/110 |
-| http://1.20.101.15:80 | TH | 3217 | 3 | 30/100 |
-| http://18.144.86.139:23407 | US | 1058 | 3 | 47/206 |
-| http://54.198.140.56:4562 | US | 765 | 3 | 44/141 |
-| http://98.94.14.234:36508 | US | 1065 | 3 | 54/202 |
-| http://38.63.98.55:999 | VE | 6039 | 3 | 45/106 |
-| http://143.255.85.225:999 | VE | 7121 | 3 | 45/173 |
-| http://154.59.56.73:999 | VE | 7494 | 3 | 147/214 |
-| http://13.245.161.189:51292 | ZA | 3110 | 3 | 56/202 |
-| socks5://103.18.78.157:1080 | ID | 4780 | 3 | 32/145 |
-| socks5://102.223.123.27:1080 | KM | 5243 | 3 | 3/3 |
-| socks5://148.230.249.114:1080 | MX | 2827 | 3 | 3/3 |
-| socks5://31.14.20.246:1080 | RO | 2009 | 3 | 3/3 |
-| socks5://43.156.152.110:1080 | SG | 4982 | 3 | 5/6 |
-| socks5://46.160.90.7:1080 | UA | 1125 | 3 | 5/13 |
-| http://79.106.165.246:8989 | AL | 5474 | 2 | 4/11 |
-| http://103.146.54.6:8080 | BD | 4262 | 2 | 9/42 |
-| http://103.146.54.25:8080 | BD | 6189 | 2 | 12/68 |
-| http://177.190.118.239:999 | BR | 6908 | 2 | 6/15 |
-| http://16.174.124.173:425 | CA | 1615 | 2 | 56/210 |
-| http://35.183.78.223:58093 | CA | 1688 | 2 | 55/140 |
-| http://35.183.78.223:6666 | CA | 1780 | 2 | 44/138 |
-| http://102.244.78.61:8080 | CM | 1209 | 2 | 101/131 |
-| http://102.244.78.61:8082 | CM | 1204 | 2 | 102/131 |
-| http://102.244.78.61:8083 | CM | 1218 | 2 | 102/130 |
-| http://102.244.78.61:8084 | CM | 1221 | 2 | 96/130 |
-| http://102.244.78.61:8085 | CM | 1244 | 2 | 99/132 |
-| http://102.244.78.61:8088 | CM | 1251 | 2 | 98/130 |
-| http://102.244.78.61:8090 | CM | 1268 | 2 | 99/134 |
-| http://111.192.61.250:8888 | CN | 7984 | 2 | 3/18 |
-| http://111.196.29.237:8888 | CN | 3231 | 2 | 2/2 |
-| http://111.201.126.87:8888 | CN | 7990 | 2 | 4/25 |
-| http://114.246.196.9:8888 | CN | 5084 | 2 | 2/2 |
-| http://123.121.113.161:8888 | CN | 7310 | 2 | 36/67 |
-| http://123.121.140.180:8888 | CN | 3707 | 2 | 2/2 |
-| http://158.247.125.5:9443 | CO | 3494 | 2 | 32/37 |
-| http://179.1.213.233:999 | CO | 6658 | 2 | 19/74 |
-| http://186.97.192.59:999 | CO | 6591 | 2 | 43/226 |
-| http://85.214.10.133:3128 | DE | 2855 | 2 | 3/4 |
-| http://38.159.37.173:999 | DO | 3715 | 2 | 35/197 |
-| http://200.26.170.170:9001 | DO | 452 | 2 | 2/2 |
-| http://177.234.217.82:999 | EC | 2379 | 2 | 49/139 |
-| http://181.78.198.7:8080 | EC | 5734 | 2 | 4/14 |
+| http://176.111.37.5:39811 | HK | 2056 | 114 | 224/243 |
+| http://15.229.149.81:3128 | BR | 2379 | 26 | 109/153 |
+| http://45.186.6.104:3128 | EC | 940 | 24 | 210/221 |
+| socks5://101.36.104.46:10808 | JP | 2494 | 19 | 201/243 |
+| http://20.235.56.94:8080 | IN | 1848 | 18 | 28/29 |
+| socks5://123.58.219.171:10808 | HK | 2158 | 9 | 182/243 |
+| http://45.65.137.218:999 | CO | 3085 | 8 | 118/208 |
+| http://15.229.149.81:1080 | BR | 2161 | 7 | 91/145 |
+| http://91.134.141.4:3128 | FR | 1638 | 7 | 30/45 |
+| http://16.28.101.55:2080 | ZA | 2731 | 7 | 66/183 |
+| http://13.239.253.213:29050 | AU | 2427 | 6 | 44/155 |
+| http://16.51.53.116:23517 | AU | 2506 | 6 | 60/159 |
+| http://15.223.187.219:35507 | CA | 1074 | 6 | 45/156 |
+| http://15.223.187.219:55865 | CA | 1638 | 6 | 65/157 |
+| http://51.85.44.162:31819 | IL | 1933 | 6 | 56/95 |
+| http://3.26.199.107:1234 | AU | 1866 | 5 | 50/156 |
+| http://13.239.253.213:3128 | AU | 2746 | 5 | 64/208 |
+| http://18.231.126.121:15444 | BR | 2605 | 5 | 50/183 |
+| http://35.183.29.62:8181 | CA | 965 | 5 | 69/211 |
+| http://40.177.104.199:48086 | CA | 983 | 5 | 62/210 |
+| http://108.131.152.118:10000 | IE | 1308 | 5 | 56/208 |
+| http://51.16.4.39:1461 | IL | 1556 | 5 | 57/227 |
+| http://51.16.4.39:47142 | IL | 1466 | 5 | 42/159 |
+| http://40.192.70.191:11223 | IN | 2211 | 5 | 34/87 |
+| http://18.142.95.213:8095 | SG | 3525 | 5 | 52/203 |
+| http://18.222.28.236:1256 | US | 1102 | 5 | 44/115 |
+| http://18.222.28.236:46232 | US | 1167 | 5 | 39/114 |
+| http://34.43.46.91:443 | US | 3125 | 5 | 223/243 |
+| http://16.28.101.55:8480 | ZA | 2163 | 5 | 46/160 |
+| socks5://180.93.202.202:1080 | VN | 1881 | 5 | 5/5 |
+| http://43.202.114.177:7428 | KR | 4420 | 4 | 72/157 |
+| http://78.14.19.3:3125 | MX | 1558 | 4 | 33/103 |
+| http://78.14.19.3:3128 | MX | 2051 | 4 | 62/203 |
+| http://13.215.184.250:3128 | SG | 2291 | 4 | 57/129 |
+| http://13.215.184.250:55059 | SG | 2009 | 4 | 34/111 |
+| http://18.144.86.139:23407 | US | 1501 | 4 | 48/207 |
+| http://13.245.161.189:51292 | ZA | 3183 | 4 | 57/203 |
+| socks5://148.230.249.114:1080 | MX | 2667 | 4 | 4/4 |
+| http://16.174.124.173:425 | CA | 948 | 3 | 57/211 |
+| http://35.183.78.223:58093 | CA | 1455 | 3 | 56/141 |
+| http://102.244.78.61:8083 | CM | 1527 | 3 | 103/131 |
+| http://102.244.78.61:8084 | CM | 1500 | 3 | 97/131 |
+| http://102.244.78.61:8088 | CM | 1516 | 3 | 99/131 |
+| http://158.247.125.5:9443 | CO | 702 | 3 | 33/38 |
+| http://85.214.10.133:3128 | DE | 1620 | 3 | 4/5 |
+| http://217.52.247.83:1981 | EG | 1298 | 3 | 3/3 |
+| http://141.94.22.37:3128 | FR | 2139 | 3 | 54/59 |
+| http://203.86.122.227:3128 | HK | 2267 | 3 | 20/21 |
+| http://103.126.86.124:1080 | ID | 5765 | 3 | 10/61 |
+| http://103.172.71.165:9191 | ID | 2374 | 3 | 20/60 |
+| http://202.58.77.131:7777 | ID | 7529 | 3 | 23/83 |
+| http://43.207.113.167:7579 | JP | 3056 | 3 | 53/195 |
+| http://187.245.214.245:999 | MX | 2029 | 3 | 3/3 |
+| http://20.98.234.24:8080 | US | 453 | 3 | 46/47 |
+| socks5://177.253.196.99:1080 | CO | 6013 | 3 | 4/5 |
+| socks5://62.210.91.185:1080 | FR | 970 | 3 | 3/3 |
+| socks5://47.247.130.34:1080 | IN | 4157 | 3 | 3/3 |
+| socks5://220.158.232.118:1080 | KH | 6308 | 3 | 70/242 |
+| socks5://121.169.46.116:1090 | KR | 3403 | 3 | 160/243 |
+| socks5://212.118.41.183:1080 | NL | 796 | 3 | 3/3 |
+| socks5://31.128.187.20:1080 | UA | 3504 | 3 | 3/3 |
+| socks5://69.87.200.101:20055 | US | 4311 | 3 | 3/3 |
+| socks5://69.87.200.101:20163 | US | 4364 | 3 | 3/3 |
+| socks5://104.222.242.132:20036 | US | 5279 | 3 | 3/3 |
+| http://3.26.98.202:34927 | AU | 1971 | 2 | 4/6 |
+| http://16.174.124.173:4499 | CA | 1077 | 2 | 38/145 |
+| http://35.183.29.62:19094 | CA | 1745 | 2 | 42/158 |
+| http://102.244.78.61:8081 | CM | 1546 | 2 | 97/129 |
+| http://102.244.78.61:8086 | CM | 1525 | 2 | 95/131 |
+| http://102.244.78.61:8089 | CM | 1533 | 2 | 98/131 |
+| http://45.167.124.252:999 | CO | 5961 | 2 | 18/101 |
+| http://161.18.226.135:8080 | CO | 3620 | 2 | 46/239 |
+| http://181.57.171.254:8095 | CO | 6237 | 2 | 45/225 |
+| http://209.14.118.67:999 | CO | 5566 | 2 | 9/44 |
+| http://46.232.249.209:40001 | DE | 5420 | 2 | 37/83 |
+| http://177.234.211.31:999 | EC | 7838 | 2 | 24/104 |
+| http://177.234.217.46:999 | EC | 6595 | 2 | 68/190 |
+| http://45.240.232.62:8080 | EG | 2580 | 2 | 99/229 |
+| http://197.164.101.14:1981 | EG | 2785 | 2 | 71/213 |
+| http://18.170.45.5:34702 | GB | 2069 | 2 | 34/165 |
+| http://43.155.62.157:443 | HK | 3742 | 2 | 120/146 |
+| http://43.198.78.37:9571 | HK | 1967 | 2 | 53/210 |
+| http://15.232.45.244:3127 | ID | 3499 | 2 | 55/203 |
+| http://15.232.45.244:38353 | ID | 2853 | 2 | 45/198 |
+| http://49.213.59.105:8082 | ID | 5130 | 2 | 67/202 |
+| http://103.46.186.17:8090 | ID | 2822 | 2 | 51/235 |
+| http://103.98.117.126:8080 | ID | 2399 | 2 | 20/96 |
+| http://103.133.24.37:8080 | ID | 6346 | 2 | 17/77 |
+| http://103.134.85.167:3128 | ID | 1352 | 2 | 4/17 |
+| http://103.144.54.73:8082 | ID | 5616 | 2 | 76/188 |
+| http://103.146.38.119:1111 | ID | 5007 | 2 | 11/35 |
+| http://103.147.135.32:8082 | ID | 7870 | 2 | 22/43 |
+| http://103.160.184.230:8080 | ID | 6031 | 2 | 22/109 |
+| http://157.20.239.161:9090 | ID | 4820 | 2 | 24/127 |
+| http://160.22.45.114:8080 | ID | 6708 | 2 | 66/102 |
+| http://165.99.192.27:1111 | ID | 4334 | 2 | 28/81 |
+| http://210.79.140.130:8181 | ID | 5411 | 2 | 15/116 |
+| http://51.17.99.135:2024 | IL | 1818 | 2 | 57/160 |
+| http://13.233.172.115:57644 | IN | 3069 | 2 | 20/61 |
+| http://15.152.38.117:48871 | JP | 1688 | 2 | 60/207 |

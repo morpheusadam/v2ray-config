@@ -215,6 +215,7 @@ https://github.com/artem4150/VeilBox
 https://github.com/ArtemAfonasyev/hentai-goida-subscription
 https://github.com/ArtemDan1/verge_client
 https://github.com/arxdeus/hysteria2easy
+https://github.com/ASAPok/veloce-panel
 https://github.com/asdfjhsqhfdui/Replit-Rivn-WebSocket
 https://github.com/asek26823-cmd/free-jichang-clash-v2ray
 https://github.com/asgharkapk/Sub-Config-Extractor
@@ -406,6 +407,7 @@ https://github.com/djshxjsh233/cfnode
 https://github.com/Dkveron/SubBridge
 https://github.com/Dmitriy129/self-variants
 https://github.com/dmsh-public-contact/sub2singbox
+https://github.com/dohwanyeo/V2Ray
 https://github.com/Doki-code-22/Free-Internet-
 https://github.com/Dolov07KBR/DF-VPN-Android
 https://github.com/dongle-china/FlowWeaver
@@ -723,6 +725,7 @@ https://github.com/indexeralder947/v2rayn-singbox-tun-core-pro-portable
 https://github.com/infinitymood/config-bridge
 https://github.com/InJeCTrL/V2SubsCombinator
 https://github.com/IntellsGamer/manus-xray
+https://github.com/intertiexd/SubManager
 https://github.com/iosmanthus/vmess-subscription
 https://github.com/iProxyChannel/V2ray-Configs
 https://github.com/iran-px-panel/px-panel
@@ -937,6 +940,7 @@ https://github.com/mahdifrkh/premade-V2rayN-backup
 https://github.com/mahdisandughdaran-sys/xhttp-sub
 https://github.com/mahdizynali/jimbo-v2ray
 https://github.com/mahdyaralipor/v2all
+https://github.com/mahrad610m-lab/digital-vpn
 https://github.com/mahsaq39-lgtm/Subscription
 https://github.com/Mahyar5803/Free-V2rayNG-Configs-V2rayNG_Ghavi
 https://github.com/Mai-kun/vless-sub-hub
@@ -997,6 +1001,7 @@ https://github.com/Meret2019/vless-subscription
 https://github.com/mermeroo/V2RAY-CLASH-BASE64-Subscription.Links
 https://github.com/mewshiam/Nahan-Prisma
 https://github.com/mezdiagit/vless-worker
+https://github.com/Mfarsi138/AirFilterVPN
 https://github.com/MhdiTaheri/V2rayCollector
 https://github.com/MhdiTaheri/V2rayCollector_Py
 https://github.com/mhsb/au2ray-releases
@@ -1713,8 +1718,8 @@ https://github.com/xLyouLx/Filter-duplicates-key
 https://github.com/xLyouLx/SNI-sub-filter
 https://github.com/xmeng-cx/ipv6-socks-panelv3
 https://github.com/xmwengxing/CFPilot
-https://github.com/xno1n/NEXORA
 https://github.com/xno1n/nexora
+https://github.com/xno1n/NEXORA
 https://github.com/xpersian/zarib-config
 https://github.com/Xpos587/vless-sub-server
 https://github.com/xsmac/ClashX-V2Ray-TopFreeProxy
