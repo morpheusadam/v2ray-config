@@ -65,19 +65,19 @@ https://raw.githack.com/morpheusadam/v2ray-config/main/subs/all.txt
 <!-- SUBS-STATS:START -->
 | | |
 |---|---|
-| **Live subscription links** | 3337 |
-| **Links on record** | 21422 |
-| **Configs behind them** | 835,528+ |
-| **Last rebuild** | 2026-12-13T05:13:42Z |
+| **Live subscription links** | 3538 |
+| **Links on record** | 23718 |
+| **Configs behind them** | 837,347+ |
+| **Last rebuild** | 2026-12-14T04:22:50Z |
 <!-- SUBS-STATS:END -->
 
 <!-- PROXY-STATS:START -->
 | | |
 |---|---|
-| **Proxies in the list** | 1653 |
-| **Reached GitHub on re-check** | 15% (91 of 600 drawn at random) |
-| **Protocols** | http 1264, socks5 381, socks4 8 |
-| **Last rebuild** | 2026-12-13T08:10:18Z |
+| **Proxies in the list** | 1934 |
+| **Reached GitHub on re-check** | 21% (128 of 600 drawn at random) |
+| **Protocols** | http 1482, socks5 443, socks4 9 |
+| **Last rebuild** | 2026-12-14T04:22:50Z |
 <!-- PROXY-STATS:END -->
 
 完整榜单，含每条链接的历史与日期：[subs/STATUS.md](subs/STATUS.md) ·
@@ -108,21 +108,21 @@ https://raw.githack.com/morpheusadam/v2ray-config/main/subs/all.txt
 <!-- SUBS-TOP:START -->
 | # | Score | Subscription link | Configs | Reachable |
 |---|---|---|---|---|
-| 1 | **95** | `https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/refs/heads/main/configs/USA.txt` | 280 | 100% |
-| 2 | **95** | `https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/data/githubmirror/clean/trojan.txt` | 335 | 100% |
-| 3 | **94** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/lite.txt` | 300 | 100% |
-| 4 | **94** | `https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/1000/009.txt` | 555 | 100% |
-| 5 | **93** | `https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/10ium-telegram-configs-collector-trojan` | 264 | 100% |
-| 6 | **93** | `https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/mini/m1n1-5ub-13.txt` | 572 | 100% |
-| 7 | **93** | `https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/data/githubmirror/clean/ss.txt` | 155 | 100% |
-| 8 | **93** | `https://raw.githubusercontent.com/MahanKenway/Freedom-V2Ray/main/configs/trojan.txt` | 245 | 100% |
-| 9 | **93** | `https://raw.githubusercontent.com/MahanKenway/Freedom-V2Ray/HEAD/configs/trojan.txt` | 245 | 100% |
-| 10 | **92** | `https://raw.githubusercontent.com/freenodess/freenodess/refs/heads/main/output/v2ray-base64.txt` | 198 | 100% |
-| 11 | **92** | `https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/1000/007.txt` | 432 | 100% |
-| 12 | **92** | `https://raw.githubusercontent.com/komoterdon/free-sub/HEAD/sub.txt` | 333 | 100% |
-| 13 | **91** | `https://raw.githubusercontent.com/thealiiakbarii-ai/VCC/main/configs/all.txt` | 494 | 100% |
-| 14 | **91** | `https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/output/vless.txt` | 456 | 100% |
-| 15 | **91** | `https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/split/countries/US.txt` | 588 | 100% |
+| 1 | **96** | `https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/1000/008.txt` | 488 | 100% |
+| 2 | **95** | `https://raw.githubusercontent.com/6b3478/telegram-configs-collector2/main/countries/ro/mixed` | 292 | 100% |
+| 3 | **94** | `https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/1000/010.txt` | 541 | 100% |
+| 4 | **94** | `https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/normal/10ium-telegram-configs-collector-trojan` | 348 | 100% |
+| 5 | **93** | `https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/1000/007.txt` | 390 | 100% |
+| 6 | **93** | `https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/10ium-telegram-configs-collector-trojan` | 264 | 100% |
+| 7 | **93** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/vless.txt` | 582 | 100% |
+| 8 | **93** | `https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/data/githubmirror/clean/ss.txt` | 156 | 100% |
+| 9 | **93** | `https://raw.githubusercontent.com/MrTelepathic/v2ray-sub/refs/heads/main/configs.txt` | 68 | 100% |
+| 10 | **93** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/trojan.txt` | 364 | 100% |
+| 11 | **93** | `https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/mini/m1n1-5ub-13.txt` | 540 | 100% |
+| 12 | **93** | `https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/split/protocols/trojan.txt` | 297 | 100% |
+| 13 | **93** | `https://raw.githubusercontent.com/MahanKenway/Freedom-V2Ray/HEAD/configs/trojan_sub.txt` | 244 | 100% |
+| 14 | **92** | `https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/1000/023.txt` | 596 | 100% |
+| 15 | **92** | `https://raw.githubusercontent.com/6b3478/telegram-configs-collector2/main/countries/na/mixed` | 332 | 92% |
 <!-- SUBS-TOP:END -->
 
 全部源的完整排名在 [`subs/all.txt`](subs/all.txt)。
