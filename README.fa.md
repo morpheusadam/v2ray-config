@@ -89,10 +89,10 @@ https://raw.githack.com/morpheusadam/v2ray-config/main/subs/all.txt
 <!-- PROXY-STATS:START -->
 | | |
 |---|---|
-| **Proxies in the list** | 1901 |
-| **Reached GitHub on re-check** | 14% (87 of 600 drawn at random) |
-| **Protocols** | http 1469, socks5 424, socks4 8 |
-| **Last rebuild** | 2026-12-15T10:41:07Z |
+| **Proxies in the list** | 1656 |
+| **Reached GitHub on re-check** | 20% (121 of 600 drawn at random) |
+| **Protocols** | http 1226, socks5 426, socks4 4 |
+| **Last rebuild** | 2026-12-15T14:48:00Z |
 <!-- PROXY-STATS:END -->
 
 <div dir="rtl">
