@@ -1,5 +1,5 @@
 # format: v1
-# lite — 300 configs, generated 2026-12-16T06:32:38Z by harvest.py
+# lite — 300 configs, generated 2026-12-16T21:44:43Z by harvest.py
 # The 300 configs from the highest-scoring sources.
 # Built from sources this project fetched, decoded and scored itself.
 # https://github.com/morpheusadam/v2ray-config

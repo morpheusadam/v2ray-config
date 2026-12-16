@@ -80,19 +80,19 @@ https://raw.githack.com/morpheusadam/v2ray-config/main/subs/all.txt
 <!-- SUBS-STATS:START -->
 | | |
 |---|---|
-| **Live subscription links** | 3850 |
-| **Links on record** | 25247 |
-| **Configs behind them** | 929,551+ |
-| **Last rebuild** | 2026-12-16T06:33:03Z |
+| **Live subscription links** | 3919 |
+| **Links on record** | 25049 |
+| **Configs behind them** | 930,393+ |
+| **Last rebuild** | 2026-12-16T21:45:15Z |
 <!-- SUBS-STATS:END -->
 
 <!-- PROXY-STATS:START -->
 | | |
 |---|---|
-| **Proxies in the list** | 1653 |
-| **Reached GitHub on re-check** | 23% (137 of 600 drawn at random) |
-| **Protocols** | http 1218, socks5 422, socks4 13 |
-| **Last rebuild** | 2026-12-16T08:59:03Z |
+| **Proxies in the list** | 2360 |
+| **Reached GitHub on re-check** | 28% (168 of 600 drawn at random) |
+| **Protocols** | http 1855, socks5 481, socks4 24 |
+| **Last rebuild** | 2026-12-16T21:45:15Z |
 <!-- PROXY-STATS:END -->
 
 <div dir="rtl">
@@ -131,21 +131,21 @@ https://raw.githack.com/morpheusadam/v2ray-config/main/subs/all.txt
 <!-- SUBS-TOP:START -->
 | # | Score | Subscription link | Configs | Reachable |
 |---|---|---|---|---|
-| 1 | **95** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/tls.txt` | 415 | 100% |
-| 2 | **94** | `https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/data/githubmirror/clean/trojan.txt` | 318 | 100% |
-| 3 | **94** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/best.txt` | 362 | 100% |
-| 4 | **94** | `https://raw.githubusercontent.com/6b3478/telegram-configs-collector2/main/countries/lt/mixed` | 481 | 100% |
-| 5 | **94** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/all.txt` | 363 | 100% |
-| 6 | **94** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/trojan.txt` | 363 | 100% |
-| 7 | **94** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/lite.txt` | 300 | 100% |
-| 8 | **93** | `https://raw.githubusercontent.com/6b3478/telegram-configs-collector2/main/countries/na/mixed` | 332 | 100% |
-| 9 | **93** | `https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/mini/m1n1-5ub-13.txt` | 568 | 100% |
-| 10 | **93** | `https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/subs/sub32.txt` | 200 | 92% |
-| 11 | **93** | `https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/data/githubmirror/clean/ss.txt` | 156 | 100% |
-| 12 | **93** | `https://raw.githubusercontent.com/MahanKenway/Freedom-V2Ray/main/configs/trojan.txt` | 246 | 100% |
-| 13 | **92** | `https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/1000/008.txt` | 488 | 100% |
-| 14 | **92** | `https://raw.githubusercontent.com/freenodess/freenodess/refs/heads/main/output/v2ray-base64.txt` | 200 | 100% |
-| 15 | **92** | `https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/base64/subs/sub8.txt` | 400 | 100% |
+| 1 | **94** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/best.txt` | 414 | 100% |
+| 2 | **94** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/medium.txt` | 414 | 100% |
+| 3 | **94** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/tls.txt` | 415 | 100% |
+| 4 | **93** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/shadowsocks.txt` | 208 | 100% |
+| 5 | **93** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/vless.txt` | 708 | 100% |
+| 6 | **93** | `https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/mini/m1n1-5ub-14.txt` | 570 | 100% |
+| 7 | **93** | `https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/1000/010.txt` | 533 | 100% |
+| 8 | **93** | `https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/1000/021.txt` | 622 | 100% |
+| 9 | **93** | `https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/mini/m1n1-5ub-15.txt` | 534 | 100% |
+| 10 | **93** | `https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/split/protocols/trojan.txt` | 308 | 100% |
+| 11 | **93** | `https://raw.githubusercontent.com/komoterdon/free-sub/HEAD/sub.txt` | 329 | 100% |
+| 12 | **93** | `https://raw.githubusercontent.com/MahanKenway/Freedom-V2Ray/main/configs/trojan_sub.txt` | 244 | 100% |
+| 13 | **93** | `https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/refs/heads/main/configs/USA.txt` | 278 | 92% |
+| 14 | **92** | `https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/split/protocols/trojan.txt` | 253 | 100% |
+| 15 | **92** | `https://raw.githubusercontent.com/MahanKenway/Freedom-V2Ray/HEAD/configs/trojan_sub.txt` | 244 | 100% |
 <!-- SUBS-TOP:END -->
 
 <div dir="rtl">
