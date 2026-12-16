@@ -110,19 +110,19 @@ lines. Each also exists as `-base64.txt` for clients that insist on it.
 <!-- BUNDLES:START -->
 | Bundle | Configs | Link |
 |---|---|---|
-| **all** | 72486 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/all.txt` |
+| **all** | 72240 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/all.txt` |
 | **mini** | 100 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/mini.txt` |
 | **lite** | 300 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/lite.txt` |
 | **medium** | 1000 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/medium.txt` |
-| **vless** | 37043 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/vless.txt` |
-| **vmess** | 9477 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/vmess.txt` |
-| **trojan** | 9765 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/trojan.txt` |
-| **shadowsocks** | 12928 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/shadowsocks.txt` |
-| **hysteria2** | 2223 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/hysteria2.txt` |
-| **tuic** | 279 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/tuic.txt` |
-| **wireguard** | 527 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/wireguard.txt` |
-| **reality** | 13127 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/reality.txt` |
-| **tls** | 29911 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/tls.txt` |
+| **vless** | 36605 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/vless.txt` |
+| **vmess** | 9633 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/vmess.txt` |
+| **trojan** | 9697 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/trojan.txt` |
+| **shadowsocks** | 13160 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/shadowsocks.txt` |
+| **hysteria2** | 2134 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/hysteria2.txt` |
+| **tuic** | 280 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/tuic.txt` |
+| **wireguard** | 489 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/wireguard.txt` |
+| **reality** | 12859 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/reality.txt` |
+| **tls** | 29720 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/tls.txt` |
 | **best** | 2000 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/best.txt` |
 | **iran** | 3000 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/iran.txt` |
 <!-- BUNDLES:END -->
@@ -149,19 +149,19 @@ these.
 <!-- SUBS-STATS:START -->
 | | |
 |---|---|
-| **Live subscription links** | 3781 |
-| **Links on record** | 24946 |
-| **Configs behind them** | 914,395+ |
-| **Last rebuild** | 2026-12-15T10:41:07Z |
+| **Live subscription links** | 3850 |
+| **Links on record** | 25247 |
+| **Configs behind them** | 929,551+ |
+| **Last rebuild** | 2026-12-16T06:33:03Z |
 <!-- SUBS-STATS:END -->
 
 <!-- PROXY-STATS:START -->
 | | |
 |---|---|
-| **Proxies in the list** | 1656 |
-| **Reached GitHub on re-check** | 20% (121 of 600 drawn at random) |
-| **Protocols** | http 1226, socks5 426, socks4 4 |
-| **Last rebuild** | 2026-12-15T14:48:00Z |
+| **Proxies in the list** | 1826 |
+| **Reached GitHub on re-check** | 18% (111 of 600 drawn at random) |
+| **Protocols** | http 1395, socks5 427, socks4 4 |
+| **Last rebuild** | 2026-12-16T06:33:03Z |
 <!-- PROXY-STATS:END -->
 
 Full standings, with per-link history and dates: [subs/STATUS.md](subs/STATUS.md) ·
@@ -192,21 +192,21 @@ Ranked by the score below, rebuilt every day. Paste any of these straight into a
 <!-- SUBS-TOP:START -->
 | # | Score | Subscription link | Configs | Reachable |
 |---|---|---|---|---|
-| 1 | **95** | `https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/data/githubmirror/clean/trojan.txt` | 336 | 100% |
-| 2 | **94** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/lite.txt` | 300 | 100% |
-| 3 | **94** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/shadowsocks.txt` | 195 | 100% |
-| 4 | **93** | `https://raw.githubusercontent.com/Leon406/SubCrawler/master/sub/share/vless` | 418 | 100% |
-| 5 | **93** | `https://raw.githubusercontent.com/MahanKenway/Freedom-V2Ray/main/configs/trojan.txt` | 241 | 100% |
-| 6 | **92** | `https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/mini/m1n1-5ub-15.txt` | 414 | 100% |
-| 7 | **92** | `https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/subs/sub24.txt` | 400 | 100% |
-| 8 | **92** | `https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/refs/heads/main/configs/CentralAfricanRepublic.txt` | 299 | 100% |
-| 9 | **92** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/trojan.txt` | 523 | 100% |
-| 10 | **92** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/tls.txt` | 549 | 100% |
-| 11 | **92** | `https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/refs/heads/main/configs/USA.txt` | 270 | 92% |
-| 12 | **92** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/best.txt` | 555 | 100% |
-| 13 | **92** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/all.txt` | 555 | 100% |
-| 14 | **92** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/medium.txt` | 555 | 100% |
-| 15 | **92** | `https://raw.githubusercontent.com/MahanKenway/Freedom-V2Ray/main/configs/trojan_sub.txt` | 241 | 100% |
+| 1 | **95** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/tls.txt` | 415 | 100% |
+| 2 | **94** | `https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/data/githubmirror/clean/trojan.txt` | 318 | 100% |
+| 3 | **94** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/best.txt` | 362 | 100% |
+| 4 | **94** | `https://raw.githubusercontent.com/6b3478/telegram-configs-collector2/main/countries/lt/mixed` | 481 | 100% |
+| 5 | **94** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/all.txt` | 363 | 100% |
+| 6 | **94** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/trojan.txt` | 363 | 100% |
+| 7 | **94** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/lite.txt` | 300 | 100% |
+| 8 | **93** | `https://raw.githubusercontent.com/6b3478/telegram-configs-collector2/main/countries/na/mixed` | 332 | 100% |
+| 9 | **93** | `https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/mini/m1n1-5ub-13.txt` | 568 | 100% |
+| 10 | **93** | `https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/subs/sub32.txt` | 200 | 92% |
+| 11 | **93** | `https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/data/githubmirror/clean/ss.txt` | 156 | 100% |
+| 12 | **93** | `https://raw.githubusercontent.com/MahanKenway/Freedom-V2Ray/main/configs/trojan.txt` | 246 | 100% |
+| 13 | **92** | `https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/1000/008.txt` | 488 | 100% |
+| 14 | **92** | `https://raw.githubusercontent.com/freenodess/freenodess/refs/heads/main/output/v2ray-base64.txt` | 200 | 100% |
+| 15 | **92** | `https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/base64/subs/sub8.txt` | 400 | 100% |
 <!-- SUBS-TOP:END -->
 
 The full ranked list of every source lives in [`subs/all.txt`](subs/all.txt).
