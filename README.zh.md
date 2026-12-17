@@ -65,19 +65,19 @@ https://raw.githack.com/morpheusadam/v2ray-config/main/subs/all.txt
 <!-- SUBS-STATS:START -->
 | | |
 |---|---|
-| **Live subscription links** | 3919 |
-| **Links on record** | 25049 |
-| **Configs behind them** | 930,393+ |
-| **Last rebuild** | 2026-12-16T21:45:15Z |
+| **Live subscription links** | 3952 |
+| **Links on record** | 27762 |
+| **Configs behind them** | 936,884+ |
+| **Last rebuild** | 2026-12-17T18:26:12Z |
 <!-- SUBS-STATS:END -->
 
 <!-- PROXY-STATS:START -->
 | | |
 |---|---|
-| **Proxies in the list** | 2544 |
-| **Reached GitHub on re-check** | 20% (120 of 600 drawn at random) |
-| **Protocols** | http 1996, socks5 534, socks4 14 |
-| **Last rebuild** | 2026-12-17T01:01:40Z |
+| **Proxies in the list** | 2913 |
+| **Reached GitHub on re-check** | 25% (148 of 600 drawn at random) |
+| **Protocols** | http 2369, socks5 531, socks4 13 |
+| **Last rebuild** | 2026-12-17T18:26:13Z |
 <!-- PROXY-STATS:END -->
 
 完整榜单，含每条链接的历史与日期：[subs/STATUS.md](subs/STATUS.md) ·
@@ -108,21 +108,21 @@ https://raw.githack.com/morpheusadam/v2ray-config/main/subs/all.txt
 <!-- SUBS-TOP:START -->
 | # | Score | Subscription link | Configs | Reachable |
 |---|---|---|---|---|
-| 1 | **94** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/best.txt` | 414 | 100% |
-| 2 | **94** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/medium.txt` | 414 | 100% |
-| 3 | **94** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/tls.txt` | 415 | 100% |
-| 4 | **93** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/shadowsocks.txt` | 208 | 100% |
-| 5 | **93** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/vless.txt` | 708 | 100% |
-| 6 | **93** | `https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/mini/m1n1-5ub-14.txt` | 570 | 100% |
-| 7 | **93** | `https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/1000/010.txt` | 533 | 100% |
-| 8 | **93** | `https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/1000/021.txt` | 622 | 100% |
-| 9 | **93** | `https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/mini/m1n1-5ub-15.txt` | 534 | 100% |
-| 10 | **93** | `https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/split/protocols/trojan.txt` | 308 | 100% |
-| 11 | **93** | `https://raw.githubusercontent.com/komoterdon/free-sub/HEAD/sub.txt` | 329 | 100% |
-| 12 | **93** | `https://raw.githubusercontent.com/MahanKenway/Freedom-V2Ray/main/configs/trojan_sub.txt` | 244 | 100% |
-| 13 | **93** | `https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/refs/heads/main/configs/USA.txt` | 278 | 92% |
-| 14 | **92** | `https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/split/protocols/trojan.txt` | 253 | 100% |
-| 15 | **92** | `https://raw.githubusercontent.com/MahanKenway/Freedom-V2Ray/HEAD/configs/trojan_sub.txt` | 244 | 100% |
+| 1 | **94** | `https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/data/githubmirror/clean/trojan.txt` | 327 | 100% |
+| 2 | **94** | `https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/1000/008.txt` | 564 | 100% |
+| 3 | **94** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/lite.txt` | 300 | 100% |
+| 4 | **94** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/best.txt` | 414 | 100% |
+| 5 | **94** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/all.txt` | 415 | 100% |
+| 6 | **94** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/medium.txt` | 415 | 100% |
+| 7 | **94** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/tls.txt` | 415 | 100% |
+| 8 | **93** | `https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/data/githubmirror/clean/ss.txt` | 156 | 100% |
+| 9 | **93** | `https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/output/vless.txt` | 462 | 100% |
+| 10 | **92** | `https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/1000/007.txt` | 277 | 100% |
+| 11 | **92** | `https://raw.githubusercontent.com/thealiiakbarii-ai/VCC/main/configs/vless.txt` | 500 | 100% |
+| 12 | **92** | `https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/refs/heads/main/configs/USA.txt` | 280 | 100% |
+| 13 | **92** | `https://raw.githubusercontent.com/freenodess/freenodess/refs/heads/main/output/v2ray-base64.txt` | 197 | 100% |
+| 14 | **92** | `https://ghafas.github.io/hamyarvpnproxy-sub/trojan.txt` | 226 | 100% |
+| 15 | **92** | `https://raw.githubusercontent.com/LeilaoMi/AutoMergePublicNodes-Optimized/main/output/global.txt` | 299 | 100% |
 <!-- SUBS-TOP:END -->
 
 全部源的完整排名在 [`subs/all.txt`](subs/all.txt)。
