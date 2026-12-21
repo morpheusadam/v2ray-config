@@ -246,6 +246,7 @@ https://github.com/Au1rxx/free-vpn-subscriptions
 https://github.com/Augustus1220/fleet-panel
 https://github.com/Autonomous120/xray-node-updater
 https://github.com/AvenCores/goida-vpn-site
+https://github.com/aviamastersgh/vpn-free-russia
 https://github.com/awen77/v2ray-config
 https://github.com/Awhiteowl/config-forge
 https://github.com/awyndar/v2ray-configs
@@ -463,6 +464,7 @@ https://github.com/dudiaosanjiang/v2ray-config
 https://github.com/DUFUSxD/lazeyka
 https://github.com/DukeMehdi/FreeList-V2ray-Configs
 https://github.com/duolaneapp/duolane-app
+https://github.com/dxer/subs-worker
 https://github.com/dxunvrs/xray-subscription
 https://github.com/dYGamma/subbox
 https://github.com/dyinginslowmotion/Sub-Template
@@ -594,6 +596,8 @@ https://github.com/FreeFolksOn/abc-configs-free-vpn-proxy-list-for-china
 https://github.com/FreeFolksOn/abc-configs-free-vpn-proxy-list-for-iran
 https://github.com/FreeFolksOn/abc-configs-free-vpn-proxy-list-for-romania
 https://github.com/FreeFolksOn/abc-configs-free-vpn-proxy-list-for-russia
+https://github.com/FreeKeys-for-VPN/anti-dpi-toolkit
+https://github.com/FreeKeys-for-VPN/free-vpn-keys
 https://github.com/freenodess/freenodess
 https://github.com/freeVpnMan/abc-configs-free-vpn-proxy
 https://github.com/freeVpnMan/top-free-vpn-proxy-list
@@ -837,6 +841,7 @@ https://github.com/Kaasplank1234/Lightning-Proxy
 https://github.com/Kaklaber/Stratum
 https://github.com/Karamba07/vpn-configs-bundle
 https://github.com/karlicaca/vmess2json
+https://github.com/KarlMerkel/FloweryXray
 https://github.com/karolord195-alt/My_V2ray_config
 https://github.com/karrad1201/freevpn
 https://github.com/kasesm/Free-Config
@@ -936,6 +941,7 @@ https://github.com/limeihui110/v2ray-speed-sub
 https://github.com/liMilCo/v2r
 https://github.com/lingion/Tunnel-CFP
 https://github.com/littlebais/free-proxy-nodes
+https://github.com/liu0615j/free-nodes-daily
 https://github.com/liuarui/komari-plugin-kns
 https://github.com/lizhenghost/sanl
 https://github.com/llgelarall/-TelegramV2RayConfigFetcher
@@ -972,8 +978,8 @@ https://github.com/m43126053-cmd/subscription-v2ray-
 https://github.com/m4574608-cyber/Vanta-VPN
 https://github.com/mablue/MariaRay
 https://github.com/mablue/v2ray-filtered-subs
-https://github.com/Maestix/Bliss
 https://github.com/Maestix/bliss
+https://github.com/Maestix/Bliss
 https://github.com/magicdawn/clash-config-manager
 https://github.com/Mahan-Imanian/tunray
 https://github.com/mahan403/v2ray
@@ -993,6 +999,7 @@ https://github.com/mahsaq39-lgtm/Subscription
 https://github.com/Mahyar5803/Free-V2rayNG-Configs-V2rayNG_Ghavi
 https://github.com/Mai-kun/vless-sub-hub
 https://github.com/mailbyyan/V2RayServerConfig
+https://github.com/maiyulao/NodeUnion
 https://github.com/majidalirezaeidotin/V2RayConfig
 https://github.com/malakhdj/v2ray-agent
 https://github.com/mamarzas/free-v2ray-configs
@@ -1010,6 +1017,7 @@ https://github.com/maryamdemirci-maker/c140f09b55-104security-tls-encryption-non
 https://github.com/maryamdemirci-maker/legendary-adventure
 https://github.com/maryamdemirci-maker/Meryem
 https://github.com/maryoa61/kaya-cloud-panel
+https://github.com/Marzieh-Akrami/V2ray-Config
 https://github.com/Maskkost93/kizyak-vpn-4.0
 https://github.com/massooti/V2ray-fpm
 https://github.com/masterhulab/cf-sub-group
@@ -1081,6 +1089,7 @@ https://github.com/mirrorrepomagic/free-v2ray-public-list
 https://github.com/Mistgate/mistgate
 https://github.com/Mistgate/mistgate-client
 https://github.com/mjnazify/ConfiGodZilla--rename-configs-title
+https://github.com/mjt28934/AllVPN
 https://github.com/mmkeshavarzz/v2ray-configs
 https://github.com/mnmohammad1389-cmd/mohammad1389
 https://github.com/mnmohammad1389-cmd/mohammad13890
@@ -1195,6 +1204,7 @@ https://github.com/nichind/v2ray2proxy
 https://github.com/nickolsky/v2ray-subscription-manager
 https://github.com/nihadchampion-lab/v2ray-configs
 https://github.com/nikita29a/FreeProxyList
+https://github.com/NikiTea/vpn-builder
 https://github.com/NIKJOO/Config_Over_SMS
 https://github.com/Nim4a/link-relay
 https://github.com/Nima-Monajjemy/v2ray-configs
@@ -1547,6 +1557,7 @@ https://github.com/SnishaperTeam/snishaper-core
 https://github.com/snoups/remnashop
 https://github.com/sntroop/TeleOpen-VPN-Client
 https://github.com/soheilsaleh/V2RayFullTunnel
+https://github.com/Solevaral/TryToCatchMe-client
 https://github.com/Soli1212/Subscription-Next-Generation
 https://github.com/SoliSpirit/SolVPN
 https://github.com/SoliSpirit/v2ray-configs
@@ -1724,6 +1735,7 @@ https://github.com/vincentng295/warp-lite
 https://github.com/vincentng295/WARPLite-Android
 https://github.com/VistaNovin/daily-v2ray-subscription
 https://github.com/vladbogun1/tunneldeck
+https://github.com/vlkorepanov/mgu-vpn
 https://github.com/VLOD-ZDOV/vless-extractor
 https://github.com/VoidStudioos/sub-link
 https://github.com/vomw/Epodonios-v2ray-configs
@@ -1851,6 +1863,7 @@ https://github.com/zeltest10-debug/vpn-sub
 https://github.com/ZendanTeam/SS44-sub
 https://github.com/ZengKaiJian-XiaoZeng/v2rayN-v2rayNG-Router-Configuration-Backup
 https://github.com/zenvor/v2ray-config
+https://github.com/zephrx0/Vertex
 https://github.com/zergfff/v2rayn-rs
 https://github.com/zhangdunlong/free-v2ray-nodes
 https://github.com/zhanqun74-design/airport-recommendations-2026
