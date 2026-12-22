@@ -18,13 +18,37 @@ object LastGoodPool {
     data class Item(var guid: String = "", var profile: ProfileItem? = null, var at: Long = 0)
     private data class Book(var items: MutableList<Item> = mutableListOf())
 
-    private val storage by lazy { MMKV.mmkvWithID("AUTO_MODE_LASTGOOD", MMKV.MULTI_PROCESS_MODE) }
+    /** Minimal key-value seam so the pool can be tested without MMKV. */
+    interface Store {
+        fun read(): String?
+        fun write(json: String)
+    }
+
+    private object MmkvStore : Store {
+        private val mm by lazy { MMKV.mmkvWithID("AUTO_MODE_LASTGOOD", MMKV.MULTI_PROCESS_MODE) }
+        override fun read(): String? = mm.decodeString("L")
+        override fun write(json: String) { mm.encode("L", json) }
+    }
+
+    @Volatile private var storage: Store = MmkvStore
+
+    /** Tests only: swap the backing store (null restores MMKV). */
+    internal fun useStore(s: Store?) { storage = s ?: MmkvStore }
 
     private fun load(): Book = try {
-        storage.decodeString("L")?.let { JsonUtil.fromJsonSafe(it, Book::class.java) } ?: Book()
+        storage.read()?.let { JsonUtil.fromJsonSafe(it, Book::class.java) } ?: Book()
     } catch (_: Throwable) { Book() }
 
-    private fun save(b: Book) { try { storage.encode("L", JsonUtil.toJson(b)) } catch (_: Throwable) {} }
+    private fun save(b: Book) { try { storage.write(JsonUtil.toJson(b)) } catch (_: Throwable) {} }
+
+    /** Pure part of [refs]: fresh, not blocked; prunes the stored book. Testable. */
+    @Synchronized
+    internal fun freshItems(now: Long, blocked: (ProfileItem) -> Boolean): List<Item> {
+        val b = load()
+        val fresh = b.items.filter { it.profile != null && it.at + TTL_MS >= now && !blocked(it.profile!!) }
+        if (fresh.size != b.items.size) { b.items = fresh.toMutableList(); save(b) }
+        return fresh
+    }
 
     @Synchronized
     fun record(guid: String, p: ProfileItem, now: Long = System.currentTimeMillis()) {
@@ -43,11 +67,8 @@ object LastGoodPool {
 
     /** Fresh entries as refs; re-registers each profile so the probe can find it by guid. */
     @Synchronized
-    fun refs(now: Long = System.currentTimeMillis()): List<AutoModeEngine.ServerRef> {
-        val b = load()
-        val fresh = b.items.filter { it.profile != null && it.at + TTL_MS >= now && !ZombieGuard.isBlocked(it.profile!!) }
-        if (fresh.size != b.items.size) { b.items = fresh.toMutableList(); save(b) }
-        return fresh.map { MmkvManager.encodeServerConfig(it.guid, it.profile!!); AutoModeEngine.ServerRef(it.guid, it.profile!!) }
+    fun refs(now: Long = System.currentTimeMillis()): List<AutoModeEngine.ServerRef> =
+        freshItems(now) { ZombieGuard.isBlocked(it) }
+            .map { MmkvManager.encodeServerConfig(it.guid, it.profile!!); AutoModeEngine.ServerRef(it.guid, it.profile!!) }
             .also { if (it.isNotEmpty()) LogUtil.i("V2rayV-Purge", "last-good pool tried first: ${it.size}") }
-    }
 }
