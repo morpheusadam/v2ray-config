@@ -126,6 +126,12 @@ object AutoModeHistory {
         return before - b.recs.size
     }
 
+    /** Shrinks the MMKV file after a purge (MMKV only reclaims space on trim). */
+    @Synchronized
+    fun compact() {
+        try { storage.trim(); storage.clearMemoryCache() } catch (_: Throwable) {}
+    }
+
     private fun flush() {
         val now = System.currentTimeMillis()
         if (now - lastFlush < 2000) return

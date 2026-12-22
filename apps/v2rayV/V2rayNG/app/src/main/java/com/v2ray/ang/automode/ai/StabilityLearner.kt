@@ -130,6 +130,13 @@ class StabilityLearner(private val kv: KeyValue? = null) {
             })
         }
 
+        fun compact() {
+            try {
+                val mm = MMKV.mmkvWithID("AUTO_MODE_STABILITY", MMKV.MULTI_PROCESS_MODE)
+                mm.trim(); mm.clearMemoryCache()
+            } catch (_: Throwable) {}
+        }
+
         fun bucket(protocol: String?, transport: String?, security: String?, port: String?): String =
             "${protocol.orEmpty()}|${transport.orEmpty()}|${security.orEmpty()}|${port.orEmpty()}"
     }

@@ -893,6 +893,18 @@ class AutoModeEngine(
         val evicted = try {
             AutoModeHistory.purgeStale() + com.v2ray.ang.automode.ai.StabilityLearner.global.prune()
         } catch (_: Throwable) { 0 }
+        if (evicted > 0 || removed > 0) {
+            // reclaim file space after the purge (MMKV never shrinks on its own)
+            try {
+                AutoModeHistory.compact()
+                com.v2ray.ang.automode.ai.StabilityLearner.compact()
+                if (removed > 0) {
+                    for (id in arrayOf("SERVER_RAW", "PROFILE_FULL_CONFIG")) {
+                        com.tencent.mmkv.MMKV.mmkvWithID(id, com.tencent.mmkv.MMKV.MULTI_PROCESS_MODE).trim()
+                    }
+                }
+            } catch (_: Throwable) {}
+        }
         LogUtil.i("V2rayV-Purge", "stale subs skipped=$staleSubs, old configs replaced=$removed, history evicted=$evicted")
 
     }
