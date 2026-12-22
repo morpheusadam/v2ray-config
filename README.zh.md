@@ -74,10 +74,10 @@ https://raw.githack.com/morpheusadam/v2ray-config/main/subs/all.txt
 <!-- PROXY-STATS:START -->
 | | |
 |---|---|
-| **Proxies in the list** | 3090 |
-| **Reached GitHub on re-check** | 24% (146 of 600 drawn at random) |
-| **Protocols** | http 2487, socks5 596, socks4 7 |
-| **Last rebuild** | 2026-12-21T21:38:22Z |
+| **Proxies in the list** | 3019 |
+| **Reached GitHub on re-check** | 22% (132 of 600 drawn at random) |
+| **Protocols** | http 2313, socks5 699, socks4 7 |
+| **Last rebuild** | 2026-12-22T01:51:21Z |
 <!-- PROXY-STATS:END -->
 
 完整榜单，含每条链接的历史与日期：[subs/STATUS.md](subs/STATUS.md) ·
