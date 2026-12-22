@@ -181,6 +181,7 @@ class AutoModeEngine(
         private const val MAX_CHAMPIONS_RETESTED = 8
 
         /** Beyond this a server is unusable however fast it downloads. */
+        private const val USE_FAST_RACE = true
         private const val MAX_ACCEPTABLE_DELAY = 2500L
 
         /**
@@ -332,12 +333,13 @@ class AutoModeEngine(
             report("Auto Mode: run #${store.runCount}, trying ${sources.size} of ${store.sources.size} sources.")
 
             // ---- fetch -------------------------------------------------------------
+            val pinned = try { LastGoodPool.refs() } catch (_: Throwable) { emptyList() }
             fetched = fetchSources(sources, proxy)
             result.fetched = fetched.count { !it.value.failed }
             if (result.fetched > 0) {
                 reachedNetwork = true
             }
-            if (result.fetched == 0) {
+            if (result.fetched == 0 && pinned.isEmpty()) {
                 result.message = "No source could be downloaded. Check the connection."
                 report(result.message)
                 return@withContext result
@@ -357,6 +359,10 @@ class AutoModeEngine(
             var candidates = poolBySource.values.flatten()
             val beforeFilter = candidates.size
             candidates = applyFilters(candidates, store)
+            if (pinned.isNotEmpty()) {
+                val pg = pinned.map { it.guid }.toSet()
+                candidates = pinned + candidates.filter { it.guid !in pg }
+            }
             result.candidates = candidates.size
 
             report(
@@ -395,21 +401,46 @@ class AutoModeEngine(
                 }
             }
 
-            val live = tcpingStage(candidates, store.iranMode)
-            result.tcpAlive = live.size
-            report("${live.size} of ${min(candidates.size, MAX_TCPING)} endpoints answered.")
-            if (live.isEmpty()) {
-                result.message = "No endpoint answered."
-                report(result.message)
-                return@withContext result
-            }
-
-            if (isStopped()) return@withContext cancelled(result)
-
-            // ---- real ping: the stage that actually proves a proxy works ------------
-            beginStage(AutoModeStage.TUNNELING)
             val target = max(store.topCount * 2, 12)
-            val working = realPingStage(live, target, realPingTested, store.iranMode)
+            val working: List<ServerRef>
+            if (USE_FAST_RACE) {
+                // Score first, then race: dedupe, drop Trash, keep the best ~100 by Thompson draw.
+                beginStage(AutoModeStage.TUNNELING)
+                val plan = FastPlan(poolBySource, sources)
+                plan.pin(pinned)
+                val top = plan.top(candidates)
+                result.tcpAlive = top.size
+                report("${top.size} of ${candidates.size} candidates selected by score.")
+                val fc = FastConnect(context, store.iranMode, maxDelay(store.iranMode), ::report, ::isStopped)
+                val rr = fc.race(
+                    top, plan::priority, plan::sourceOf,
+                    { r, ok -> plan.learn(r, ok) },
+                    { v -> publishProvisional(listOf(v.ref), mapOf(v.ref.guid to v.delayMs), store.iranMode) },
+                )
+                plan.finish()
+                working = rr.working
+                if (working.isEmpty()) {
+                    result.message = "No endpoint answered."
+                    report(result.message)
+                    return@withContext result
+                }
+            } else {
+                val live = tcpingStage(candidates, store.iranMode)
+                result.tcpAlive = live.size
+                report("${live.size} of ${min(candidates.size, MAX_TCPING)} endpoints answered.")
+                if (live.isEmpty()) {
+                    result.message = "No endpoint answered."
+                    report(result.message)
+                    return@withContext result
+                }
+
+                if (isStopped()) return@withContext cancelled(result)
+
+                // ---- real ping: the stage that actually proves a proxy works ------------
+                beginStage(AutoModeStage.TUNNELING)
+                val w0 = realPingStage(live, target, realPingTested, store.iranMode)
+                working = w0
+            }
             workingIds = working.map { it.guid }.toSet()
             result.realPingOk = working.size
             report("${working.size} servers completed a real request through the tunnel.")
@@ -667,10 +698,13 @@ class AutoModeEngine(
         val result = linkedMapOf<String, List<ServerRef>>()
         val usable = sources.filter { fetched[it.url]?.failed == false && fetched[it.url]?.text.isNullOrBlank() == false }
         if (usable.isEmpty()) {
+            LogUtil.i("V2rayV-Purge", "stale subs skipped=${sources.size}, old configs replaced=0, history evicted=0")
             return result
         }
 
         val quota = max(40, MAX_POOL_SIZE / usable.size)
+        var removed = 0
+        val staleSubs = sources.size - usable.size
 
         usable.forEachIndexed { index, source ->
             val poolId = "$POOL_GROUP_PREFIX$index"
@@ -694,6 +728,7 @@ class AutoModeEngine(
             }
 
             // append = false clears whatever the previous run left in this group.
+            removed += loadGroup(poolId).size
             val (_, subsImported) = AngConfigManager.importBatchConfig(payload, poolId, false)
             if (subsImported > 0) {
                 LogUtil.w(AppConfig.TAG, "AutoMode: ${source.url} added $subsImported subscriptions unexpectedly")
@@ -701,6 +736,11 @@ class AutoModeEngine(
 
             result[source.url] = loadGroup(poolId)
         }
+
+        val evicted = try {
+            AutoModeHistory.purgeStale() + com.v2ray.ang.automode.ai.StabilityLearner.global.prune()
+        } catch (_: Throwable) { 0 }
+        LogUtil.i("V2rayV-Purge", "stale subs skipped=$staleSubs, old configs replaced=$removed, history evicted=$evicted")
 
         return result
     }

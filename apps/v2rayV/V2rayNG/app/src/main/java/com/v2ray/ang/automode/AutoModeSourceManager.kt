@@ -412,7 +412,8 @@ object AutoModeSourceManager {
             s.beta = 1 + ((s.beta - 1) * DECAY_FACTOR)
         }
 
-        val live = store.sources.filter { it.enabled }
+        val nowMs = System.currentTimeMillis()
+        val live = store.sources.filter { it.enabled && !it.isRetired(nowMs) }
         val picked = mutableListOf<AutoModeSource>()
 
         // Unexplored links first — a brand new link deserves a look before the sampler
@@ -446,7 +447,7 @@ object AutoModeSourceManager {
         // deaths — and go back in at full width, oldest attempt first.
         if (picked.isEmpty()) {
             return store.sources
-                .filter { it.autoDisabled }
+                .filter { it.autoDisabled && !it.isRetired(nowMs) }
                 .sortedBy { it.lastTriedMillis }
                 .take(wanted)
         }
@@ -487,6 +488,9 @@ object AutoModeSourceManager {
         } else {
             source.lastConfigCount = configCount
             source.staleRuns = if (hash != null && hash == source.lastHash) source.staleRuns + 1 else 0
+            val changed = hash != null && hash != source.lastHash
+            if (changed || source.lastChangeMillis == 0L) source.lastChangeMillis = source.lastTriedMillis
+            source.retiredCheckMillis = source.lastTriedMillis
             source.lastHash = hash
 
             source.testedTotal += realPingTested

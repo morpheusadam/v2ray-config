@@ -1,0 +1,292 @@
+package com.v2ray.ang.automode
+
+import android.content.Context
+import com.v2ray.ang.AppConfig
+import com.v2ray.ang.core.CoreConfigManager
+import com.v2ray.ang.dto.entities.ProfileItem
+import com.v2ray.ang.enums.EConfigType
+import com.v2ray.ang.extension.isComplexType
+import com.v2ray.ang.handler.MmkvManager
+import com.v2ray.ang.handler.SpeedtestManager
+import com.v2ray.ang.util.LogUtil
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.cancelChildren
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.job
+import kotlinx.coroutines.joinAll
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
+import java.util.concurrent.ConcurrentLinkedQueue
+import java.util.concurrent.CopyOnWriteArrayList
+import java.util.concurrent.ThreadLocalRandom
+import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicLong
+
+/** Where a candidate is verified. Kept in one place, with the Iran variants. */
+object VerifyTargets {
+    val GLOBAL = listOf(
+        "https://www.gstatic.com/generate_204",
+        "https://www.cloudflare.com/cdn-cgi/trace",
+        "https://www.youtube.com/generate_204",
+    )
+    val IRAN_EXTRA = listOf("https://www.aparat.com/", "https://www.digikala.com/")
+
+    fun list(iranMode: Boolean): List<String> =
+        if (iranMode) listOf(IranMode.probeUrl(), IRAN_EXTRA[0], IRAN_EXTRA[1]) else GLOBAL
+}
+
+/**
+ * Fast connect: race the saved reserve first, then a streaming race over fresh candidates,
+ * connecting on the FIRST config that survives verification and filling a small pool of
+ * verified configs behind it.
+ *
+ *  A  reserve race: top 8 by history, 250 ms stagger, 5 in flight
+ *  B  streaming race: 12 workers pulling from a priority queue
+ *  C  widen to 16 workers at 12 s while nothing has verified
+ *  D  hard stop at 19 s (best unverified goes live)
+ *  E  pool fill behind the first winner: up to 6 verified (<=3 per source, <=2 per /24)
+ */
+class FastConnect(
+    private val context: Context,
+    private val iranMode: Boolean,
+    private val maxDelayMs: Long,
+    private val report: (String) -> Unit,
+    private val isStopped: () -> Boolean,
+) {
+
+    data class Verified(val ref: AutoModeEngine.ServerRef, val delayMs: Long, val score: Double)
+    data class RaceResult(
+        val verified: List<Verified>,
+        /** Verified first, then configs that passed the first probe but not verification. */
+        val working: List<AutoModeEngine.ServerRef>,
+        val delays: Map<String, Long>,
+    )
+
+    private class Probe(val ref: AutoModeEngine.ServerRef, val d1: Long, val content: String)
+
+    private val allDelays = ConcurrentLinkedQueue<Long>()
+    private val probes = java.util.concurrent.atomic.AtomicInteger(0)
+
+    private fun floorFor(p: ProfileItem): Long {
+        if (iranMode && IranMode.isIranianAddress(p.server)) return PingCensor.IRAN_FLOOR_MS
+        return PingCensor.floorFor(allDelays)
+    }
+
+    private suspend fun probeOne(r: AutoModeEngine.ServerRef): Probe? {
+        val p = r.profile
+        probes.incrementAndGet()
+        if (!isUdpTransport(p) && !p.configType.isComplexType()) {
+            val port = p.serverPort?.toIntOrNull() ?: return null
+            val host = p.server ?: return null
+            val t0 = System.currentTimeMillis()
+            var tcp = withContext(Dispatchers.IO) { SpeedtestManager.socketConnectTime(host, port, TCP_MS) }
+            if (tcp <= -1L) {
+                val fast = System.currentTimeMillis() - t0 < TCP_MS - 300
+                if (fast) { ZombieGuard.markZombie(p, ZombieReason.CONN_REFUSED); return null }
+                // soft: one retry
+                tcp = withContext(Dispatchers.IO) { SpeedtestManager.socketConnectTime(host, port, TCP_MS) }
+                if (tcp <= -1L) { ZombieGuard.markZombie(p, ZombieReason.TIMEOUT); return null }
+            }
+        }
+        val cfg = CoreConfigManager.getV2rayConfig4Speedtest(context, r.guid)
+        if (!cfg.status) { ZombieGuard.markZombie(p, ZombieReason.NOT_TLS); return null }
+        val u1 = VerifyTargets.list(iranMode)[0]
+        var t0 = System.currentTimeMillis()
+        var d1 = NativeProbe.measure(cfg.content, u1, PROBE_MS)
+        if (d1 <= 0) {
+            val took = System.currentTimeMillis() - t0
+            if (took < PROBE_MS - 1500) { ZombieGuard.markZombie(p, ZombieReason.CONN_REFUSED); return null } // hard, no retry
+            d1 = NativeProbe.measure(cfg.content, u1, PROBE_MS) // soft: one retry
+            if (d1 <= 0) { ZombieGuard.markZombie(p, ZombieReason.TIMEOUT); return null }
+        }
+        if (d1 > maxDelayMs) return null
+        allDelays.add(d1)
+        return Probe(r, d1, cfg.content)
+    }
+
+    /** 2 of 3 URLs, delays within 4x of each other, none implausibly fast or identical. */
+    private suspend fun verify(p: Probe): Verified? {
+        val urls = VerifyTargets.list(iranMode)
+        val extra = coroutineScope {
+            listOf(urls[1], urls[2]).map { u -> async { NativeProbe.measure(p.content, u, PROBE_MS) } }.awaitAll()
+        }
+        var ds = (listOf(p.d1) + extra).filter { it > 0 }
+        if (ds.size < 2) {
+            val again = coroutineScope {
+                listOf(urls[1], urls[2]).map { u -> async { NativeProbe.measure(p.content, u, PROBE_MS) } }.awaitAll()
+            }
+            ds = (listOf(p.d1) + again).filter { it > 0 }
+        }
+        if (ds.size < 2) { ZombieGuard.markZombie(p.ref.profile, ZombieReason.HTTP_FAIL); return null }
+        val floor = floorFor(p.ref.profile)
+        if (ds.any { PingCensor.belowFloor(it, floor) }) return null
+        if (ds.size == 3 && ds.max() - ds.min() <= 3) return null
+        if (ds.max() > 4 * ds.min()) return null
+        val typical = ds.sorted()[ds.size / 2]
+        val verifyScore = ds.size / 3.0
+        val ewma = AutoModeHistory.ewma(p.ref.guid).let { if (it <= 0) typical.toDouble() else it }
+        val stability = AutoModeHistory.mean(p.ref.guid)
+        val score = 0.5 * verifyScore + 0.3 * stability + 0.2 * (1.0 / (1.0 + ewma / 1500.0)) +
+            ScoreWeights.DELAY_WEIGHT * (1.0 / (1.0 + typical / 800.0)) + 0.05 * SpeedStore.signal(p.ref.guid)
+        return Verified(p.ref, typical, score)
+    }
+
+    /** Phase A. First verified reserve config wins; null when none does. */
+    suspend fun reserveRace(reserve: List<AutoModeEngine.ServerRef>): Verified? {
+        if (reserve.isEmpty()) return null
+        val byGuid = reserve.associateBy { it.guid }
+        val ordered = AutoModeHistory.order(reserve.map { it.guid }).mapNotNull { byGuid[it] }.take(RESERVE_TOP)
+        val winner = CompletableDeferred<Verified?>()
+        val v = coroutineScope {
+            val sem = Semaphore(RESERVE_INFLIGHT)
+            val jobs = ordered.mapIndexed { i, r ->
+                launch {
+                    delay(i * STAGGER_MS)
+                    sem.withPermit {
+                        if (winner.isCompleted || isStopped()) return@launch
+                        val pr = probeOne(r)
+                        val ver = pr?.let { verify(it) }
+                        AutoModeHistory.record(r.guid, ver != null, pr?.d1 ?: 0, ver != null)
+                        if (pr != null) MmkvManager.encodeServerTestDelayMillis(r.guid, pr.d1)
+                        if (ver != null) winner.complete(ver)
+                    }
+                }
+            }
+            launch { jobs.joinAll(); winner.complete(null) }
+            val res = withTimeoutOrNull(RESERVE_MS) { winner.await() }
+            this.coroutineContext.job.cancelChildren()
+            res
+        }
+        AutoModeHistory.flushNow()
+        return v
+    }
+
+    /**
+     * Phases B-E. [onFirst] runs once, on the first verified config. [order] returns a
+     * priority (higher first); [sourceOf] and [outcome] feed pool diversity and learning.
+     */
+    suspend fun race(
+        candidates: List<AutoModeEngine.ServerRef>,
+        priority: (AutoModeEngine.ServerRef) -> Double,
+        sourceOf: (AutoModeEngine.ServerRef) -> String,
+        outcome: (AutoModeEngine.ServerRef, Boolean) -> Unit,
+        onFirst: (Verified) -> Unit,
+    ): RaceResult {
+        val poolTarget = FastSettings.poolTarget
+        val queue = ConcurrentLinkedQueue(ZombieGuard.prefilter(candidates) { it.profile }.sortedByDescending(priority))
+        val verified = CopyOnWriteArrayList<Verified>()
+        val working = CopyOnWriteArrayList<AutoModeEngine.ServerRef>()
+        val delays = java.util.concurrent.ConcurrentHashMap<String, Long>()
+        val stop = AtomicBoolean(false)
+        val firstAt = AtomicLong(0)
+        val start = System.currentTimeMillis()
+        val workers = CopyOnWriteArrayList<Job>()
+        val perSource = HashMap<String, Int>()
+        val perNet = HashMap<String, Int>()
+
+        fun accept(v: Verified): Boolean = synchronized(perSource) {
+            val s = sourceOf(v.ref)
+            val n = net24(v.ref.profile.server)
+            if ((perSource[s] ?: 0) >= POOL_PER_SOURCE || (perNet[n] ?: 0) >= POOL_PER_NET) return false
+            perSource[s] = (perSource[s] ?: 0) + 1
+            perNet[n] = (perNet[n] ?: 0) + 1
+            verified.add(v)
+            true
+        }
+
+        coroutineScope {
+            suspend fun workerLoop() {
+                while (!stop.get() && !isStopped() && isActive) {
+                    val r = queue.poll() ?: break
+                    val pr = try { probeOne(r) } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (_: Throwable) { null }
+                    if (pr == null) { outcome(r, false); AutoModeHistory.record(r.guid, false, 0, false); continue }
+                    delays[r.guid] = pr.d1
+                    MmkvManager.encodeServerTestDelayMillis(r.guid, pr.d1)
+                    val ver = verify(pr)
+                    outcome(r, ver != null)
+                    AutoModeHistory.record(r.guid, ver != null, pr.d1, ver != null)
+                    if (ver == null) { working.add(r); continue }
+                    if (accept(ver) && firstAt.compareAndSet(0, System.currentTimeMillis())) {
+                        report("First verified server found, connecting.")
+                        onFirst(ver)
+                    }
+                }
+            }
+
+            repeat(WORKERS) { workers.add(launch { workerLoop() }) }
+            val widen = launch {
+                delay(WIDEN_MS)
+                if (verified.isEmpty()) {
+                    report("Widening the search.")
+                    repeat(WIDEN_EXTRA) { workers.add(launch { workerLoop() }) }
+                }
+            }
+            val watchdog = launch {
+                while (isActive) {
+                    delay(200)
+                    val now = System.currentTimeMillis()
+                    val f = firstAt.get()
+                    if (verified.size >= poolTarget) break
+                    if (probes.get() >= MAX_PROBES) { LogUtil.i(SpeedTargets.TAG, "fill cap: $MAX_PROBES probes"); break }
+                    if (f == 0L && now - start >= HARD_STOP_MS) break
+                    if (f != 0L && now - f >= POOL_BUDGET_MS) { LogUtil.i(SpeedTargets.TAG, "fill cap: ${POOL_BUDGET_MS / 1000}s, kept ${verified.size}"); break }
+                    if (workers.all { it.isCompleted } && queue.isEmpty()) break
+                }
+                stop.set(true)
+                widen.cancel()
+                workers.forEach { it.cancel() }
+            }
+            workers.forEach { it.join() }
+            widen.join()
+            watchdog.cancel()
+        }
+        AutoModeHistory.flushNow()
+
+        val ordered = verified.sortedByDescending { it.score }
+        val all = ordered.map { it.ref } + working.filter { w -> ordered.none { it.ref.guid == w.guid } }
+        LogUtil.i(AppConfig.TAG, "FastConnect: ${verified.size} verified, ${working.size} unverified, ${System.currentTimeMillis() - start} ms")
+        return RaceResult(ordered, all, HashMap(delays))
+    }
+
+    companion object {
+        const val RESERVE_TOP = 8
+        const val RESERVE_INFLIGHT = 5
+        const val STAGGER_MS = 250L
+        const val RESERVE_MS = 12_000L
+        const val WORKERS = 12
+        const val WIDEN_EXTRA = 4
+        const val WIDEN_MS = 12_000L
+        const val HARD_STOP_MS = 19_000L
+                const val POOL_PER_SOURCE = 3
+        const val POOL_PER_NET = 2
+        const val POOL_BUDGET_MS = 90_000L
+        const val TCP_MS = 3000
+        const val PROBE_MS = 5_000L
+        const val MAX_PROBES = 200
+
+        fun isUdpTransport(p: ProfileItem): Boolean =
+            p.configType == EConfigType.HYSTERIA2 || p.configType == EConfigType.HYSTERIA ||
+                p.configType == EConfigType.WIREGUARD || p.alpn?.startsWith("h3") == true ||
+                p.network?.lowercase() in setOf("quic", "kcp", "mkcp")
+
+        fun net24(host: String?): String {
+            val h = host.orEmpty()
+            val m = Regex("^(\\d{1,3}\\.\\d{1,3}\\.\\d{1,3})\\.\\d{1,3}$").find(h)
+            return m?.groupValues?.get(1) ?: h
+        }
+
+        /** Post-connect health check through the running tunnel: must pull >=256 KB. */
+        fun postConnectOk(): Boolean = SpeedProbe.foreign(SpeedProbe.localProxy()) != null
+
+        fun random(): Double = ThreadLocalRandom.current().nextDouble()
+    }
+}
