@@ -19,6 +19,11 @@ object NativeProbe {
     private val gate = Semaphore(MAX_NATIVE)
     private val pool = Executors.newCachedThreadPool { r -> Thread(r, "NativeProbe").apply { isDaemon = true } }
 
+    private val reasons = java.util.concurrent.ConcurrentHashMap<Int, ZombieReason>()
+
+    /** Reason parsed from the native error text of the last failed probe of [config], if any. */
+    fun takeReason(config: String): ZombieReason? = reasons.remove(config.hashCode())
+
     /** Delay in ms, or -1 on failure or when [timeoutMs] elapsed first. */
     suspend fun measure(config: String, url: String, timeoutMs: Long): Long {
         val result = CompletableDeferred<Long>()
@@ -27,7 +32,14 @@ object NativeProbe {
         try {
             pool.execute {
                 try {
-                    result.complete(CoreNativeManager.measureOutboundDelay(config, url))
+                    val d = CoreNativeManager.measureOutboundDelay(config, url)
+                    if (d <= 0) {
+                        ZombieBook.reasonFromLog(CoreNativeManager.lastProbeError.get())?.let {
+                            if (reasons.size > 256) reasons.clear()
+                            reasons[config.hashCode()] = it
+                        }
+                    }
+                    result.complete(d)
                 } catch (_: Throwable) {
                     result.complete(-1L)
                 } finally {

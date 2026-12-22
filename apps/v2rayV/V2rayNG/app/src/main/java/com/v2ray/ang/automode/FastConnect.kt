@@ -105,9 +105,9 @@ class FastConnect(
         var d1 = NativeProbe.measure(cfg.content, u1, PROBE_MS)
         if (d1 <= 0) {
             val took = System.currentTimeMillis() - t0
-            if (took < PROBE_MS - 1500) { ZombieGuard.markZombie(p, ZombieReason.CONN_REFUSED); return null } // hard, no retry
+            if (took < PROBE_MS - 1500) { ZombieGuard.markZombie(p, NativeProbe.takeReason(cfg.content) ?: ZombieReason.CONN_REFUSED); return null } // hard, no retry
             d1 = NativeProbe.measure(cfg.content, u1, PROBE_MS) // soft: one retry
-            if (d1 <= 0) { ZombieGuard.markZombie(p, ZombieReason.TIMEOUT); return null }
+            if (d1 <= 0) { ZombieGuard.markZombie(p, NativeProbe.takeReason(cfg.content) ?: ZombieReason.TIMEOUT); return null }
         }
         if (d1 > maxDelayMs) return null
         allDelays.add(d1)
