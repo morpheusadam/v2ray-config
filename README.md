@@ -65,6 +65,16 @@ a real TLS tunnel to GitHub before it was allowed in. Nothing is in these files 
 
 ---
 
+## Also in this repo
+
+Three related projects were merged here (their original repositories are archived):
+
+- [apps/v2rayV](apps/v2rayV): an Android V2Ray client written in Kotlin.
+- [apps/v2rayN-Pro-Max](apps/v2rayN-Pro-Max): a Windows V2Ray client written in C#.
+- [tools/SpoonBoy](tools/SpoonBoy): a V2Ray / Xray toolkit with ready-made configs and rules.
+
+Prebuilt releases stay on the original repositories' Releases pages.
+
 ## Get the subscription
 
 <table>
