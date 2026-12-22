@@ -565,3 +565,15 @@ xray config · sing-box subscription · free proxy list · socks5 proxy list · 
 کانفیگ رایگان · 免费节点 · бесплатный впн конфиг</sub>
 
 </div>
+
+<!-- jala:footer:start -->
+---
+
+### Connect & support
+
+- Website: [bineret.com](https://bineret.com)
+- Telegram: [@Bineretweb](https://t.me/Bineretweb)
+- GitHub: [@morpheusadam](https://github.com/morpheusadam)
+
+If this project is useful to you, a star helps other people find it.
+<!-- jala:footer:end -->
