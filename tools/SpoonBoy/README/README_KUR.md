@@ -75,5 +75,4 @@ git clone https://github.com/morpheusadam/SpooBboy
 - [فارسی](README/README_FA.md)
 
 ### پەیوەندیەکان
-- [LinkedIn](https://www.linkedin.com/in/hesam-ahmadpour)
 - [Telegram](https://t.me/morpheusadam)

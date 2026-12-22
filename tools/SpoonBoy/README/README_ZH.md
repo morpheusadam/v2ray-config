@@ -74,7 +74,6 @@ git clone https://github.com/morpheusadam/SpooBboy
 - [波斯语](README/README_FA.md)
 
 ### 联系方式
-- [LinkedIn](https://www.linkedin.com/in/hesam-ahmadpour)
 - [Telegram](https://t.me/morpheusadam)
 
 ```bash
