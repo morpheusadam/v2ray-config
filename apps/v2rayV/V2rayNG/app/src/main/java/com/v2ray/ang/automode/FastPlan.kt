@@ -5,7 +5,7 @@ package com.v2ray.ang.automode
  * (20% exploration), and learns online from each probe outcome.
  */
 class FastPlan(
-    poolBySource: Map<String, List<AutoModeEngine.ServerRef>>,
+    poolBySource: Map<String, List<AutoModeEngine.ServerRef>> = emptyMap(),
     sources: List<AutoModeSource>,
 ) {
     private val feats = HashMap<String, ConfigFeatures>()
@@ -14,11 +14,22 @@ class FastPlan(
     private val tmplOf = HashMap<String, String>()
     private val nInSub = HashMap<String, Int>()
     private val pool = NamePool()
+    private val pinned = HashSet<String>()
+
+    private val mu = sources.associate { it.url to it.score }
 
     init {
-        val mu = sources.associate { it.url to it.score }
-        poolBySource.forEach { (url, refs) -> refs.forEach { pool.add(url, it.profile.remarks) } }
-        poolBySource.forEach { (url, refs) ->
+        poolBySource.forEach { (url, refs) -> addSource(url, refs) }
+    }
+
+    /**
+     * Score one source's configs as they arrive, so probing can begin before the slower
+     * subscriptions have answered. 
+     */
+    @Synchronized
+    fun addSource(url: String, refs: List<AutoModeEngine.ServerRef>) {
+        refs.forEach { pool.add(url, it.profile.remarks) }
+        run {
             val div = pool.subDiversity(url)
             val per = pool.subPersianShare(url)
             refs.forEachIndexed { i, r ->
@@ -43,19 +54,20 @@ class FastPlan(
                 val bucket = com.v2ray.ang.automode.ai.StabilityLearner.bucket(pr.configType.name, pr.network, pr.security, pr.serverPort)
                 val stab = com.v2ray.ang.automode.ai.StabilityLearner.global.draw(ZombieGuard.fingerprint(pr), url, bucket)
                 val base = ConfigScorer.draw(ConfigScorer.pWorks(f), FastConnect.random())
-                draws[r.guid] = com.v2ray.ang.automode.ai.StabilityLearner.global.finalScore(base, stab)
+                val fin = com.v2ray.ang.automode.ai.StabilityLearner.global.finalScore(base, stab)
+                draws[r.guid] = withSpeed(fin, SpeedStore.signal(r.guid))
             }
         }
     }
 
     fun sourceOf(r: AutoModeEngine.ServerRef): String = srcOf[r.guid] ?: ""
 
-    private val pinned = HashSet<String>()
     fun pin(refs: List<AutoModeEngine.ServerRef>) { refs.forEach { pinned.add(it.guid) } }
 
     fun priority(r: AutoModeEngine.ServerRef): Double = if (r.guid in pinned) 10.0 else (draws[r.guid] ?: 0.0)
 
     /** Dedupe, drop Trash and static-deny, then the best [n] by draw. */
+    @Synchronized
     fun top(all: List<AutoModeEngine.ServerRef>, n: Int = TOP_N): List<AutoModeEngine.ServerRef> {
         val d = ConfigDedupe.dedupeProfiles(all) { it.profile }
         val k = ZombieGuard.prefilter(d) { it.profile }
@@ -70,5 +82,11 @@ class FastPlan(
 
     fun finish() = TemplateBook.save()
 
-    companion object { const val TOP_N = 100 }
+    companion object {
+        const val TOP_N = 100
+        const val SPEED_WEIGHT = 0.1
+
+        /** Logistic prior x stability (+ Thompson draw) already folded into [final]; a measured speed nudges it. */
+        fun withSpeed(final: Double, speedSignal: Double): Double = final + SPEED_WEIGHT * speedSignal.coerceIn(0.0, 1.0)
+    }
 }

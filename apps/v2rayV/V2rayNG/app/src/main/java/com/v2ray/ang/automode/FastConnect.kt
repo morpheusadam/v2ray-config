@@ -22,6 +22,7 @@ import kotlinx.coroutines.job
 import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
@@ -180,9 +181,15 @@ class FastConnect(
         sourceOf: (AutoModeEngine.ServerRef) -> String,
         outcome: (AutoModeEngine.ServerRef, Boolean) -> Unit,
         onFirst: (Verified) -> Unit,
+        feed: CandidateFeed<AutoModeEngine.ServerRef>? = null,
+        speedGate: (suspend (Verified) -> Boolean)? = null,
+        onHardStop: ((AutoModeEngine.ServerRef) -> Unit)? = null,
     ): RaceResult {
         val poolTarget = FastSettings.poolTarget
         val queue = ConcurrentLinkedQueue(ZombieGuard.prefilter(candidates) { it.profile }.sortedByDescending(priority))
+        val gateLock = kotlinx.coroutines.sync.Mutex()
+        fun nextRef(): AutoModeEngine.ServerRef? = queue.poll() ?: feed?.poll()
+        fun moreComing(): Boolean = !queue.isEmpty() || (feed != null && (feed.isOpen || !feed.isEmpty()))
         val verified = CopyOnWriteArrayList<Verified>()
         val working = CopyOnWriteArrayList<AutoModeEngine.ServerRef>()
         val delays = java.util.concurrent.ConcurrentHashMap<String, Long>()
@@ -206,7 +213,11 @@ class FastConnect(
         coroutineScope {
             suspend fun workerLoop() {
                 while (!stop.get() && !isStopped() && isActive) {
-                    val r = queue.poll() ?: break
+                    val r = nextRef()
+                    if (r == null) {
+                        if (feed != null && feed.isOpen) { delay(FEED_POLL_MS); continue }
+                        break
+                    }
                     val pr = try { probeOne(r) } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (_: Throwable) { null }
                     if (pr == null) { outcome(r, false); AutoModeHistory.record(r.guid, false, 0, false); continue }
                     delays[r.guid] = pr.d1
@@ -215,9 +226,17 @@ class FastConnect(
                     outcome(r, ver != null)
                     AutoModeHistory.record(r.guid, ver != null, pr.d1, ver != null)
                     if (ver == null) { working.add(r); continue }
-                    if (accept(ver) && firstAt.compareAndSet(0, System.currentTimeMillis())) {
+                    if (!accept(ver)) continue
+                    val isFirst = firstAt.compareAndSet(0, System.currentTimeMillis())
+                    if (isFirst) {
                         report("First verified server found, connecting.")
                         onFirst(ver)
+                    }
+                    // Pool entries must also be fast enough for this line. The first one is
+                    // already live, so it stays whatever the gate says.
+                    if (speedGate != null) {
+                        val good = gateLock.withLock { speedGate(ver) }
+                        if (!good && !isFirst) verified.remove(ver)
                     }
                 }
             }
@@ -237,9 +256,16 @@ class FastConnect(
                     val f = firstAt.get()
                     if (verified.size >= poolTarget) break
                     if (probes.get() >= MAX_PROBES) { LogUtil.i(SpeedTargets.TAG, "fill cap: $MAX_PROBES probes"); break }
-                    if (f == 0L && now - start >= HARD_STOP_MS) break
+                    if (f == 0L && now - start >= HARD_STOP_MS) {
+                        // Nothing verified in time: the best config that at least answered goes live.
+                        val best = working.minByOrNull { delays[it.guid] ?: Long.MAX_VALUE }
+                        if (best != null && onHardStop != null) {
+                            onHardStop(best)
+                        }
+                        break
+                    }
                     if (f != 0L && now - f >= POOL_BUDGET_MS) { LogUtil.i(SpeedTargets.TAG, "fill cap: ${POOL_BUDGET_MS / 1000}s, kept ${verified.size}"); break }
-                    if (workers.all { it.isCompleted } && queue.isEmpty()) break
+                    if (workers.all { it.isCompleted } && !moreComing()) break
                 }
                 stop.set(true)
                 widen.cancel()
@@ -263,6 +289,7 @@ class FastConnect(
         const val STAGGER_MS = 250L
         const val RESERVE_MS = 12_000L
         const val WORKERS = 12
+        const val FEED_POLL_MS = 40L
         const val WIDEN_EXTRA = 4
         const val WIDEN_MS = 12_000L
         const val HARD_STOP_MS = 19_000L

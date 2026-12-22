@@ -50,6 +50,8 @@ data class AutoModeSource(
 
     /** When the fetched content last changed (0 = never seen, counts as active). */
     var lastChangeMillis: Long = 0,
+    /** When this link last answered with usable data; the 24 h freshness gate reads it. */
+    var lastFetchOkMillis: Long = 0,
 
     /** A manual or hash-change grant keeps a source active until this time. */
     var grantUntilMillis: Long = 0,
