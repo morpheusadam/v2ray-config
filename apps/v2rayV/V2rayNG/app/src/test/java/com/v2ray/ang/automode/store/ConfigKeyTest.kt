@@ -46,7 +46,7 @@ class ConfigKeyTest {
     }
 
     @Test fun collapseEqualItemsKeepsOne() {
-        val out = ConfigKey.collapse(listOf("x", "x", "y")) { it }
+        val out = ConfigKey.collapse(listOf("x", "x", "y"), { it })
         assertEquals(listOf("x", "y"), out)
     }
 }

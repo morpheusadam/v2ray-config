@@ -76,6 +76,9 @@ object NationalArchive {
     fun ranked(list: List<ArchiveEntry>, now: Long): List<ArchiveEntry> =
         list.sortedByDescending { score(it, now) }
 
+    /** The archive key is the app-wide canonical config key (same as dedupe and golden). */
+    fun keyFor(p: com.v2ray.ang.dto.entities.ProfileItem): String = com.v2ray.ang.automode.store.ConfigKey.of(p)
+
     /** Seed prior for a config we never saw survive: only traits of past survivors count. */
     fun seedWorthy(t: ConfigTraits) = t.starlinkIp || t.dnstt || t.cdnFront
 

@@ -1,6 +1,7 @@
 package com.v2ray.ang.automode.store
 
 import com.v2ray.ang.dto.entities.ProfileItem
+import com.v2ray.ang.enums.EConfigType
 import java.security.MessageDigest
 
 /**
@@ -32,8 +33,13 @@ object ConfigKey {
 
     private fun low(v: String?, default: String = ""): String = s(v).lowercase().ifEmpty { default }
 
+    /** Raw/custom/group configs carry their own JSON and have no comparable endpoint: never merged. */
+    fun dedupable(p: ProfileItem): Boolean =
+        p.configType != EConfigType.CUSTOM && p.configType != EConfigType.POLICYGROUP &&
+            p.configType != EConfigType.PROXYCHAIN && s(p.server).isNotEmpty()
+
     /** The readable canonical string (what gets hashed). */
-    fun canonical(p: ProfileItem): String = listOf(
+    fun canonical(p: ProfileItem): String = (if (dedupable(p)) "" else "#${p.remarks}#${p.addedTime}#") + listOf(
         p.configType.name.lowercase(),
         normHost(p.server),
         normPort(p.serverPort),
