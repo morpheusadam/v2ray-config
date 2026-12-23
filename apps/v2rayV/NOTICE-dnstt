@@ -1,0 +1,2 @@
+dnstt (https://www.bamsoftware.com/software/dnstt/) by David Fifield is dedicated to the public domain (CC0 1.0).
+v2rayV bundles an unmodified dnstt-client build (v1.20260501.0, commit 0c5c52a) as app/src/main/jniLibs/arm64-v8a/libdnstt.so.

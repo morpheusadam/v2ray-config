@@ -95,3 +95,6 @@ design/photo_*
 design/source-logo.png
 design/*.psd
 design/*.ai
+
+# bundled dnstt-client (CC0), built by build-dnstt.sh
+!V2rayNG/app/src/main/jniLibs/arm64-v8a/libdnstt.so

@@ -81,40 +81,67 @@ object NationalRunner {
         return null
     }
 
-    /** DNS-tunnel stage, last resort: imported XDNS endpoints over the best resolvers of this line. */
+    /**
+     * DNS-tunnel stage, last resort: dnstt first (bundled child process; top-3 resolvers of this line, one child per
+     * resolver), XDNS endpoints second. The winning dnstt child stays up until the VPN service stops.
+     */
     suspend fun tunnel(context: Context, state: NetworkState?, report: (String) -> Unit): Win? {
         val data = NationalEnv.store.data()
         val endpoints = NationalTunnels.endpoints(data)
         if (endpoints.isEmpty()) return null
         val net = NationalEnv.networkId(context)
         val carrier = NationalEnv.carrier(context)
-        val dnsttOn = MmkvManager.decodeSettingsBool(AppConfig.PREF_NATIONAL_DNSTT, false)
+        val dnsttOn = MmkvManager.decodeSettingsBool(AppConfig.PREF_NATIONAL_DNSTT, true)
+        val backend = DnsttRuntime.backend(context)
+        val dnsttUsable = dnsttOn && backend.available
+        if (endpoints.any { it.kind == TunnelKind.DNSTT } && !dnsttUsable) {
+            LogUtil.i(AppConfig.TAG, "National: dnstt endpoints skipped (pref off=${!dnsttOn}, binary=${backend.available})")
+        }
+        DnsttRuntime.stop() // a new tunnel attempt replaces any earlier child
 
-        for (ep in endpoints) {
+        for (ep in DnsTunnel.orderEndpoints(endpoints, dnsttUsable)) {
             if (!currentCoroutineContext().isActive) break
-            val inner = parseInner(ep.innerLink) ?: continue
             report("National: scanning resolvers for ${ep.domain}")
             val top = ResolverScanner.scanAndRemember(context, ep.domain, carrier, net).filter { it.ok }.map { it.addr }
             val resolvers = (ep.resolvers + top).distinct().take(ResolverRanking.KEEP)
             if (resolvers.isEmpty()) continue
-            val profile = when (ep.kind) {
-                TunnelKind.XDNS -> DnsTunnel.xdnsProfile(inner, ep, resolvers)
-                TunnelKind.DNSTT -> {
-                    if (!dnsttOn) {
-                        LogUtil.i(AppConfig.TAG, "National: dnstt endpoint skipped (pref_national_dnstt is off)")
-                        null
-                    } else {
-                        val plan = DnsTunnel.DnsttPlan(ep.domain, ep.pubKey, resolvers.first(), 17053)
-                        // TODO: bundle libdnstt.so and swap NoDnsttBackend for a real child-process backend.
-                        if (DnsTunnel.NoDnsttBackend.start(plan)) DnsTunnel.dnsttProfile(inner, plan) else null
-                    }
-                }
-            } ?: continue
-            val cand = NationalCandidate(Stage.DNSTT, profile, "dns-tunnel ${ep.domain}")
-            val win = gateStage(context, Stage.DNSTT, listOf(cand), System.currentTimeMillis())
-            if (win != null) return win
+            if (ep.kind == TunnelKind.XDNS) {
+                val inner = parseInner(ep.innerLink) ?: continue
+                val profile = DnsTunnel.xdnsProfile(inner, ep, resolvers) ?: continue
+                val win = gateStage(context, Stage.DNSTT, listOf(NationalCandidate(Stage.DNSTT, profile, "dns-tunnel xdns ${ep.domain}")), System.currentTimeMillis())
+                if (win != null) return win
+                continue
+            }
+            for (resolver in resolvers.take(DnsTunnel.DNSTT_RESOLVERS)) {
+                if (!currentCoroutineContext().isActive) break
+                val port = DnsTunnel.pickPort()
+                if (port < 0) break
+                val plan = DnsTunnel.DnsttPlan(ep.domain, ep.pubKey, resolver, port)
+                val profile = dnsttInnerProfile(ep, plan) ?: break
+                report("National: dnstt via $resolver")
+                if (!backend.start(plan)) continue
+                val cand = NationalCandidate(Stage.DNSTT, profile, "dns-tunnel dnstt ${ep.domain} via $resolver")
+                val win = try { gateStage(context, Stage.DNSTT, listOf(cand), System.currentTimeMillis()) } catch (e: Throwable) { backend.stop(); throw e }
+                if (win != null) return win
+                backend.stop()
+            }
         }
         return null
+    }
+
+    /**
+     * Outbound that rides the local dnstt listener. A blank inner link or a `socks://` / `socks5://` link means
+     * the tunnel server forwards to a SOCKS5 proxy (Xray socks outbound to 127.0.0.1:port); any other share
+     * link is re-pointed at the listener.
+     */
+    internal fun dnsttInnerProfile(ep: DnsTunnelEndpoint, plan: DnsTunnel.DnsttPlan): ProfileItem? {
+        val l = ep.innerLink.trim()
+        if (l.isEmpty()) return DnsTunnel.dnsttSocksProfile(plan, ep.name)
+        if (l.startsWith("socks://") || l.startsWith("socks5://")) {
+            val s = runCatching { com.v2ray.ang.fmt.SocksFmt.parse(l.replaceFirst("socks5://", "socks://")) }.getOrNull()
+            return DnsTunnel.dnsttSocksProfile(plan, ep.name, s?.let { x -> x.username?.let { u -> u to x.password.orEmpty() } })
+        }
+        return parseInner(l)?.let { DnsTunnel.dnsttProfile(it, plan) }
     }
 
     private suspend fun gateStage(context: Context, stage: Stage, cands: List<NationalCandidate>, t0: Long): Win? {
