@@ -49,8 +49,7 @@ object CoreServiceManager {
     private var browserDialer: IDialerService? = null
     private var networkMonitor: NetworkMonitor? = null
 
-    @Volatile
-    private var isReloading = false
+    @Volatile private var isReloading = false
 
     /** Tun descriptor the core was started with, null in the proxy only and root run modes. */
     private var currentVpnInterface: ParcelFileDescriptor? = null
@@ -103,6 +102,8 @@ object CoreServiceManager {
             LogUtil.e(AppConfig.TAG, "StartCore-Manager: $message", e)
             MessageHelper.sendMsg2UI(service, AppConfig.MSG_STATE_START_FAILURE, message)
             NotificationManager.cancelNotification()
+            com.v2ray.ang.automode.LiveGuard.stop()
+            com.v2ray.ang.automode.sup.Supervisor.onCoreStopped()
             return false
         }
     }
@@ -176,6 +177,8 @@ object CoreServiceManager {
             MessageHelper.sendMsg2UI(service, AppConfig.MSG_STATE_START_SUCCESS, "")
         }
         NotificationManager.startSpeedNotification()
+        com.v2ray.ang.automode.LiveGuard.start(service)
+        com.v2ray.ang.automode.sup.Supervisor.onCoreStarted(service, guid)
         LogUtil.i(AppConfig.TAG, "StartCore-Manager: Core started successfully")
     }
 
@@ -210,6 +213,8 @@ object CoreServiceManager {
 
         MessageHelper.sendMsg2UI(service, AppConfig.MSG_STATE_STOP_SUCCESS, "")
         NotificationManager.cancelNotification()
+        com.v2ray.ang.automode.LiveGuard.stop()
+        com.v2ray.ang.automode.sup.Supervisor.onCoreStopped()
 
         // The one moment an Auto Mode run is allowed again. A scheduled refresh is always
         // declined while the tunnel is up, so for anyone who switches the VPN on and leaves
@@ -304,6 +309,22 @@ object CoreServiceManager {
         } finally {
             isReloading = false
         }
+    }
+
+    /** Result of [switchOutbound]. */
+    enum class Switch { DONE, BUSY, NOT_RUNNING, FAILED }
+
+    /**
+     * P3: moves the live tunnel to [guid] by restarting ONLY the Xray core ([reloadCore]); the
+     * VpnService, the TUN / hev tunnel and the notification stay up, apps keep their sockets to
+     * the local SOCKS port and only see a short stall (the core restart, about 1-2 s).
+     * libv2ray has no true in-place outbound swap, so this is the fastest safe variant.
+     */
+    fun switchOutbound(guid: String): Switch {
+        if (isReloading) return Switch.BUSY
+        if (getService() == null || !isRunning()) return Switch.NOT_RUNNING
+        MmkvManager.setSelectServer(guid)
+        return if (reloadCore()) Switch.DONE else Switch.FAILED
     }
 
     /**
@@ -512,6 +533,13 @@ object CoreServiceManager {
 
                 AppConfig.MSG_MEASURE_DELAY -> {
                     measureV2rayDelay()
+                }
+
+                AppConfig.MSG_CORE_SWITCH -> {
+                    val svc = serviceControl.getService()
+                    if (svc != null) {
+                        com.v2ray.ang.automode.sup.Supervisor.onSwitchMessage(svc, intent?.getStringExtra("content") ?: "")
+                    }
                 }
             }
 

@@ -48,6 +48,7 @@ class CoreProxyOnlyService : Service(), ServiceControl {
      */
     override fun onDestroy() {
         super.onDestroy()
+        com.v2ray.ang.automode.national.DnsttRuntime.stop()
         CoreServiceManager.stopCoreLoop()
     }
 

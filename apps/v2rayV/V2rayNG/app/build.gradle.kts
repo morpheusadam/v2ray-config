@@ -229,6 +229,9 @@ android {
             // inside catch blocks all over this codebase — into a thrown error, so a test
             // covering an error path fails on the logging rather than on the behaviour.
             isReturnDefaultValues = true
+            // JDK 25 is newer than the byte-buddy bundled with Mockito 5.2: without this flag
+            // every inline mock of an android.* class fails ("Could not modify all classes").
+            all { it.jvmArgs("-Dnet.bytebuddy.experimental=true") }
         }
     }
 

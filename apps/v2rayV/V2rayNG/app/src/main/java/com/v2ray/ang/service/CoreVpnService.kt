@@ -54,6 +54,7 @@ class CoreVpnService : VpnService(), ServiceControl {
 
     override fun onDestroy() {
         super.onDestroy()
+        com.v2ray.ang.automode.national.DnsttRuntime.stop()
         LogUtil.i(AppConfig.TAG, "StartCore-VPN: Service destroyed")
 
         // Ensure VPN interface is properly closed when the service is destroyed without
@@ -117,6 +118,7 @@ class CoreVpnService : VpnService(), ServiceControl {
     }
 
     override fun stopService() {
+        com.v2ray.ang.automode.national.DnsttRuntime.stop()
         stopAllService(true)
     }
 

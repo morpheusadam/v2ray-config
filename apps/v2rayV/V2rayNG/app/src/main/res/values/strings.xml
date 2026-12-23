@@ -644,4 +644,26 @@ A mirror serves the same files from somewhere else — but whoever runs it then 
     <string name="disclosure_never_title">What it never sends</string>
     <string name="disclosure_never">No analytics, no telemetry, no crash reporting, no advertising identifier, no account. Nothing identifies your install, and there is no server belonging to this app that collects anything about you.</string>
     <string name="drawer_battery">Keep running in the background</string>
+    <string name="dashboard_share_title">Share connection</string>
+    <string name="dashboard_share_on">Other devices can use it</string>
+    <string name="dashboard_share_off">Off</string>
+    <string name="dashboard_share_hint">On another phone or laptop, set the proxy to this address</string>
+    <string name="dashboard_share_no_ip">Connect to Wi-Fi or turn on hotspot</string>
+    <string name="dashboard_share_qr">QR code of the proxy address</string>
+    <string name="dashboard_national_title">National internet</string>
+    <string name="dashboard_national_soon">Coming soon</string>
+    <string name="dashboard_national_detecting">Checking the line…</string>
+    <string name="dashboard_national_hint">National-only line: tap to turn on</string>
+    <string name="national_state_open">Open</string>
+    <string name="national_state_filtered">Filtered</string>
+    <string name="national_state_tiered">Tiered</string>
+    <string name="national_state_national_only">National only</string>
+    <string name="national_state_total">Fully cut</string>
+    <string name="golden_title">Golden configs</string>
+    <string name="golden_empty">No golden configs yet. A config earns the place after it passes the live check in 3 separate sessions over 24 hours.</string>
+    <string name="health_stable">Stable</string>
+    <string name="health_degraded">Slightly degraded</string>
+    <string name="health_bad_switched">Big drop - switched</string>
+    <string name="health_measuring">Checking</string>
+    <string name="health_detail">ping %1$d ms (was %2$d) · speed %3$d KB/s (was %4$d)</string>
 </resources>

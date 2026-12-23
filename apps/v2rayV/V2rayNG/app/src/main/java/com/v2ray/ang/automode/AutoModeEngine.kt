@@ -2,6 +2,11 @@ package com.v2ray.ang.automode
 
 import android.content.Context
 import com.v2ray.ang.AppConfig
+import com.v2ray.ang.automode.national.NationalEnv
+import com.v2ray.ang.automode.national.NationalMode
+import com.v2ray.ang.automode.national.NationalRunner
+import com.v2ray.ang.automode.national.NetworkState
+import com.v2ray.ang.automode.national.NetworkStateProbe
 import com.v2ray.ang.dto.RealPingEvent
 import com.v2ray.ang.dto.entities.ProfileItem
 import com.v2ray.ang.dto.entities.SubscriptionItem
@@ -20,6 +25,9 @@ import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.isActive
+import kotlinx.coroutines.joinAll
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
@@ -181,6 +189,7 @@ class AutoModeEngine(
         private const val MAX_CHAMPIONS_RETESTED = 8
 
         /** Beyond this a server is unusable however fast it downloads. */
+        private const val USE_FAST_RACE = true
         private const val MAX_ACCEPTABLE_DELAY = 2500L
 
         /**
@@ -199,6 +208,7 @@ class AutoModeEngine(
         private const val SPEED_TEST_SECONDS = 8.0
 
         private const val FETCH_CONCURRENCY = 6
+        private const val FETCH_TIMEOUT_MS = 4_000L
     }
 
     private val stopped = AtomicBoolean(false)
@@ -255,7 +265,80 @@ class AutoModeEngine(
 
     private fun isStopped(): Boolean = stopped.get()
 
-    suspend fun run(): AutoModeRunResult = withContext(Dispatchers.IO) {
+    /**
+     * Entry point. With the national toggle off this is exactly the normal pipeline. With it on and
+     * the line detected as restricted, the national ladder (archive, golden, Starlink, white-SNI)
+     * runs first, then the normal pipeline, then the DNS-tunnel stage as the last resort.
+     */
+    suspend fun run(): AutoModeRunResult {
+        if (!NationalMode.isEnabled(context)) return runNormal()
+        val state = withContext(Dispatchers.IO) {
+            NationalEnv.freshState()
+                ?: try { NetworkStateProbe.detect(context).state.also { NationalEnv.saveState(it) } } catch (e: Exception) { null }
+        }
+        if (state == NetworkState.OPEN || state == NetworkState.FILTERED) return runNormal()
+        if (state == NetworkState.TOTAL) {
+            val msg = "National mode: the line reaches no server at all; only local sharing works."
+            report(msg)
+            return AutoModeRunResult(success = false, message = msg)
+        }
+
+        val climbed = try {
+            NationalRunner.climb(context, state, ::report)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            LogUtil.i(AppConfig.TAG, "AutoMode: national ladder failed: ${e.message}")
+            null
+        }
+        if (climbed != null) return publishNational(climbed)
+
+        val normal = runNormal()
+        if (normal.success) return normal
+
+        val tunnel = try {
+            NationalRunner.tunnel(context, state, ::report)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            LogUtil.i(AppConfig.TAG, "AutoMode: national tunnel stage failed: ${e.message}")
+            null
+        }
+        return if (tunnel != null) publishNational(tunnel) else normal
+    }
+
+    private fun publishNational(win: NationalRunner.Win): AutoModeRunResult {
+        val seconds = max(1L, win.outcome.ms) / 1000.0
+        val mbps = win.outcome.downBytes / 1_000_000.0 / seconds
+        val guid = publishWinners(
+            listOf(
+                AutoModeMeasurement(
+                    guid = Utils.getUuid(),
+                    profile = win.profile,
+                    speedMbps = mbps,
+                    delayMillis = win.outcome.ms,
+                    carriedRequest = true,
+                ),
+            ),
+            replaceGroup = false,
+        ).firstOrNull()
+        val result = AutoModeRunResult()
+        if (guid == null) {
+            result.message = "National mode: a working config was found but could not be published."
+            report(result.message)
+            return result
+        }
+        result.success = true
+        result.topCount = 1
+        result.candidates = 1
+        result.acceptedMbps = mbps
+        result.message = "National mode: connected via ${win.stage.name.lowercase()} (${win.label.take(40)})."
+        report(result.message)
+        onFirstUsable(guid)
+        return result
+    }
+
+    private suspend fun runNormal(): AutoModeRunResult = withContext(Dispatchers.IO) {
         val result = AutoModeRunResult()
 
         /**
@@ -265,6 +348,7 @@ class AutoModeEngine(
          * would otherwise hold a socket for six more seconds.
          */
         var pendingBaseline: Deferred<Double>? = null
+        var producer: Deferred<Unit>? = null
         var sources: List<AutoModeSource> = emptyList()
         var fetched: Map<String, FetchResult> = emptyMap()
         var poolBySource: Map<String, List<ServerRef>> = emptyMap()
@@ -332,46 +416,73 @@ class AutoModeEngine(
             report("Auto Mode: run #${store.runCount}, trying ${sources.size} of ${store.sources.size} sources.")
 
             // ---- fetch -------------------------------------------------------------
-            fetched = fetchSources(sources, proxy)
-            result.fetched = fetched.count { !it.value.failed }
-            if (result.fetched > 0) {
-                reachedNetwork = true
+            val pinned = try { LastGoodPool.refs() } catch (_: Throwable) { emptyList() }
+            // The user's own configs (no subscription): first verify wave, next to LastGoodPool.
+            val manualRefs = try { manualConfigs() } catch (_: Throwable) { emptyList() }
+            var candidates: List<ServerRef> = emptyList()
+            val feed = CandidateFeed<ServerRef>()
+            val fastPlan = FastPlan(emptyMap(), sources)
+            val fetchedLive = java.util.concurrent.ConcurrentHashMap<String, FetchResult>()
+            val poolLive = java.util.concurrent.ConcurrentHashMap<String, List<ServerRef>>()
+            if (USE_FAST_RACE) {
+                // Streaming: every source is fetched at once (4 s each) and its configs are
+                // scored and handed to the probe workers the moment it answers.
+                fastPlan.pin(pinned)
+                fastPlan.pin(manualRefs)
+                beginStage(AutoModeStage.IMPORTING)
+                val srcSnapshot = sources
+                val proxySnapshot = proxy
+                producer = async(Dispatchers.IO) {
+                    streamSources(srcSnapshot, proxySnapshot, store, fastPlan, feed, fetchedLive, poolLive)
+                }
+            } else {
+                // ---- fetch -------------------------------------------------------------
+                fetched = fetchSources(sources, proxy)
+                result.fetched = fetched.count { !it.value.failed }
+                if (result.fetched > 0) {
+                    reachedNetwork = true
+                }
+                if (result.fetched == 0 && pinned.isEmpty()) {
+                    result.message = "No source could be downloaded. Check the connection."
+                    report(result.message)
+                    return@withContext result
+                }
+                report("Downloaded ${result.fetched} of ${sources.size} sources.")
+
+                if (isStopped()) return@withContext cancelled(result)
+
+                // ---- import candidates -------------------------------------------------
+                beginStage(AutoModeStage.IMPORTING)
+                poolBySource = importCandidates(sources, fetched)
+
+                // The downloaded bodies are megabytes each and nothing after this point reads
+                // them — only the hash and the failure flag.
+                fetched = fetched.mapValues { it.value.copy(text = "") }
+
+                candidates = poolBySource.values.flatten()
+                val beforeFilter = candidates.size
+                candidates = applyFilters(candidates, store)
+                if (pinned.isNotEmpty()) {
+                    val pg = pinned.map { it.guid }.toSet()
+                    candidates = pinned + candidates.filter { it.guid !in pg }
+                }
+                result.candidates = candidates.size
+
+                report(
+                    if (candidates.size == beforeFilter) "Imported ${candidates.size} candidate servers."
+                    else "Imported $beforeFilter candidates, ${candidates.size} match the filter."
+                )
+                if (candidates.isEmpty()) {
+                    result.message =
+                        if (store.iranMode) "No server in these sources is both Iranian and safe enough to use."
+                        else "Sources downloaded but contained no usable server."
+                    report(result.message)
+                    return@withContext result
+                }
+
+                if (isStopped()) return@withContext cancelled(result)
+
             }
-            if (result.fetched == 0) {
-                result.message = "No source could be downloaded. Check the connection."
-                report(result.message)
-                return@withContext result
-            }
-            report("Downloaded ${result.fetched} of ${sources.size} sources.")
-
-            if (isStopped()) return@withContext cancelled(result)
-
-            // ---- import candidates -------------------------------------------------
-            beginStage(AutoModeStage.IMPORTING)
-            poolBySource = importCandidates(sources, fetched)
-
-            // The downloaded bodies are megabytes each and nothing after this point reads
-            // them — only the hash and the failure flag.
-            fetched = fetched.mapValues { it.value.copy(text = "") }
-
-            var candidates = poolBySource.values.flatten()
-            val beforeFilter = candidates.size
-            candidates = applyFilters(candidates, store)
-            result.candidates = candidates.size
-
-            report(
-                if (candidates.size == beforeFilter) "Imported ${candidates.size} candidate servers."
-                else "Imported $beforeFilter candidates, ${candidates.size} match the filter."
-            )
-            if (candidates.isEmpty()) {
-                result.message =
-                    if (store.iranMode) "No server in these sources is both Iranian and safe enough to use."
-                    else "Sources downloaded but contained no usable server."
-                report(result.message)
-                return@withContext result
-            }
-
-            if (isStopped()) return@withContext cancelled(result)
 
             // ---- liveness (drop dead endpoints; never used for ranking) -------------
             // First projection, from the work now known to be ahead. The later stages
@@ -395,21 +506,91 @@ class AutoModeEngine(
                 }
             }
 
-            val live = tcpingStage(candidates, store.iranMode)
-            result.tcpAlive = live.size
-            report("${live.size} of ${min(candidates.size, MAX_TCPING)} endpoints answered.")
-            if (live.isEmpty()) {
-                result.message = "No endpoint answered."
-                report(result.message)
-                return@withContext result
-            }
-
-            if (isStopped()) return@withContext cancelled(result)
-
-            // ---- real ping: the stage that actually proves a proxy works ------------
-            beginStage(AutoModeStage.TUNNELING)
             val target = max(store.topCount * 2, 12)
-            val working = realPingStage(live, target, realPingTested, store.iranMode)
+            val working: List<ServerRef>
+            if (USE_FAST_RACE) {
+                beginStage(AutoModeStage.TUNNELING)
+                val fc = FastConnect(context, store.iranMode, maxDelay(store.iranMode), ::report, ::isStopped)
+                val connected = AtomicBoolean(false)
+                fun goLive(ref: ServerRef, delays: Map<String, Long>) {
+                    if (connected.compareAndSet(false, true)) publishProvisional(listOf(ref), delays, store.iranMode)
+                }
+                var lineKBps = 0L
+                var lineSummary = ""
+                val gateMutex = kotlinx.coroutines.sync.Mutex()
+                val speedGate: suspend (FastConnect.Verified) -> Boolean = gate@{ v -> gateMutex.withLock {
+                    if (lineKBps <= 0L) {
+                        lineKBps = withContext(Dispatchers.IO) { LineBaseline.get(AutoModeHistory.networkKey) }
+                    }
+                    val need = FastSettings.thresholdKBps(lineKBps)
+                    val kbps = withContext(Dispatchers.IO) { measureConfigKBps(v.ref) }
+                    if (kbps > 0) SpeedStore.put(v.ref.guid, kbps)
+                    lineSummary = LineBaseline.summary(lineKBps, kbps.toLong())
+                    val good = kbps >= need
+                    report("$lineSummary, need $need KB/s: ${if (good) "kept" else "too slow"}.")
+                    good
+                } }
+                // Phase A: configs that worked before race while the subscriptions download.
+                // Golden basket first (best history), still through the go-live gate.
+                val goldenRefs = runCatching { com.v2ray.ang.automode.golden.GoldenBook.stageCandidates() }.getOrDefault(emptyList())
+                val reserveRefs = FirstWave.order(
+                    manualRefs + goldenRefs, pinned,
+                    AutoModeReserve.servers().mapNotNull { g -> MmkvManager.decodeServerConfig(g)?.let { ServerRef(g, it) } },
+                ) { it.guid }
+                val manualGuids = (manualRefs + goldenRefs).map { it.guid }.toSet()
+                val reserveJob = async(Dispatchers.IO) {
+                    try {
+                        fc.reserveRace(reserveRefs, manualGuids, speedGate)?.also { goLive(it.ref, mapOf(it.ref.guid to it.delayMs)) }
+                    } catch (e: CancellationException) { throw e } catch (_: Throwable) { null }
+                }
+                val rr = fc.race(
+                    emptyList(), fastPlan::priority, fastPlan::sourceOf,
+                    { r, ok -> fastPlan.learn(r, ok) },
+                    { v -> goLive(v.ref, mapOf(v.ref.guid to v.delayMs)) },
+                    feed = feed,
+                    speedGate = speedGate,
+                    // Never an unverified go-live: only a fresh last-good config that proves
+                    // itself again (>=256 KB through a throwaway core) may connect at the hard stop.
+                    fallback = pinned,
+                    strict = { v -> withContext(Dispatchers.IO) { measureConfigKBps(v.ref) } > 0.0 },
+                )
+                reserveJob.cancel()
+                producer?.cancel()
+                fastPlan.finish()
+                if (rr.working.isNotEmpty()) com.v2ray.ang.automode.golden.GoldenBook.piggyback(context, store.iranMode)
+                fetched = fetchedLive.toMap()
+                poolBySource = poolLive.toMap()
+                // Sources the race ended before they answered are neither good nor bad evidence.
+                sources = sources.filter { fetched.containsKey(it.url) }
+                result.fetched = fetched.count { !it.value.failed }
+                if (result.fetched > 0) reachedNetwork = true
+                result.candidates = poolBySource.values.sumOf { it.size }
+                result.tcpAlive = rr.working.size
+                working = rr.working
+                if (working.isEmpty()) {
+                    result.message = if (result.fetched == 0 && pinned.isEmpty()) {
+                        "No source could be downloaded. Check the connection."
+                    } else "No endpoint answered."
+                    report(result.message)
+                    return@withContext result
+                }
+            } else {
+                val live = tcpingStage(candidates, store.iranMode)
+                result.tcpAlive = live.size
+                report("${live.size} of ${min(candidates.size, MAX_TCPING)} endpoints answered.")
+                if (live.isEmpty()) {
+                    result.message = "No endpoint answered."
+                    report(result.message)
+                    return@withContext result
+                }
+
+                if (isStopped()) return@withContext cancelled(result)
+
+                // ---- real ping: the stage that actually proves a proxy works ------------
+                beginStage(AutoModeStage.TUNNELING)
+                val w0 = realPingStage(live, target, realPingTested, store.iranMode)
+                working = w0
+            }
             workingIds = working.map { it.guid }.toSet()
             result.realPingOk = working.size
             report("${working.size} servers completed a real request through the tunnel.")
@@ -503,6 +684,7 @@ class AutoModeEngine(
             // A run that bailed out early leaves the baseline probe with nothing left to
             // be measured for, and it holds a socket for six seconds if left alone.
             pendingBaseline?.cancel()
+            producer?.cancel()
             // Carries whatever was known — the cached figure, or nothing — into a result
             // that bailed out before the stage that would otherwise have set it.
             result.baselineMbps = baselineMbps
@@ -625,6 +807,87 @@ class AutoModeEngine(
             return@withContext live != null
         }
 
+    /** Downloads one source; null text means failure. A hung host is cut off after [FETCH_TIMEOUT_MS]. */
+    private suspend fun fetchOne(source: AutoModeSource, proxy: AutoModeProxy?): FetchResult = try {
+        val text = kotlinx.coroutines.withTimeoutOrNull(FETCH_TIMEOUT_MS) { AutoModeNetwork.fetchSampled(source.url, proxy) }
+        if (text.isNullOrBlank()) FetchResult("", null, true) else FetchResult(text, md5(text), false)
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        LogUtil.e(AppConfig.TAG, "AutoMode: fetch failed for ${source.url}", e)
+        FetchResult("", null, true)
+    }
+
+    /**
+     * Fetch every source at once and push each one's scored configs into [feed] as soon as
+     * it arrives, so probing starts with the first answer instead of the last. A source that
+     * fails is skipped: its old scratch group is never read back, and once its last good
+     * download is older than [SubFreshness.MAX_AGE_MS] the leftovers are cleared too.
+     */
+    private suspend fun streamSources(
+        sources: List<AutoModeSource>,
+        proxy: AutoModeProxy?,
+        store: AutoModeStore,
+        plan: FastPlan,
+        feed: CandidateFeed<ServerRef>,
+        fetchedOut: MutableMap<String, FetchResult>,
+        poolOut: MutableMap<String, List<ServerRef>>,
+    ) {
+        val gate = Semaphore(FETCH_CONCURRENCY)
+        val importLock = kotlinx.coroutines.sync.Mutex()
+        val quota = max(40, MAX_POOL_SIZE / max(1, sources.size))
+        val removed = java.util.concurrent.atomic.AtomicInteger(0)
+        val stale = java.util.concurrent.atomic.AtomicInteger(0)
+        val seen = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
+        try {
+            coroutineScope {
+                sources.mapIndexed { index, source ->
+                    launch {
+                        val fetch = gate.withPermit { fetchOne(source, proxy) }
+                        val nowMs = System.currentTimeMillis()
+                        fetchedOut[source.url] = fetch.copy(text = "")
+                        val poolId = "$POOL_GROUP_PREFIX$index"
+                        if (fetch.failed) {
+                            stale.incrementAndGet()
+                            if (!SubFreshness.isFresh(source.lastFetchOkMillis, nowMs)) {
+                                importLock.withLock { removed.addAndGet(clearGroup(poolId)) }
+                            }
+                            return@launch
+                        }
+                        source.lastFetchOkMillis = nowMs
+                        val refs = importLock.withLock { importOne(source, fetch.text, poolId, index, quota, removed) }
+                        poolOut[source.url] = refs
+                        val fresh = applyFilters(refs, store).filter { r ->
+                            val p = r.profile
+                            seen.add("${p.configType}|${p.server}|${p.serverPort}|${p.password}")
+                        }
+                        plan.addSource(source.url, fresh)
+                        feed.offer(plan.top(fresh))
+                    }
+                }.joinAll()
+            }
+        } finally {
+            feed.close()
+        }
+        purgeHistory(stale.get(), removed.get())
+    }
+
+    /** Configs the user added by hand (default group, no subscription), minus trashed ones. */
+    private fun manualConfigs(): List<ServerRef> =
+        MmkvManager.decodeServerList(AppConfig.DEFAULT_SUBSCRIPTION_ID).mapNotNull { g ->
+            MmkvManager.decodeServerConfig(g)?.takeIf { !ZombieGuard.isBlocked(it) }?.let { ServerRef(g, it) }
+        }
+
+    /** One watermarked download through a throwaway core: KB/s, 0 when it could not be measured. */
+    private fun measureConfigKBps(ref: ServerRef): Double {
+        val warm = AutoModeSpeedTester.start(context, ref.guid) ?: return 0.0
+        return try {
+            if (!warm.usable) 0.0 else SpeedProbe.foreign(warm.proxy)?.kbps ?: 0.0
+        } finally {
+            warm.stop()
+        }
+    }
+
     private suspend fun fetchSources(
         sources: List<AutoModeSource>,
         proxy: AutoModeProxy?,
@@ -667,42 +930,76 @@ class AutoModeEngine(
         val result = linkedMapOf<String, List<ServerRef>>()
         val usable = sources.filter { fetched[it.url]?.failed == false && fetched[it.url]?.text.isNullOrBlank() == false }
         if (usable.isEmpty()) {
+            LogUtil.i("V2rayV-Purge", "stale subs skipped=${sources.size}, old configs replaced=0, history evicted=0")
             return result
         }
 
         val quota = max(40, MAX_POOL_SIZE / usable.size)
+        var removed = 0
+        val staleSubs = sources.size - usable.size
 
         usable.forEachIndexed { index, source ->
             val poolId = "$POOL_GROUP_PREFIX$index"
-            ensureGroup(poolId, "pool ${index + 1}")
-
-            val raw = fetched[source.url]?.text.orEmpty()
-            val body = Utils.decode(raw).takeIf { it.isNotBlank() } ?: raw
-            val uris = extractUris(body)
-
-            // Not a URI list — Clash YAML, SIP008 JSON and friends. Hand the whole body
-            // to the existing parser rather than trying to sample it.
-            val payload = if (uris.isEmpty()) {
-                stripSubscriptionUrls(raw)
-            } else {
-                uris.shuffled().take(quota).joinToString("\n")
-            }
-
-            if (payload.isBlank()) {
-                result[source.url] = emptyList()
-                return@forEachIndexed
-            }
-
-            // append = false clears whatever the previous run left in this group.
-            val (_, subsImported) = AngConfigManager.importBatchConfig(payload, poolId, false)
-            if (subsImported > 0) {
-                LogUtil.w(AppConfig.TAG, "AutoMode: ${source.url} added $subsImported subscriptions unexpectedly")
-            }
-
-            result[source.url] = loadGroup(poolId)
+            val removedBox = java.util.concurrent.atomic.AtomicInteger(0)
+            result[source.url] = importOne(source, fetched[source.url]?.text.orEmpty(), poolId, index, quota, removedBox)
+            removed += removedBox.get()
         }
 
+        purgeHistory(staleSubs, removed)
+
         return result
+    }
+
+    private fun clearGroup(poolId: String): Int {
+        val guids = MmkvManager.decodeServerList(poolId).toList()
+        if (guids.isNotEmpty()) MmkvManager.removeServers(guids, poolId)
+        return guids.size
+    }
+
+    private fun importOne(
+        source: AutoModeSource,
+        raw: String,
+        poolId: String,
+        index: Int,
+        quota: Int,
+        removed: java.util.concurrent.atomic.AtomicInteger,
+    ): List<ServerRef> {
+        ensureGroup(poolId, "pool ${index + 1}")
+        val body = Utils.decode(raw).takeIf { it.isNotBlank() } ?: raw
+        val uris = extractUris(body)
+
+        // Not a URI list: Clash YAML, SIP008 JSON and friends. Hand the whole body
+        // to the existing parser rather than trying to sample it.
+        val payload = if (uris.isEmpty()) stripSubscriptionUrls(raw) else uris.shuffled().take(quota).joinToString("\n")
+        if (payload.isBlank()) return emptyList()
+
+        // append = false clears whatever the previous run left in this group.
+        removed.addAndGet(loadGroup(poolId).size)
+        val (_, subsImported) = AngConfigManager.importBatchConfig(payload, poolId, false)
+        if (subsImported > 0) {
+            LogUtil.w(AppConfig.TAG, "AutoMode: ${source.url} added $subsImported subscriptions unexpectedly")
+        }
+        return loadGroup(poolId)
+    }
+
+    private fun purgeHistory(staleSubs: Int, removed: Int) {
+        val evicted = try {
+            AutoModeHistory.purgeStale() + com.v2ray.ang.automode.ai.StabilityLearner.global.prune()
+        } catch (_: Throwable) { 0 }
+        if (evicted > 0 || removed > 0) {
+            // reclaim file space after the purge (MMKV never shrinks on its own)
+            try {
+                AutoModeHistory.compact()
+                com.v2ray.ang.automode.ai.StabilityLearner.compact()
+                if (removed > 0) {
+                    for (id in arrayOf("SERVER_RAW", "PROFILE_FULL_CONFIG")) {
+                        com.tencent.mmkv.MMKV.mmkvWithID(id, com.tencent.mmkv.MMKV.MULTI_PROCESS_MODE).trim()
+                    }
+                }
+            } catch (_: Throwable) {}
+        }
+        LogUtil.i("V2rayV-Purge", "stale subs skipped=$staleSubs, old configs replaced=$removed, history evicted=$evicted")
+
     }
 
     /**
@@ -902,8 +1199,7 @@ class AutoModeEngine(
         return merged
     }
 
-    private fun endpointKey(item: ProfileItem): String =
-        "${item.configType}|${item.server}|${item.serverPort}|${item.password}"
+    private fun endpointKey(item: ProfileItem): String = com.v2ray.ang.automode.store.ConfigKey.of(item)
 
     /**
      * Serial by design: two downloads racing over one radio measure the radio, not the

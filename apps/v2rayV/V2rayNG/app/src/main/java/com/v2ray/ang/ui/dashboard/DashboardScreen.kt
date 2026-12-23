@@ -52,8 +52,12 @@ fun DashboardScreen(
     onAutoModeSettings: () -> Unit,
     onOpenServers: () -> Unit,
     onOpenMenu: () -> Unit,
+    onShareToggle: (Boolean) -> Unit = {},
+    onNationalToggle: (Boolean) -> Unit = {},
     onNoticeAction: () -> Unit = {},
     onNoticeDismiss: () -> Unit = {},
+    golden: List<GoldenRow> = emptyList(),
+    onGoldenTap: (String) -> Unit = {},
 ) {
     // The bloom behind the whole top of the screen. It has to follow the same three states
     // as the button, and for a blunt reason: it is 340dp tall and the button is 128dp, so
@@ -124,6 +128,17 @@ fun DashboardScreen(
                 working = autoModeRunning,
                 onTogglePower = onTogglePower,
             )
+
+            // Right under the power button: sharing is the other thing people reach for,
+            // and the second tile is the reserved slot for national-internet mode.
+            ShareRow(
+                shareEnabled = state.shareEnabled,
+                onShareToggle = onShareToggle,
+                nationalEnabled = state.nationalEnabled,
+                nationalState = state.nationalState,
+                onNationalToggle = onNationalToggle,
+            )
+            if (state.shareEnabled) ShareDetailsCard()
 
             // Live rates. While a test is running the tunnel's own counters read zero —
             // the traffic belongs to throwaway cores, not the tunnel — so the download
@@ -202,6 +217,9 @@ fun DashboardScreen(
                 onNext = onNextConnection,
                 onSettings = onAutoModeSettings,
             )
+
+            GoldenCard(rows = golden, onTap = onGoldenTap)
+            HealthLine(connected = state.connected, measuring = autoModeRunning)
 
             // One slot, two tenants. While a run is finding a server the space belongs to
             // the countdown — that is the moment the user is actually waiting on something

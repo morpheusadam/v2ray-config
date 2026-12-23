@@ -74,10 +74,15 @@ object CoreNativeManager {
      * @param testUrl The URL to test against
      * @return Delay in milliseconds, or -1 if test failed
      */
+    /** Message of the last native probe failure on this thread (for the zombie reason). */
+    val lastProbeError = ThreadLocal<String?>()
+
     fun measureOutboundDelay(config: String, testUrl: String): Long {
+        lastProbeError.set(null)
         return try {
             Libv2ray.measureOutboundDelay(config, testUrl)
         } catch (e: Exception) {
+            lastProbeError.set(e.message)
             LogUtil.e(AppConfig.TAG, "Failed to measure outbound delay", e)
             -1L
         }

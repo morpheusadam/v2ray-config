@@ -181,6 +181,9 @@
             android:name=".ui.automode.AutoModeSourcesActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.automode.FastToolsActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.userasset.UserAssetActivity"
             android:exported="false" />
         <activity

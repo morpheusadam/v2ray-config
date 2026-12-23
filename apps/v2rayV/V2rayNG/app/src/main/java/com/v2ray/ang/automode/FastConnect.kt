@@ -1,0 +1,435 @@
+package com.v2ray.ang.automode
+
+import android.content.Context
+import com.v2ray.ang.AppConfig
+import com.v2ray.ang.automode.gate.GateFail
+import com.v2ray.ang.automode.gate.GateLogic
+import com.v2ray.ang.automode.gate.GateVerdict
+import com.v2ray.ang.automode.gate.GoLiveGate
+import com.v2ray.ang.automode.gate.VerifyQueue
+import com.v2ray.ang.automode.health.Health
+import com.v2ray.ang.automode.health.HealthGuard
+import com.v2ray.ang.core.CoreConfigManager
+import com.v2ray.ang.dto.entities.ProfileItem
+import com.v2ray.ang.enums.EConfigType
+import com.v2ray.ang.extension.isComplexType
+import com.v2ray.ang.handler.MmkvManager
+import com.v2ray.ang.handler.SpeedtestManager
+import com.v2ray.ang.util.LogUtil
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.cancelChildren
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.job
+import kotlinx.coroutines.joinAll
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.sync.withPermit
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
+import java.util.concurrent.ConcurrentLinkedQueue
+import java.util.concurrent.CopyOnWriteArrayList
+import java.util.concurrent.ThreadLocalRandom
+import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicLong
+
+/** Where a candidate is verified. Kept in one place, with the Iran variants. */
+object VerifyTargets {
+    val GLOBAL = listOf(
+        "https://www.gstatic.com/generate_204",
+        "https://www.cloudflare.com/cdn-cgi/trace",
+        "https://www.youtube.com/generate_204",
+    )
+    val IRAN_EXTRA = listOf("https://www.aparat.com/", "https://www.digikala.com/")
+
+    fun list(iranMode: Boolean): List<String> =
+        if (iranMode) listOf(IranMode.probeUrl(), IRAN_EXTRA[0], IRAN_EXTRA[1]) else GLOBAL
+}
+
+/**
+ * Fast connect: race the saved reserve first, then a streaming race over fresh candidates,
+ * connecting on the FIRST config that survives verification and filling a small pool of
+ * verified configs behind it.
+ *
+ *  A  reserve race: top 8 by history, 250 ms stagger, 5 in flight
+ *  B  streaming race: 12 workers pulling from a priority queue
+ *  C  widen to 16 workers at 12 s while nothing has verified
+ *  D  hard stop at 19 s: never an unverified config. A fresh LastGoodPool config that
+ *     re-verifies (2 of 3 targets + >=256 KB) goes live; otherwise keep searching
+ *     ("Searching for a verified server") and connect nothing. The live guard then
+ *     checks the connected tunnel ~5 s later and every 60 s from the VPN process.
+ *  E  pool fill behind the first winner: up to 6 verified (<=3 per source, <=2 per /24)
+ */
+class FastConnect(
+    private val context: Context,
+    private val iranMode: Boolean,
+    private val maxDelayMs: Long,
+    private val report: (String) -> Unit,
+    private val isStopped: () -> Boolean,
+) {
+
+    data class Verified(val ref: AutoModeEngine.ServerRef, val delayMs: Long, val score: Double)
+    data class RaceResult(
+        val verified: List<Verified>,
+        /** Verified first, then configs that passed the first probe but not verification. */
+        val working: List<AutoModeEngine.ServerRef>,
+        val delays: Map<String, Long>,
+    )
+
+    private class Probe(val ref: AutoModeEngine.ServerRef, val d1: Long, val content: String)
+
+    private val allDelays = ConcurrentLinkedQueue<Long>()
+
+    /** v3: every config passes the go-live gate before it may go live (flag pref_auto_v3_gate). */
+    private val v3 = V3Tuning.gateEnabled()
+    /** Gated configs that were alive but slow; only used at the hard stop when nothing else passed. */
+    private val soft = CopyOnWriteArrayList<Verified>()
+
+    private fun scoreOf(ref: AutoModeEngine.ServerRef, typical: Long, verifyScore: Double): Double {
+        val ewma = AutoModeHistory.ewma(ref.guid).let { if (it <= 0) typical.toDouble() else it }
+        val stability = AutoModeHistory.mean(ref.guid)
+        return 0.5 * verifyScore + 0.3 * stability + 0.2 * (1.0 / (1.0 + ewma / 1500.0)) +
+            ScoreWeights.DELAY_WEIGHT * (1.0 / (1.0 + typical / 800.0)) + 0.05 * SpeedStore.signal(ref.guid)
+    }
+
+    /** v3 go-live gate on one throwaway core. PASS gives a Verified; SOFT is kept aside; FAIL is marked. */
+    private suspend fun gateVerify(p: Probe): Verified? {
+        val net = AutoModeHistory.networkKey
+        val o = GoLiveGate.run(context, p.ref.guid, iranMode) { sample ->
+            GateLogic.threshold(FastSettings.ratio(), FastSettings.floorKBps(), LineBaseline.cached(net), LineBaseline.ageMs(net), sample)
+        }
+        LogUtil.i(SpeedTargets.TAG, "gate ${p.ref.guid.take(6)} ${o.verdict} ${o.reason ?: ""} ${o.kbps.toInt()} KB/s ${o.bytes} B ${o.ms} ms")
+        if (o.bytes > 0) SpeedStore.put(p.ref.guid, o.kbps)
+        // v3 health: judge this connect against the config baseline BEFORE it moves (adds no probe: reuses the
+        // gate RTT and throughput). BAD never goes live from the race; it is only a last resort at the hard stop.
+        val health = if (o.verdict != GateVerdict.FAIL) HealthGuard.onConnect(p.ref.guid, p.ref.profile, p.d1, if (o.bytes > 0) o.kbps else 0.0) else null
+        if (health?.verdict == Health.BAD) {
+            LogUtil.i(SpeedTargets.TAG, "health BAD ${p.ref.guid.take(6)}: skipped, next candidate")
+            soft.add(Verified(p.ref, p.d1, scoreOf(p.ref, p.d1, 0.1)))
+            return null
+        }
+        val healthX = if (health?.verdict == Health.DEGRADED) 0.85 else 1.0
+        return when (o.verdict) {
+            GateVerdict.PASS -> {
+                com.v2ray.ang.automode.golden.GoldenBook.recordPass(p.ref.profile, o.kbps)
+                Verified(p.ref, p.d1, scoreOf(p.ref, p.d1, 1.0) * healthX)
+            }
+            GateVerdict.SOFT -> { soft.add(Verified(p.ref, p.d1, scoreOf(p.ref, p.d1, 0.5) * healthX)); null }
+            GateVerdict.FAIL -> {
+                com.v2ray.ang.automode.golden.GoldenBook.recordFail(p.ref.profile)
+                ZombieGuard.markZombie(p.ref.profile, when (o.reason) {
+                    GateFail.DNS -> ZombieReason.DNS_FAIL
+                    GateFail.DEAD_AFTER_CONNECT -> ZombieReason.DEAD_AFTER_CONNECT
+                    else -> ZombieReason.HTTP_FAIL
+                })
+                null
+            }
+        }
+    }
+
+    private suspend fun verifyAny(p: Probe): Verified? = if (v3) gateVerify(p) else verify(p)
+    private val probes = java.util.concurrent.atomic.AtomicInteger(0)
+
+    private fun floorFor(p: ProfileItem): Long {
+        if (iranMode && IranMode.isIranianAddress(p.server)) return PingCensor.IRAN_FLOOR_MS
+        return PingCensor.floorFor(allDelays)
+    }
+
+    private suspend fun probeOne(r: AutoModeEngine.ServerRef): Probe? {
+        val p = r.profile
+        probes.incrementAndGet()
+        if (!isUdpTransport(p) && !p.configType.isComplexType()) {
+            val port = p.serverPort?.toIntOrNull() ?: return null
+            val host = p.server ?: return null
+            val t0 = System.currentTimeMillis()
+            var tcp = withContext(Dispatchers.IO) { SpeedtestManager.socketConnectTime(host, port, TCP_MS) }
+            if (tcp <= -1L) {
+                val fast = System.currentTimeMillis() - t0 < TCP_MS - 300
+                if (fast) { ZombieGuard.markZombie(p, ZombieReason.CONN_REFUSED); return null }
+                // soft: one retry
+                tcp = withContext(Dispatchers.IO) { SpeedtestManager.socketConnectTime(host, port, TCP_MS) }
+                if (tcp <= -1L) { ZombieGuard.markZombie(p, ZombieReason.TIMEOUT); return null }
+            }
+        }
+        val cfg = CoreConfigManager.getV2rayConfig4Speedtest(context, r.guid)
+        if (!cfg.status) { ZombieGuard.markZombie(p, ZombieReason.NOT_TLS); return null }
+        val u1 = VerifyTargets.list(iranMode)[0]
+        var t0 = System.currentTimeMillis()
+        var d1 = NativeProbe.measure(cfg.content, u1, PROBE_MS)
+        if (d1 <= 0) {
+            val took = System.currentTimeMillis() - t0
+            if (took < PROBE_MS - 1500) { ZombieGuard.markZombie(p, NativeProbe.takeReason(cfg.content) ?: ZombieReason.CONN_REFUSED); return null } // hard, no retry
+            d1 = NativeProbe.measure(cfg.content, u1, PROBE_MS) // soft: one retry
+            if (d1 <= 0) { ZombieGuard.markZombie(p, NativeProbe.takeReason(cfg.content) ?: ZombieReason.TIMEOUT); return null }
+        }
+        if (d1 > maxDelayMs) return null
+        allDelays.add(d1)
+        return Probe(r, d1, cfg.content)
+    }
+
+    /** 2 of 3 URLs, delays within 4x of each other, none implausibly fast or identical. */
+    private suspend fun verify(p: Probe): Verified? {
+        val urls = VerifyTargets.list(iranMode)
+        val extra = coroutineScope {
+            listOf(urls[1], urls[2]).map { u -> async { NativeProbe.measure(p.content, u, PROBE_MS) } }.awaitAll()
+        }
+        var ds = (listOf(p.d1) + extra).filter { it > 0 }
+        if (ds.size < 2) {
+            val again = coroutineScope {
+                listOf(urls[1], urls[2]).map { u -> async { NativeProbe.measure(p.content, u, PROBE_MS) } }.awaitAll()
+            }
+            ds = (listOf(p.d1) + again).filter { it > 0 }
+        }
+        if (ds.size < 2) { ZombieGuard.markZombie(p.ref.profile, ZombieReason.HTTP_FAIL); return null }
+        val floor = floorFor(p.ref.profile)
+        if (ds.any { PingCensor.belowFloor(it, floor) }) return null
+        if (ds.size == 3 && ds.max() - ds.min() <= 3) return null
+        if (ds.max() > 4 * ds.min()) return null
+        val typical = ds.sorted()[ds.size / 2]
+        val verifyScore = ds.size / 3.0
+        val ewma = AutoModeHistory.ewma(p.ref.guid).let { if (it <= 0) typical.toDouble() else it }
+        val stability = AutoModeHistory.mean(p.ref.guid)
+        val score = 0.5 * verifyScore + 0.3 * stability + 0.2 * (1.0 / (1.0 + ewma / 1500.0)) +
+            ScoreWeights.DELAY_WEIGHT * (1.0 / (1.0 + typical / 800.0)) + 0.05 * SpeedStore.signal(p.ref.guid)
+        return Verified(p.ref, typical, score)
+    }
+
+    /** Phase A. First verified reserve config wins; null when none does. */
+    suspend fun reserveRace(
+        reserve: List<AutoModeEngine.ServerRef>,
+        manual: Set<String> = emptySet(),
+        gate: (suspend (Verified) -> Boolean)? = null,
+    ): Verified? {
+        if (reserve.isEmpty()) return null
+        val byGuid = reserve.associateBy { it.guid }
+        // The user's own configs go first (stable), then the history order.
+        val ordered = FirstWave.order(
+            reserve.filter { it.guid in manual },
+            AutoModeHistory.order(reserve.map { it.guid }).mapNotNull { byGuid[it] },
+            emptyList(),
+        ) { it.guid }.take(RESERVE_TOP)
+        val winner = CompletableDeferred<Verified?>()
+        val v = coroutineScope {
+            val sem = Semaphore(RESERVE_INFLIGHT)
+            val jobs = ordered.mapIndexed { i, r ->
+                launch {
+                    delay(i * STAGGER_MS)
+                    sem.withPermit {
+                        if (winner.isCompleted || isStopped()) return@launch
+                        val pr = probeOne(r)
+                        val ver = pr?.let { verifyAny(it) }
+                        AutoModeHistory.record(r.guid, ver != null, pr?.d1 ?: 0, ver != null)
+                        if (pr != null) MmkvManager.encodeServerTestDelayMillis(r.guid, pr.d1)
+                        // A manual config must also be fast enough before it may go live.
+                        if (ver != null && (v3 || gate == null || r.guid !in manual || gate(ver))) winner.complete(ver)
+                    }
+                }
+            }
+            launch { jobs.joinAll(); winner.complete(null) }
+            val res = withTimeoutOrNull(RESERVE_MS) { winner.await() }
+            this.coroutineContext.job.cancelChildren()
+            res
+        }
+        AutoModeHistory.flushNow()
+        return v
+    }
+
+    /**
+     * Phases B-E. [onFirst] runs once, on the first verified config. [order] returns a
+     * priority (higher first); [sourceOf] and [outcome] feed pool diversity and learning.
+     */
+    suspend fun race(
+        candidates: List<AutoModeEngine.ServerRef>,
+        priority: (AutoModeEngine.ServerRef) -> Double,
+        sourceOf: (AutoModeEngine.ServerRef) -> String,
+        outcome: (AutoModeEngine.ServerRef, Boolean) -> Unit,
+        onFirst: (Verified) -> Unit,
+        feed: CandidateFeed<AutoModeEngine.ServerRef>? = null,
+        speedGate: (suspend (Verified) -> Boolean)? = null,
+        fallback: List<AutoModeEngine.ServerRef> = emptyList(),
+        strict: (suspend (Verified) -> Boolean)? = null,
+    ): RaceResult {
+        val poolTarget = FastSettings.poolTarget
+        val queue = ConcurrentLinkedQueue(ZombieGuard.prefilter(candidates) { it.profile }.sortedByDescending(priority))
+        val gateLock = kotlinx.coroutines.sync.Mutex()
+        val gateSlots = Semaphore(V3Tuning.GATE_PARALLEL)
+        val vq = VerifyQueue<Probe>()
+        fun nextRef(): AutoModeEngine.ServerRef? = queue.poll() ?: feed?.poll()
+        fun moreComing(): Boolean = !queue.isEmpty() || (feed != null && (feed.isOpen || !feed.isEmpty()))
+        val verified = CopyOnWriteArrayList<Verified>()
+        val working = CopyOnWriteArrayList<AutoModeEngine.ServerRef>()
+        val delays = java.util.concurrent.ConcurrentHashMap<String, Long>()
+        val stop = AtomicBoolean(false)
+        val firstAt = AtomicLong(0)
+        val start = System.currentTimeMillis()
+        val workers = CopyOnWriteArrayList<Job>()
+        val perSource = HashMap<String, Int>()
+        val perNet = HashMap<String, Int>()
+
+        fun accept(v: Verified): Boolean = synchronized(perSource) {
+            val s = sourceOf(v.ref)
+            val n = net24(v.ref.profile.server)
+            if ((perSource[s] ?: 0) >= POOL_PER_SOURCE || (perNet[n] ?: 0) >= POOL_PER_NET) return false
+            perSource[s] = (perSource[s] ?: 0) + 1
+            perNet[n] = (perNet[n] ?: 0) + 1
+            verified.add(v)
+            true
+        }
+
+        coroutineScope {
+            suspend fun workerLoop() {
+                while (!stop.get() && !isStopped() && isActive) {
+                    // v3: take the best probed config (delay ascending, slow ones last) when a gate slot is free.
+                    var gated: Probe? = null
+                    if (v3 && gateSlots.tryAcquire()) {
+                        gated = vq.poll(allowLate = System.currentTimeMillis() - start >= V3Tuning.LATE_VERIFY_AFTER_MS || !moreComing())
+                        if (gated == null) gateSlots.release()
+                    }
+                    val pr: Probe?
+                    val r: AutoModeEngine.ServerRef
+                    if (gated != null) {
+                        pr = gated
+                        r = gated.ref
+                    } else {
+                        val nr = nextRef()
+                        if (nr == null) {
+                            if (v3 && !vq.isEmpty()) { delay(FEED_POLL_MS); continue }
+                            if (feed != null && feed.isOpen) { delay(FEED_POLL_MS); continue }
+                            break
+                        }
+                        r = nr
+                        pr = try { probeOne(r) } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (_: Throwable) { null }
+                        if (pr == null) { outcome(r, false); AutoModeHistory.record(r.guid, false, 0, false); continue }
+                        delays[r.guid] = pr.d1
+                        MmkvManager.encodeServerTestDelayMillis(r.guid, pr.d1)
+                        if (v3) { vq.add(pr, pr.d1); continue }
+                    }
+                    val ver = try { verifyAny(pr) } finally { if (gated != null) gateSlots.release() }
+                    outcome(r, ver != null)
+                    AutoModeHistory.record(r.guid, ver != null, pr.d1, ver != null)
+                    if (ver == null) { working.add(r); continue }
+                    if (!accept(ver)) continue
+                    val isFirst = firstAt.compareAndSet(0, System.currentTimeMillis())
+                    if (isFirst) {
+                        report("First verified server found, connecting.")
+                        onFirst(ver)
+                    }
+                    // Pool entries must also be fast enough for this line. The first one is
+                    // already live, so it stays whatever the gate says.
+                    if (!v3 && speedGate != null) {
+                        val good = gateLock.withLock { speedGate(ver) }
+                        if (!good && !isFirst) verified.remove(ver)
+                    }
+                }
+            }
+
+            // Hard-stop fallback: only a fresh LastGoodPool config that verifies again (and
+            // pulls >=256 KB through [strict]) may go live. Nothing unverified ever does.
+            suspend fun poolFallback() {
+                for (r in fallback) {
+                    if (stop.get() || isStopped() || firstAt.get() != 0L) return
+                    val pr = try { probeOne(r) } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (_: Throwable) { null } ?: continue
+                    val ver = verifyAny(pr) ?: continue
+                    if (!v3 && strict != null && !strict(ver)) continue
+                    if (!accept(ver)) continue
+                    if (firstAt.compareAndSet(0, System.currentTimeMillis())) {
+                        report("Connecting on a re-verified server from the last good list.")
+                        onFirst(ver)
+                    }
+                    return
+                }
+            }
+
+            repeat(WORKERS) { workers.add(launch { workerLoop() }) }
+            val widen = launch {
+                delay(WIDEN_MS)
+                if (verified.isEmpty()) {
+                    report("Widening the search.")
+                    repeat(WIDEN_EXTRA) { workers.add(launch { workerLoop() }) }
+                }
+            }
+            var poolTried = false
+            var searchShown = false
+            val watchdog = launch {
+                while (isActive) {
+                    delay(200)
+                    val now = System.currentTimeMillis()
+                    val f = firstAt.get()
+                    if (v3 && f == 0L && now - start >= HARD_STOP_MS && (poolTried || fallback.isEmpty()) && soft.isNotEmpty()) {
+                        val best = soft.maxByOrNull { it.score }!!
+                        if (accept(best) && firstAt.compareAndSet(0, System.currentTimeMillis())) {
+                            report("Connecting on the best available server (slow).")
+                            onFirst(best)
+                        }
+                    }
+                    if (verified.size >= poolTarget) break
+                    if (probes.get() >= MAX_PROBES) { LogUtil.i(SpeedTargets.TAG, "fill cap: $MAX_PROBES probes"); break }
+                    val exhausted = workers.all { it.isCompleted } && !moreComing()
+                    when (HardStop.decide(if (exhausted) HARD_STOP_MS else now - start, HARD_STOP_MS, f != 0L, fallback.size, poolTried)) {
+                        HardStopAction.USE_POOL -> {
+                            poolTried = true
+                            report("Re-checking the last good servers.")
+                            workers.add(launch { poolFallback() })
+                        }
+                        HardStopAction.SEARCH -> if (!searchShown) {
+                            searchShown = true
+                            report("Searching for a verified server...")
+                        }
+                        HardStopAction.WAIT -> {}
+                    }
+                    if (f != 0L && now - f >= POOL_BUDGET_MS) { LogUtil.i(SpeedTargets.TAG, "fill cap: ${POOL_BUDGET_MS / 1000}s, kept ${verified.size}"); break }
+                    if (workers.all { it.isCompleted } && !moreComing()) break
+                }
+                stop.set(true)
+                widen.cancel()
+                workers.forEach { it.cancel() }
+            }
+            workers.forEach { it.join() }
+            widen.join()
+            watchdog.cancel()
+        }
+        AutoModeHistory.flushNow()
+
+        val ordered = verified.sortedByDescending { it.score }
+        val all = ordered.map { it.ref } + working.filter { w -> ordered.none { it.ref.guid == w.guid } }
+        LogUtil.i(AppConfig.TAG, "FastConnect: ${verified.size} verified, ${working.size} unverified, ${System.currentTimeMillis() - start} ms")
+        return RaceResult(ordered, all, HashMap(delays))
+    }
+
+    companion object {
+        const val RESERVE_TOP = 8
+        const val RESERVE_INFLIGHT = 5
+        const val STAGGER_MS = 250L
+        const val RESERVE_MS = 12_000L
+        const val WORKERS = 12
+        const val FEED_POLL_MS = 40L
+        const val WIDEN_EXTRA = 4
+        const val WIDEN_MS = 12_000L
+        const val HARD_STOP_MS = 19_000L
+                const val POOL_PER_SOURCE = 3
+        const val POOL_PER_NET = 2
+        const val POOL_BUDGET_MS = 90_000L
+        const val TCP_MS = 3000
+        const val PROBE_MS = 5_000L
+        const val MAX_PROBES = 200
+
+        fun isUdpTransport(p: ProfileItem): Boolean =
+            p.configType == EConfigType.HYSTERIA2 || p.configType == EConfigType.HYSTERIA ||
+                p.configType == EConfigType.WIREGUARD || p.alpn?.startsWith("h3") == true ||
+                p.network?.lowercase() in setOf("quic", "kcp", "mkcp")
+
+        fun net24(host: String?): String {
+            val h = host.orEmpty()
+            val m = Regex("^(\\d{1,3}\\.\\d{1,3}\\.\\d{1,3})\\.\\d{1,3}$").find(h)
+            return m?.groupValues?.get(1) ?: h
+        }
+
+        fun random(): Double = ThreadLocalRandom.current().nextDouble()
+    }
+}

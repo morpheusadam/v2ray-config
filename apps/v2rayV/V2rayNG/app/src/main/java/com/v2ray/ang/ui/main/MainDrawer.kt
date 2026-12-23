@@ -133,6 +133,10 @@ fun MainDrawerContent(
             DrawerRow(R.drawable.ic_settings_24dp, stringResource(R.string.drawer_battery)) {
                 onKeepAlive()
             }
+            val fastCtx = androidx.compose.ui.platform.LocalContext.current
+            DrawerRow(R.drawable.ic_settings_24dp, "Fast connect tools") {
+                fastCtx.startActivity(android.content.Intent(fastCtx, com.v2ray.ang.ui.automode.FastToolsActivity::class.java))
+            }
             aboutItems.forEach { item ->
                 DrawerRow(item.iconRes, stringResource(item.labelRes)) { onNavigate(item) }
             }

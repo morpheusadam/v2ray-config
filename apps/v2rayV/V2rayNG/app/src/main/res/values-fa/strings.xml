@@ -603,4 +603,26 @@
     <string name="disclosure_never_title">چه چیزی هرگز نمی‌فرستد</string>
     <string name="disclosure_never">نه analytics، نه telemetry، نه گزارش crash، نه شناسهٔ تبلیغاتی، نه حساب کاربری. هیچ‌چیز نصب تو را شناسایی نمی‌کند، و هیچ سروری متعلق به این اپ وجود ندارد که چیزی دربارهٔ تو جمع کند.</string>
     <string name="drawer_battery">در پس‌زمینه زنده بماند</string>
+    <string name="dashboard_share_title">اشتراک اتصال</string>
+    <string name="dashboard_share_on">دستگاه‌های دیگر می‌توانند استفاده کنند</string>
+    <string name="dashboard_share_off">خاموش</string>
+    <string name="dashboard_share_hint">روی گوشی/لپ‌تاپ دیگه، پراکسی رو روی این آدرس بذار</string>
+    <string name="dashboard_share_no_ip">به وای‌فای وصل شو یا هات‌اسپات را روشن کن</string>
+    <string name="dashboard_share_qr">کد QR آدرس پراکسی</string>
+    <string name="dashboard_national_title">فعال‌سازی اینترنت ملی</string>
+    <string name="dashboard_national_soon">به‌زودی</string>
+    <string name="dashboard_national_detecting">در حال بررسی خط…</string>
+    <string name="dashboard_national_hint">فقط اینترنت ملی: برای فعال‌سازی بزن</string>
+    <string name="national_state_open">آزاد</string>
+    <string name="national_state_filtered">فیلتر</string>
+    <string name="national_state_tiered">طبقاتی</string>
+    <string name="national_state_national_only">فقط ملی</string>
+    <string name="national_state_total">قطع کامل</string>
+    <string name="golden_title">گلدن کانفیگ</string>
+    <string name="golden_empty">هنوز گلدن کانفیگی نیست. کانفیگی که در ۳ نشست جدا در ۲۴ ساعت تست زنده را رد کند اینجا می‌آید.</string>
+    <string name="health_stable">پایدار</string>
+    <string name="health_degraded">کمی افت کرده</string>
+    <string name="health_bad_switched">افت شدید — جابه‌جا شد</string>
+    <string name="health_measuring">در حال سنجش</string>
+    <string name="health_detail">پینگ %1$d ms (قبلاً %2$d) · سرعت %3$d KB/s (قبلاً %4$d)</string>
 </resources>

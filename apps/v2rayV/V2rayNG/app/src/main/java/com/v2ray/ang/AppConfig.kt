@@ -61,6 +61,10 @@ object AppConfig {
     const val PREF_IPV6_ENABLED = "pref_ipv6_enabled"
     const val PREF_PREFER_IPV6 = "pref_prefer_ipv6"
     const val PREF_PROXY_SHARING = "pref_proxy_sharing_enabled"
+    /** National-internet toggle (dashboard tile); read by NationalMode and the engine. */
+    const val PREF_NATIONAL_MODE = "pref_national_mode"
+    /** Experimental dnstt fallback for the national DNS-tunnel stage (default off). */
+    const val PREF_NATIONAL_DNSTT = "pref_national_dnstt"
     const val PREF_ENABLE_LOCAL_PROXY = "pref_enable_local_proxy"
     const val PREF_SOCKS_PORT = "pref_socks_port"
     const val PREF_DYNAMIC_SOCKS_PORT = "pref_dynamic_socks_port"
@@ -84,9 +88,17 @@ object AppConfig {
     const val PREF_HEV_TUNNEL_LOGLEVEL = "pref_hev_tunnel_loglevel"
     const val PREF_HEV_TUNNEL_RW_TIMEOUT = "pref_hev_tunnel_rw_timeout_v2"
     const val PREF_UPDATE_SUBSCRIPTION = "pref_update_subscription"
+    /** Auto v3: go-live gate for every config (default ON; off = old verify). */
+    const val PREF_AUTO_V3_GATE = "pref_auto_v3_gate"
     const val PREF_AUTO_TEST_AFTER_UPDATE_SUBSCRIPTION = "pref_auto_test_after_update_subscription"
     const val PREF_AUTO_REMOVE_INVALID_AFTER_TEST = "pref_auto_remove_invalid_after_test"
     const val PREF_AUTO_SORT_AFTER_TEST = "pref_auto_sort_after_test"
+    /** Auto Mode v3 P2: cross-process zombie book policy (per-network TTL, slow demote, uuid >= 3 hosts). Default ON. */
+    const val PREF_AUTO_V3_BOOK = "pref_auto_v3_book"
+    /** Auto Mode v3 health: compare every connect with the config baseline (ping/speed); BAD switches. Default ON. */
+    const val PREF_AUTO_V3_HEALTH = "pref_auto_v3_health"
+    const val PREF_AUTO_V3_SUPERVISOR = "pref_auto_v3_supervisor"
+    const val PREF_AUTO_V3_STANDBY = "pref_auto_v3_standby"
     const val PREF_REAL_PING_CONCURRENCY = "pref_real_ping_concurrency"
 
     /** Cache keys. */
@@ -223,6 +235,8 @@ object AppConfig {
      * and is not.
      */
     const val MSG_AUTOMODE_PULSE = 100
+    /** Switch the live config by restarting only the core ("REASON|why" in content); VPN/TUN stay up. */
+    const val MSG_CORE_SWITCH = 101
 
     /** Live throughput while a run measures something, so the dashboard meters move. */
     const val MSG_AUTOMODE_SPEED = 97

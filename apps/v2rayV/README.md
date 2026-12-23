@@ -1,4 +1,4 @@
-# v2rayV — the Android V2Ray client that connects itself
+# v2rayV — the Android V2Ray client that keeps working on Iran's National Internet
 
 v2rayV is a free, open-source V2Ray / Xray VPN client for Android, for people who use public
 subscription links and would rather have the client find a working server than tap through a
@@ -6,7 +6,7 @@ list of dead ones. It speaks VLESS, Reality, VMess, Trojan, Shadowsocks, Hysteri
 
 <div align="center">
 
-<img src="docs/banner.svg" alt="v2rayV — the Android V2Ray client that connects itself" width="100%">
+<img src="docs/cover.png" alt="v2rayV: works on Iran's National Internet. Woman, Life, Freedom." width="100%">
 
 <img src="design/logo/png/mark/logo-mark-256.png" alt="v2rayV logo" width="110">
 
@@ -58,9 +58,46 @@ actually fast enough for you.</b></p>
 > discovered proxies) compiles and is unit-tested, but has not been exercised on a network
 > that actually blocks GitHub.
 
+## The main goal: keep working on Iran's National Internet
+
+When Iran switches to the National Internet (whitelists, blocked UDP, or a full shutdown),
+most clients stop at "connecting…". v2rayV is built for that day. Turn on **National internet**
+on the home screen and it climbs a ladder, from what is most likely to pass to what always passes:
+
+**archive (configs that worked on this network before) → golden basket → Starlink →
+CDN with a whitelisted SNI → normal configs → DNS tunnel (dnstt, then XDNS).**
+
+- **dnstt is bundled** as a standalone binary inside the APK, so the last rung needs no extra app.
+  In a total shutdown only DNS tunnels get through, and that is where it switches.
+- **Real-internet gate**: a config only counts as connected after real traffic passes, not after a handshake.
+- **Health check on every connect**: speed and ping are compared with what this config gave on this
+  network before. A small drop is noted; a big drop switches to the next config by itself.
+- **Golden basket**: configs that passed the stability tests are kept and tried first.
+- **Hot standby and one switch owner**: a pre-checked next config waits, and switching while
+  connected restarts only the core, so the VPN stays up.
+- **Dead configs go to the trash** and are never rescanned; **duplicates are removed everywhere**.
+
+**Testing, honestly:** every rung was checked in an isolated lab that simulates four networks
+(open, filtered, whitelist only, total shutdown). In the total-shutdown profile only the DNS
+tunnels passed, as designed. Field testing on real Iranian networks is still in progress, so no
+result on them is claimed yet.
+
+## Freedom
+
+This project exists for people whose connection to the world is cut. We stand with the Iranian people's movement for freedom: "Woman, Life, Freedom" (Zan, Zendegi, Azadi), and the nationwide protests that began on 28 December 2025.
+
+| | |
+|---|---|
+| ![Protest in Kurdistan, Iran](docs/freedom/rally-kurdistan-from-behind.jpg) | ![Women Life Freedom rally, Leeds](docs/freedom/rally-leeds-diaspora.jpg) |
+| A woman raises her arms above a crowd, seen from behind. Photo: Niikaaaaaa, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), [source](https://commons.wikimedia.org/wiki/File:Zan,_Zendegi,_Azadi.jpg) | Solidarity rally, Briggate, Leeds (5 May 2024). Photo: Mtaylor848, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), [source](https://commons.wikimedia.org/wiki/File:Women_Life_Freedom_protest,_Briggate,_Leeds_(5th_May_2024).jpg) |
+| ![Femme, Vie, Liberte](docs/freedom/slogan-femme-vie-liberte.jpg) | ![Jin Jiyan Azadi mural, Vienna](docs/freedom/mural-jin-jiyan-azadi.jpg) |
+| The slogan pasted on a wall in Dijon. Photo: DarkVador79-UA, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), [source](https://commons.wikimedia.org/wiki/File:Femme,_Vie,_Libert%C3%A9.jpg) | "Jin Jiyan Azadi" mural by Btoy, Vienna. Photo: Herzi Pinki, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), [source](https://commons.wikimedia.org/wiki/File:Jin_Jiyan_Azadi_by_Btoy,_Schwendergasse,_Vienna.jpg) |
+
+Images are from Wikimedia Commons and keep their own licences (CC BY-SA 4.0); the images are not covered by the GPL.
+
 ## Contents
 
-[Why](#why-this-exists) · [Auto Mode](#auto-mode) · [Iran mode](#iran-mode) · [What makes it work](#the-decisions-that-carry-the-whole-thing) ·
+[National Internet](#the-main-goal-keep-working-on-irans-national-internet) · [Freedom](#freedom) · [Why](#why-this-exists) · [Auto Mode](#auto-mode) · [Iran mode](#iran-mode) · [What makes it work](#the-decisions-that-carry-the-whole-thing) ·
 [When the internet is blocked](#reaching-the-internet-when-the-internet-is-blocked) ·
 [A run, end to end](#a-run-end-to-end) · [Dashboard](#the-dashboard) ·
 [In the background](#what-it-does-while-you-are-not-looking) ·

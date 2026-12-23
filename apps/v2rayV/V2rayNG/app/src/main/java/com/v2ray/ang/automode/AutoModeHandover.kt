@@ -155,7 +155,7 @@ object AutoModeHandover {
                 LogUtil.i(AppConfig.TAG, "AutoMode: handover moving to ${next.position}/${next.total}")
                 MmkvManager.setSelectServer(next.guid)
                 MessageHelper.sendMsg2UI(context, AppConfig.MSG_SMART_SWITCH, HANDOVER_REASON)
-                MessageHelper.sendMsg2Service(context, AppConfig.MSG_STATE_RESTART, "")
+                com.v2ray.ang.automode.sup.Supervisor.sendSwitch(context, com.v2ray.ang.automode.sup.SwitchReason.HANDOVER, HANDOVER_REASON)
             }
 
             AutoModeReserve.Next.Exhausted -> {

@@ -88,7 +88,7 @@ object SmartSwitchController {
                 MessageHelper.sendMsg2UI(context, AppConfig.MSG_SMART_SWITCH, reason)
                 // The same path the notification's restart button takes: stop, wait, start
                 // again on whatever is now selected.
-                MessageHelper.sendMsg2Service(context, AppConfig.MSG_STATE_RESTART, "")
+                com.v2ray.ang.automode.sup.Supervisor.sendSwitch(context, com.v2ray.ang.automode.sup.SwitchReason.SMART, reason)
             }
 
             AutoModeReserve.Next.Exhausted -> {

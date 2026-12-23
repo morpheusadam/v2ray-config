@@ -8,6 +8,7 @@ import com.v2ray.ang.AppConfig
 import com.v2ray.ang.R
 import com.v2ray.ang.automode.AutoModeProgress
 import com.v2ray.ang.automode.AutoModeReserve
+import com.v2ray.ang.handler.MmkvManager
 import com.v2ray.ang.automode.AutoModeSourceManager
 import com.v2ray.ang.automode.AutoModeStage
 import com.v2ray.ang.automode.CountryHint
@@ -51,6 +52,8 @@ class MainViewModel(
     private val dataSource: MainDataSource
 ) : BaseViewModel(application) {
 
+    private val appContext: Application = application
+
     private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO
     private val defaultDispatcher: CoroutineDispatcher = Dispatchers.Default
     private val preloadDispatcher: CoroutineDispatcher = Dispatchers.IO.limitedParallelism(1)
@@ -69,6 +72,32 @@ class MainViewModel(
         )
     )
     val uiState: StateFlow<MainUiState> = _uiState.asStateFlow()
+
+    // ---------- Golden basket («گلدن کانفیگ») ----------
+    private val _golden = MutableStateFlow<List<com.v2ray.ang.ui.dashboard.GoldenRow>>(emptyList())
+    val golden: StateFlow<List<com.v2ray.ang.ui.dashboard.GoldenRow>> = _golden.asStateFlow()
+
+    fun refreshGolden() {
+        viewModelScope.launch(ioDispatcher) {
+            val rows = runCatching {
+                com.v2ray.ang.automode.golden.GoldenBook.golden().map { e ->
+                    val kbps = com.v2ray.ang.automode.golden.GoldenLogic.medianSpeed(e).toInt()
+                    com.v2ray.ang.ui.dashboard.GoldenRow(e.key, e.label.ifBlank { e.key.take(8) }, "$kbps KB/s  ·  ${e.sessions}x")
+                }
+            }.getOrDefault(emptyList())
+            _golden.value = rows
+        }
+    }
+
+    /** Selects the golden config (re-importing it if its server entry was deleted) and connects; the go-live gate still applies on auto runs. */
+    fun connectGolden(key: String) {
+        viewModelScope.launch(ioDispatcher) {
+            val e = com.v2ray.ang.automode.golden.GoldenBook.golden().firstOrNull { it.key == key } ?: return@launch
+            val guid = com.v2ray.ang.automode.golden.GoldenBook.resolveGuid(e) ?: return@launch
+            updateSelectedGuid(guid)
+            if (uiState.value.isRunning) dataSource.restartTunnel(guid) else dataSource.startTunnel(guid)
+        }
+    }
 
     /** Tries at the exit-location lookup before giving up for this session. */
     private val IP_INFO_ATTEMPTS = 3
@@ -119,6 +148,23 @@ class MainViewModel(
 
     // ---------- Service events ----------
     init {
+        _uiState.update {
+            it.copy(
+                dashboard = it.dashboard.copy(
+                    shareEnabled = MmkvManager.decodeSettingsBool(AppConfig.PREF_PROXY_SHARING),
+                    nationalEnabled = com.v2ray.ang.automode.national.NationalMode.isEnabled(application),
+                    nationalState = com.v2ray.ang.automode.national.NationalEnv.freshState(),
+                )
+            )
+        }
+        // Detection on app open, then on every change of the real network (debounced inside).
+        com.v2ray.ang.automode.national.NationalMonitor.start(application)
+        com.v2ray.ang.automode.national.NationalMonitor.refresh(application)
+        viewModelScope.launch {
+            com.v2ray.ang.automode.national.NationalMonitor.state.collect { st ->
+                _uiState.update { it.copy(dashboard = it.dashboard.copy(nationalState = st)) }
+            }
+        }
         collectServiceEvents()
         setupGroupTab()
     }
@@ -259,6 +305,7 @@ class MainViewModel(
                     pendingAutoConnect = false
                     provisionalGuid = event.guid
                     dataSource.startTunnel(event.guid)
+                    startPostConnectWatch(event.guid)
                 }
                 refreshSelectedGuid()
             }
@@ -448,9 +495,23 @@ class MainViewModel(
         _uiState.update {
             it.copy(
                 confirmRemove = dataSource.getConfirmRemove(),
-                doubleColumnDisplay = dataSource.getDoubleColumnDisplay()
+                doubleColumnDisplay = dataSource.getDoubleColumnDisplay(),
+                dashboard = it.dashboard.copy(shareEnabled = MmkvManager.decodeSettingsBool(AppConfig.PREF_PROXY_SHARING)),
             )
         }
+    }
+
+    /** Flips the LAN-sharing pref; the caller restarts the core if it is running. */
+    fun setShareConnection(enabled: Boolean) {
+        MmkvManager.encodeSettings(AppConfig.PREF_PROXY_SHARING, enabled)
+        _uiState.update { it.copy(dashboard = it.dashboard.copy(shareEnabled = enabled)) }
+    }
+
+    /** Persists the national-internet toggle and re-detects the line. Never auto-enabled. */
+    fun setNationalMode(enabled: Boolean) {
+        MmkvManager.encodeSettings(com.v2ray.ang.automode.national.NationalMode.PREF_KEY, enabled)
+        _uiState.update { it.copy(dashboard = it.dashboard.copy(nationalEnabled = enabled)) }
+        com.v2ray.ang.automode.national.NationalMonitor.refresh(appContext)
     }
 
     // ---------- Group & server loading ----------
@@ -992,6 +1053,104 @@ class MainViewModel(
      * on the first server that clears the bar. The run reports its own progress and a
      * countdown, so the wait is visible rather than a frozen button.
      */
+    private var watchJob: Job? = null
+
+    /**
+     * Post-connect check at ~2 s (fail over when the foreign probe is below the floor), then a
+     * 60 s monitor: two consecutive failures mark the config a zombie and switch to the next one.
+     */
+    private fun startPostConnectWatch(first: String) {
+        watchJob?.cancel()
+        watchJob = viewModelScope.launch(ioDispatcher) {
+            var current = first
+            var fails = 0
+            var startedAt = System.currentTimeMillis()
+            var milestones = 0
+            delay(2_000)
+            var firstCheck = true
+            while (uiState.value.isRunning) {
+                val ok = com.v2ray.ang.automode.SpeedProbe.foreign(com.v2ray.ang.automode.SpeedProbe.localProxy()) != null
+                if (ok) {
+                    fails = 0
+                    stabilityTick(current, startedAt, milestones).let { milestones = it }
+                    if (firstCheck) {
+                        val line = com.v2ray.ang.automode.LineBaseline.cached(com.v2ray.ang.automode.AutoModeHistory.networkKey)
+                        android.util.Log.i(com.v2ray.ang.automode.SpeedTargets.TAG, "post-connect ok for ${current.take(6)}; line=${line} KB/s")
+                    }
+                } else {
+                    fails += if (firstCheck) 2 else 1
+                }
+                firstCheck = false
+                if (fails >= 2) {
+                    stabilityDrop(current, startedAt)
+                    MmkvManager.decodeServerConfig(current)?.let {
+                        com.v2ray.ang.automode.ZombieGuard.markZombie(it, com.v2ray.ang.automode.ZombieReason.DEAD_AFTER_CONNECT)
+                    }
+                    val next = AutoModeReserve.servers().firstOrNull { it != current && MmkvManager.decodeServerConfig(it)?.let { p -> !com.v2ray.ang.automode.ZombieGuard.isBlocked(p) } == true }
+                        ?: return@launch
+                    current = next
+                    fails = 0
+                    firstCheck = true
+                    startedAt = System.currentTimeMillis()
+                    milestones = 0
+                    dataSource.restartTunnel(next)
+                    delay(2_000)
+                    continue
+                }
+                delay(60_000)
+            }
+        }
+    }
+
+    private val milestonesMs = longArrayOf(3_600_000L, 6 * 3_600_000L, 24 * 3_600_000L)
+
+    private fun stabilityKeys(guid: String): Triple<String, String, String>? {
+        val p = MmkvManager.decodeServerConfig(guid) ?: return null
+        val fp = com.v2ray.ang.automode.ZombieGuard.fingerprint(p)
+        val bucket = com.v2ray.ang.automode.ai.StabilityLearner.bucket(p.configType.name, p.network, p.security, p.serverPort)
+        val sub = MmkvManager.decodeSubscription(p.subscriptionId)?.url ?: p.subscriptionId
+        return Triple(fp, sub, bucket)
+    }
+
+    /** Counts +1 h / +6 h / +24 h survival milestones; returns the number reached so far. */
+    private fun stabilityTick(guid: String, startedAt: Long, reached: Int): Int {
+        var n = reached
+        val up = System.currentTimeMillis() - startedAt
+        val k = stabilityKeys(guid) ?: return n
+        while (n < milestonesMs.size && up >= milestonesMs[n]) {
+            val sl = com.v2ray.ang.automode.ai.StabilityLearner.global
+            sl.survived(k.first, k.second, k.third)
+            sl.save()
+            MmkvManager.decodeServerConfig(guid)?.let {
+                com.v2ray.ang.automode.ai.StableRoster.add(k.first, com.v2ray.ang.automode.ai.ShareData.entryOf(it, k.second, sl.mean("c:" + k.first)))
+            }
+            n++
+        }
+        return n
+    }
+
+    private fun stabilityDrop(guid: String, startedAt: Long) {
+        val k = stabilityKeys(guid) ?: return
+        val sl = com.v2ray.ang.automode.ai.StabilityLearner.global
+        sl.session(k.first, (System.currentTimeMillis() - startedAt) / 1000)
+        sl.dropped(k.first, k.second, k.third)
+        sl.save()
+    }
+
+    /** Speed test through the running proxy; result string for a toast and the V2rayV-Speed log. */
+    fun runSpeedTest(onResult: (String) -> Unit) {
+        viewModelScope.launch(ioDispatcher) {
+            val msg = try {
+                val rep = com.v2ray.ang.automode.SpeedProbe.runFull()
+                rep.summary()
+            } catch (e: Exception) { "speed test failed: ${e.message}" }
+            android.util.Log.i(com.v2ray.ang.automode.SpeedTargets.TAG, msg)
+            withContext(Dispatchers.Main) { onResult(msg) }
+        }
+    }
+
+    fun trashSummary(): String = com.v2ray.ang.automode.ZombieGuard.trashSummary()
+
     fun connectViaAutoMode() {
         if (uiState.value.autoMode.running) {
             // A run is already in flight; just arm the connection for when it reports one.
@@ -1115,6 +1274,9 @@ class MainViewModel(
                     DashboardState(
                         lineMbps = state.dashboard.lineMbps,
                         vpnMbps = state.dashboard.vpnMbps,
+                        shareEnabled = state.dashboard.shareEnabled,
+                        nationalEnabled = state.dashboard.nationalEnabled,
+                        nationalState = state.dashboard.nationalState,
                         notice = state.dashboard.notice,
                     )
                 }

@@ -47,7 +47,29 @@ data class AutoModeSource(
     var deadStreak: Int = 0,
 
     var bestSpeedMbps: Double = 0.0,
+
+    /** When the fetched content last changed (0 = never seen, counts as active). */
+    var lastChangeMillis: Long = 0,
+    /** When this link last answered with usable data; the 24 h freshness gate reads it. */
+    var lastFetchOkMillis: Long = 0,
+
+    /** A manual or hash-change grant keeps a source active until this time. */
+    var grantUntilMillis: Long = 0,
+
+    /** Last time a retired source was re-fetched to see whether it came back. */
+    var retiredCheckMillis: Long = 0,
 ) {
+    /**
+     * Retired = content unchanged for 42 h and no grant. A retired source is still re-checked
+     * every 6 h; a hash change reactivates it (see applyResult).
+     */
+    fun isRetired(now: Long): Boolean {
+        if (lastChangeMillis == 0L) return false
+        if (grantUntilMillis > now) return false
+        if (now - lastChangeMillis <= ScoreWeights.RETIRE_AFTER_H * 3_600_000L) return false
+        return now - retiredCheckMillis < ScoreWeights.RETIRED_RECHECK_H * 3_600_000L || retiredCheckMillis == 0L
+    }
+
     /** Posterior mean of the success rate — what the UI shows as "quality". */
     val score: Double get() = alpha / (alpha + beta)
 }

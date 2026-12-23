@@ -13,6 +13,7 @@ import com.v2ray.ang.handler.SpeedtestManager
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineName
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.isActive
@@ -53,7 +54,8 @@ class RealPingWorkerService(
     private val job = SupervisorJob()
     private val concurrency = concurrencyOverride?.coerceIn(1, 128)
         ?: SettingsManager.getRealPingConcurrency()
-    private val dispatcher = Executors.newFixedThreadPool(if (onlyTcp) concurrency * 2 else concurrency).asCoroutineDispatcher()
+    private val pool = Executors.newFixedThreadPool(if (onlyTcp) concurrency * 2 else concurrency)
+    private val dispatcher = pool.asCoroutineDispatcher()
     private val scope = CoroutineScope(job + dispatcher + CoroutineName("RealPingBatchWorker"))
 
     private val runningCount = AtomicInteger(0)
@@ -81,7 +83,7 @@ class RealPingWorkerService(
             }
         }
 
-        scope.launch {
+        scope.launch(start = CoroutineStart.ATOMIC) {
             try {
                 joinAll(*jobs.toTypedArray())
                 if (isActive) {
@@ -97,24 +99,34 @@ class RealPingWorkerService(
 
     fun cancel() {
         job.cancel()
+        close()
     }
 
+    private val closed = java.util.concurrent.atomic.AtomicBoolean(false)
+
     private fun close() {
+        if (!closed.compareAndSet(false, true)) return
         try {
-            dispatcher.close()
+            pool.shutdownNow()
         } catch (_: Throwable) {
             // ignore
         }
     }
+
+    /** UDP-based transports cannot be probed with a TCP connect; treat them as reachable. */
+    private fun isUdpTransport(config: com.v2ray.ang.dto.entities.ProfileItem): Boolean =
+        config.configType == EConfigType.HYSTERIA2
+            || config.configType == EConfigType.HYSTERIA
+            || config.configType == EConfigType.WIREGUARD
+            || config.alpn?.startsWith("h3") == true
+            || config.network?.lowercase() in setOf("quic", "kcp", "mkcp")
 
     private fun startRealPing(guid: String): Long {
         val retFailure = -1L
 
         val config = MmkvManager.decodeServerConfig(guid) ?: return retFailure
         if (!config.configType.isComplexType()
-            && config.configType != EConfigType.HYSTERIA2
-            && config.configType != EConfigType.WIREGUARD
-            && config.alpn?.startsWith("h3") != true
+            && !isUdpTransport(config)
             && config.server.isNotNullEmpty()
             && config.serverPort?.toIntOrNull() != null
         ) {
@@ -140,10 +152,8 @@ class RealPingWorkerService(
         val retFailure = -1L
 
         val config = MmkvManager.decodeServerConfig(guid) ?: return retFailure
+        if (isUdpTransport(config)) return 1L
         if (!config.configType.isComplexType()
-            && config.configType != EConfigType.HYSTERIA2
-            && config.configType != EConfigType.WIREGUARD
-            && config.alpn?.startsWith("h3") != true
             && config.server.isNotNullEmpty()
             && config.serverPort?.toIntOrNull() != null
         ) {

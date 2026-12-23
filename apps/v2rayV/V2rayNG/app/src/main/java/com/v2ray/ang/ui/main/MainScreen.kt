@@ -51,6 +51,8 @@ fun MainScreen(
     onNavigate: (MainDestination) -> Unit,
 ) {
     val uiState by mainViewModel.uiState.collectAsStateWithLifecycle()
+    val golden by mainViewModel.golden.collectAsStateWithLifecycle()
+    LaunchedEffect(uiState.isRunning, uiState.autoMode.running) { mainViewModel.refreshGolden() }
     val rootScope = rememberCoroutineScope()
     val rootDrawerState = rememberDrawerState(DrawerValue.Closed)
 
@@ -108,9 +110,18 @@ fun MainScreen(
                 onNextConnection = { mainViewModel.nextConnection() },
                 onAutoModeSettings = { onNavigate(MainDestination.AutoMode) },
                 onOpenServers = { showServers = true },
+                golden = golden,
+                onGoldenTap = { mainViewModel.connectGolden(it) },
                 onNoticeAction = { mainViewModel.onNoticeAction() },
                 onNoticeDismiss = { mainViewModel.dismissNotice() },
                 onOpenMenu = { rootScope.launch { rootDrawerState.open() } },
+                onShareToggle = { on ->
+                    mainViewModel.setShareConnection(on)
+                    // The inbound's listen address is baked into the core's config, so a live
+                    // tunnel has to restart to pick the change up.
+                    if (uiState.isRunning) onAction(MainAction.RestartService)
+                },
+                onNationalToggle = { on -> mainViewModel.setNationalMode(on) },
             )
         }
     }

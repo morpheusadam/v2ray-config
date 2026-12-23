@@ -1,5 +1,6 @@
 package com.v2ray.ang.automode
 
+import com.v2ray.ang.automode.national.NationalRetest
 import android.content.Context
 import androidx.work.Constraints
 import androidx.work.CoroutineWorker
@@ -322,6 +323,8 @@ object AutoModeScheduler {
 
         override suspend fun doWork(): Result {
             LogUtil.i(AppConfig.TAG, "AutoMode: background refresh due")
+            // Cheap upkeep of the national archive: one TCP probe, no download.
+            runCatching { NationalRetest.piggyback(applicationContext) }
             MessageHelper.sendMsg2AutoModeService(
                 applicationContext,
                 AutoModeMessage(AppConfig.MSG_AUTOMODE_REFRESH)
