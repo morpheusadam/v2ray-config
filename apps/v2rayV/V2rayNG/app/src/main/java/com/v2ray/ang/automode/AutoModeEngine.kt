@@ -453,11 +453,13 @@ class AutoModeEngine(
                     good
                 } }
                 // Phase A: configs that worked before race while the subscriptions download.
+                // Golden basket first (best history), still through the go-live gate.
+                val goldenRefs = runCatching { com.v2ray.ang.automode.golden.GoldenBook.stageCandidates() }.getOrDefault(emptyList())
                 val reserveRefs = FirstWave.order(
-                    manualRefs, pinned,
+                    manualRefs + goldenRefs, pinned,
                     AutoModeReserve.servers().mapNotNull { g -> MmkvManager.decodeServerConfig(g)?.let { ServerRef(g, it) } },
                 ) { it.guid }
-                val manualGuids = manualRefs.map { it.guid }.toSet()
+                val manualGuids = (manualRefs + goldenRefs).map { it.guid }.toSet()
                 val reserveJob = async(Dispatchers.IO) {
                     try {
                         fc.reserveRace(reserveRefs, manualGuids, speedGate)?.also { goLive(it.ref, mapOf(it.ref.guid to it.delayMs)) }
@@ -477,6 +479,7 @@ class AutoModeEngine(
                 reserveJob.cancel()
                 producer?.cancel()
                 fastPlan.finish()
+                if (rr.working.isNotEmpty()) com.v2ray.ang.automode.golden.GoldenBook.piggyback(context, store.iranMode)
                 fetched = fetchedLive.toMap()
                 poolBySource = poolLive.toMap()
                 // Sources the race ended before they answered are neither good nor bad evidence.
