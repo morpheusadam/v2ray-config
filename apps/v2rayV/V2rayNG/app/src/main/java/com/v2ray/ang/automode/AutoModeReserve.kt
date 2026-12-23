@@ -18,7 +18,7 @@ object AutoModeReserve {
     /** Servers currently held, best first, skipping any whose profile has gone. */
     fun servers(): List<String> =
         MmkvManager.decodeServerList(AutoModeEngine.TOP_GROUP_ID)
-            .filter { MmkvManager.decodeServerConfig(it) != null }
+            .filter { g -> MmkvManager.decodeServerConfig(g)?.let { !runCatching { ZombieGuard.isBlocked(it) }.getOrDefault(false) } == true }
 
     fun size(): Int = servers().size
 

@@ -297,7 +297,15 @@ class MainRepository(
      */
     override fun hasReadyServer(): Boolean {
         val guid = MmkvManager.getSelectServer()?.takeIf { it.isNotEmpty() } ?: return false
-        return MmkvManager.decodeServerConfig(guid) != null
+        val profile = MmkvManager.decodeServerConfig(guid) ?: return false
+        // A server the user added by hand is theirs to connect to, dead or not.
+        if (MmkvManager.decodeServerList(AppConfig.DEFAULT_SUBSCRIPTION_ID).contains(guid)) return true
+        if (!runCatching { com.v2ray.ang.automode.ZombieGuard.isBlocked(profile) }.getOrDefault(false)) return true
+        // The selected one was found dead: move to the best live one the reserve still holds,
+        // or report none so the press goes and finds a server instead of reconnecting a corpse.
+        val alt = AutoModeReserve.servers().firstOrNull { it != guid } ?: return false
+        MmkvManager.setSelectServer(alt)
+        return true
     }
 
     override fun startTunnel(guid: String) {
