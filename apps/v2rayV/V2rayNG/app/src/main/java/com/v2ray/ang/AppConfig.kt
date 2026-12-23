@@ -238,6 +238,9 @@ object AppConfig {
     /** Switch the live config by restarting only the core ("REASON|why" in content); VPN/TUN stay up. */
     const val MSG_CORE_SWITCH = 101
 
+    /** Asks the run service whether a run is still alive; it answers with progress or finish. */
+    const val MSG_AUTOMODE_STATUS = 102
+
     /** Live throughput while a run measures something, so the dashboard meters move. */
     const val MSG_AUTOMODE_SPEED = 97
 

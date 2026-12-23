@@ -256,6 +256,7 @@ class MainViewModel(
                         ),
                     )
                 }
+                if (event.running) watchAutoModeRun()
             }
 
             is MainServiceEvent.AutoModeSpeed -> {
@@ -1161,6 +1162,24 @@ class MainViewModel(
         startAutoModeRun()
     }
 
+    private var runWatch: Job? = null
+
+    /**
+     * While the screen shows a run, it asks the run service every few seconds whether the
+     * run is still alive. The system may kill that process mid-run, and then no finish
+     * message ever arrives: without this the screen stays on "Connecting" for good.
+     */
+    private fun watchAutoModeRun() {
+        if (runWatch?.isActive == true) return
+        runWatch = viewModelScope.launch(ioDispatcher) {
+            while (true) {
+                delay(AUTO_MODE_WATCH_MS)
+                if (!uiState.value.autoMode.running) break
+                dataSource.queryAutoMode()
+            }
+        }
+    }
+
     private fun startAutoModeRun() {
         viewModelScope.launch(ioDispatcher) {
             // Ping tests and a run would fight over the same cores and the same radio.
@@ -1174,6 +1193,7 @@ class MainViewModel(
                     )
                 )
             }
+            watchAutoModeRun()
         }
     }
 
@@ -1340,3 +1360,6 @@ class MainViewModel(
         }
     }
 }
+
+/** How often a screen showing a run checks that the run is still alive. */
+private const val AUTO_MODE_WATCH_MS = 10_000L

@@ -286,6 +286,10 @@ class MainRepository(
         MessageHelper.sendMsg2AutoModeService(app, AutoModeMessage(AppConfig.MSG_AUTOMODE_CANCEL))
     }
 
+    override fun queryAutoMode() {
+        MessageHelper.sendMsg2AutoModeService(app, AutoModeMessage(AppConfig.MSG_AUTOMODE_STATUS))
+    }
+
     /**
      * A selected server whose config still decodes. The config check matters because the
      * previous run deletes the entries that lost their slot, so a selection can outlive
