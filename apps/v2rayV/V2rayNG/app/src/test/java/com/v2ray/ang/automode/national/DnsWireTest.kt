@@ -27,4 +27,12 @@ class DnsWireTest {
         assertFalse(DnsWire.isPlausiblePublicIp("192.168.1.1"))
         assertFalse(DnsWire.isPlausiblePublicIp("abc"))
     }
+    @Test fun txtQueryAndRcode() {
+        val q = DnsWire.buildQuery(0x0102, "t.example.com", DnsWire.TYPE_TXT)
+        assertEquals(0, q[q.size - 4].toInt()); assertEquals(16, q[q.size - 3].toInt())
+        val r = ByteArray(20); r[0] = 1; r[1] = 2; r[2] = 0x81.toByte(); r[3] = 0x83.toByte()
+        assertEquals(3, DnsWire.replyRcode(r, 20, 0x0102))
+        assertEquals(-1, DnsWire.replyRcode(r, 20, 0x0103))
+        assertEquals(-1, DnsWire.replyRcode(r, 5, 0x0102))
+    }
 }
