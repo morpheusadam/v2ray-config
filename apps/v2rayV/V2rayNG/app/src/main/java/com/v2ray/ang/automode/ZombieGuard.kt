@@ -1,6 +1,10 @@
 package com.v2ray.ang.automode
 
 import com.tencent.mmkv.MMKV
+import com.v2ray.ang.AppConfig
+import com.v2ray.ang.automode.store.BookBackend
+import com.v2ray.ang.automode.store.MmkvBook
+import com.v2ray.ang.handler.MmkvManager
 import com.v2ray.ang.dto.entities.ProfileItem
 import com.v2ray.ang.enums.EConfigType
 import com.v2ray.ang.util.LogUtil
@@ -75,11 +79,21 @@ object StaticDeny {
     fun reason(p: ProfileItem): String? = RULES.firstOrNull { it.rejects(p) }?.name
 }
 
-/** Pure, clock-injected state so the sibling rules are unit-testable without Android. */
-class ZombieBook(private val now: () -> Long = { System.currentTimeMillis() }) {
+/**
+ * Pure, clock-injected state so the sibling rules are unit-testable without Android.
+ *
+ * v3 (P2) policy, [v3] = true:
+ *  - TIMEOUT / TLS failures are scoped to the network they happened on and escalate 2 h, 12 h, 48 h.
+ *  - A SLOW config (FLAKY) is only demoted on the first sample; the second sample inside
+ *    [SLOW_WINDOW_MS] trashes it for 12 h.
+ *  - A uuid/password is blocked only when [UUID_MIN_HOSTS] distinct hosts with it failed (TLS).
+ * [v3] = false keeps the old global behaviour.
+ */
+class ZombieBook(private val v3: Boolean = true, private val now: () -> Long = { System.currentTimeMillis() }) {
     data class Entry(
         val fp: String, val sniPort: String, val secret: String, val net24: String,
         val reason: ZombieReason, var until: Long, var strikes: Int, var tls: Boolean,
+        val scope: String = "", val slow: Boolean = false, val host: String = "",
     )
 
     private val byFp = LinkedHashMap<String, Entry>()
@@ -87,7 +101,7 @@ class ZombieBook(private val now: () -> Long = { System.currentTimeMillis() }) {
     private val blockedSecret = HashMap<String, Long>()
     private val blockedNet = HashMap<String, Long>()
 
-    class Keys(val fp: String, val sniPort: String, val secret: String, val net24: String)
+    class Keys(val fp: String, val sniPort: String, val secret: String, val net24: String, val host: String = "")
 
     fun keysOf(host: String?, port: String?, sni: String?, secret: String?): Keys {
         val h = host.orEmpty().lowercase()
@@ -95,49 +109,91 @@ class ZombieBook(private val now: () -> Long = { System.currentTimeMillis() }) {
         val sp = "${sni.orEmpty().lowercase()}:${port.orEmpty()}"
         val sec = if (secret.isNullOrBlank()) "" else sha1(secret)
         val fp = sha1("$h:${port.orEmpty()}|${sni.orEmpty().lowercase()}|$sec|$n24")
-        return Keys(fp, sp, sec, n24)
+        return Keys(fp, sp, sec, n24, h)
     }
 
-    fun isBlocked(k: Keys): Boolean {
+    private fun keyOf(fp: String, scope: String) = if (scope.isEmpty()) fp else "$fp@$scope"
+    private fun scopes(net: String) = if (net.isEmpty()) listOf("") else listOf("", net)
+    private fun sniOk(sniPort: String) = sniPort.length > 1 && !sniPort.startsWith(":")
+
+    /** [net] = current network key; "" when unknown. */
+    fun isBlocked(k: Keys, net: String = ""): Boolean {
         val t = now()
-        if ((byFp[k.fp]?.until ?: 0) > t) return true
-        if (k.sniPort.length > 1 && !k.sniPort.startsWith(":") && (blockedSniPort[k.sniPort] ?: 0) > t) return true
-        if (k.secret.isNotEmpty() && (blockedSecret[k.secret] ?: 0) > t) return true
-        if (k.net24.isNotEmpty() && (blockedNet[k.net24] ?: 0) > t) return true
+        for (s in scopes(net)) {
+            val e = byFp[keyOf(k.fp, s)]
+            if (e != null && !e.slow && e.until > t) return true
+            if (sniOk(k.sniPort) && (blockedSniPort["$s|${k.sniPort}"] ?: 0) > t) return true
+            if (k.secret.isNotEmpty() && (blockedSecret["$s|${k.secret}"] ?: 0) > t) return true
+            if (k.net24.isNotEmpty() && (blockedNet["$s|${k.net24}"] ?: 0) > t) return true
+        }
         return false
     }
 
-    fun mark(k: Keys, reason: ZombieReason) {
+    /** True while one slow sample is on record: rank it last, do not trash it yet. */
+    fun isDemoted(k: Keys): Boolean {
+        val e = byFp[k.fp] ?: return false
+        return e.slow && e.until > now()
+    }
+
+    fun mark(k: Keys, reason: ZombieReason, net: String = "") {
         val t = now()
-        val old = byFp[k.fp]
         val flaky = reason == ZombieReason.FLAKY
-        val strikes = if (old != null && old.until + REPEAT_WINDOW_MS > t && !flaky) old.strikes + 1 else 1
+        val laddered = v3 && netScoped(reason)
+        val scope = if (laddered) net else ""
+        val key = keyOf(k.fp, scope)
+        val old = byFp[key]
+        if (v3 && flaky) {
+            if (old != null && !old.slow && old.until > t) return // already trashed
+            val second = old != null && old.slow && old.until > t
+            byFp[key] = Entry(
+                k.fp, k.sniPort, k.secret, k.net24, reason,
+                t + if (second) TTL_FLAKY else SLOW_WINDOW_MS, if (second) 2 else 1, false, "", !second, k.host,
+            )
+            trim()
+            rebuild()
+            return
+        }
+        val strikes = if (old != null && !old.slow && old.until + REPEAT_WINDOW_MS > t && !flaky) old.strikes + 1 else 1
         val ttl = when {
+            laddered -> NET_STEPS[minOf(strikes, NET_STEPS.size) - 1]
             strikes >= 2 -> TTL_LONG
             flaky -> TTL_FLAKY
             else -> TTL_ZOMBIE
         }
         val tlsFail = reason == ZombieReason.TLS_HANDSHAKE_FAILURE || reason == ZombieReason.NOT_TLS || reason == ZombieReason.BAD_CERT
-        val e = Entry(k.fp, k.sniPort, k.secret, k.net24, reason, t + ttl, strikes, tlsFail)
-        byFp[k.fp] = e
+        byFp[key] = Entry(k.fp, k.sniPort, k.secret, k.net24, reason, t + ttl, strikes, tlsFail, scope, false, k.host)
+        trim()
+        rebuild()
+    }
+
+    private fun trim() {
         if (byFp.size > MAX_ENTRIES) byFp.remove(byFp.keys.first())
-        if (tlsFail) {
-            if (k.sniPort.length > 1 && !k.sniPort.startsWith(":")) blockedSniPort[k.sniPort] = t + ttl
-            if (k.secret.isNotEmpty()) blockedSecret[k.secret] = t + ttl
+    }
+
+    /** Recomputes the sibling blocks (sni:port, uuid, /24) from the entries. Deterministic. */
+    private fun rebuild() {
+        blockedSniPort.clear(); blockedSecret.clear(); blockedNet.clear()
+        val t = now()
+        val live = byFp.values.filter { it.until > t && !it.slow }
+        val minHosts = if (v3) UUID_MIN_HOSTS else 1
+        for (e in live) if (e.tls && sniOk(e.sniPort)) {
+            val key = "${e.scope}|${e.sniPort}"
+            blockedSniPort[key] = maxOf(blockedSniPort[key] ?: 0, e.until)
+        }
+        live.filter { it.tls && it.secret.isNotEmpty() }.groupBy { it.scope to it.secret }.forEach { (g, es) ->
+            if (es.map { it.host.ifEmpty { it.fp } }.toSet().size >= minHosts) blockedSecret["${g.first}|${g.second}"] = es.maxOf { it.until }
         }
         // 3+ live zombies in one /24 block the whole /24 for 6 h.
-        if (k.net24.isNotEmpty() && byFp.values.count { it.net24 == k.net24 && it.until > t } >= 3) {
-            blockedNet[k.net24] = maxOf(blockedNet[k.net24] ?: 0, t + TTL_NET)
+        live.filter { it.net24.isNotEmpty() }.groupBy { it.scope to it.net24 }.forEach { (g, es) ->
+            if (es.map { it.fp }.toSet().size >= 3) blockedNet["${g.first}|${g.second}"] = minOf(es.maxOf { it.until }, t + TTL_NET)
         }
     }
 
-    fun entries(): List<Entry> = byFp.values.filter { it.until > now() }.sortedBy { it.until }
+    fun entries(): List<Entry> = byFp.values.filter { it.until > now() && !it.slow }.sortedBy { it.until }
 
     fun restore(fp: String) {
-        val e = byFp.remove(fp) ?: return
-        if (e.sniPort.length > 1) blockedSniPort.remove(e.sniPort)
-        if (e.secret.isNotEmpty()) blockedSecret.remove(e.secret)
-        blockedNet.remove(e.net24)
+        if (!byFp.values.removeAll { it.fp == fp }) return
+        rebuild()
     }
 
     fun clear() { byFp.clear(); blockedSniPort.clear(); blockedSecret.clear(); blockedNet.clear() }
@@ -147,35 +203,41 @@ class ZombieBook(private val now: () -> Long = { System.currentTimeMillis() }) {
         val t = now()
         val before = byFp.size
         byFp.values.removeAll { it.until <= t }
-        blockedSniPort.values.removeAll { it <= t }
-        blockedSecret.values.removeAll { it <= t }
-        blockedNet.values.removeAll { it <= t }
+        rebuild()
         return before - byFp.size
     }
 
-    fun count(): Int = byFp.values.count { it.until > now() }
-    fun countByReason(): Map<ZombieReason, Int> =
-        byFp.values.filter { it.until > now() }.groupingBy { it.reason }.eachCount()
+    /** Keeps the better entry per key (non-slow, later expiry, more strikes). Commutative. */
+    fun mergeFrom(o: ZombieBook) {
+        for ((key, e) in o.byFp) {
+            val m = byFp[key]
+            if (m == null || RANK.compare(e, m) > 0) byFp[key] = e
+        }
+        rebuild()
+    }
+
+    fun count(): Int = entries().size
+    fun countByReason(): Map<ZombieReason, Int> = entries().groupingBy { it.reason }.eachCount()
 
     fun serialize(): String = byFp.values.joinToString("\n") {
-        listOf(it.fp, it.sniPort, it.secret, it.net24, it.reason.name, it.until, it.strikes, it.tls).joinToString("\t")
+        listOf(it.fp, it.sniPort, it.secret, it.net24, it.reason.name, it.until, it.strikes, it.tls, it.scope, it.slow, it.host).joinToString("\t")
     }
 
     fun load(s: String) {
-        byFp.clear(); blockedSniPort.clear(); blockedSecret.clear(); blockedNet.clear()
+        byFp.clear()
         for (line in s.lineSequence()) {
             val f = line.split("\t")
             if (f.size < 8) continue
             val reason = runCatching { ZombieReason.valueOf(f[4]) }.getOrNull() ?: continue
-            val e = Entry(f[0], f[1], f[2], f[3], reason, f[5].toLongOrNull() ?: continue, f[6].toIntOrNull() ?: 1, f[7].toBoolean())
+            val scope = f.getOrNull(8).orEmpty()
+            val e = Entry(
+                f[0], f[1], f[2], f[3], reason, f[5].toLongOrNull() ?: continue, f[6].toIntOrNull() ?: 1, f[7].toBoolean(),
+                scope, f.getOrNull(9).toBoolean(), f.getOrNull(10).orEmpty(),
+            )
             if (e.until <= now()) continue
-            byFp[e.fp] = e
-            if (e.tls) {
-                if (e.sniPort.length > 1 && !e.sniPort.startsWith(":")) blockedSniPort[e.sniPort] = e.until
-                if (e.secret.isNotEmpty()) blockedSecret[e.secret] = e.until
-            }
-            if (e.net24.isNotEmpty() && byFp.values.count { it.net24 == e.net24 } >= 3) blockedNet[e.net24] = e.until.coerceAtMost(now() + TTL_NET)
+            byFp[keyOf(e.fp, e.scope)] = e
         }
+        rebuild()
     }
 
     companion object {
@@ -184,9 +246,19 @@ class ZombieBook(private val now: () -> Long = { System.currentTimeMillis() }) {
         const val TTL_FLAKY = 12 * H
         const val TTL_LONG = 7 * 24 * H
         const val TTL_NET = 6 * H
+        const val SLOW_WINDOW_MS = 24 * H
+        const val UUID_MIN_HOSTS = 3
+        val NET_STEPS = longArrayOf(2 * H, 12 * H, 48 * H)
         const val REPEAT_WINDOW_MS = 14 * 24 * H
         const val MAX_ENTRIES = 4000
         private val NET24_RE = Regex("^(\\d{1,3}\\.\\d{1,3}\\.\\d{1,3})\\.\\d{1,3}$")
+        private val RANK = compareBy<Entry>({ !it.slow }, { it.until }, { it.strikes }, { it.reason.ordinal }, { it.tls })
+
+        fun netScoped(r: ZombieReason) =
+            r == ZombieReason.TIMEOUT || r == ZombieReason.TLS_HANDSHAKE_FAILURE || r == ZombieReason.NOT_TLS || r == ZombieReason.BAD_CERT
+
+        fun merge(a: ZombieBook, b: ZombieBook, now: () -> Long = { System.currentTimeMillis() }, v3: Boolean = true): ZombieBook =
+            ZombieBook(v3, now).also { it.mergeFrom(a); it.mergeFrom(b) }
 
         fun sha1(s: String): String =
             MessageDigest.getInstance("SHA-1").digest(s.toByteArray()).let { d ->
@@ -216,75 +288,87 @@ class ZombieBook(private val now: () -> Long = { System.currentTimeMillis() }) {
 }
 
 object ZombieGuard {
-    private val storage by lazy { MMKV.mmkvWithID("AUTO_MODE_ZOMBIE", MMKV.MULTI_PROCESS_MODE) }
-    private val book = ZombieBook()
-    private var loaded = false
+    private val mm by lazy { MMKV.mmkvWithID("AUTO_MODE_ZOMBIE", MMKV.MULTI_PROCESS_MODE) }
 
-    @Synchronized
-    private fun ensure() {
-        if (loaded) return
-        loaded = true
-        runCatching { storage.decodeString("B")?.let { book.load(it) } }
+    /** Every write is a locked read-merge-write on the shared MMKV file, so no process clobbers another. */
+    private val store by lazy {
+        MmkvBook(object : BookBackend {
+            override fun lock() = mm.lock()
+            override fun unlock() = mm.unlock()
+            override fun get(): String? = mm.decodeString("B")
+            override fun put(s: String) { mm.encode("B", s) }
+        })
+    }
+    private val keyer = ZombieBook()
+
+    @Volatile private var parsed: Triple<String, Boolean, ZombieBook>? = null
+
+    private fun v3(): Boolean = runCatching { MmkvManager.decodeSettingsBool(AppConfig.PREF_AUTO_V3_BOOK, true) }.getOrDefault(true)
+
+    private fun net(): String = runCatching { AutoModeHistory.networkKey }.getOrDefault("").let { if (it == "unknown") "" else it }
+
+    /** Read-only view, at most 5 s stale. Never mutate it: writers go through [store].update. */
+    private fun view(): ZombieBook {
+        val raw = store.read()
+        val v = v3()
+        parsed?.let { if (it.first == raw && it.second == v) return it.third }
+        val b = ZombieBook(v3 = v).also { it.load(raw) }
+        parsed = Triple(raw, v, b)
+        return b
+    }
+
+    private fun write(f: (ZombieBook) -> Unit) {
+        val v = v3()
+        store.update { raw -> ZombieBook(v3 = v).also { it.load(raw); f(it) }.serialize() }
     }
 
     private fun secretOf(p: ProfileItem): String? = p.password
 
     fun keys(p: ProfileItem): ZombieBook.Keys {
         val sni = p.sni?.takeIf { it.isNotBlank() } ?: p.host
-        return book.keysOf(p.server, p.serverPort, sni, secretOf(p))
+        return keyer.keysOf(p.server, p.serverPort, sni, secretOf(p))
     }
 
     fun fingerprint(p: ProfileItem): String = keys(p).fp
 
-    @Synchronized
-    fun isBlocked(p: ProfileItem): Boolean { ensure(); return book.isBlocked(keys(p)) }
+    fun isBlocked(p: ProfileItem): Boolean = view().isBlocked(keys(p), net())
 
-    @Synchronized
+    /** One slow sample on record: sort it after the clean candidates. */
+    fun isDemoted(p: ProfileItem): Boolean = view().isDemoted(keys(p))
+
     fun markZombie(p: ProfileItem, reason: ZombieReason) {
-        ensure()
-        book.purgeExpired()
-        book.mark(keys(p), reason)
-        runCatching { storage.encode("B", book.serialize()) }
-        LogUtil.i(ZOMBIE_TAG, "zombie ${reason.name} ${p.server}:${p.serverPort} total=${book.count()}")
+        val k = keys(p)
+        val n = net()
+        write { it.purgeExpired(); it.mark(k, reason, n) }
+        LogUtil.i(ZOMBIE_TAG, "zombie ${reason.name} ${p.server}:${p.serverPort} net=$n total=${view().count()}")
     }
 
     data class TrashItem(val fp: String, val label: String, val reason: ZombieReason, val msLeft: Long)
 
-    @Synchronized
     fun trash(): List<TrashItem> {
-        ensure()
         val t = System.currentTimeMillis()
-        return book.entries().map { TrashItem(it.fp, "${it.net24}", it.reason, it.until - t) }
+        return view().entries().map { TrashItem(it.fp, it.net24, it.reason, it.until - t) }
     }
 
-    @Synchronized
-    fun restore(fp: String) {
-        ensure(); book.restore(fp)
-        runCatching { storage.encode("B", book.serialize()) }
-    }
+    fun restore(fp: String) = write { it.restore(fp) }
 
-    @Synchronized
-    fun emptyTrash() {
-        ensure(); book.clear()
-        runCatching { storage.encode("B", book.serialize()) }
-    }
+    fun emptyTrash() = write { it.clear() }
 
-    fun trashSummary(): String {
-        ensure()
-        return book.entries().groupingBy { it.reason }.eachCount().entries
+    fun trashSummary(): String =
+        view().entries().groupingBy { it.reason }.eachCount().entries
             .joinToString("\n") { "${it.key}: ${it.value}" }.ifEmpty { "Trash is empty" }
-    }
 
     /** Drops static-deny and blocklisted configs before any probe, across all subs. */
     fun <T> prefilter(items: List<T>, profileOf: (T) -> ProfileItem): List<T> {
-        ensure()
+        val book = view()
+        val n = net()
         var stat = 0
         var blocked = 0
         val kept = items.filter {
             val p = profileOf(it)
             when {
                 StaticDeny.reason(p) != null -> { stat++; false }
-                book.isBlocked(keys(p)) -> { blocked++; false }
+                book.isBlocked(keys(p), n) -> { blocked++; false }
                 else -> true
             }
         }

@@ -27,15 +27,16 @@ class ZombieBookTest {
     @Test fun flakyHasShortTtl() {
         val k = book.keysOf("1.2.3.4", "443", "a.com", "s")
         book.mark(k, ZombieReason.FLAKY)
+        book.mark(k, ZombieReason.FLAKY) // 2nd slow sample trashes it
         t += 13L * 3600_000
         assertFalse(book.isBlocked(k))
     }
 
     @Test fun twoStrikesLongTtl() {
         val k = book.keysOf("1.2.3.4", "443", "a.com", "s")
-        book.mark(k, ZombieReason.TIMEOUT)
+        book.mark(k, ZombieReason.CONN_REFUSED)
         t += 3600_000
-        book.mark(k, ZombieReason.TIMEOUT)
+        book.mark(k, ZombieReason.CONN_REFUSED)
         t += 60L * 3600_000
         assertTrue(book.isBlocked(k))
     }
@@ -44,6 +45,9 @@ class ZombieBookTest {
         val dead = book.keysOf("1.1.1.1", "443", "shared.com", "pw")
         book.mark(dead, ZombieReason.TLS_HANDSHAKE_FAILURE)
         assertTrue(book.isBlocked(book.keysOf("9.9.9.9", "443", "shared.com", "other")))
+        assertFalse(book.isBlocked(book.keysOf("8.8.8.8", "8443", "different.com", "pw"))) // uuid needs 3 hosts
+        book.mark(book.keysOf("2.2.2.2", "443", "x.com", "pw"), ZombieReason.TLS_HANDSHAKE_FAILURE)
+        book.mark(book.keysOf("3.3.3.3", "443", "y.com", "pw"), ZombieReason.TLS_HANDSHAKE_FAILURE)
         assertTrue(book.isBlocked(book.keysOf("8.8.8.8", "8443", "different.com", "pw")))
         assertFalse(book.isBlocked(book.keysOf("7.7.7.7", "8443", "different.com", "zzz")))
     }
