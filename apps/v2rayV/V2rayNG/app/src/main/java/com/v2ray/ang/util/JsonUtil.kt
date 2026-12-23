@@ -86,7 +86,9 @@ object JsonUtil {
         if (src == null)
             return null
         try {
-            return JsonParser.parseString(src).getAsJsonObject()
+            // share links sometimes carry the JSON still URL-encoded (%7B...): decode once before parsing
+            val text = src.trim().let { if (it.startsWith("%")) runCatching { java.net.URLDecoder.decode(it, "UTF-8") }.getOrDefault(it) else it }
+            return JsonParser.parseString(text).getAsJsonObject()
         } catch (e: Exception) {
             LogUtil.e(AppConfig.TAG, "Failed to parse JSON string", e)
             return null
