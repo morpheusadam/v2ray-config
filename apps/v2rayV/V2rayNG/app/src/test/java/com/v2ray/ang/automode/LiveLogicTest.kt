@@ -78,4 +78,30 @@ class LiveLogicTest {
         val out = FirstWave.order(listOf("m1", "m2"), listOf("l1", "m1"), listOf("r1", "l1", "m2", "r2")) { it }
         assertEquals(listOf("m1", "m2", "l1", "r1", "r2"), out)
     }
+
+    @Test fun consecutiveFailsCountsAndResets() {
+        val h = HealthHysteresis()
+        assertEquals(0, h.consecutiveFails())
+        h.onHealth(false)
+        assertEquals(1, h.consecutiveFails())
+        h.onHealth(true)
+        assertEquals(0, h.consecutiveFails())
+    }
+
+    @Test fun recheckPendingOnlyAfterFirstBad() {
+        val h = HealthHysteresis()
+        assertFalse(h.recheckPending("a"))
+        h.onHealthVerdict("a", true)
+        assertTrue(h.recheckPending("a"))
+        assertFalse(h.recheckPending("b"))
+        h.onHealthVerdict("a", true)
+        assertFalse(h.recheckPending("a"))
+    }
+
+    @Test fun recheckPendingClearsOnGoodVerdict() {
+        val h = HealthHysteresis()
+        h.onHealthVerdict("a", true)
+        h.onHealthVerdict("a", false)
+        assertFalse(h.recheckPending("a"))
+    }
 }

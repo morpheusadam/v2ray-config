@@ -40,4 +40,14 @@ object V3Tuning {
     fun gateEnabled(): Boolean = try {
         MmkvManager.decodeSettingsBool(AppConfig.PREF_AUTO_V3_GATE, true)
     } catch (_: Throwable) { true }
+
+    /** P3: live switches go through the Supervisor (core-only restart, debounce). Default on. */
+    fun supervisorEnabled(): Boolean = try {
+        MmkvManager.decodeSettingsBool(AppConfig.PREF_AUTO_V3_SUPERVISOR, true)
+    } catch (_: Throwable) { true }
+
+    /** P4: keep one pre-verified hot standby while connected. Default on. */
+    fun standbyEnabled(): Boolean = try {
+        MmkvManager.decodeSettingsBool(AppConfig.PREF_AUTO_V3_STANDBY, true)
+    } catch (_: Throwable) { true }
 }

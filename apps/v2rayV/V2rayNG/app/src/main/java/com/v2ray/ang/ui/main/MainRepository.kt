@@ -305,7 +305,7 @@ class MainRepository(
         // The same path SmartSwitch and the notification's restart button take. The service
         // stops the core, waits, and starts again on whatever is selected by then, which is
         // why the selection is written first.
-        MessageHelper.sendMsg2Service(app, AppConfig.MSG_STATE_RESTART, "")
+        com.v2ray.ang.automode.sup.Supervisor.sendSwitch(app, com.v2ray.ang.automode.sup.SwitchReason.MANUAL, "manual pick")
     }
 
     override fun scheduleAutoModeRefresh() {

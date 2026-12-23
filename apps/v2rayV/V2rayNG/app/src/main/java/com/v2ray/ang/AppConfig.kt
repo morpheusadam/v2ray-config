@@ -97,6 +97,8 @@ object AppConfig {
     const val PREF_AUTO_V3_BOOK = "pref_auto_v3_book"
     /** Auto Mode v3 health: compare every connect with the config baseline (ping/speed); BAD switches. Default ON. */
     const val PREF_AUTO_V3_HEALTH = "pref_auto_v3_health"
+    const val PREF_AUTO_V3_SUPERVISOR = "pref_auto_v3_supervisor"
+    const val PREF_AUTO_V3_STANDBY = "pref_auto_v3_standby"
     const val PREF_REAL_PING_CONCURRENCY = "pref_real_ping_concurrency"
 
     /** Cache keys. */
@@ -233,6 +235,8 @@ object AppConfig {
      * and is not.
      */
     const val MSG_AUTOMODE_PULSE = 100
+    /** Switch the live config by restarting only the core ("REASON|why" in content); VPN/TUN stay up. */
+    const val MSG_CORE_SWITCH = 101
 
     /** Live throughput while a run measures something, so the dashboard meters move. */
     const val MSG_AUTOMODE_SPEED = 97

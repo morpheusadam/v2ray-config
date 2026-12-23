@@ -65,6 +65,12 @@ class HealthHysteresis(
         return badStreak >= badLimit
     }
 
+    /** Consecutive failed health probes so far (0 = the last probe was fine). */
+    fun consecutiveFails(): Int = fails
+
+    /** The first BAD verdict was seen for [guid] and the quick recheck is still due. */
+    fun recheckPending(guid: String, badLimit: Int = 2): Boolean = badGuid == guid && badStreak in 1 until badLimit
+
     /** One health tick. Returns true when the live config must be replaced. */
     fun onHealth(ok: Boolean): Boolean {
         if (ok) { fails = 0; return false }

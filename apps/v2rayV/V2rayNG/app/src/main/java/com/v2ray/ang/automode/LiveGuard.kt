@@ -4,8 +4,10 @@ import android.content.Context
 import com.v2ray.ang.AppConfig
 import com.v2ray.ang.automode.health.Health
 import com.v2ray.ang.automode.health.HealthGuard
+import com.v2ray.ang.automode.sup.LiveTiming
+import com.v2ray.ang.automode.sup.Supervisor
+import com.v2ray.ang.automode.sup.SwitchReason
 import com.v2ray.ang.handler.MmkvManager
-import com.v2ray.ang.helper.MessageHelper
 import com.v2ray.ang.util.LogUtil
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -13,34 +15,36 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import java.util.concurrent.ConcurrentHashMap
 
 /**
  * Watches the live tunnel from the VPN/core process (:RunSoLibV2RayDaemon), which keeps
  * running when the UI process is killed. Started in CoreServiceManager.launchCore, stopped in
- * stopCoreLoop; a restart simply starts a fresh loop with a new post-connect check.
+ * stopCoreLoop; a (core) restart simply starts a fresh loop with a new post-connect check.
  *
  *  - ~3 s after connect: a live check THROUGH the tunnel (>=2 of 3 targets + >=256 KB, KB/s
- *    against the active speed gate). Fail -> the config is trashed (zombie/slow) and the next
- *    verified config is selected at once.
- *  - every 60 s: one small real HTTP fetch; 2 consecutive failures switch.
- *  - every 5 min: one speed sample against the gate; below it switches. The same tick also
- *    measures one of the user's own (manual) configs and prefers it when clearly faster.
+ *    against the active speed gate). Fail -> the config is trashed (zombie/slow) and replaced.
+ *  - every 30 s: one small real HTTP fetch. A failed probe is re-probed after 6 s; the 2nd failure in a
+ *    row is a HARD failure and switches (worst case about 60 s from the first drop).
+ *  - every 5 min: one speed sample against the gate; below it switches. The same tick judges the
+ *    config against its health baseline: the 1st BAD verdict schedules ONE quick recheck 45 s later
+ *    (3 s capped probe), the 2nd BAD switches. The tick also measures one of the user's own configs
+ *    and prefers it when clearly faster.
  *
- * Only multi-process MMKV stores are touched, so the UI process can be gone.
+ * Every switch is a request to [Supervisor] (debounce, target choice, core-only restart). Only
+ * multi-process MMKV stores are touched, so the UI process can be gone.
  */
 object LiveGuard {
     private const val SETTLE_MS = 3_000L
     private const val RETRY_MS = 1_500L
-    private const val HEALTH_MS = 60_000L
+    private const val HEALTH_MS = LiveTiming.HEALTH_MS
     private const val SPEED_MS = 300_000L
-    private const val SKIP_MS = 600_000L
     private const val TAG = "LiveGuard"
 
     private val hysteresis = HealthHysteresis()
-    private val skipped = ConcurrentHashMap<String, Long>()
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     @Volatile private var job: Job? = null
+    @Volatile private var settled = false
+    @Volatile private var holdUntil = 0L
     private var manualCursor = 0
 
     fun start(context: Context) {
@@ -50,13 +54,18 @@ object LiveGuard {
     }
 
     fun stop() {
+        settled = false
         job?.cancel()
         job = null
     }
 
+    /** The post-connect check passed and the last health probe was fine: safe moment for background work. */
+    fun healthy(): Boolean = settled && hysteresis.consecutiveFails() == 0
+
     private data class Sample(val targetsOk: Int, val bytes: Long, val kbps: Double)
 
     private suspend fun loop(ctx: Context) {
+        settled = false
         delay(SETTLE_MS)
         val current = MmkvManager.getSelectServer() ?: return
         var verdict = judge(measure(withSpeed = true))
@@ -64,28 +73,77 @@ object LiveGuard {
             delay(RETRY_MS) // one retry: a cold tunnel can miss the very first request
             verdict = judge(measure(withSpeed = true))
         }
-        if (verdict != LiveVerdict.OK) { fail(ctx, current, verdict, "post-connect"); return }
-        LogUtil.i(AppConfig.TAG, "$TAG: live check ok")
+        var nextHealthAt = System.currentTimeMillis() + HEALTH_MS
+        if (verdict != LiveVerdict.OK) {
+            if (fail(ctx, current, verdict, "post-connect", SwitchReason.HEALTH)) return
+            nextHealthAt = maxOf(nextHealthAt, holdUntil)
+        } else {
+            LogUtil.i(AppConfig.TAG, "$TAG: live check ok")
+            settled = true
+        }
         var lastSpeed = System.currentTimeMillis()
+        var recheckAt = 0L
         while (true) {
-            delay(HEALTH_MS)
+            val due = if (recheckAt > 0L) minOf(nextHealthAt, recheckAt) else nextHealthAt
+            delay((due - System.currentTimeMillis()).coerceAtLeast(0L))
             val guid = MmkvManager.getSelectServer() ?: return
+            var now = System.currentTimeMillis()
+
+            // Marked a zombie by another process (gate, standby, reserve scan): replace it now.
+            if (guid !in manualGuids() && MmkvManager.decodeServerConfig(guid)?.let { runCatching { ZombieGuard.isBlocked(it) }.getOrDefault(false) } == true) {
+                if (fail(ctx, guid, LiveVerdict.ZOMBIE, "blocked as zombie", SwitchReason.ZOMBIE, mark = false)) return
+                nextHealthAt = maxOf(now + HEALTH_MS, holdUntil)
+                continue
+            }
+
+            // The quick recheck after a first BAD health verdict.
+            if (recheckAt in 1..now) {
+                recheckAt = 0L
+                val bad = HealthGuard.checkNow() == Health.BAD
+                if (hysteresis.onHealthVerdict(guid, bad)) {
+                    if (fail(ctx, guid, LiveVerdict.SLOW, "health BAD 2x vs baseline", SwitchReason.HEALTH)) return
+                    nextHealthAt = maxOf(nextHealthAt, holdUntil)
+                }
+                continue
+            }
+
+            if (now < nextHealthAt) continue
             val ok = fetchOk()
-            if (hysteresis.onHealth(ok)) { fail(ctx, guid, LiveVerdict.ZOMBIE, "health 2x"); return }
-            val now = System.currentTimeMillis()
+            if (hysteresis.onHealth(ok)) {
+                if (fail(ctx, guid, LiveVerdict.ZOMBIE, "tunnel probe failed 2x", SwitchReason.HARD_FAIL)) return
+                nextHealthAt = maxOf(System.currentTimeMillis() + LiveTiming.HARD_RECHECK_MS, holdUntil)
+                continue
+            }
+            now = System.currentTimeMillis()
+            nextHealthAt = now + LiveTiming.nextHealthDelay(hysteresis.consecutiveFails())
             if (ok && now - lastSpeed >= SPEED_MS) {
                 lastSpeed = now
                 val s = measure(withSpeed = true, fetchTargets = false)
                 val gate = gate()
                 if (s.bytes < LiveCheck.MIN_BYTES) {
-                    if (hysteresis.onHealth(false)) { fail(ctx, guid, LiveVerdict.ZOMBIE, "speed sample failed 2x"); return }
+                    if (hysteresis.onHealth(false)) {
+                        if (fail(ctx, guid, LiveVerdict.ZOMBIE, "speed sample failed 2x", SwitchReason.HARD_FAIL)) return
+                        nextHealthAt = maxOf(nextHealthAt, holdUntil)
+                    } else nextHealthAt = now + LiveTiming.HARD_RECHECK_MS
                 } else {
                     SpeedStore.put(guid, s.kbps)
-                    if (hysteresis.onSpeed(s.kbps, gate)) { fail(ctx, guid, LiveVerdict.SLOW, "${s.kbps.toInt()} KB/s < $gate"); return }
-                    // v3 health (supervisor hook): same judge as at connect, against this config baseline.
-                    // A single BAD is only a warning: switch after 2 consecutive BAD verdicts for this config.
-                    if (hysteresis.onHealthVerdict(guid, HealthGuard.checkNow(s.kbps) == Health.BAD)) { fail(ctx, guid, LiveVerdict.SLOW, "health BAD 2x vs baseline"); return }
-                    if (preferManual(ctx, guid, s.kbps)) return
+                    if (hysteresis.onSpeed(s.kbps, gate)) {
+                        if (fail(ctx, guid, LiveVerdict.SLOW, "${s.kbps.toInt()} KB/s < $gate", SwitchReason.HEALTH)) return
+                        nextHealthAt = maxOf(nextHealthAt, holdUntil)
+                        continue
+                    }
+                    // v3 health: same judge as at connect, against this config's baseline. The 1st BAD is a
+                    // warning and schedules ONE quick recheck; the 2nd consecutive BAD switches.
+                    val bad = HealthGuard.checkNow(s.kbps) == Health.BAD
+                    if (hysteresis.onHealthVerdict(guid, bad)) {
+                        if (fail(ctx, guid, LiveVerdict.SLOW, "health BAD 2x vs baseline", SwitchReason.HEALTH)) return
+                        nextHealthAt = maxOf(nextHealthAt, holdUntil)
+                        continue
+                    }
+                    if (hysteresis.recheckPending(guid)) {
+                        recheckAt = System.currentTimeMillis() + LiveTiming.BAD_RECHECK_MS
+                        LogUtil.i(AppConfig.TAG, "$TAG: health BAD once, rechecking in ${LiveTiming.BAD_RECHECK_MS / 1000} s")
+                    } else if (preferManual(ctx, guid, s.kbps)) return
                 }
             }
         }
@@ -120,62 +178,34 @@ object LiveGuard {
         return Sample(ok, f?.bytes ?: 0, f?.kbps ?: 0.0)
     }
 
-    /** Trash the live config (user's own configs are only skipped, never trashed) and switch. */
-    private fun fail(ctx: Context, guid: String, verdict: LiveVerdict, why: String) {
+    /**
+     * Ask the Supervisor to replace the live config (it trashes non-manual configs, picks the target and
+     * restarts the core). Returns true when the config was switched (this loop ends: the core start
+     * launches a fresh one). False: deferred / paused by the debounce ([holdUntil] says until when).
+     * With no alternative yet it keeps asking every health tick.
+     */
+    private suspend fun fail(ctx: Context, guid: String, verdict: LiveVerdict, why: String, reason: SwitchReason, mark: Boolean = true): Boolean {
         LogUtil.i(AppConfig.TAG, "$TAG: $guid $verdict ($why)")
-        val profile = MmkvManager.decodeServerConfig(guid)
-        skipped[guid] = System.currentTimeMillis()
-        if (profile != null && guid !in manualGuids()) {
-            try { ZombieGuard.markZombie(profile, if (verdict == LiveVerdict.SLOW) ZombieReason.FLAKY else ZombieReason.DEAD_AFTER_CONNECT) } catch (_: Throwable) {}
-            LastGoodPool.drop(guid)
-        }
-        val next = nextCandidate(guid)
-        if (next == null) {
+        val markAs = if (!mark) null else if (verdict == LiveVerdict.SLOW) ZombieReason.FLAKY else ZombieReason.DEAD_AFTER_CONNECT
+        var res = Supervisor.request(ctx, reason, why, guid, markAs)
+        while (res.kind == Supervisor.Kind.NO_CANDIDATE) {
             LogUtil.i(AppConfig.TAG, "$TAG: no verified alternative yet, searching")
-            // Keep watching: the loop restarts on the next launch; until then try again soon.
-            job = scope.launch { delay(HEALTH_MS); retryLater(ctx, guid) }
-            return
-        }
-        switchTo(ctx, next, why)
-    }
-
-    private suspend fun retryLater(ctx: Context, dead: String) {
-        while (true) {
-            val next = nextCandidate(dead)
-            if (next != null) { switchTo(ctx, next, "found an alternative"); return }
             delay(HEALTH_MS)
+            res = Supervisor.request(ctx, reason, "found an alternative", guid, null)
         }
-    }
-
-    private fun switchTo(ctx: Context, guid: String, reason: String) {
-        hysteresis.recordSwitch(System.currentTimeMillis())
-        MmkvManager.setSelectServer(guid)
-        MessageHelper.sendMsg2UI(ctx, AppConfig.MSG_SMART_SWITCH, "Live check: $reason")
-        MessageHelper.sendMsg2Service(ctx, AppConfig.MSG_STATE_RESTART, "")
+        return when (res.kind) {
+            Supervisor.Kind.SWITCHED -> { hysteresis.recordSwitch(System.currentTimeMillis()); true }
+            else -> { holdUntil = res.untilMs; false }
+        }
     }
 
     private fun manualGuids(): Set<String> = try {
         MmkvManager.decodeServerList(AppConfig.DEFAULT_SUBSCRIPTION_ID).toSet()
     } catch (_: Throwable) { emptySet() }
 
-    /** Verified, gated alternatives first (best measured KB/s), then the user's own configs. */
-    private fun nextCandidate(current: String): String? {
-        val now = System.currentTimeMillis()
-        skipped.entries.removeIf { now - it.value > SKIP_MS }
-        val manual = manualGuids()
-        val top = try { AutoModeReserve.servers() } catch (_: Throwable) { emptyList<String>() }
-        val good = try { LastGoodPool.refs().map { it.guid } } catch (_: Throwable) { emptyList<String>() }
-        val pool = top + good
-        return (pool + manual).distinct()
-            .filter { it != current && !skipped.containsKey(it) }
-            .filter { g -> MmkvManager.decodeServerConfig(g)?.let { !ZombieGuard.isBlocked(it) } == true }
-            .sortedWith(compareBy<String> { g -> MmkvManager.decodeServerConfig(g)?.let { ZombieGuard.isDemoted(it) || HealthGuard.isDemotedLite(it) } == true }.thenByDescending { SpeedStore.get(it) })
-            .firstOrNull()
-    }
-
     /** Measures one manual config (round robin) and switches to it when clearly faster. */
-    private fun preferManual(ctx: Context, live: String, liveKBps: Double): Boolean {
-        val manual = manualGuids().filter { it != live && !skipped.containsKey(it) }
+    private suspend fun preferManual(ctx: Context, live: String, liveKBps: Double): Boolean {
+        val manual = manualGuids().filter { it != live }
             .filter { g -> MmkvManager.decodeServerConfig(g)?.let { !ZombieGuard.isBlocked(it) } == true }
         if (manual.isEmpty()) return false
         val g = manual[manualCursor++ % manual.size]
@@ -185,7 +215,9 @@ object LiveGuard {
         val now = System.currentTimeMillis()
         if (!hysteresis.mayPrefer(liveKBps, kbps, now)) return false
         LogUtil.i(AppConfig.TAG, "$TAG: own config ${kbps.toInt()} KB/s beats live ${liveKBps.toInt()} KB/s")
-        switchTo(ctx, g, "your own config is faster")
+        val res = Supervisor.request(ctx, SwitchReason.PREFER, "your own config is faster", live, null, forced = g)
+        if (res.kind != Supervisor.Kind.SWITCHED) return false
+        hysteresis.recordSwitch(System.currentTimeMillis())
         return true
     }
 }
