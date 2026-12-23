@@ -44,18 +44,21 @@ class FastPlan(
                     persian = per,
                     subDiversity = div,
                     fresh = 0.5,
-                    proto = ConfigFeatures.protoTier(r.profile.configType, r.profile.network),
+                    protoCode = ConfigFeatures.protoCode(r.profile.configType),
+                    grpc = ConfigFeatures.isGrpc(r.profile.network),
                     seen = if (AutoModeHistory.mean(r.guid) > 0) 1.0 else 0.0,
                     host = 0.0,
                     subPosition = ConfigFeatures.subPositionScore(i, refs.size),
                 )
-                feats[r.guid] = f
                 val pr = r.profile
-                val bucket = com.v2ray.ang.automode.ai.StabilityLearner.bucket(pr.configType.name, pr.network, pr.security, pr.serverPort)
-                val stab = com.v2ray.ang.automode.ai.StabilityLearner.global.draw(ZombieGuard.fingerprint(pr), url, bucket)
-                val base = ConfigScorer.draw(ConfigScorer.pWorks(f), FastConnect.random())
-                val fin = com.v2ray.ang.automode.ai.StabilityLearner.global.finalScore(base, stab)
-                draws[r.guid] = withSpeed(fin, SpeedStore.signal(r.guid))
+                val fp = ZombieGuard.fingerprint(pr)
+                val sl = com.v2ray.ang.automode.ai.StabilityLearner.global
+                val hist = sl.hasObservations(fp)
+                val fh = if (hist) f.copy(hasHistory = true, stability = sl.mean("c:$fp")) else f
+                feats[r.guid] = fh
+                // Stability is a term of the logistic now (history weight set), no longer a multiplier.
+                val base = ConfigScorer.draw(ConfigScorer.pWorks(fh), FastConnect.random())
+                draws[r.guid] = withSpeed(base, SpeedStore.signal(r.guid))
             }
         }
     }

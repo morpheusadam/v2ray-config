@@ -74,6 +74,12 @@ class StabilityLearner(private val kv: KeyValue? = null) {
         return Pair(c.a + PRIOR_K * (prior - 0.5), c.b + PRIOR_K * (0.5 - prior)).let { (a, b) -> Pair(a.coerceAtLeast(0.5), b.coerceAtLeast(0.5)) }
     }
 
+    /** True when this exact config has real observations (not just the sub/bucket prior). */
+    @Synchronized
+    fun hasObservations(fp: String, now: Long = System.currentTimeMillis()): Boolean {
+        val c = decayed("c:$fp", now); return c.a + c.b - 2.0 >= 0.5
+    }
+
     fun score(fp: String, sub: String, bucket: String, now: Long = System.currentTimeMillis()): Double {
         val (a, b) = posterior(fp, sub, bucket, now); return a / (a + b)
     }

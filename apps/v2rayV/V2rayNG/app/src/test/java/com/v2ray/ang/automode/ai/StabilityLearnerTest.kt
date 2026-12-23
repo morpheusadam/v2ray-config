@@ -17,6 +17,15 @@ class StabilityLearnerTest {
         assertTrue(s.mean("c:fp", now) > 0.5)
     }
 
+    @Test fun hasObservationsOnlyForTheConfigItself() {
+        val s = StabilityLearner(null)
+        val now = 10 * H
+        assertFalse(s.hasObservations("fp", now))
+        s.survived("fp", "sub", "b", now)
+        assertTrue(s.hasObservations("fp", now))
+        assertFalse(s.hasObservations("other", now))
+    }
+
     @Test fun decayHalvesEvidenceAfterSixHours() {
         val s = StabilityLearner(null)
         val t0 = 100 * H

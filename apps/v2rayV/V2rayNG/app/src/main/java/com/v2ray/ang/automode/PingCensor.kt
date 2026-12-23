@@ -5,28 +5,24 @@ import kotlin.math.abs
 /**
  * Decides which pings are lies.
  *
- * A proxied request that completes in under ~120 ms from a phone is almost always the
- * local network answering on the proxy's behalf (a transparent interceptor or a captive
- * resolver), and several different hosts reporting the same ping to the millisecond is the
- * same thing seen from the other side. Both are marked suspect; suspect pings are never
+ * Several different hosts reporting the same ping to the millisecond is the local network
+ * answering on the proxy's behalf; that is marked suspect, and suspect pings are never
  * evidence of speed. A trustworthy ping is worth only a small tiebreak.
+ *
+ * The old "under 120 ms = fake" rule was dropped on the 23 Dec lab data: fast is not fake
+ * (half of the <120 ms TCP passers worked), so there is no general floor any more
+ * ([MIN_PLAUSIBLE_MS] = 0); only the Iranian-address floor remains.
  */
 object PingCensor {
-    const val MIN_PLAUSIBLE_MS = 120L
-    const val RAISED_FLOOR_MS = 200L
+    const val MIN_PLAUSIBLE_MS = 0L
     const val IRAN_FLOOR_MS = 15L
     const val PING_TTL_MS = 30L * 60_000
     fun isFresh(measuredAt: Long, now: Long = System.currentTimeMillis()) = now - measuredAt in 0..PING_TTL_MS
     const val IDENT_N = 4
     const val IDENT_TOL_MS = 2L
 
-    /** Floor for one run: raised when a third of its results sit under the normal one. */
-    fun floorFor(results: Collection<Long>, base: Long = MIN_PLAUSIBLE_MS): Long {
-        val ok = results.filter { it > 0 }
-        if (ok.size < 6) return base
-        val under = ok.count { it < base }
-        return if (under * 10 > ok.size * 3) maxOf(base, RAISED_FLOOR_MS) else base
-    }
+    /** Floor for one run: none (see class doc). */
+    fun floorFor(@Suppress("UNUSED_PARAMETER") results: Collection<Long>, base: Long = MIN_PLAUSIBLE_MS): Long = base
 
     fun belowFloor(ms: Long, floor: Long = MIN_PLAUSIBLE_MS): Boolean = ms in 1 until floor
 
