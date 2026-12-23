@@ -50,7 +50,20 @@ class HealthHysteresis(
     private val preferRatio: Double = 1.2,
 ) {
     private var fails = 0
+    private var badGuid: String? = null
+    private var badStreak = 0
     private val switches = ArrayDeque<Long>()
+
+    /**
+     * One LIVE health verdict (v3 baseline check). Switches only on [badLimit] CONSECUTIVE BAD verdicts
+     * for the same config; any non-BAD verdict, or a different config, restarts the count.
+     */
+    fun onHealthVerdict(guid: String, bad: Boolean, badLimit: Int = 2): Boolean {
+        if (!bad) { badGuid = null; badStreak = 0; return false }
+        if (badGuid != guid) { badGuid = guid; badStreak = 0 }
+        badStreak++
+        return badStreak >= badLimit
+    }
 
     /** One health tick. Returns true when the live config must be replaced. */
     fun onHealth(ok: Boolean): Boolean {
@@ -74,7 +87,7 @@ class HealthHysteresis(
         return switches.size < maxPerHour
     }
 
-    fun recordSwitch(now: Long) { prune(now); switches.addLast(now); fails = 0 }
+    fun recordSwitch(now: Long) { prune(now); switches.addLast(now); fails = 0; badGuid = null; badStreak = 0 }
 
     private fun prune(now: Long) { while (switches.isNotEmpty() && now - switches.first() > 3_600_000L) switches.removeFirst() }
 }

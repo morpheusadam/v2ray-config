@@ -2,6 +2,8 @@ package com.v2ray.ang.automode
 
 import android.content.Context
 import com.v2ray.ang.AppConfig
+import com.v2ray.ang.automode.health.Health
+import com.v2ray.ang.automode.health.HealthGuard
 import com.v2ray.ang.handler.MmkvManager
 import com.v2ray.ang.helper.MessageHelper
 import com.v2ray.ang.util.LogUtil
@@ -80,6 +82,9 @@ object LiveGuard {
                 } else {
                     SpeedStore.put(guid, s.kbps)
                     if (hysteresis.onSpeed(s.kbps, gate)) { fail(ctx, guid, LiveVerdict.SLOW, "${s.kbps.toInt()} KB/s < $gate"); return }
+                    // v3 health (supervisor hook): same judge as at connect, against this config baseline.
+                    // A single BAD is only a warning: switch after 2 consecutive BAD verdicts for this config.
+                    if (hysteresis.onHealthVerdict(guid, HealthGuard.checkNow(s.kbps) == Health.BAD)) { fail(ctx, guid, LiveVerdict.SLOW, "health BAD 2x vs baseline"); return }
                     if (preferManual(ctx, guid, s.kbps)) return
                 }
             }
@@ -164,7 +169,7 @@ object LiveGuard {
         return (pool + manual).distinct()
             .filter { it != current && !skipped.containsKey(it) }
             .filter { g -> MmkvManager.decodeServerConfig(g)?.let { !ZombieGuard.isBlocked(it) } == true }
-            .sortedWith(compareBy<String> { g -> MmkvManager.decodeServerConfig(g)?.let { ZombieGuard.isDemoted(it) } == true }.thenByDescending { SpeedStore.get(it) })
+            .sortedWith(compareBy<String> { g -> MmkvManager.decodeServerConfig(g)?.let { ZombieGuard.isDemoted(it) || HealthGuard.isDemotedLite(it) } == true }.thenByDescending { SpeedStore.get(it) })
             .firstOrNull()
     }
 

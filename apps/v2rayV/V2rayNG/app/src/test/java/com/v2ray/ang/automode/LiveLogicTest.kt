@@ -35,6 +35,27 @@ class LiveLogicTest {
         assertFalse(h.onHealth(false))
     }
 
+    @Test fun liveHealthSwitchesOnlyAfterTwoConsecutiveBad() {
+        val h = HealthHysteresis()
+        assertFalse(h.onHealthVerdict("a", true))
+        assertTrue(h.onHealthVerdict("a", true))
+    }
+
+    @Test fun liveHealthNonBadResetsStreak() {
+        val h = HealthHysteresis()
+        assertFalse(h.onHealthVerdict("a", true))
+        assertFalse(h.onHealthVerdict("a", false))
+        assertFalse(h.onHealthVerdict("a", true))
+        assertTrue(h.onHealthVerdict("a", true))
+    }
+
+    @Test fun liveHealthStreakIsPerConfig() {
+        val h = HealthHysteresis()
+        assertFalse(h.onHealthVerdict("a", true))
+        assertFalse(h.onHealthVerdict("b", true))
+        assertTrue(h.onHealthVerdict("b", true))
+    }
+
     @Test fun speedBelowGateSwitchesImmediately() {
         val h = HealthHysteresis()
         assertTrue(h.onSpeed(100.0, 250))
