@@ -53,6 +53,7 @@ fun DashboardScreen(
     onOpenServers: () -> Unit,
     onOpenMenu: () -> Unit,
     onShareToggle: (Boolean) -> Unit = {},
+    onNationalToggle: (Boolean) -> Unit = {},
     onNoticeAction: () -> Unit = {},
     onNoticeDismiss: () -> Unit = {},
 ) {
@@ -128,7 +129,13 @@ fun DashboardScreen(
 
             // Right under the power button: sharing is the other thing people reach for,
             // and the second tile is the reserved slot for national-internet mode.
-            ShareRow(shareEnabled = state.shareEnabled, onShareToggle = onShareToggle)
+            ShareRow(
+                shareEnabled = state.shareEnabled,
+                onShareToggle = onShareToggle,
+                nationalEnabled = state.nationalEnabled,
+                nationalState = state.nationalState,
+                onNationalToggle = onNationalToggle,
+            )
             if (state.shareEnabled) ShareDetailsCard()
 
             // Live rates. While a test is running the tunnel's own counters read zero —

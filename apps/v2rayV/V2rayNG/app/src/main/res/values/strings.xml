@@ -652,4 +652,11 @@ A mirror serves the same files from somewhere else — but whoever runs it then 
     <string name="dashboard_share_qr">QR code of the proxy address</string>
     <string name="dashboard_national_title">National internet</string>
     <string name="dashboard_national_soon">Coming soon</string>
+    <string name="dashboard_national_detecting">Checking the line…</string>
+    <string name="dashboard_national_hint">National-only line: tap to turn on</string>
+    <string name="national_state_open">Open</string>
+    <string name="national_state_filtered">Filtered</string>
+    <string name="national_state_tiered">Tiered</string>
+    <string name="national_state_national_only">National only</string>
+    <string name="national_state_total">Fully cut</string>
 </resources>

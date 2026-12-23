@@ -52,6 +52,8 @@ class MainViewModel(
     private val dataSource: MainDataSource
 ) : BaseViewModel(application) {
 
+    private val appContext: Application = application
+
     private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO
     private val defaultDispatcher: CoroutineDispatcher = Dispatchers.Default
     private val preloadDispatcher: CoroutineDispatcher = Dispatchers.IO.limitedParallelism(1)
@@ -121,7 +123,21 @@ class MainViewModel(
     // ---------- Service events ----------
     init {
         _uiState.update {
-            it.copy(dashboard = it.dashboard.copy(shareEnabled = MmkvManager.decodeSettingsBool(AppConfig.PREF_PROXY_SHARING)))
+            it.copy(
+                dashboard = it.dashboard.copy(
+                    shareEnabled = MmkvManager.decodeSettingsBool(AppConfig.PREF_PROXY_SHARING),
+                    nationalEnabled = com.v2ray.ang.automode.national.NationalMode.isEnabled(application),
+                    nationalState = com.v2ray.ang.automode.national.NationalEnv.freshState(),
+                )
+            )
+        }
+        // Detection on app open, then on every change of the real network (debounced inside).
+        com.v2ray.ang.automode.national.NationalMonitor.start(application)
+        com.v2ray.ang.automode.national.NationalMonitor.refresh(application)
+        viewModelScope.launch {
+            com.v2ray.ang.automode.national.NationalMonitor.state.collect { st ->
+                _uiState.update { it.copy(dashboard = it.dashboard.copy(nationalState = st)) }
+            }
         }
         collectServiceEvents()
         setupGroupTab()
@@ -463,6 +479,13 @@ class MainViewModel(
     fun setShareConnection(enabled: Boolean) {
         MmkvManager.encodeSettings(AppConfig.PREF_PROXY_SHARING, enabled)
         _uiState.update { it.copy(dashboard = it.dashboard.copy(shareEnabled = enabled)) }
+    }
+
+    /** Persists the national-internet toggle and re-detects the line. Never auto-enabled. */
+    fun setNationalMode(enabled: Boolean) {
+        MmkvManager.encodeSettings(com.v2ray.ang.automode.national.NationalMode.PREF_KEY, enabled)
+        _uiState.update { it.copy(dashboard = it.dashboard.copy(nationalEnabled = enabled)) }
+        com.v2ray.ang.automode.national.NationalMonitor.refresh(appContext)
     }
 
     // ---------- Group & server loading ----------
@@ -1226,6 +1249,8 @@ class MainViewModel(
                         lineMbps = state.dashboard.lineMbps,
                         vpnMbps = state.dashboard.vpnMbps,
                         shareEnabled = state.dashboard.shareEnabled,
+                        nationalEnabled = state.dashboard.nationalEnabled,
+                        nationalState = state.dashboard.nationalState,
                         notice = state.dashboard.notice,
                     )
                 }

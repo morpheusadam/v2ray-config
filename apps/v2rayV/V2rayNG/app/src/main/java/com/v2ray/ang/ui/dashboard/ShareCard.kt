@@ -81,13 +81,38 @@ fun SwitchTile(
 }
 
 /**
- * Two tiles side by side: sharing, and the slot kept for "national internet" mode.
- * The second is disabled and nothing reads its pref yet.
+ * String for a detected line state, or "checking" while nothing has been detected yet.
+ * When the line is national-only or cut and the mode is off, the hint to turn it on wins:
+ * the app never switches the mode on by itself.
+ */
+fun nationalSubtitleRes(
+    enabled: Boolean,
+    state: com.v2ray.ang.automode.national.NetworkState?,
+): Int {
+    val s = state ?: return R.string.dashboard_national_detecting
+    val restricted = s == com.v2ray.ang.automode.national.NetworkState.NATIONAL_ONLY ||
+        s == com.v2ray.ang.automode.national.NetworkState.TOTAL
+    if (restricted && !enabled) return R.string.dashboard_national_hint
+    return when (s) {
+        com.v2ray.ang.automode.national.NetworkState.OPEN -> R.string.national_state_open
+        com.v2ray.ang.automode.national.NetworkState.FILTERED -> R.string.national_state_filtered
+        com.v2ray.ang.automode.national.NetworkState.TIERED -> R.string.national_state_tiered
+        com.v2ray.ang.automode.national.NetworkState.NATIONAL_ONLY -> R.string.national_state_national_only
+        com.v2ray.ang.automode.national.NetworkState.TOTAL -> R.string.national_state_total
+    }
+}
+
+/**
+ * Two tiles side by side: sharing, and the national-internet switch. The second persists
+ * the national pref and shows the state the detector saw on the real line.
  */
 @Composable
 fun ShareRow(
     shareEnabled: Boolean,
     onShareToggle: (Boolean) -> Unit,
+    nationalEnabled: Boolean = false,
+    nationalState: com.v2ray.ang.automode.national.NetworkState? = null,
+    onNationalToggle: (Boolean) -> Unit = {},
 ) {
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -105,10 +130,10 @@ fun ShareRow(
         )
         SwitchTile(
             title = stringResource(R.string.dashboard_national_title),
-            subtitle = stringResource(R.string.dashboard_national_soon),
-            checked = false,
-            enabled = false,
-            onCheckedChange = {},
+            subtitle = stringResource(nationalSubtitleRes(nationalEnabled, nationalState)),
+            checked = nationalEnabled,
+            enabled = true,
+            onCheckedChange = onNationalToggle,
             modifier = Modifier.weight(1f),
         )
     }

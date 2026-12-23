@@ -50,6 +50,12 @@ data class DashboardState(
      */
     /** Mirrors the "allow connections from LAN" pref so the share switch survives recomposition. */
     val shareEnabled: Boolean = false,
+
+    /** Mirrors the national-internet pref (set by the dashboard tile). */
+    val nationalEnabled: Boolean = false,
+
+    /** What the detector last saw on the real (non-VPN) line; null until the first answer. */
+    val nationalState: com.v2ray.ang.automode.national.NetworkState? = null,
     val notice: com.v2ray.ang.notice.Notice? = null,
 
     /**

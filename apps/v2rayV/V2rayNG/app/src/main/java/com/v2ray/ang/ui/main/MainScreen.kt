@@ -117,6 +117,7 @@ fun MainScreen(
                     // tunnel has to restart to pick the change up.
                     if (uiState.isRunning) onAction(MainAction.RestartService)
                 },
+                onNationalToggle = { on -> mainViewModel.setNationalMode(on) },
             )
         }
     }
