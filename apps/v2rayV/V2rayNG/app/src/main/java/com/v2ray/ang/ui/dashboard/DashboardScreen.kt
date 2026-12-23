@@ -52,6 +52,7 @@ fun DashboardScreen(
     onAutoModeSettings: () -> Unit,
     onOpenServers: () -> Unit,
     onOpenMenu: () -> Unit,
+    onShareToggle: (Boolean) -> Unit = {},
     onNoticeAction: () -> Unit = {},
     onNoticeDismiss: () -> Unit = {},
 ) {
@@ -124,6 +125,11 @@ fun DashboardScreen(
                 working = autoModeRunning,
                 onTogglePower = onTogglePower,
             )
+
+            // Right under the power button: sharing is the other thing people reach for,
+            // and the second tile is the reserved slot for national-internet mode.
+            ShareRow(shareEnabled = state.shareEnabled, onShareToggle = onShareToggle)
+            if (state.shareEnabled) ShareDetailsCard()
 
             // Live rates. While a test is running the tunnel's own counters read zero —
             // the traffic belongs to throwaway cores, not the tunnel — so the download

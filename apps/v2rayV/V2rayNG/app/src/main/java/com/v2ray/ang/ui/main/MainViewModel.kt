@@ -120,6 +120,9 @@ class MainViewModel(
 
     // ---------- Service events ----------
     init {
+        _uiState.update {
+            it.copy(dashboard = it.dashboard.copy(shareEnabled = MmkvManager.decodeSettingsBool(AppConfig.PREF_PROXY_SHARING)))
+        }
         collectServiceEvents()
         setupGroupTab()
     }
@@ -450,9 +453,16 @@ class MainViewModel(
         _uiState.update {
             it.copy(
                 confirmRemove = dataSource.getConfirmRemove(),
-                doubleColumnDisplay = dataSource.getDoubleColumnDisplay()
+                doubleColumnDisplay = dataSource.getDoubleColumnDisplay(),
+                dashboard = it.dashboard.copy(shareEnabled = MmkvManager.decodeSettingsBool(AppConfig.PREF_PROXY_SHARING)),
             )
         }
+    }
+
+    /** Flips the LAN-sharing pref; the caller restarts the core if it is running. */
+    fun setShareConnection(enabled: Boolean) {
+        MmkvManager.encodeSettings(AppConfig.PREF_PROXY_SHARING, enabled)
+        _uiState.update { it.copy(dashboard = it.dashboard.copy(shareEnabled = enabled)) }
     }
 
     // ---------- Group & server loading ----------
@@ -1215,6 +1225,7 @@ class MainViewModel(
                     DashboardState(
                         lineMbps = state.dashboard.lineMbps,
                         vpnMbps = state.dashboard.vpnMbps,
+                        shareEnabled = state.dashboard.shareEnabled,
                         notice = state.dashboard.notice,
                     )
                 }
