@@ -73,6 +73,32 @@ class MainViewModel(
     )
     val uiState: StateFlow<MainUiState> = _uiState.asStateFlow()
 
+    // ---------- Golden basket («گلدن کانفیگ») ----------
+    private val _golden = MutableStateFlow<List<com.v2ray.ang.ui.dashboard.GoldenRow>>(emptyList())
+    val golden: StateFlow<List<com.v2ray.ang.ui.dashboard.GoldenRow>> = _golden.asStateFlow()
+
+    fun refreshGolden() {
+        viewModelScope.launch(ioDispatcher) {
+            val rows = runCatching {
+                com.v2ray.ang.automode.golden.GoldenBook.golden().map { e ->
+                    val kbps = com.v2ray.ang.automode.golden.GoldenLogic.medianSpeed(e).toInt()
+                    com.v2ray.ang.ui.dashboard.GoldenRow(e.key, e.label.ifBlank { e.key.take(8) }, "$kbps KB/s  ·  ${e.sessions}x")
+                }
+            }.getOrDefault(emptyList())
+            _golden.value = rows
+        }
+    }
+
+    /** Selects the golden config (re-importing it if its server entry was deleted) and connects; the go-live gate still applies on auto runs. */
+    fun connectGolden(key: String) {
+        viewModelScope.launch(ioDispatcher) {
+            val e = com.v2ray.ang.automode.golden.GoldenBook.golden().firstOrNull { it.key == key } ?: return@launch
+            val guid = com.v2ray.ang.automode.golden.GoldenBook.resolveGuid(e) ?: return@launch
+            updateSelectedGuid(guid)
+            if (uiState.value.isRunning) dataSource.restartTunnel(guid) else dataSource.startTunnel(guid)
+        }
+    }
+
     /** Tries at the exit-location lookup before giving up for this session. */
     private val IP_INFO_ATTEMPTS = 3
 

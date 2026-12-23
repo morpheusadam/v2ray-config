@@ -340,6 +340,9 @@ object ZombieGuard {
         val k = keys(p)
         val n = net()
         write { it.purgeExpired(); it.mark(k, reason, n) }
+        if (reason == ZombieReason.DEAD_AFTER_CONNECT || reason == ZombieReason.FLAKY) {
+            com.v2ray.ang.automode.golden.GoldenBook.noteZombie(p)
+        }
         LogUtil.i(ZOMBIE_TAG, "zombie ${reason.name} ${p.server}:${p.serverPort} net=$n total=${view().count()}")
     }
 

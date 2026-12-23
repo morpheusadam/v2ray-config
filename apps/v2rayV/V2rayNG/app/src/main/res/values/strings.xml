@@ -659,4 +659,6 @@ A mirror serves the same files from somewhere else — but whoever runs it then 
     <string name="national_state_tiered">Tiered</string>
     <string name="national_state_national_only">National only</string>
     <string name="national_state_total">Fully cut</string>
+    <string name="golden_title">Golden configs</string>
+    <string name="golden_empty">No golden configs yet. A config earns the place after it passes the live check in 3 separate sessions over 24 hours.</string>
 </resources>

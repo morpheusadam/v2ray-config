@@ -618,4 +618,6 @@
     <string name="national_state_tiered">طبقاتی</string>
     <string name="national_state_national_only">فقط ملی</string>
     <string name="national_state_total">قطع کامل</string>
+    <string name="golden_title">گلدن کانفیگ</string>
+    <string name="golden_empty">هنوز گلدن کانفیگی نیست. کانفیگی که در ۳ نشست جدا در ۲۴ ساعت تست زنده را رد کند اینجا می‌آید.</string>
 </resources>

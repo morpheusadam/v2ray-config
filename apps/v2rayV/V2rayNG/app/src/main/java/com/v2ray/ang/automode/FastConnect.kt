@@ -105,9 +105,13 @@ class FastConnect(
         LogUtil.i(SpeedTargets.TAG, "gate ${p.ref.guid.take(6)} ${o.verdict} ${o.reason ?: ""} ${o.kbps.toInt()} KB/s ${o.bytes} B ${o.ms} ms")
         if (o.bytes > 0) SpeedStore.put(p.ref.guid, o.kbps)
         return when (o.verdict) {
-            GateVerdict.PASS -> Verified(p.ref, p.d1, scoreOf(p.ref, p.d1, 1.0))
+            GateVerdict.PASS -> {
+                com.v2ray.ang.automode.golden.GoldenBook.recordPass(p.ref.profile, o.kbps)
+                Verified(p.ref, p.d1, scoreOf(p.ref, p.d1, 1.0))
+            }
             GateVerdict.SOFT -> { soft.add(Verified(p.ref, p.d1, scoreOf(p.ref, p.d1, 0.5))); null }
             GateVerdict.FAIL -> {
+                com.v2ray.ang.automode.golden.GoldenBook.recordFail(p.ref.profile)
                 ZombieGuard.markZombie(p.ref.profile, when (o.reason) {
                     GateFail.DNS -> ZombieReason.DNS_FAIL
                     GateFail.DEAD_AFTER_CONNECT -> ZombieReason.DEAD_AFTER_CONNECT

@@ -47,5 +47,8 @@ class AngApplication : Application() {
 
         // Initialize theme state from MMKV
         ThemeManager.refresh()
+
+        // One-time duplicate cleanup after upgrade (same canonical key = same config).
+        runCatching { com.v2ray.ang.automode.store.ServerDedupe.cleanupOnce() }
     }
 }

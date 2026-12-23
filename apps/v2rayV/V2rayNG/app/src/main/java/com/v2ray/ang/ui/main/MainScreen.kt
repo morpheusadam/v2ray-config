@@ -51,6 +51,8 @@ fun MainScreen(
     onNavigate: (MainDestination) -> Unit,
 ) {
     val uiState by mainViewModel.uiState.collectAsStateWithLifecycle()
+    val golden by mainViewModel.golden.collectAsStateWithLifecycle()
+    LaunchedEffect(uiState.isRunning, uiState.autoMode.running) { mainViewModel.refreshGolden() }
     val rootScope = rememberCoroutineScope()
     val rootDrawerState = rememberDrawerState(DrawerValue.Closed)
 
@@ -108,6 +110,8 @@ fun MainScreen(
                 onNextConnection = { mainViewModel.nextConnection() },
                 onAutoModeSettings = { onNavigate(MainDestination.AutoMode) },
                 onOpenServers = { showServers = true },
+                golden = golden,
+                onGoldenTap = { mainViewModel.connectGolden(it) },
                 onNoticeAction = { mainViewModel.onNoticeAction() },
                 onNoticeDismiss = { mainViewModel.dismissNotice() },
                 onOpenMenu = { rootScope.launch { rootDrawerState.open() } },
