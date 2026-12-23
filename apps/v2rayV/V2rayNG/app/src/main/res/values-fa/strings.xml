@@ -603,4 +603,12 @@
     <string name="disclosure_never_title">چه چیزی هرگز نمی‌فرستد</string>
     <string name="disclosure_never">نه analytics، نه telemetry، نه گزارش crash، نه شناسهٔ تبلیغاتی، نه حساب کاربری. هیچ‌چیز نصب تو را شناسایی نمی‌کند، و هیچ سروری متعلق به این اپ وجود ندارد که چیزی دربارهٔ تو جمع کند.</string>
     <string name="drawer_battery">در پس‌زمینه زنده بماند</string>
+    <string name="dashboard_share_title">اشتراک اتصال</string>
+    <string name="dashboard_share_on">دستگاه‌های دیگر می‌توانند استفاده کنند</string>
+    <string name="dashboard_share_off">خاموش</string>
+    <string name="dashboard_share_hint">روی گوشی/لپ‌تاپ دیگه، پراکسی رو روی این آدرس بذار</string>
+    <string name="dashboard_share_no_ip">به وای‌فای وصل شو یا هات‌اسپات را روشن کن</string>
+    <string name="dashboard_share_qr">کد QR آدرس پراکسی</string>
+    <string name="dashboard_national_title">فعال‌سازی اینترنت ملی</string>
+    <string name="dashboard_national_soon">به‌زودی</string>
 </resources>

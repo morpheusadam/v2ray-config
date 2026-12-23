@@ -48,6 +48,8 @@ data class DashboardState(
      * nothing at all. Fetched from the config repository rather than built in, so an
      * installed app can still be told about an update.
      */
+    /** Mirrors the "allow connections from LAN" pref so the share switch survives recomposition. */
+    val shareEnabled: Boolean = false,
     val notice: com.v2ray.ang.notice.Notice? = null,
 
     /**

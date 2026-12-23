@@ -111,6 +111,12 @@ fun MainScreen(
                 onNoticeAction = { mainViewModel.onNoticeAction() },
                 onNoticeDismiss = { mainViewModel.dismissNotice() },
                 onOpenMenu = { rootScope.launch { rootDrawerState.open() } },
+                onShareToggle = { on ->
+                    mainViewModel.setShareConnection(on)
+                    // The inbound's listen address is baked into the core's config, so a live
+                    // tunnel has to restart to pick the change up.
+                    if (uiState.isRunning) onAction(MainAction.RestartService)
+                },
             )
         }
     }
