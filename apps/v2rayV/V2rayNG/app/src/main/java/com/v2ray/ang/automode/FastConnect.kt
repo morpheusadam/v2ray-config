@@ -53,7 +53,10 @@ object VerifyTargets {
  *  A  reserve race: top 8 by history, 250 ms stagger, 5 in flight
  *  B  streaming race: 12 workers pulling from a priority queue
  *  C  widen to 16 workers at 12 s while nothing has verified
- *  D  hard stop at 19 s (best unverified goes live)
+ *  D  hard stop at 19 s: never an unverified config. A fresh LastGoodPool config that
+ *     re-verifies (2 of 3 targets + >=256 KB) goes live; otherwise keep searching
+ *     ("Searching for a verified server") and connect nothing. The live guard then
+ *     checks the connected tunnel ~5 s later and every 60 s from the VPN process.
  *  E  pool fill behind the first winner: up to 6 verified (<=3 per source, <=2 per /24)
  */
 class FastConnect(
@@ -142,10 +145,19 @@ class FastConnect(
     }
 
     /** Phase A. First verified reserve config wins; null when none does. */
-    suspend fun reserveRace(reserve: List<AutoModeEngine.ServerRef>): Verified? {
+    suspend fun reserveRace(
+        reserve: List<AutoModeEngine.ServerRef>,
+        manual: Set<String> = emptySet(),
+        gate: (suspend (Verified) -> Boolean)? = null,
+    ): Verified? {
         if (reserve.isEmpty()) return null
         val byGuid = reserve.associateBy { it.guid }
-        val ordered = AutoModeHistory.order(reserve.map { it.guid }).mapNotNull { byGuid[it] }.take(RESERVE_TOP)
+        // The user's own configs go first (stable), then the history order.
+        val ordered = FirstWave.order(
+            reserve.filter { it.guid in manual },
+            AutoModeHistory.order(reserve.map { it.guid }).mapNotNull { byGuid[it] },
+            emptyList(),
+        ) { it.guid }.take(RESERVE_TOP)
         val winner = CompletableDeferred<Verified?>()
         val v = coroutineScope {
             val sem = Semaphore(RESERVE_INFLIGHT)
@@ -158,7 +170,8 @@ class FastConnect(
                         val ver = pr?.let { verify(it) }
                         AutoModeHistory.record(r.guid, ver != null, pr?.d1 ?: 0, ver != null)
                         if (pr != null) MmkvManager.encodeServerTestDelayMillis(r.guid, pr.d1)
-                        if (ver != null) winner.complete(ver)
+                        // A manual config must also be fast enough before it may go live.
+                        if (ver != null && (gate == null || r.guid !in manual || gate(ver))) winner.complete(ver)
                     }
                 }
             }
@@ -183,7 +196,8 @@ class FastConnect(
         onFirst: (Verified) -> Unit,
         feed: CandidateFeed<AutoModeEngine.ServerRef>? = null,
         speedGate: (suspend (Verified) -> Boolean)? = null,
-        onHardStop: ((AutoModeEngine.ServerRef) -> Unit)? = null,
+        fallback: List<AutoModeEngine.ServerRef> = emptyList(),
+        strict: (suspend (Verified) -> Boolean)? = null,
     ): RaceResult {
         val poolTarget = FastSettings.poolTarget
         val queue = ConcurrentLinkedQueue(ZombieGuard.prefilter(candidates) { it.profile }.sortedByDescending(priority))
@@ -241,6 +255,23 @@ class FastConnect(
                 }
             }
 
+            // Hard-stop fallback: only a fresh LastGoodPool config that verifies again (and
+            // pulls >=256 KB through [strict]) may go live. Nothing unverified ever does.
+            suspend fun poolFallback() {
+                for (r in fallback) {
+                    if (stop.get() || isStopped() || firstAt.get() != 0L) return
+                    val pr = try { probeOne(r) } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (_: Throwable) { null } ?: continue
+                    val ver = verify(pr) ?: continue
+                    if (strict != null && !strict(ver)) continue
+                    if (!accept(ver)) continue
+                    if (firstAt.compareAndSet(0, System.currentTimeMillis())) {
+                        report("Connecting on a re-verified server from the last good list.")
+                        onFirst(ver)
+                    }
+                    return
+                }
+            }
+
             repeat(WORKERS) { workers.add(launch { workerLoop() }) }
             val widen = launch {
                 delay(WIDEN_MS)
@@ -249,6 +280,8 @@ class FastConnect(
                     repeat(WIDEN_EXTRA) { workers.add(launch { workerLoop() }) }
                 }
             }
+            var poolTried = false
+            var searchShown = false
             val watchdog = launch {
                 while (isActive) {
                     delay(200)
@@ -256,13 +289,18 @@ class FastConnect(
                     val f = firstAt.get()
                     if (verified.size >= poolTarget) break
                     if (probes.get() >= MAX_PROBES) { LogUtil.i(SpeedTargets.TAG, "fill cap: $MAX_PROBES probes"); break }
-                    if (f == 0L && now - start >= HARD_STOP_MS) {
-                        // Nothing verified in time: the best config that at least answered goes live.
-                        val best = working.minByOrNull { delays[it.guid] ?: Long.MAX_VALUE }
-                        if (best != null && onHardStop != null) {
-                            onHardStop(best)
+                    val exhausted = workers.all { it.isCompleted } && !moreComing()
+                    when (HardStop.decide(if (exhausted) HARD_STOP_MS else now - start, HARD_STOP_MS, f != 0L, fallback.size, poolTried)) {
+                        HardStopAction.USE_POOL -> {
+                            poolTried = true
+                            report("Re-checking the last good servers.")
+                            workers.add(launch { poolFallback() })
                         }
-                        break
+                        HardStopAction.SEARCH -> if (!searchShown) {
+                            searchShown = true
+                            report("Searching for a verified server...")
+                        }
+                        HardStopAction.WAIT -> {}
                     }
                     if (f != 0L && now - f >= POOL_BUDGET_MS) { LogUtil.i(SpeedTargets.TAG, "fill cap: ${POOL_BUDGET_MS / 1000}s, kept ${verified.size}"); break }
                     if (workers.all { it.isCompleted } && !moreComing()) break
@@ -310,9 +348,6 @@ class FastConnect(
             val m = Regex("^(\\d{1,3}\\.\\d{1,3}\\.\\d{1,3})\\.\\d{1,3}$").find(h)
             return m?.groupValues?.get(1) ?: h
         }
-
-        /** Post-connect health check through the running tunnel: must pull >=256 KB. */
-        fun postConnectOk(): Boolean = SpeedProbe.foreign(SpeedProbe.localProxy()) != null
 
         fun random(): Double = ThreadLocalRandom.current().nextDouble()
     }

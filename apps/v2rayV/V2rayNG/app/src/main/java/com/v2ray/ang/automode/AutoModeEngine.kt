@@ -339,6 +339,8 @@ class AutoModeEngine(
 
             // ---- fetch -------------------------------------------------------------
             val pinned = try { LastGoodPool.refs() } catch (_: Throwable) { emptyList() }
+            // The user's own configs (no subscription): first verify wave, next to LastGoodPool.
+            val manualRefs = try { manualConfigs() } catch (_: Throwable) { emptyList() }
             var candidates: List<ServerRef> = emptyList()
             val feed = CandidateFeed<ServerRef>()
             val fastPlan = FastPlan(emptyMap(), sources)
@@ -348,6 +350,7 @@ class AutoModeEngine(
                 // Streaming: every source is fetched at once (4 s each) and its configs are
                 // scored and handed to the probe workers the moment it answers.
                 fastPlan.pin(pinned)
+                fastPlan.pin(manualRefs)
                 beginStage(AutoModeStage.IMPORTING)
                 val srcSnapshot = sources
                 val proxySnapshot = proxy
@@ -436,7 +439,8 @@ class AutoModeEngine(
                 }
                 var lineKBps = 0L
                 var lineSummary = ""
-                val speedGate: suspend (FastConnect.Verified) -> Boolean = gate@{ v ->
+                val gateMutex = kotlinx.coroutines.sync.Mutex()
+                val speedGate: suspend (FastConnect.Verified) -> Boolean = gate@{ v -> gateMutex.withLock {
                     if (lineKBps <= 0L) {
                         lineKBps = withContext(Dispatchers.IO) { LineBaseline.get(AutoModeHistory.networkKey) }
                     }
@@ -447,14 +451,16 @@ class AutoModeEngine(
                     val good = kbps >= need
                     report("$lineSummary, need $need KB/s: ${if (good) "kept" else "too slow"}.")
                     good
-                }
+                } }
                 // Phase A: configs that worked before race while the subscriptions download.
-                val reserveRefs = (pinned + AutoModeReserve.servers().mapNotNull { g ->
-                    MmkvManager.decodeServerConfig(g)?.let { ServerRef(g, it) }
-                }).distinctBy { it.guid }
+                val reserveRefs = FirstWave.order(
+                    manualRefs, pinned,
+                    AutoModeReserve.servers().mapNotNull { g -> MmkvManager.decodeServerConfig(g)?.let { ServerRef(g, it) } },
+                ) { it.guid }
+                val manualGuids = manualRefs.map { it.guid }.toSet()
                 val reserveJob = async(Dispatchers.IO) {
                     try {
-                        fc.reserveRace(reserveRefs)?.also { goLive(it.ref, mapOf(it.ref.guid to it.delayMs)) }
+                        fc.reserveRace(reserveRefs, manualGuids, speedGate)?.also { goLive(it.ref, mapOf(it.ref.guid to it.delayMs)) }
                     } catch (e: CancellationException) { throw e } catch (_: Throwable) { null }
                 }
                 val rr = fc.race(
@@ -463,10 +469,10 @@ class AutoModeEngine(
                     { v -> goLive(v.ref, mapOf(v.ref.guid to v.delayMs)) },
                     feed = feed,
                     speedGate = speedGate,
-                    onHardStop = { ref ->
-                        if (!connected.get()) report("Connecting without a check.")
-                        goLive(ref, emptyMap())
-                    },
+                    // Never an unverified go-live: only a fresh last-good config that proves
+                    // itself again (>=256 KB through a throwaway core) may connect at the hard stop.
+                    fallback = pinned,
+                    strict = { v -> withContext(Dispatchers.IO) { measureConfigKBps(v.ref) } > 0.0 },
                 )
                 reserveJob.cancel()
                 producer?.cancel()
@@ -784,6 +790,12 @@ class AutoModeEngine(
         }
         purgeHistory(stale.get(), removed.get())
     }
+
+    /** Configs the user added by hand (default group, no subscription), minus trashed ones. */
+    private fun manualConfigs(): List<ServerRef> =
+        MmkvManager.decodeServerList(AppConfig.DEFAULT_SUBSCRIPTION_ID).mapNotNull { g ->
+            MmkvManager.decodeServerConfig(g)?.takeIf { !ZombieGuard.isBlocked(it) }?.let { ServerRef(g, it) }
+        }
 
     /** One watermarked download through a throwaway core: KB/s, 0 when it could not be measured. */
     private fun measureConfigKBps(ref: ServerRef): Double {

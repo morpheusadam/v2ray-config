@@ -103,6 +103,7 @@ object CoreServiceManager {
             LogUtil.e(AppConfig.TAG, "StartCore-Manager: $message", e)
             MessageHelper.sendMsg2UI(service, AppConfig.MSG_STATE_START_FAILURE, message)
             NotificationManager.cancelNotification()
+            com.v2ray.ang.automode.LiveGuard.stop()
             return false
         }
     }
@@ -176,6 +177,7 @@ object CoreServiceManager {
             MessageHelper.sendMsg2UI(service, AppConfig.MSG_STATE_START_SUCCESS, "")
         }
         NotificationManager.startSpeedNotification()
+        com.v2ray.ang.automode.LiveGuard.start(service)
         LogUtil.i(AppConfig.TAG, "StartCore-Manager: Core started successfully")
     }
 
@@ -210,6 +212,7 @@ object CoreServiceManager {
 
         MessageHelper.sendMsg2UI(service, AppConfig.MSG_STATE_STOP_SUCCESS, "")
         NotificationManager.cancelNotification()
+        com.v2ray.ang.automode.LiveGuard.stop()
 
         // The one moment an Auto Mode run is allowed again. A scheduled refresh is always
         // declined while the tunnel is up, so for anyone who switches the VPN on and leaves
