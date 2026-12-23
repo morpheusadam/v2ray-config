@@ -82,9 +82,12 @@ const val SAMPLE_WINDOW = 120
 private const val MB = 1024.0 * 1024.0
 private const val GB = MB * 1024.0
 
-/** Speed in MB/s, to one decimal — the unit the mockups read in. */
+/**
+ * Live speed in KB/s, whole numbers. In MB/s ordinary browsing on a mobile line reads
+ * "0.0" almost all the time, which looks broken; in KB/s the figure moves with every page.
+ */
 fun formatSpeedValue(bytesPerSecond: Long): String =
-    String.format(Locale.US, "%.1f", bytesPerSecond / MB)
+    String.format(Locale.US, "%d", (bytesPerSecond.coerceAtLeast(0) + 512) / 1024)
 
 /**
  * Session volume, switching unit at a gigabyte so the figure keeps its precision instead

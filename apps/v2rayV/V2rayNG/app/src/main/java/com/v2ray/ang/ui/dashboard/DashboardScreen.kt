@@ -159,7 +159,7 @@ fun DashboardScreen(
                     } else {
                         formatSpeedValue(state.downSpeed)
                     },
-                    unit = "MB/s",
+                    unit = if (showTestMeter) "MB/s" else "KB/s",
                     accent = Securo.Green,
                     fraction = if (showTestMeter) {
                         ratioOf(state.testingMbps, maxOf(state.lineMbps, state.testingMbps))
@@ -172,7 +172,7 @@ fun DashboardScreen(
                 MetricCard(
                     label = stringResource(R.string.dashboard_upload),
                     value = formatSpeedValue(state.upSpeed),
-                    unit = "MB/s",
+                    unit = "KB/s",
                     accent = Securo.Violet,
                     fraction = ratio(state.upSpeed, state.peakUp),
                     samples = state.upSamples,
