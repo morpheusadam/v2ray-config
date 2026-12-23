@@ -271,6 +271,7 @@ class AutoModeEngine(
      * runs first, then the normal pipeline, then the DNS-tunnel stage as the last resort.
      */
     suspend fun run(): AutoModeRunResult {
+        runCatching { AutoModeHistory.refreshNetworkKey(context) }
         if (!NationalMode.isEnabled(context)) return runNormal()
         val state = withContext(Dispatchers.IO) {
             NationalEnv.freshState()
@@ -432,7 +433,10 @@ class AutoModeEngine(
                 beginStage(AutoModeStage.IMPORTING)
                 val srcSnapshot = sources
                 val proxySnapshot = proxy
-                producer = async(Dispatchers.IO) {
+                // Detached from the run: a fetch blocked in a socket read cannot be cancelled
+                // at once, and a child would hold the run open until it returned (minutes on
+                // a filtered line), leaving the screen spinning after the result was final.
+                producer = kotlinx.coroutines.CoroutineScope(Dispatchers.IO + kotlinx.coroutines.SupervisorJob()).async {
                     streamSources(srcSnapshot, proxySnapshot, store, fastPlan, feed, fetchedLive, poolLive)
                 }
             } else {
@@ -855,6 +859,7 @@ class AutoModeEngine(
                             return@launch
                         }
                         source.lastFetchOkMillis = nowMs
+                        if (coroutineContext[kotlinx.coroutines.Job]?.isActive == false) return@launch
                         val refs = importLock.withLock { importOne(source, fetch.text, poolId, index, quota, removed) }
                         poolOut[source.url] = refs
                         val fresh = applyFilters(refs, store).filter { r ->

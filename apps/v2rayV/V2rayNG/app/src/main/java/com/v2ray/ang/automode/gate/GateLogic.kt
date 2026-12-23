@@ -33,7 +33,9 @@ object GateLogic {
         allowDnsFallback: Boolean = V3Tuning.DNS_FALLBACK_PASS,
     ): GateResult {
         if (!s.g1) return GateResult(GateVerdict.FAIL, GateFail.HTTP)
-        if (s.dns == DnsResult.FAIL) return GateResult(GateVerdict.FAIL, GateFail.DNS)
+        // DoH unreachable but real pages and bytes came through: browsing works (DNS resolves remotely), keep it as a slow last resort.
+        if (s.dns == DnsResult.FAIL) return if (s.g3 && s.bytes > 0) GateResult(GateVerdict.SOFT, GateFail.DNS)
+            else GateResult(GateVerdict.FAIL, GateFail.DNS)
         if (s.dns == DnsResult.FALLBACK && !allowDnsFallback) return GateResult(GateVerdict.FAIL, GateFail.DNS, true)
         if (!s.g3) return GateResult(GateVerdict.FAIL, GateFail.HTTP)
         val fb = s.dns == DnsResult.FALLBACK

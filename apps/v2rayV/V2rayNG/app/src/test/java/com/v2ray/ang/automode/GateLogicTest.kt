@@ -32,11 +32,13 @@ class GateLogicTest {
         assertEquals(GateVerdict.FAIL, r.verdict); assertEquals(GateFail.HTTP, r.reason)
     }
     @Test fun dnsFail_isFailDns() {
-        val r = GateLogic.verdict(steps(dns = DnsResult.FAIL), 300)
+        val r = GateLogic.verdict(steps(dns = DnsResult.FAIL, bytes = 0, kbps = 0.0), 300)
         assertEquals(GateVerdict.FAIL, r.verdict); assertEquals(GateFail.DNS, r.reason)
+        val s = GateLogic.verdict(steps(dns = DnsResult.FAIL), 300)
+        assertEquals(GateVerdict.SOFT, s.verdict); assertEquals(GateFail.DNS, s.reason)
     }
     @Test fun dnsFallback_failsUntilAllowed() {
-        val r = GateLogic.verdict(steps(dns = DnsResult.FALLBACK), 300)
+        val r = GateLogic.verdict(steps(dns = DnsResult.FALLBACK), 300, allowDnsFallback = false)
         assertEquals(GateVerdict.FAIL, r.verdict); assertEquals(GateFail.DNS, r.reason); assertTrue(r.dnsFallback)
         val ok = GateLogic.verdict(steps(dns = DnsResult.FALLBACK), 300, allowDnsFallback = true)
         assertEquals(GateVerdict.PASS, ok.verdict); assertTrue(ok.dnsFallback)

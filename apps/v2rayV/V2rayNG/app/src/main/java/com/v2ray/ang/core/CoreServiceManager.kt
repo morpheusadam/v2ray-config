@@ -50,6 +50,8 @@ object CoreServiceManager {
     private var networkMonitor: NetworkMonitor? = null
 
     @Volatile private var isReloading = false
+    /** True while a stale loop is stopped from [startCoreLoop]: its shutdown must not stop the service. */
+    @Volatile private var keepServiceOnStop = false
 
     /** Tun descriptor the core was started with, null in the proxy only and root run modes. */
     private var currentVpnInterface: ParcelFileDescriptor? = null
@@ -84,8 +86,14 @@ object CoreServiceManager {
      */
     fun startCoreLoop(vpnInterface: ParcelFileDescriptor?): Boolean {
         if (isRunning()) {
-            LogUtil.w(AppConfig.TAG, "StartCore-Manager: Core already running")
-            return false
+            // A loop left over without its service (it must not block every later Start):
+            // stop it and start clean.
+            LogUtil.w(AppConfig.TAG, "StartCore-Manager: Core already running, stopping the stale loop")
+            keepServiceOnStop = true
+            try { coreController.stopLoop() } catch (e: Exception) {
+                LogUtil.e(AppConfig.TAG, "StartCore-Manager: Failed to stop stale loop", e)
+            } finally { keepServiceOnStop = false }
+            if (isRunning()) return false
         }
 
         val service = getService()
@@ -438,6 +446,10 @@ object CoreServiceManager {
          * @return 0 for success, any other value for failure.
          */
         override fun shutdown(): Long {
+            // A reload (NEXT / Supervisor switch) stops only the Xray loop and starts it again
+            // on the same TUN; stopping the VPN service here would tear the tunnel down and
+            // leave a core running with no service, so every later Start fails.
+            if (isReloading || keepServiceOnStop) return 0
             val serviceControl = serviceControl?.get() ?: return -1
             return try {
                 serviceControl.stopService()

@@ -231,14 +231,13 @@ fun PowerRing(
                 if (stops) R.drawable.ic_stop_24dp else R.drawable.ic_power_settings_24dp
             ),
             // Spoken, so it has to name what the press actually does rather than what the
-            // button generally is. MainActivity.handleFabAction tests the run FIRST, so
-            // while one is in flight a press stops the scan and leaves the tunnel alone —
-            // even when the tunnel is up. Announcing "stop service" there is not vague, it
-            // is wrong, and a screen-reader user has nothing else to go on.
+            // button generally is. MainActivity.handleFabAction tests the tunnel FIRST: while
+            // connected a press disconnects (and cancels any run); otherwise a run in flight
+            // is what the press stops.
             contentDescription = stringResource(
                 when {
-                    working -> R.string.acc_stop_scan
                     connected -> R.string.acc_stop
+                    working -> R.string.acc_stop_scan
                     else -> R.string.acc_start
                 }
             ),

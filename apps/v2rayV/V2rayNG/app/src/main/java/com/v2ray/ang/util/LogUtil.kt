@@ -31,6 +31,8 @@ object LogUtil {
     }
 
     private fun minPriority(): Int {
+        // Debug builds log Auto Mode and service lifecycle (info) for on-device tests.
+        if (com.v2ray.ang.BuildConfig.DEBUG) return Log.INFO
         val cached = cachedMinPriority
         if (cached != CACHE_UNSET) {
             return cached

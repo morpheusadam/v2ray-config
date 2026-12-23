@@ -77,6 +77,7 @@ interface MainDataSource : Closeable {
 
     fun startAutoMode()
     fun cancelAutoMode()
+    fun queryAutoMode()
 
     /**
      * True when a server is selected and usable right now, so pressing power can connect

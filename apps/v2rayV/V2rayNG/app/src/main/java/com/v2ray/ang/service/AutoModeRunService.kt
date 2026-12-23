@@ -109,7 +109,8 @@ class AutoModeRunService : Service() {
             AppConfig.MSG_AUTOMODE_START -> handleStart()
             AppConfig.MSG_AUTOMODE_REFRESH -> handleScheduledRefresh(startId)
             AppConfig.MSG_AUTOMODE_PULSE -> handlePulse(startId)
-            AppConfig.MSG_AUTOMODE_CANCEL -> handleCancel()
+            AppConfig.MSG_AUTOMODE_CANCEL -> handleCancel(startId)
+            AppConfig.MSG_AUTOMODE_STATUS -> handleStatus(startId)
             else -> stopSelf(startId)
         }
         return START_NOT_STICKY
@@ -296,9 +297,31 @@ class AutoModeRunService : Service() {
         }
     }
 
-    private fun handleCancel() {
+    /**
+     * The screen only learns that a run ended from [publishFinish]. When the system kills
+     * this process mid-run that message never comes, so the screen asks: no engine here
+     * means no run, and it is told so.
+     */
+    private fun handleStatus(startId: Int) {
+        if (engine != null) {
+            publishProgress(true, lastMessage, lastRemainingMillis)
+            return
+        }
+        publishFinish("")
+        stopSelf(startId)
+    }
+
+    private fun handleCancel(startId: Int) {
         LogUtil.i(AppConfig.TAG, "AutoMode: cancel requested")
-        engine?.stop()
+        val running = engine
+        if (running == null) {
+            // Nothing to stop (the run already ended, or died with its process): say so,
+            // or the screen would wait for a finish that can never come.
+            publishFinish("")
+            stopSelf(startId)
+            return
+        }
+        running.stop()
         // The engine checks its stop flag between stages, so the run winds itself down and
         // still gets to clean up its scratch groups. Killing the service here would leave
         // several hundred throwaway profiles behind.

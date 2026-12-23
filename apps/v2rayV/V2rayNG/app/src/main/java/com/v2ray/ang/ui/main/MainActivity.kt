@@ -193,13 +193,20 @@ class MainActivity : HelperBaseComponentActivity() {
         // service anyway, and connecting mid-run would fight the run for the tunnel. The
         // cancel lived only on the Auto Mode row and in the notification, so the obvious
         // place to press to stop a scan was the one place that ignored it.
-        if (mainViewModel.uiState.value.autoMode.running) {
+        val state = mainViewModel.uiState.value
+        // A live tunnel wins: while connected the big button means "disconnect", even when a
+        // background run (a refill started by NEXT) is in flight. The run is cancelled with
+        // it, so it cannot reconnect behind the user's back.
+        if (state.isRunning) {
+            if (state.autoMode.running) mainViewModel.onAction(MainAction.ToggleAutoMode)
+            LauncherManager.stopService(this)
+            return
+        }
+        if (state.autoMode.running) {
             mainViewModel.onAction(MainAction.ToggleAutoMode)
             return
         }
-        if (mainViewModel.uiState.value.isRunning) {
-            LauncherManager.stopService(this)
-        } else if (SettingsManager.isVpnMode()) {
+        if (SettingsManager.isVpnMode()) {
             // The VPN consent dialog needs an Activity, and a run takes long enough that
             // the user may well have left by the time it finds a server — so consent is
             // asked for now, before anything is started, rather than at the end.

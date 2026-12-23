@@ -173,7 +173,10 @@ object LiveGuard {
                 if (ok >= LiveCheck.MIN_TARGETS || ok + (VerifyTargets.GLOBAL.size - i - 1) < LiveCheck.MIN_TARGETS) break
             }
         } else ok = LiveCheck.MIN_TARGETS
-        if (!withSpeed) return Sample(ok, 0, 0.0)
+        // Too few targets answered: the verdict is ZOMBIE whatever the speed sample says, and
+        // that sample costs up to 8 s per URL on a dead tunnel. Skipping it is what lets a
+        // dead server be replaced in seconds rather than a minute after connecting.
+        if (!withSpeed || ok < LiveCheck.MIN_TARGETS) return Sample(ok, 0, 0.0)
         val f = SpeedProbe.foreign(proxy)
         return Sample(ok, f?.bytes ?: 0, f?.kbps ?: 0.0)
     }
