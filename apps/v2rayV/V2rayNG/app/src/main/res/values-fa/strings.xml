@@ -620,4 +620,9 @@
     <string name="national_state_total">قطع کامل</string>
     <string name="golden_title">گلدن کانفیگ</string>
     <string name="golden_empty">هنوز گلدن کانفیگی نیست. کانفیگی که در ۳ نشست جدا در ۲۴ ساعت تست زنده را رد کند اینجا می‌آید.</string>
+    <string name="health_stable">پایدار</string>
+    <string name="health_degraded">کمی افت کرده</string>
+    <string name="health_bad_switched">افت شدید — جابه‌جا شد</string>
+    <string name="health_measuring">در حال سنجش</string>
+    <string name="health_detail">پینگ %1$d ms (قبلاً %2$d) · سرعت %3$d KB/s (قبلاً %4$d)</string>
 </resources>

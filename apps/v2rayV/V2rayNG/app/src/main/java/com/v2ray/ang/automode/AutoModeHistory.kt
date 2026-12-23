@@ -106,6 +106,15 @@ object AutoModeHistory {
         flush()
     }
 
+    /** A DEGRADED connect: half a failure in the posterior (the config worked, but worse than before). */
+    @Synchronized
+    fun recordDegraded(guid: String) {
+        val b = book()
+        val r = b.recs.firstOrNull { it.guid == guid } ?: return
+        r.beta += 0.5
+        flush()
+    }
+
     @Synchronized
     fun has(guid: String): Boolean = book().recs.any { it.guid == guid }
 
