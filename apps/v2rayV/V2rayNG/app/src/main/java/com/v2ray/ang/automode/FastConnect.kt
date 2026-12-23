@@ -48,6 +48,13 @@ object VerifyTargets {
     )
     val IRAN_EXTRA = listOf("https://www.aparat.com/", "https://www.digikala.com/")
 
+    /**
+     * Real sites a user opens. Some servers pass only the well-known check URLs (gstatic,
+     * cloudflare) and reset every other TLS connection: connected, but YouTube/BBC never load.
+     * Outside Iran mode a config must also open one of these.
+     */
+    val OPEN_WEB = listOf("https://www.youtube.com/generate_204", "https://www.wikipedia.org/")
+
     fun list(iranMode: Boolean): List<String> =
         if (iranMode) listOf(IranMode.probeUrl(), IRAN_EXTRA[0], IRAN_EXTRA[1]) else GLOBAL
 }
@@ -179,13 +186,15 @@ class FastConnect(
             listOf(urls[1], urls[2]).map { u -> async { NativeProbe.measure(p.content, u, PROBE_MS) } }.awaitAll()
         }
         var ds = (listOf(p.d1) + extra).filter { it > 0 }
-        if (ds.size < 2) {
+        var webOk = iranMode || extra[1] > 0
+        if (ds.size < 2 || !webOk) {
             val again = coroutineScope {
                 listOf(urls[1], urls[2]).map { u -> async { NativeProbe.measure(p.content, u, PROBE_MS) } }.awaitAll()
             }
-            ds = (listOf(p.d1) + again).filter { it > 0 }
+            if (ds.size < 2) ds = (listOf(p.d1) + again).filter { it > 0 }
+            webOk = webOk || again[1] > 0
         }
-        if (ds.size < 2) { ZombieGuard.markZombie(p.ref.profile, ZombieReason.HTTP_FAIL); return null }
+        if (ds.size < 2 || !webOk) { ZombieGuard.markZombie(p.ref.profile, ZombieReason.HTTP_FAIL); return null }
         val floor = floorFor(p.ref.profile)
         if (ds.any { PingCensor.belowFloor(it, floor) }) return null
         if (ds.size == 3 && ds.max() - ds.min() <= 3) return null
