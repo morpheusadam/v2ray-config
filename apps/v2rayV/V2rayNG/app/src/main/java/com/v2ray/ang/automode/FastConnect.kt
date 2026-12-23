@@ -132,6 +132,7 @@ class FastConnect(
                 com.v2ray.ang.automode.golden.GoldenBook.recordFail(p.ref.profile)
                 ZombieGuard.markZombie(p.ref.profile, when (o.reason) {
                     GateFail.DEAD_AFTER_CONNECT -> ZombieReason.DEAD_AFTER_CONNECT
+                        GateFail.WHITELIST -> ZombieReason.WHITELIST
                     else -> ZombieReason.TIMEOUT // the probe just passed: a flaky line, not a dead server
                 })
                 null
@@ -194,7 +195,12 @@ class FastConnect(
             if (ds.size < 2) ds = (listOf(p.d1) + again).filter { it > 0 }
             webOk = webOk || again[1] > 0
         }
-        if (ds.size < 2 || !webOk) { ZombieGuard.markZombie(p.ref.profile, ZombieReason.HTTP_FAIL); return null }
+        // Check URLs answer but YouTube does not: one more real site before calling it whitelist-only.
+        if (ds.size >= 2 && !webOk) webOk = NativeProbe.measure(p.content, VerifyTargets.OPEN_WEB[1], PROBE_MS) > 0
+        if (ds.size < 2 || !webOk) {
+            ZombieGuard.markZombie(p.ref.profile, if (ds.size >= 2) ZombieReason.WHITELIST else ZombieReason.HTTP_FAIL)
+            return null
+        }
         val floor = floorFor(p.ref.profile)
         if (ds.any { PingCensor.belowFloor(it, floor) }) return null
         if (ds.size == 3 && ds.max() - ds.min() <= 3) return null

@@ -17,7 +17,7 @@ import java.security.MessageDigest
  */
 const val ZOMBIE_TAG = "V2rayV-Zombie"
 
-enum class ZombieReason { TLS_HANDSHAKE_FAILURE, CONN_REFUSED, NOT_TLS, BAD_CERT, TIMEOUT, HTTP_FAIL, FLAKY, DEAD_AFTER_CONNECT, DNS_FAIL }
+enum class ZombieReason { TLS_HANDSHAKE_FAILURE, CONN_REFUSED, NOT_TLS, BAD_CERT, TIMEOUT, HTTP_FAIL, FLAKY, DEAD_AFTER_CONNECT, DNS_FAIL, WHITELIST }
 
 /** Every static deny rule in one tunable list. A rule returns a label when it rejects. */
 object StaticDeny {
@@ -100,6 +100,8 @@ class ZombieBook(private val v3: Boolean = true, private val now: () -> Long = {
     private val blockedSniPort = HashMap<String, Long>()
     private val blockedSecret = HashMap<String, Long>()
     private val blockedNet = HashMap<String, Long>()
+    /** WHITELIST siblings: same IPv4:port, and the same /24 on that port. */
+    private val blockedHostPort = HashMap<String, Long>()
 
     class Keys(val fp: String, val sniPort: String, val secret: String, val net24: String, val host: String = "")
 
@@ -125,6 +127,11 @@ class ZombieBook(private val v3: Boolean = true, private val now: () -> Long = {
             if (sniOk(k.sniPort) && (blockedSniPort["$s|${k.sniPort}"] ?: 0) > t) return true
             if (k.secret.isNotEmpty() && (blockedSecret["$s|${k.secret}"] ?: 0) > t) return true
             if (k.net24.isNotEmpty() && (blockedNet["$s|${k.net24}"] ?: 0) > t) return true
+            if (blockedHostPort.isNotEmpty() && k.host.isNotEmpty()) {
+                val port = k.sniPort.substringAfterLast(':')
+                if ((blockedHostPort["$s|${k.host}:$port"] ?: 0) > t) return true
+                if (k.net24.isNotEmpty() && (blockedHostPort["$s|n:${k.net24}:$port"] ?: 0) > t) return true
+            }
         }
         return false
     }
@@ -155,6 +162,7 @@ class ZombieBook(private val v3: Boolean = true, private val now: () -> Long = {
         }
         val strikes = if (old != null && !old.slow && old.until + REPEAT_WINDOW_MS > t && !flaky) old.strikes + 1 else 1
         val ttl = when {
+            reason == ZombieReason.WHITELIST -> TTL_LONG
             laddered -> NET_STEPS[minOf(strikes, NET_STEPS.size) - 1]
             strikes >= 2 -> TTL_LONG
             flaky -> TTL_FLAKY
@@ -172,7 +180,7 @@ class ZombieBook(private val v3: Boolean = true, private val now: () -> Long = {
 
     /** Recomputes the sibling blocks (sni:port, uuid, /24) from the entries. Deterministic. */
     private fun rebuild() {
-        blockedSniPort.clear(); blockedSecret.clear(); blockedNet.clear()
+        blockedSniPort.clear(); blockedSecret.clear(); blockedNet.clear(); blockedHostPort.clear()
         val t = now()
         val live = byFp.values.filter { it.until > t && !it.slow }
         val minHosts = if (v3) UUID_MIN_HOSTS else 1
@@ -182,6 +190,18 @@ class ZombieBook(private val v3: Boolean = true, private val now: () -> Long = {
         }
         live.filter { it.tls && it.secret.isNotEmpty() }.groupBy { it.scope to it.secret }.forEach { (g, es) ->
             if (es.map { it.host.ifEmpty { it.fp } }.toSet().size >= minHosts) blockedSecret["${g.first}|${g.second}"] = es.maxOf { it.until }
+        }
+        // A whitelist-only server (check URLs pass, real sites reset) is an operator policy, not a
+        // network accident: its other copies on the same IP:port (other subs, other sni/uuid) and its
+        // /24 neighbours on that port are the same box or the same operator. IPv4 outside Cloudflare only.
+        for (e in live) if (e.reason == ZombieReason.WHITELIST && StaticDeny.ipv4(e.host) != null && !StaticDeny.isCloudflare(e.host)) {
+            val port = e.sniPort.substringAfterLast(':')
+            val hk = "${e.scope}|${e.host}:$port"
+            blockedHostPort[hk] = maxOf(blockedHostPort[hk] ?: 0, e.until)
+            if (e.net24.isNotEmpty()) {
+                val nk = "${e.scope}|n:${e.net24}:$port"
+                blockedHostPort[nk] = maxOf(blockedHostPort[nk] ?: 0, minOf(e.until, t + TTL_ZOMBIE))
+            }
         }
         // 3+ live zombies in one /24 block the whole /24 for 6 h.
         live.filter { it.net24.isNotEmpty() && !StaticDeny.isCloudflare(it.host) }.groupBy { it.scope to it.net24 }.forEach { (g, es) ->
@@ -196,7 +216,7 @@ class ZombieBook(private val v3: Boolean = true, private val now: () -> Long = {
         rebuild()
     }
 
-    fun clear() { byFp.clear(); blockedSniPort.clear(); blockedSecret.clear(); blockedNet.clear() }
+    fun clear() { byFp.clear(); blockedSniPort.clear(); blockedSecret.clear(); blockedNet.clear(); blockedHostPort.clear() }
 
     /** Removes expired entries and their sibling blocks. Returns how many went. */
     fun purgeExpired(): Int {
@@ -340,7 +360,7 @@ object ZombieGuard {
         val k = keys(p)
         val n = net()
         write { it.purgeExpired(); it.mark(k, reason, n) }
-        if (reason == ZombieReason.DEAD_AFTER_CONNECT || reason == ZombieReason.FLAKY) {
+        if (reason == ZombieReason.DEAD_AFTER_CONNECT || reason == ZombieReason.FLAKY || reason == ZombieReason.WHITELIST) {
             com.v2ray.ang.automode.golden.GoldenBook.noteZombie(p)
         }
         LogUtil.i(ZOMBIE_TAG, "zombie ${reason.name} ${p.server}:${p.serverPort} net=$n total=${view().count()}")
