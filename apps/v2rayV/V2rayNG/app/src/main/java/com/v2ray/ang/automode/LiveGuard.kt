@@ -164,7 +164,7 @@ object LiveGuard {
         return (pool + manual).distinct()
             .filter { it != current && !skipped.containsKey(it) }
             .filter { g -> MmkvManager.decodeServerConfig(g)?.let { !ZombieGuard.isBlocked(it) } == true }
-            .sortedByDescending { SpeedStore.get(it) }
+            .sortedWith(compareBy<String> { g -> MmkvManager.decodeServerConfig(g)?.let { ZombieGuard.isDemoted(it) } == true }.thenByDescending { SpeedStore.get(it) })
             .firstOrNull()
     }
 

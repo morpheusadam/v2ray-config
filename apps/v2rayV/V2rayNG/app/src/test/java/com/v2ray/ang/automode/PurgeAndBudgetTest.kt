@@ -28,6 +28,7 @@ class PurgeAndBudgetTest {
         var t = 0L
         val b = ZombieBook { t }
         b.mark(b.keysOf("1.1.1.1", "443", "a", "s"), ZombieReason.FLAKY)
+        b.mark(b.keysOf("1.1.1.1", "443", "a", "s"), ZombieReason.FLAKY)
         t += 13 * H
         assertEquals(1, b.purgeExpired())
         assertEquals(0, b.entries().size)
