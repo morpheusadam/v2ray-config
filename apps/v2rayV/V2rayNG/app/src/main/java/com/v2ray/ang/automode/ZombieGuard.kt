@@ -184,7 +184,7 @@ class ZombieBook(private val v3: Boolean = true, private val now: () -> Long = {
             if (es.map { it.host.ifEmpty { it.fp } }.toSet().size >= minHosts) blockedSecret["${g.first}|${g.second}"] = es.maxOf { it.until }
         }
         // 3+ live zombies in one /24 block the whole /24 for 6 h.
-        live.filter { it.net24.isNotEmpty() }.groupBy { it.scope to it.net24 }.forEach { (g, es) ->
+        live.filter { it.net24.isNotEmpty() && !StaticDeny.isCloudflare(it.host) }.groupBy { it.scope to it.net24 }.forEach { (g, es) ->
             if (es.map { it.fp }.toSet().size >= 3) blockedNet["${g.first}|${g.second}"] = minOf(es.maxOf { it.until }, t + TTL_NET)
         }
     }

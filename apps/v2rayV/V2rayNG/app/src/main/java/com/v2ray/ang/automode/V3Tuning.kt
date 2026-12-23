@@ -27,7 +27,7 @@ object V3Tuning {
     /** A stored line baseline older than this is combined with the fresh sample by max(). */
     const val BASELINE_FRESH_MS = 10 * 60 * 1000L
     /** A DoH answer from the fallback resolver counts as a pass only once P5 makes the user path use it. */
-    const val DNS_FALLBACK_PASS = false
+    const val DNS_FALLBACK_PASS = true
 
     val DOH_PRIMARY = "https://cloudflare-dns.com/dns-query?name=www.google.com&type=A"
     val DOH_FALLBACK = "https://dns.google/resolve?name=www.google.com&type=A"

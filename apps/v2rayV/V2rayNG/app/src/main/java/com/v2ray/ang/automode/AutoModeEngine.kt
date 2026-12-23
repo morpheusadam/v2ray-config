@@ -271,6 +271,7 @@ class AutoModeEngine(
      * runs first, then the normal pipeline, then the DNS-tunnel stage as the last resort.
      */
     suspend fun run(): AutoModeRunResult {
+        runCatching { AutoModeHistory.refreshNetworkKey(context) }
         if (!NationalMode.isEnabled(context)) return runNormal()
         val state = withContext(Dispatchers.IO) {
             NationalEnv.freshState()

@@ -175,9 +175,8 @@ object StandbyManager {
                 GoldenBook.recordFail(p)
                 if (guid !in manualGuids()) runCatching {
                     ZombieGuard.markZombie(p, when (o.reason) {
-                        GateFail.DNS -> ZombieReason.DNS_FAIL
                         GateFail.DEAD_AFTER_CONNECT -> ZombieReason.DEAD_AFTER_CONNECT
-                        else -> ZombieReason.HTTP_FAIL
+                        else -> ZombieReason.TIMEOUT // the probe just passed: a flaky line, not a dead server
                     })
                 }
             }
