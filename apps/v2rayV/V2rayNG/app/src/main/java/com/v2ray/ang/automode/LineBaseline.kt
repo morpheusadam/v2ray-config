@@ -63,6 +63,12 @@ object LineBaseline {
     /** Key per network; the caller supplies MCC+MNC or SSID. */
     fun cached(netKey: String): Long = kv.decodeLong("kbps_$netKey", 0)
 
+    /** Age of the stored baseline in ms; Long.MAX_VALUE when none. */
+    fun ageMs(netKey: String): Long {
+        val at = kv.decodeLong("at_$netKey", 0)
+        return if (at <= 0) Long.MAX_VALUE else (System.currentTimeMillis() - at).coerceAtLeast(0)
+    }
+
     fun get(netKey: String, force: Boolean = false): Long {
         val at = kv.decodeLong("at_$netKey", 0)
         val c = cached(netKey)

@@ -2,6 +2,11 @@ package com.v2ray.ang.automode
 
 import android.content.Context
 import com.v2ray.ang.AppConfig
+import com.v2ray.ang.automode.gate.GateFail
+import com.v2ray.ang.automode.gate.GateLogic
+import com.v2ray.ang.automode.gate.GateVerdict
+import com.v2ray.ang.automode.gate.GoLiveGate
+import com.v2ray.ang.automode.gate.VerifyQueue
 import com.v2ray.ang.core.CoreConfigManager
 import com.v2ray.ang.dto.entities.ProfileItem
 import com.v2ray.ang.enums.EConfigType
@@ -78,6 +83,42 @@ class FastConnect(
     private class Probe(val ref: AutoModeEngine.ServerRef, val d1: Long, val content: String)
 
     private val allDelays = ConcurrentLinkedQueue<Long>()
+
+    /** v3: every config passes the go-live gate before it may go live (flag pref_auto_v3_gate). */
+    private val v3 = V3Tuning.gateEnabled()
+    /** Gated configs that were alive but slow; only used at the hard stop when nothing else passed. */
+    private val soft = CopyOnWriteArrayList<Verified>()
+
+    private fun scoreOf(ref: AutoModeEngine.ServerRef, typical: Long, verifyScore: Double): Double {
+        val ewma = AutoModeHistory.ewma(ref.guid).let { if (it <= 0) typical.toDouble() else it }
+        val stability = AutoModeHistory.mean(ref.guid)
+        return 0.5 * verifyScore + 0.3 * stability + 0.2 * (1.0 / (1.0 + ewma / 1500.0)) +
+            ScoreWeights.DELAY_WEIGHT * (1.0 / (1.0 + typical / 800.0)) + 0.05 * SpeedStore.signal(ref.guid)
+    }
+
+    /** v3 go-live gate on one throwaway core. PASS gives a Verified; SOFT is kept aside; FAIL is marked. */
+    private suspend fun gateVerify(p: Probe): Verified? {
+        val net = AutoModeHistory.networkKey
+        val o = GoLiveGate.run(context, p.ref.guid, iranMode) { sample ->
+            GateLogic.threshold(FastSettings.ratio(), FastSettings.floorKBps(), LineBaseline.cached(net), LineBaseline.ageMs(net), sample)
+        }
+        LogUtil.i(SpeedTargets.TAG, "gate ${p.ref.guid.take(6)} ${o.verdict} ${o.reason ?: ""} ${o.kbps.toInt()} KB/s ${o.bytes} B ${o.ms} ms")
+        if (o.bytes > 0) SpeedStore.put(p.ref.guid, o.kbps)
+        return when (o.verdict) {
+            GateVerdict.PASS -> Verified(p.ref, p.d1, scoreOf(p.ref, p.d1, 1.0))
+            GateVerdict.SOFT -> { soft.add(Verified(p.ref, p.d1, scoreOf(p.ref, p.d1, 0.5))); null }
+            GateVerdict.FAIL -> {
+                ZombieGuard.markZombie(p.ref.profile, when (o.reason) {
+                    GateFail.DNS -> ZombieReason.DNS_FAIL
+                    GateFail.DEAD_AFTER_CONNECT -> ZombieReason.DEAD_AFTER_CONNECT
+                    else -> ZombieReason.HTTP_FAIL
+                })
+                null
+            }
+        }
+    }
+
+    private suspend fun verifyAny(p: Probe): Verified? = if (v3) gateVerify(p) else verify(p)
     private val probes = java.util.concurrent.atomic.AtomicInteger(0)
 
     private fun floorFor(p: ProfileItem): Long {
@@ -167,11 +208,11 @@ class FastConnect(
                     sem.withPermit {
                         if (winner.isCompleted || isStopped()) return@launch
                         val pr = probeOne(r)
-                        val ver = pr?.let { verify(it) }
+                        val ver = pr?.let { verifyAny(it) }
                         AutoModeHistory.record(r.guid, ver != null, pr?.d1 ?: 0, ver != null)
                         if (pr != null) MmkvManager.encodeServerTestDelayMillis(r.guid, pr.d1)
                         // A manual config must also be fast enough before it may go live.
-                        if (ver != null && (gate == null || r.guid !in manual || gate(ver))) winner.complete(ver)
+                        if (ver != null && (v3 || gate == null || r.guid !in manual || gate(ver))) winner.complete(ver)
                     }
                 }
             }
@@ -202,6 +243,8 @@ class FastConnect(
         val poolTarget = FastSettings.poolTarget
         val queue = ConcurrentLinkedQueue(ZombieGuard.prefilter(candidates) { it.profile }.sortedByDescending(priority))
         val gateLock = kotlinx.coroutines.sync.Mutex()
+        val gateSlots = Semaphore(V3Tuning.GATE_PARALLEL)
+        val vq = VerifyQueue<Probe>()
         fun nextRef(): AutoModeEngine.ServerRef? = queue.poll() ?: feed?.poll()
         fun moreComing(): Boolean = !queue.isEmpty() || (feed != null && (feed.isOpen || !feed.isEmpty()))
         val verified = CopyOnWriteArrayList<Verified>()
@@ -227,16 +270,32 @@ class FastConnect(
         coroutineScope {
             suspend fun workerLoop() {
                 while (!stop.get() && !isStopped() && isActive) {
-                    val r = nextRef()
-                    if (r == null) {
-                        if (feed != null && feed.isOpen) { delay(FEED_POLL_MS); continue }
-                        break
+                    // v3: take the best probed config (delay ascending, slow ones last) when a gate slot is free.
+                    var gated: Probe? = null
+                    if (v3 && gateSlots.tryAcquire()) {
+                        gated = vq.poll(allowLate = System.currentTimeMillis() - start >= V3Tuning.LATE_VERIFY_AFTER_MS || !moreComing())
+                        if (gated == null) gateSlots.release()
                     }
-                    val pr = try { probeOne(r) } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (_: Throwable) { null }
-                    if (pr == null) { outcome(r, false); AutoModeHistory.record(r.guid, false, 0, false); continue }
-                    delays[r.guid] = pr.d1
-                    MmkvManager.encodeServerTestDelayMillis(r.guid, pr.d1)
-                    val ver = verify(pr)
+                    val pr: Probe?
+                    val r: AutoModeEngine.ServerRef
+                    if (gated != null) {
+                        pr = gated
+                        r = gated.ref
+                    } else {
+                        val nr = nextRef()
+                        if (nr == null) {
+                            if (v3 && !vq.isEmpty()) { delay(FEED_POLL_MS); continue }
+                            if (feed != null && feed.isOpen) { delay(FEED_POLL_MS); continue }
+                            break
+                        }
+                        r = nr
+                        pr = try { probeOne(r) } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (_: Throwable) { null }
+                        if (pr == null) { outcome(r, false); AutoModeHistory.record(r.guid, false, 0, false); continue }
+                        delays[r.guid] = pr.d1
+                        MmkvManager.encodeServerTestDelayMillis(r.guid, pr.d1)
+                        if (v3) { vq.add(pr, pr.d1); continue }
+                    }
+                    val ver = try { verifyAny(pr) } finally { if (gated != null) gateSlots.release() }
                     outcome(r, ver != null)
                     AutoModeHistory.record(r.guid, ver != null, pr.d1, ver != null)
                     if (ver == null) { working.add(r); continue }
@@ -248,7 +307,7 @@ class FastConnect(
                     }
                     // Pool entries must also be fast enough for this line. The first one is
                     // already live, so it stays whatever the gate says.
-                    if (speedGate != null) {
+                    if (!v3 && speedGate != null) {
                         val good = gateLock.withLock { speedGate(ver) }
                         if (!good && !isFirst) verified.remove(ver)
                     }
@@ -261,8 +320,8 @@ class FastConnect(
                 for (r in fallback) {
                     if (stop.get() || isStopped() || firstAt.get() != 0L) return
                     val pr = try { probeOne(r) } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (_: Throwable) { null } ?: continue
-                    val ver = verify(pr) ?: continue
-                    if (strict != null && !strict(ver)) continue
+                    val ver = verifyAny(pr) ?: continue
+                    if (!v3 && strict != null && !strict(ver)) continue
                     if (!accept(ver)) continue
                     if (firstAt.compareAndSet(0, System.currentTimeMillis())) {
                         report("Connecting on a re-verified server from the last good list.")
@@ -287,6 +346,13 @@ class FastConnect(
                     delay(200)
                     val now = System.currentTimeMillis()
                     val f = firstAt.get()
+                    if (v3 && f == 0L && now - start >= HARD_STOP_MS && (poolTried || fallback.isEmpty()) && soft.isNotEmpty()) {
+                        val best = soft.maxByOrNull { it.score }!!
+                        if (accept(best) && firstAt.compareAndSet(0, System.currentTimeMillis())) {
+                            report("Connecting on the best available server (slow).")
+                            onFirst(best)
+                        }
+                    }
                     if (verified.size >= poolTarget) break
                     if (probes.get() >= MAX_PROBES) { LogUtil.i(SpeedTargets.TAG, "fill cap: $MAX_PROBES probes"); break }
                     val exhausted = workers.all { it.isCompleted } && !moreComing()

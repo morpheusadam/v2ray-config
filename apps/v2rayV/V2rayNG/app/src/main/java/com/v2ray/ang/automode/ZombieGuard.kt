@@ -13,7 +13,7 @@ import java.security.MessageDigest
  */
 const val ZOMBIE_TAG = "V2rayV-Zombie"
 
-enum class ZombieReason { TLS_HANDSHAKE_FAILURE, CONN_REFUSED, NOT_TLS, BAD_CERT, TIMEOUT, HTTP_FAIL, FLAKY, DEAD_AFTER_CONNECT }
+enum class ZombieReason { TLS_HANDSHAKE_FAILURE, CONN_REFUSED, NOT_TLS, BAD_CERT, TIMEOUT, HTTP_FAIL, FLAKY, DEAD_AFTER_CONNECT, DNS_FAIL }
 
 /** Every static deny rule in one tunable list. A rule returns a label when it rejects. */
 object StaticDeny {
