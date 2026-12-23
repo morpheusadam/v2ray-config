@@ -154,13 +154,11 @@ object LiveGuard {
 
     private fun judge(s: Sample): LiveVerdict = LiveCheck.judge(s.targetsOk, s.bytes, s.kbps, gate())
 
-    private fun fetchOk(): Boolean {
-        val proxy = SpeedProbe.localProxy()
-        for (url in VerifyTargets.GLOBAL) {
-            val r = SpeedProbe.download(url, proxy, maxBytes = 2048, maxMs = 4000)
-            if (r.httpCode in 200..399) return true
-        }
-        return false
+    /** The tunnel is healthy only when a real site opens, not just the check URLs. */
+    private fun fetchOk(): Boolean = webOk(SpeedProbe.localProxy())
+
+    private fun webOk(proxy: java.net.Proxy): Boolean = VerifyTargets.OPEN_WEB.any {
+        SpeedProbe.download(it, proxy, maxBytes = 2048, maxMs = 4000).httpCode in 200..399
     }
 
     /** Small fetches against every target (stops at 2 ok) plus, optionally, the 256 KB sample. */
@@ -172,6 +170,8 @@ object LiveGuard {
                 if (SpeedProbe.download(url, proxy, maxBytes = 2048, maxMs = 4000).httpCode in 200..399) ok++
                 if (ok >= LiveCheck.MIN_TARGETS || ok + (VerifyTargets.GLOBAL.size - i - 1) < LiveCheck.MIN_TARGETS) break
             }
+            // 2 check URLs alone are not enough: a whitelist-only server passes those.
+            if (ok >= LiveCheck.MIN_TARGETS && !webOk(proxy)) ok = LiveCheck.MIN_TARGETS - 1
         } else ok = LiveCheck.MIN_TARGETS
         // Too few targets answered: the verdict is ZOMBIE whatever the speed sample says, and
         // that sample costs up to 8 s per URL on a dead tunnel. Skipping it is what lets a

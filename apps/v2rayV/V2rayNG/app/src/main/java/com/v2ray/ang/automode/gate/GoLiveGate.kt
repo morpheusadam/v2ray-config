@@ -71,6 +71,9 @@ object GoLiveGate {
             val d1 = scope.async { httpOk(proxy, G1_URL, minOf(V3Tuning.STEP_MS.toLong(), left())) }
             val dDns = scope.async { dns(proxy, left()) }
             val d3 = scope.async { httpOk(proxy, if (iranMode) G3_IRAN_URL else G3_URL, minOf(V3Tuning.STEP_MS.toLong(), left())) }
+            val dWeb = scope.async {
+                iranMode || com.v2ray.ang.automode.VerifyTargets.OPEN_WEB.any { httpOk(proxy, it, minOf(V3Tuning.STEP_MS.toLong(), left())) }
+            }
             val dl = scope.async {
                 if (d1.await()) download(proxy, prog, deadline) else Unit
             }
@@ -79,6 +82,8 @@ object GoLiveGate {
             withTimeoutOrNull(left()) { dl.await() }
             val dnsRes = withTimeoutOrNull(left()) { dDns.await() } ?: DnsResult.FAIL
             val g3 = withTimeoutOrNull(left()) { d3.await() } ?: false
+            val web = withTimeoutOrNull(left()) { dWeb.await() } ?: false
+            if (!web) return@withContext fail(GateFail.HTTP)
 
             val bytes = prog.bytes.get()
             val kbps = kbpsOf(prog)
