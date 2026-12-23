@@ -250,3 +250,23 @@ class NationalBookTest {
         assertEquals(d2, NationalBook.parse(NationalBook.encode(d2)))
     }
 }
+
+class GoldenStageTest {
+    private fun ref(guid: String, server: String) =
+        com.v2ray.ang.automode.AutoModeEngine.ServerRef(guid, plain(server))
+
+    @Test fun goldenRefsBecomeGoldenStageCandidatesInOrder() {
+        val out = GoldenStage.fromRefs(listOf(ref("g1", "a.example.com"), ref("g2", "b.example.com")))
+        assertEquals(listOf(Stage.GOLDEN, Stage.GOLDEN), out.map { it.stage })
+        assertEquals(listOf("a.example.com", "b.example.com"), out.map { it.profile.server })
+    }
+
+    @Test fun duplicateEndpointOfferedOnce() {
+        val out = GoldenStage.fromRefs(listOf(ref("g1", "a.example.com"), ref("g2", "a.example.com")))
+        assertEquals(1, out.size)
+    }
+
+    @Test fun emptyBasketFallsThrough() {
+        assertTrue(GoldenStage.fromRefs(emptyList()).isEmpty())
+    }
+}

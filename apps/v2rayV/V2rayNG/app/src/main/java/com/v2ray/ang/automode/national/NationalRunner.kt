@@ -19,12 +19,18 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.isActive
 
 /**
- * Hook for the golden-config book. Another branch adds `GoldenBook.stageCandidates()`; until it
- * lands the GOLDEN stage of the ladder is empty and simply falls through.
+ * The GOLDEN stage of the ladder: the golden basket, best first. The candidates still go through
+ * the national relaxed gate like every other stage.
  */
 object GoldenStage {
-    // TODO: return GoldenBook.stageCandidates() mapped to NationalCandidate(Stage.GOLDEN, ...).
-    fun candidates(): List<NationalCandidate> = emptyList()
+    fun candidates(): List<NationalCandidate> =
+        runCatching { fromRefs(com.v2ray.ang.automode.golden.GoldenBook.stageCandidates()) }.getOrDefault(emptyList())
+
+    /** Pure mapping, order kept (best first); the same endpoint is never offered twice. */
+    internal fun fromRefs(refs: List<com.v2ray.ang.automode.AutoModeEngine.ServerRef>): List<NationalCandidate> =
+        refs.distinctBy { com.v2ray.ang.automode.store.ConfigKey.of(it.profile) }.map {
+            NationalCandidate(Stage.GOLDEN, it.profile, "golden " + (it.profile.remarks.ifBlank { it.profile.server.orEmpty() }))
+        }
 }
 
 /** Orchestrates the national connect ladder over the pure candidate builders in [NationalLadder]. */
