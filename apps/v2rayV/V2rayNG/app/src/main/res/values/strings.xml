@@ -652,4 +652,6 @@ A mirror serves the same files from somewhere else — but whoever runs it then 
     <string name="dashboard_share_qr">QR code of the proxy address</string>
     <string name="dashboard_national_title">National internet</string>
     <string name="dashboard_national_soon">Coming soon</string>
+    <string name="golden_title">Golden configs</string>
+    <string name="golden_empty">No golden configs yet. A config earns the place after it passes the live check in 3 separate sessions over 24 hours.</string>
 </resources>

@@ -255,11 +255,17 @@ object AngConfigManager {
 
             // Batch save all parsed configs (only one serverList read/write)
             if (configs.isNotEmpty()) {
+                // One canonical key everywhere: drop repeats inside the batch and servers already saved elsewhere.
+                val unique = com.v2ray.ang.automode.store.ServerDedupe.filterIncoming(configs, if (append) null else subid)
                 if (!append) {
                     MmkvManager.removeServerViaSubid(subid)
                 }
-                val keyToProfile = batchSaveConfigs(configs, subid)
-                val matchKey = findMatchedProfileKey(keyToProfile, removedSelected)
+                val keyToProfile = batchSaveConfigs(unique, subid)
+                var matchKey = findMatchedProfileKey(keyToProfile, removedSelected)
+                if (matchKey == null && removedSelected != null && com.v2ray.ang.automode.store.ConfigKey.dedupable(removedSelected)) {
+                    // The replaced selected server survives as a duplicate in another group: keep it selected.
+                    matchKey = com.v2ray.ang.automode.store.ServerDedupe.savedKeys()[com.v2ray.ang.automode.store.ConfigKey.of(removedSelected)]
+                }
                 matchKey?.let { MmkvManager.setSelectServer(it) }
             }
 

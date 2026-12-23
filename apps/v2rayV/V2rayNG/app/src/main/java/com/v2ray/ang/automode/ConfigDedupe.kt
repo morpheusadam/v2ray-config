@@ -31,7 +31,10 @@ object ConfigDedupe {
     }
 
     fun <T> dedupeProfiles(items: List<T>, profileOf: (T) -> ProfileItem): List<T> =
-        dedupe(items) {
+        dedupe(com.v2ray.ang.automode.store.ConfigKey.collapse(items, {
+            val p = profileOf(it)
+            if (com.v2ray.ang.automode.store.ConfigKey.dedupable(p)) com.v2ray.ang.automode.store.ConfigKey.of(p) else "u${System.identityHashCode(it)}"
+        })) {
             val p = profileOf(it)
             Triple(p.server.orEmpty(), p.serverPort.orEmpty(), p.password.orEmpty())
         }

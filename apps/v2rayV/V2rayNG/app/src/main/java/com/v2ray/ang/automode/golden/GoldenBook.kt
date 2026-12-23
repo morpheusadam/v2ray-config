@@ -1,7 +1,19 @@
 package com.v2ray.ang.automode.golden
 
 import com.tencent.mmkv.MMKV
+import android.content.Context
 import com.v2ray.ang.automode.AutoModeEngine
+import com.v2ray.ang.automode.AutoModeHistory
+import com.v2ray.ang.automode.FastSettings
+import com.v2ray.ang.automode.LineBaseline
+import com.v2ray.ang.automode.gate.GateLogic
+import com.v2ray.ang.automode.gate.GateVerdict
+import com.v2ray.ang.automode.gate.GoLiveGate
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+import java.util.concurrent.atomic.AtomicBoolean
 import com.v2ray.ang.automode.store.BookBackend
 import com.v2ray.ang.automode.store.ConfigKey
 import com.v2ray.ang.automode.store.MmkvBook
@@ -98,4 +110,36 @@ object GoldenBook {
 
     /** The key of a saved guid (for UI tap lookups). */
     fun keyOfGuid(guid: String): String? = MmkvManager.decodeServerConfig(guid)?.let { ConfigKey.of(it) }
+
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val busy = AtomicBoolean(false)
+
+    /**
+     * Piggybacks on a finished background refresh: re-verifies at most [max] golden entries
+     * that are due (once per 24 h each) through the same go-live gate. Tiny data, never blocks.
+     */
+    fun piggyback(context: Context, iranMode: Boolean, max: Int = 2) {
+        if (!busy.compareAndSet(false, true)) return
+        scope.launch {
+            try {
+                val index = savedIndex()
+                for (e in due().take(max)) {
+                    val guid = resolveGuid(e, index) ?: continue
+                    val net = AutoModeHistory.networkKey
+                    val o = GoLiveGate.run(context.applicationContext, guid, iranMode) { sample ->
+                        GateLogic.threshold(FastSettings.ratio(), FastSettings.floorKBps(), LineBaseline.cached(net), LineBaseline.ageMs(net), sample)
+                    }
+                    val p = profileOf(e) ?: continue
+                    when (o.verdict) {
+                        GateVerdict.PASS -> recordPass(p, o.kbps)
+                        GateVerdict.FAIL -> recordFail(p)
+                        GateVerdict.SOFT -> Unit
+                    }
+                }
+            } catch (_: Throwable) {
+            } finally {
+                busy.set(false)
+            }
+        }
+    }
 }

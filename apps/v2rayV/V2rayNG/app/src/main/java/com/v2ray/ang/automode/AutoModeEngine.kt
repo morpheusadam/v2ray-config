@@ -1121,8 +1121,7 @@ class AutoModeEngine(
         return merged
     }
 
-    private fun endpointKey(item: ProfileItem): String =
-        "${item.configType}|${item.server}|${item.serverPort}|${item.password}"
+    private fun endpointKey(item: ProfileItem): String = com.v2ray.ang.automode.store.ConfigKey.of(item)
 
     /**
      * Serial by design: two downloads racing over one radio measure the radio, not the

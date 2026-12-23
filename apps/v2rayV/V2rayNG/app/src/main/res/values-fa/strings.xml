@@ -611,4 +611,6 @@
     <string name="dashboard_share_qr">کد QR آدرس پراکسی</string>
     <string name="dashboard_national_title">فعال‌سازی اینترنت ملی</string>
     <string name="dashboard_national_soon">به‌زودی</string>
+    <string name="golden_title">گلدن کانفیگ</string>
+    <string name="golden_empty">هنوز گلدن کانفیگی نیست. کانفیگی که در ۳ نشست جدا در ۲۴ ساعت تست زنده را رد کند اینجا می‌آید.</string>
 </resources>

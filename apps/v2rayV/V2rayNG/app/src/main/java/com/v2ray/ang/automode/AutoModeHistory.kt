@@ -107,6 +107,9 @@ object AutoModeHistory {
     }
 
     @Synchronized
+    fun has(guid: String): Boolean = book().recs.any { it.guid == guid }
+
+    @Synchronized
     fun mean(guid: String): Double =
         book().recs.firstOrNull { it.guid == guid }?.let { it.alpha / (it.alpha + it.beta) } ?: 0.5
 
