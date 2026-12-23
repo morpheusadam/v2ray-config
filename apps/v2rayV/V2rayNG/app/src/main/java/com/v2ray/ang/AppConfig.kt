@@ -93,6 +93,8 @@ object AppConfig {
     const val PREF_AUTO_SORT_AFTER_TEST = "pref_auto_sort_after_test"
     /** Auto Mode v3 P2: cross-process zombie book policy (per-network TTL, slow demote, uuid >= 3 hosts). Default ON. */
     const val PREF_AUTO_V3_BOOK = "pref_auto_v3_book"
+    /** Auto Mode v3 health: compare every connect with the config baseline (ping/speed); BAD switches. Default ON. */
+    const val PREF_AUTO_V3_HEALTH = "pref_auto_v3_health"
     const val PREF_REAL_PING_CONCURRENCY = "pref_real_ping_concurrency"
 
     /** Cache keys. */

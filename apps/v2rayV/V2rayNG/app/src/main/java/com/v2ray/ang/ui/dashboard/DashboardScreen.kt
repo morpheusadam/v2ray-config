@@ -209,6 +209,8 @@ fun DashboardScreen(
                 onSettings = onAutoModeSettings,
             )
 
+            HealthLine(connected = state.connected, measuring = autoModeRunning)
+
             // One slot, two tenants. While a run is finding a server the space belongs to
             // the countdown — that is the moment the user is actually waiting on something
             // and wants to know how long. The rest of the time it is the notice, which is

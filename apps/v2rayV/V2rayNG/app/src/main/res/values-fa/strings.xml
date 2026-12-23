@@ -611,4 +611,9 @@
     <string name="dashboard_share_qr">کد QR آدرس پراکسی</string>
     <string name="dashboard_national_title">فعال‌سازی اینترنت ملی</string>
     <string name="dashboard_national_soon">به‌زودی</string>
+    <string name="health_stable">پایدار</string>
+    <string name="health_degraded">کمی افت کرده</string>
+    <string name="health_bad_switched">افت شدید — جابه‌جا شد</string>
+    <string name="health_measuring">در حال سنجش</string>
+    <string name="health_detail">پینگ %1$d ms (قبلاً %2$d) · سرعت %3$d KB/s (قبلاً %4$d)</string>
 </resources>

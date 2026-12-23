@@ -7,6 +7,8 @@ import com.v2ray.ang.automode.gate.GateLogic
 import com.v2ray.ang.automode.gate.GateVerdict
 import com.v2ray.ang.automode.gate.GoLiveGate
 import com.v2ray.ang.automode.gate.VerifyQueue
+import com.v2ray.ang.automode.health.Health
+import com.v2ray.ang.automode.health.HealthGuard
 import com.v2ray.ang.core.CoreConfigManager
 import com.v2ray.ang.dto.entities.ProfileItem
 import com.v2ray.ang.enums.EConfigType
@@ -104,9 +106,18 @@ class FastConnect(
         }
         LogUtil.i(SpeedTargets.TAG, "gate ${p.ref.guid.take(6)} ${o.verdict} ${o.reason ?: ""} ${o.kbps.toInt()} KB/s ${o.bytes} B ${o.ms} ms")
         if (o.bytes > 0) SpeedStore.put(p.ref.guid, o.kbps)
+        // v3 health: judge this connect against the config baseline BEFORE it moves (adds no probe: reuses the
+        // gate RTT and throughput). BAD never goes live from the race; it is only a last resort at the hard stop.
+        val health = if (o.verdict != GateVerdict.FAIL) HealthGuard.onConnect(p.ref.guid, p.ref.profile, p.d1, if (o.bytes > 0) o.kbps else 0.0) else null
+        if (health?.verdict == Health.BAD) {
+            LogUtil.i(SpeedTargets.TAG, "health BAD ${p.ref.guid.take(6)}: skipped, next candidate")
+            soft.add(Verified(p.ref, p.d1, scoreOf(p.ref, p.d1, 0.1)))
+            return null
+        }
+        val healthX = if (health?.verdict == Health.DEGRADED) 0.85 else 1.0
         return when (o.verdict) {
-            GateVerdict.PASS -> Verified(p.ref, p.d1, scoreOf(p.ref, p.d1, 1.0))
-            GateVerdict.SOFT -> { soft.add(Verified(p.ref, p.d1, scoreOf(p.ref, p.d1, 0.5))); null }
+            GateVerdict.PASS -> Verified(p.ref, p.d1, scoreOf(p.ref, p.d1, 1.0) * healthX)
+            GateVerdict.SOFT -> { soft.add(Verified(p.ref, p.d1, scoreOf(p.ref, p.d1, 0.5) * healthX)); null }
             GateVerdict.FAIL -> {
                 ZombieGuard.markZombie(p.ref.profile, when (o.reason) {
                     GateFail.DNS -> ZombieReason.DNS_FAIL

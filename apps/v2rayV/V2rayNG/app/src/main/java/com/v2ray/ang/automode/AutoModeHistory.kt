@@ -106,6 +106,15 @@ object AutoModeHistory {
         flush()
     }
 
+    /** A DEGRADED connect: half a failure in the posterior (the config worked, but worse than before). */
+    @Synchronized
+    fun recordDegraded(guid: String) {
+        val b = book()
+        val r = b.recs.firstOrNull { it.guid == guid } ?: return
+        r.beta += 0.5
+        flush()
+    }
+
     @Synchronized
     fun mean(guid: String): Double =
         book().recs.firstOrNull { it.guid == guid }?.let { it.alpha / (it.alpha + it.beta) } ?: 0.5

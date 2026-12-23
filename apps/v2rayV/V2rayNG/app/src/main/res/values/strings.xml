@@ -652,4 +652,9 @@ A mirror serves the same files from somewhere else — but whoever runs it then 
     <string name="dashboard_share_qr">QR code of the proxy address</string>
     <string name="dashboard_national_title">National internet</string>
     <string name="dashboard_national_soon">Coming soon</string>
+    <string name="health_stable">Stable</string>
+    <string name="health_degraded">Slightly degraded</string>
+    <string name="health_bad_switched">Big drop - switched</string>
+    <string name="health_measuring">Checking</string>
+    <string name="health_detail">ping %1$d ms (was %2$d) · speed %3$d KB/s (was %4$d)</string>
 </resources>
