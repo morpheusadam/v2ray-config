@@ -296,6 +296,7 @@ https://github.com/briqt/xray-panel
 https://github.com/BROadmin/BROray
 https://github.com/BROadmin/BROray-Light
 https://github.com/Brown8600/free-vpn-sub-bilingual
+https://github.com/BS1388/SUB-USA
 https://github.com/bubu629/free-v2ray-clash-auto-subscription-pool
 https://github.com/buegordm-a11y/MatinGhanbari-v2ray-configs
 https://github.com/bUmmy1337/universe-client
@@ -1297,6 +1298,7 @@ https://github.com/parsa-vxt/minimal-v2rayn-routing
 https://github.com/Parsa013Ah/OpenCode-Unlimited-ProxyPool
 https://github.com/ParsaImi/V2rayConfigs-Speed-Test-Script
 https://github.com/Parsairom/sub-panel
+https://github.com/Parsatech0/xray-panel
 https://github.com/partocode/Free-VLESS-Reality-Configs
 https://github.com/parvizireza534-hash/probable-adventure
 https://github.com/parviztermux12-cell/vless-subscription
@@ -1575,6 +1577,7 @@ https://github.com/Sparky2273/V2RayConverter
 https://github.com/sparrow-proxy/sparrow-proxy-panel
 https://github.com/SpecterLogic/Drkozol
 https://github.com/splatedk-web/vless-splate-configs-country
+https://github.com/SPW-SL/SPW-XUI
 https://github.com/ssavnayt/AWCFG-CONFIG-LIST
 https://github.com/ssbaxys/v2ray-configs
 https://github.com/Ssby432/railway-vless-ws
@@ -1815,8 +1818,8 @@ https://github.com/xLyouLx/Filter-duplicates-key
 https://github.com/xLyouLx/SNI-sub-filter
 https://github.com/xmeng-cx/ipv6-socks-panelv3
 https://github.com/xmwengxing/CFPilot
-https://github.com/xno1n/NEXORA
 https://github.com/xno1n/nexora
+https://github.com/xno1n/NEXORA
 https://github.com/xpersian/zarib-config
 https://github.com/Xpos587/vless-sub-server
 https://github.com/xsmac/ClashX-V2Ray-TopFreeProxy
