@@ -3,6 +3,7 @@ package com.v2ray.ang.handler
 import android.content.Context
 import android.graphics.Bitmap
 import android.text.TextUtils
+import com.v2ray.ang.automode.national.NationalImport
 import com.v2ray.ang.AppConfig
 import com.v2ray.ang.R
 import com.v2ray.ang.core.CoreConfigManager
@@ -177,13 +178,16 @@ object AngConfigManager {
      * @return A pair containing the number of configurations and subscriptions imported.
      */
     fun importBatchConfig(server: String?, subid: String, append: Boolean): Pair<Int, Int> {
+        // DNS-tunnel endpoints (dnstt:// link or JSON profile) go to the national book.
+        val tunnels = try { NationalImport.absorb(server) } catch (e: Exception) { 0 }
         var count = parseBatchConfig(Utils.decode(server), subid, append)
         if (count <= 0) {
             count = parseBatchConfig(server, subid, append)
         }
-        if (count <= 0) {
+        if (count <= 0 && tunnels <= 0) {
             count = parseCustomConfigServer(server, subid, append)
         }
+        count += tunnels
 
         var countSub = parseBatchSubscription(server)
         if (countSub <= 0) {
@@ -660,13 +664,16 @@ object AngConfigManager {
      * @return The number of configurations parsed.
      */
     private fun parseConfigViaSub(server: String?, subid: String, append: Boolean): Int {
+        // DNS-tunnel endpoints (dnstt:// link or JSON profile) go to the national book.
+        val tunnels = try { NationalImport.absorb(server) } catch (e: Exception) { 0 }
         var count = parseBatchConfig(Utils.decode(server), subid, append)
         if (count <= 0) {
             count = parseBatchConfig(server, subid, append)
         }
-        if (count <= 0) {
+        if (count <= 0 && tunnels <= 0) {
             count = parseCustomConfigServer(server, subid, append)
         }
+        count += tunnels
         return count
     }
 

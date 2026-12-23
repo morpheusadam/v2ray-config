@@ -61,8 +61,10 @@ object AppConfig {
     const val PREF_IPV6_ENABLED = "pref_ipv6_enabled"
     const val PREF_PREFER_IPV6 = "pref_prefer_ipv6"
     const val PREF_PROXY_SHARING = "pref_proxy_sharing_enabled"
-    /** Reserved for the national-internet toggle; nothing reads it yet. */
+    /** National-internet toggle (dashboard tile); read by NationalMode and the engine. */
     const val PREF_NATIONAL_MODE = "pref_national_mode"
+    /** Experimental dnstt fallback for the national DNS-tunnel stage (default off). */
+    const val PREF_NATIONAL_DNSTT = "pref_national_dnstt"
     const val PREF_ENABLE_LOCAL_PROXY = "pref_enable_local_proxy"
     const val PREF_SOCKS_PORT = "pref_socks_port"
     const val PREF_DYNAMIC_SOCKS_PORT = "pref_dynamic_socks_port"

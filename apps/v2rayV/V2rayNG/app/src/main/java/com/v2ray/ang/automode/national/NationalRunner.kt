@@ -1,0 +1,208 @@
+package com.v2ray.ang.automode.national
+
+import android.content.Context
+import com.v2ray.ang.AppConfig
+import com.v2ray.ang.automode.LastGoodPool
+import com.v2ray.ang.dto.entities.ProfileItem
+import com.v2ray.ang.enums.EConfigType
+import com.v2ray.ang.fmt.ShadowsocksFmt
+import com.v2ray.ang.fmt.TrojanFmt
+import com.v2ray.ang.fmt.VlessFmt
+import com.v2ray.ang.fmt.VmessFmt
+import com.v2ray.ang.handler.MmkvManager
+import com.v2ray.ang.util.LogUtil
+import com.v2ray.ang.util.Utils
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.isActive
+
+/**
+ * Hook for the golden-config book. Another branch adds `GoldenBook.stageCandidates()`; until it
+ * lands the GOLDEN stage of the ladder is empty and simply falls through.
+ */
+object GoldenStage {
+    // TODO: return GoldenBook.stageCandidates() mapped to NationalCandidate(Stage.GOLDEN, ...).
+    fun candidates(): List<NationalCandidate> = emptyList()
+}
+
+/** Orchestrates the national connect ladder over the pure candidate builders in [NationalLadder]. */
+object NationalRunner {
+    const val SCRATCH_SUB = "automode-national-scratch"
+    const val PARALLEL = 3
+    const val BUDGET_MS = 120_000L
+
+    data class Win(
+        val stage: Stage,
+        val profile: ProfileItem,
+        val label: String,
+        val archiveKey: String?,
+        val outcome: NationalGate.Outcome,
+    )
+
+    private val regLock = Any()
+
+    /** ARCHIVE -> GOLDEN -> STARLINK -> WHITE_SNI. Null when none of them yields a working config. */
+    suspend fun climb(context: Context, state: NetworkState?, report: (String) -> Unit): Win? {
+        val t0 = System.currentTimeMillis()
+        val now = t0
+        val net = NationalEnv.networkId(context)
+        val carrier = NationalEnv.carrier(context)
+        val data = NationalEnv.store.data()
+        val pool = loadPool()
+        val tried = HashSet<String>()
+
+        for (stage in NationalLadder.poolStages(state)) {
+            if (!currentCoroutineContext().isActive || System.currentTimeMillis() - t0 > BUDGET_MS) break
+            val cands = when (stage) {
+                Stage.ARCHIVE -> NationalLadder.archiveCandidates(data.entries, data.profiles, now, carrier, net)
+                Stage.GOLDEN -> GoldenStage.candidates()
+                Stage.STARLINK -> NationalLadder.starlinkCandidates(pool, tried, NationalEnv::keyOf)
+                Stage.WHITE_SNI -> NationalLadder.whiteSniCandidates(
+                    pool, NationalBook.cfIps(data, net), (now / 86_400_000L).toInt(), NationalEnv::keyOf,
+                )
+                else -> emptyList()
+            }.filter { tried.add(NationalEnv.keyOf(it.profile)) }
+            if (cands.isEmpty()) continue
+            report("National: trying ${stage.name.lowercase()} (${cands.size})")
+            val win = gateStage(context, stage, cands, t0)
+            if (win != null) {
+                remember(win, state, net, carrier, data)
+                return win
+            }
+        }
+        return null
+    }
+
+    /** DNS-tunnel stage, last resort: imported XDNS endpoints over the best resolvers of this line. */
+    suspend fun tunnel(context: Context, state: NetworkState?, report: (String) -> Unit): Win? {
+        val data = NationalEnv.store.data()
+        val endpoints = NationalTunnels.endpoints(data)
+        if (endpoints.isEmpty()) return null
+        val net = NationalEnv.networkId(context)
+        val carrier = NationalEnv.carrier(context)
+        val dnsttOn = MmkvManager.decodeSettingsBool(AppConfig.PREF_NATIONAL_DNSTT, false)
+
+        for (ep in endpoints) {
+            if (!currentCoroutineContext().isActive) break
+            val inner = parseInner(ep.innerLink) ?: continue
+            report("National: scanning resolvers for ${ep.domain}")
+            val top = ResolverScanner.scanAndRemember(context, ep.domain, carrier, net).filter { it.ok }.map { it.addr }
+            val resolvers = (ep.resolvers + top).distinct().take(ResolverRanking.KEEP)
+            if (resolvers.isEmpty()) continue
+            val profile = when (ep.kind) {
+                TunnelKind.XDNS -> DnsTunnel.xdnsProfile(inner, ep, resolvers)
+                TunnelKind.DNSTT -> {
+                    if (!dnsttOn) {
+                        LogUtil.i(AppConfig.TAG, "National: dnstt endpoint skipped (pref_national_dnstt is off)")
+                        null
+                    } else {
+                        val plan = DnsTunnel.DnsttPlan(ep.domain, ep.pubKey, resolvers.first(), 17053)
+                        // TODO: bundle libdnstt.so and swap NoDnsttBackend for a real child-process backend.
+                        if (DnsTunnel.NoDnsttBackend.start(plan)) DnsTunnel.dnsttProfile(inner, plan) else null
+                    }
+                }
+            } ?: continue
+            val cand = NationalCandidate(Stage.DNSTT, profile, "dns-tunnel ${ep.domain}")
+            val win = gateStage(context, Stage.DNSTT, listOf(cand), System.currentTimeMillis())
+            if (win != null) return win
+        }
+        return null
+    }
+
+    private suspend fun gateStage(context: Context, stage: Stage, cands: List<NationalCandidate>, t0: Long): Win? {
+        var bestSoft: Win? = null
+        for (batch in cands.chunked(PARALLEL)) {
+            if (!currentCoroutineContext().isActive || System.currentTimeMillis() - t0 > BUDGET_MS) break
+            val outs = coroutineScope { batch.map { c -> async { gateOne(context, stage, c) } }.awaitAll() }
+            batch.forEachIndexed { i, c ->
+                val key = c.archiveKey
+                if (key != null && outs[i].verdict == NVerdict.FAIL) {
+                    NationalEnv.store.mutate { NationalBook.retest(it, key, false, System.currentTimeMillis()) }
+                }
+            }
+            val idx = NationalGateLogic.pick(outs.map { it.downBytes }, outs.map { it.verdict })
+            if (idx < 0) continue
+            val w = Win(stage, batch[idx].profile, batch[idx].label, batch[idx].archiveKey, outs[idx])
+            if (outs[idx].verdict == NVerdict.PASS) return w
+            if (bestSoft == null || w.outcome.downBytes > bestSoft.outcome.downBytes) bestSoft = w
+        }
+        // A trickle that carried bytes beats nothing on a tiered line.
+        return bestSoft
+    }
+
+    private suspend fun gateOne(context: Context, stage: Stage, c: NationalCandidate): NationalGate.Outcome {
+        val guid = Utils.getUuid()
+        synchronized(regLock) { MmkvManager.encodeServerConfig(guid, c.profile.copy(subscriptionId = SCRATCH_SUB)) }
+        return try {
+            val upload = stage == Stage.WHITE_SNI || stage == Stage.DNSTT || WhiteSni.isCdnFronted(c.profile)
+            NationalGate.run(context, guid, needUpload = upload)
+        } finally {
+            synchronized(regLock) { MmkvManager.removeServer(guid) }
+        }
+    }
+
+    private fun remember(win: Win, state: NetworkState?, net: String, carrier: String, before: NationalBookData) {
+        val st = state ?: return
+        if (!NationalArchive.shouldRecord(st, true)) return
+        val key = NationalEnv.keyOf(win.profile)
+        val now = System.currentTimeMillis()
+        NationalEnv.store.mutate { d ->
+            var out = NationalBook.record(d, key, key, win.profile, net, st, carrier, now)
+            if (win.stage == Stage.WHITE_SNI) {
+                win.profile.server?.takeIf { WhiteSni.CF_SAMPLE.contains(it) || com.v2ray.ang.automode.StaticDeny.isCloudflare(it) }
+                    ?.let { out = NationalBook.learnCfIp(out, net, it) }
+            }
+            out
+        }
+    }
+
+    private fun loadPool(): List<ProfileItem> {
+        val saved = MmkvManager.decodeAllServerList().mapNotNull { MmkvManager.decodeServerConfig(it) }
+        val good = LastGoodPool.refs().map { it.profile }
+        return (saved + good)
+            .filter { it.configType != EConfigType.CUSTOM && it.subscriptionId != SCRATCH_SUB }
+            .filter { (it.serverPort?.toIntOrNull() ?: 0) > 0 && !it.server.isNullOrBlank() }
+            .distinctBy { NationalEnv.keyOf(it) }
+    }
+
+    internal fun parseInner(link: String): ProfileItem? = runCatching {
+        val l = link.trim()
+        when {
+            l.startsWith("vless://") -> VlessFmt.parse(l)
+            l.startsWith("vmess://") -> VmessFmt.parse(l)
+            l.startsWith("trojan://") -> TrojanFmt.parse(l)
+            l.startsWith("ss://") -> ShadowsocksFmt.parse(l)
+            else -> null
+        }
+    }.getOrNull()
+}
+
+/** The archive's cheap upkeep: one TCP probe on the oldest due entry, no core, no download. */
+object NationalRetest {
+    private const val TCP_MS = 3_000
+
+    fun piggyback(context: Context): Boolean {
+        val now = System.currentTimeMillis()
+        val d = NationalEnv.store.data()
+        val due = NationalArchive.dueForRetest(d.entries, now).firstOrNull() ?: return false
+        val p = d.profiles[due.key]
+        val ok = p != null && tcp(context, p.server, p.serverPort)
+        NationalEnv.store.mutate { NationalBook.retest(it, due.key, ok, now) }
+        return true
+    }
+
+    private fun tcp(context: Context, host: String?, port: String?): Boolean {
+        val h = host?.trim().orEmpty()
+        val pt = port?.toIntOrNull() ?: return false
+        if (h.isEmpty()) return false
+        var s: java.net.Socket? = null
+        return try {
+            s = java.net.Socket()
+            NationalEnv.underlying(context)?.let { runCatching { it.bindSocket(s) } }
+            s.connect(java.net.InetSocketAddress(h, pt), TCP_MS)
+            true
+        } catch (_: Throwable) { false } finally { try { s?.close() } catch (_: Throwable) {} }
+    }
+}

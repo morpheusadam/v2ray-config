@@ -22,9 +22,12 @@ data class ArchiveEntry(
     val alpha: Double = 2.0,
     val beta: Double = 1.0,
     val failStreak: Int = 0,
+    /** MCC+MNC of the SIM when the entry passed (a survivor on one carrier may be dead on another). */
+    val carrier: String = "",
 )
 
-enum class Stage { ARCHIVE, STARLINK, NORMAL, DNSTT }
+/** GOLDEN: hook for the GoldenBook branch (empty until it lands). WHITE_SNI: clean-IP / whitelisted-SNI variants of CDN-fronted configs. */
+enum class Stage { ARCHIVE, GOLDEN, STARLINK, WHITE_SNI, NORMAL, DNSTT }
 
 /** Pure policy for the national archive; storage (MMKV multi-process) is a thin layer on top. */
 object NationalArchive {
@@ -53,6 +56,7 @@ object NationalArchive {
         val merged = if (old == null) fresh else old.copy(
             fingerprint = fresh.fingerprint, networkId = fresh.networkId, state = fresh.state,
             traits = fresh.traits, lastSeen = now, alpha = old.alpha + 1, failStreak = 0,
+            carrier = fresh.carrier.ifEmpty { old.carrier },
         )
         val all = list.filter { it.key != fresh.key } + merged
         return prune(all, now)
@@ -73,8 +77,16 @@ object NationalArchive {
         else if (e.failStreak + 1 >= DROP_AFTER_FAILS) null
         else e.copy(beta = e.beta + 1, failStreak = e.failStreak + 1, lastTested = now)
 
-    fun ranked(list: List<ArchiveEntry>, now: Long): List<ArchiveEntry> =
-        list.sortedByDescending { score(it, now) }
+    const val CARRIER_BONUS = 0.08
+    const val NETWORK_BONUS = 0.04
+
+    /** Best first. A survivor seen on the same carrier / same network ranks above an equal one elsewhere. */
+    fun ranked(list: List<ArchiveEntry>, now: Long, carrier: String = "", networkId: String = ""): List<ArchiveEntry> =
+        list.sortedByDescending {
+            score(it, now) +
+                (if (carrier.isNotEmpty() && it.carrier == carrier) CARRIER_BONUS else 0.0) +
+                (if (networkId.isNotEmpty() && it.networkId == networkId) NETWORK_BONUS else 0.0)
+        }
 
     /** Seed prior for a config we never saw survive: only traits of past survivors count. */
     fun seedWorthy(t: ConfigTraits) = t.starlinkIp || t.dnstt || t.cdnFront
@@ -86,7 +98,7 @@ object NationalArchive {
     /** Order in which national mode tries sources. dnstt is always last. */
     fun stageOrder(state: NetworkState): List<Stage> = when (state) {
         NetworkState.NATIONAL_ONLY, NetworkState.TIERED ->
-            listOf(Stage.ARCHIVE, Stage.STARLINK, Stage.NORMAL, Stage.DNSTT)
+            listOf(Stage.ARCHIVE, Stage.GOLDEN, Stage.STARLINK, Stage.WHITE_SNI, Stage.NORMAL, Stage.DNSTT)
         NetworkState.TOTAL -> emptyList()
         else -> listOf(Stage.NORMAL)
     }

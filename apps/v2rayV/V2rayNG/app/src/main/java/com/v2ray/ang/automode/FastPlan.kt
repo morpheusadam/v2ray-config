@@ -1,5 +1,7 @@
 package com.v2ray.ang.automode
 
+import com.v2ray.ang.automode.national.NationalEnv
+
 /**
  * Scores every candidate before any packet is sent, keeps the top [TOP_N] by Thompson draw
  * (20% exploration), and learns online from each probe outcome.
@@ -79,6 +81,7 @@ class FastPlan(
 
     fun learn(r: AutoModeEngine.ServerRef, ok: Boolean) {
         if (ok) LastGoodPool.record(r.guid, r.profile) else LastGoodPool.drop(r.guid)
+        if (ok) NationalEnv.recordIfRestricted(r.profile, true)
         feats[r.guid]?.let { ConfigScorer.learn(it, ok) }
         tmplOf[r.guid]?.let { TemplateBook.credit(it, ok, nInSub[r.guid] ?: 1) }
     }

@@ -2,6 +2,11 @@ package com.v2ray.ang.automode
 
 import android.content.Context
 import com.v2ray.ang.AppConfig
+import com.v2ray.ang.automode.national.NationalEnv
+import com.v2ray.ang.automode.national.NationalMode
+import com.v2ray.ang.automode.national.NationalRunner
+import com.v2ray.ang.automode.national.NetworkState
+import com.v2ray.ang.automode.national.NetworkStateProbe
 import com.v2ray.ang.dto.RealPingEvent
 import com.v2ray.ang.dto.entities.ProfileItem
 import com.v2ray.ang.dto.entities.SubscriptionItem
@@ -260,7 +265,80 @@ class AutoModeEngine(
 
     private fun isStopped(): Boolean = stopped.get()
 
-    suspend fun run(): AutoModeRunResult = withContext(Dispatchers.IO) {
+    /**
+     * Entry point. With the national toggle off this is exactly the normal pipeline. With it on and
+     * the line detected as restricted, the national ladder (archive, golden, Starlink, white-SNI)
+     * runs first, then the normal pipeline, then the DNS-tunnel stage as the last resort.
+     */
+    suspend fun run(): AutoModeRunResult {
+        if (!NationalMode.isEnabled(context)) return runNormal()
+        val state = withContext(Dispatchers.IO) {
+            NationalEnv.freshState()
+                ?: try { NetworkStateProbe.detect(context).state.also { NationalEnv.saveState(it) } } catch (e: Exception) { null }
+        }
+        if (state == NetworkState.OPEN || state == NetworkState.FILTERED) return runNormal()
+        if (state == NetworkState.TOTAL) {
+            val msg = "National mode: the line reaches no server at all; only local sharing works."
+            report(msg)
+            return AutoModeRunResult(success = false, message = msg)
+        }
+
+        val climbed = try {
+            NationalRunner.climb(context, state, ::report)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            LogUtil.i(AppConfig.TAG, "AutoMode: national ladder failed: ${e.message}")
+            null
+        }
+        if (climbed != null) return publishNational(climbed)
+
+        val normal = runNormal()
+        if (normal.success) return normal
+
+        val tunnel = try {
+            NationalRunner.tunnel(context, state, ::report)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            LogUtil.i(AppConfig.TAG, "AutoMode: national tunnel stage failed: ${e.message}")
+            null
+        }
+        return if (tunnel != null) publishNational(tunnel) else normal
+    }
+
+    private fun publishNational(win: NationalRunner.Win): AutoModeRunResult {
+        val seconds = max(1L, win.outcome.ms) / 1000.0
+        val mbps = win.outcome.downBytes / 1_000_000.0 / seconds
+        val guid = publishWinners(
+            listOf(
+                AutoModeMeasurement(
+                    guid = Utils.getUuid(),
+                    profile = win.profile,
+                    speedMbps = mbps,
+                    delayMillis = win.outcome.ms,
+                    carriedRequest = true,
+                ),
+            ),
+            replaceGroup = false,
+        ).firstOrNull()
+        val result = AutoModeRunResult()
+        if (guid == null) {
+            result.message = "National mode: a working config was found but could not be published."
+            report(result.message)
+            return result
+        }
+        result.success = true
+        result.topCount = 1
+        result.candidates = 1
+        result.acceptedMbps = mbps
+        result.message = "National mode: connected via ${win.stage.name.lowercase()} (${win.label.take(40)})."
+        report(result.message)
+        onFirstUsable(guid)
+        return result
+    }
+
+    private suspend fun runNormal(): AutoModeRunResult = withContext(Dispatchers.IO) {
         val result = AutoModeRunResult()
 
         /**
