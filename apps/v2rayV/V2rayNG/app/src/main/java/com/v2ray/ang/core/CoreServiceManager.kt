@@ -134,7 +134,9 @@ object CoreServiceManager {
         }
 
         currentConfig = config
-        var tunFd = vpnInterface?.fd ?: 0
+        // hev owns the TUN itself; only the built-in tun reads the fd. A closed PFD (the service
+        // re-established the interface) must never kill a reload/switch.
+        var tunFd = if (SettingsManager.isUsingHevTun()) 0 else runCatching { vpnInterface?.fd }.getOrNull() ?: 0
         val dialerMode = BrowserDialerMode.from(config.browserDialerMode)
         val dialerAddr = if (dialerMode != null) {
             "127.0.0.1:${Utils.findRandomFreePort()}"
@@ -285,6 +287,11 @@ object CoreServiceManager {
      *
      * @return True if the core is running again.
      */
+    /** Called by the VPN service whenever it (re-)establishes the TUN, so reloads use the live one. */
+    fun onVpnInterfaceChanged(vpnInterface: ParcelFileDescriptor?) {
+        currentVpnInterface = vpnInterface
+    }
+
     private fun reloadCore(): Boolean {
         if (isReloading) return false
         val service = getService() ?: return false

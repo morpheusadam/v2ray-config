@@ -183,6 +183,7 @@ class CoreVpnService : VpnService(), ServiceControl {
         // Create a new interface using the builder and save the parameters
         try {
             mInterface = builder.establish()!!
+            CoreServiceManager.onVpnInterfaceChanged(mInterface)
             isRunning = true
             return true
         } catch (e: Exception) {
