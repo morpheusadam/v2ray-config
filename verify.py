@@ -409,6 +409,11 @@ CROWD_PATH = H.HERE / "app" / "crowd.json"
 CROWD_QUORUM = 5           # reports before a key's crowd signal counts
 CROWD_MIN, CROWD_MAX = 0.8, 1.2
 FEED_QUOTA_TOP10 = 2       # soft quota: cdn and reality entries in the top 10 each
+# Field results: the same servers tested from a real Iranian ISP (Fedora box, tools/field.py).
+# GitHub runners sit in the US; a server they reach can still be blocked or crawl in Iran.
+FIELD_PATH = VERIFY_DIR / "field.json"
+FIELD_TTL_HOURS = 12       # older field runs are ignored
+FIELD_BOOST = 1.25         # opened from inside Iran in the last run
 
 
 def is_cdn_ip(host: str) -> bool:
@@ -464,6 +469,33 @@ def crowd_factor(key: str, crowd: dict) -> float:
         return round(max(CROWD_MIN, min(CROWD_MAX, CROWD_MIN + (CROWD_MAX - CROWD_MIN) * rate)), 3)
     except Exception:
         return 1.0
+
+
+def load_field(path=None, t=None) -> dict:
+    """field.json keys -> {'ok','fail',...} when the run is fresh; {} otherwise."""
+    try:
+        j = json.loads((path or FIELD_PATH).read_text(encoding="utf-8"))
+        at = parse_iso(j.get("ranAt"))
+        if j.get("v") != 1 or at is None or (t or now()) - at > timedelta(hours=FIELD_TTL_HOURS):
+            return {}
+        keys = j.get("keys")
+        return keys if isinstance(keys, dict) else {}
+    except Exception:
+        return {}
+
+
+def field_factor(key: str, field: dict) -> float:
+    """0 = failed from inside Iran (drop from the feed), FIELD_BOOST = worked, 1 = untested."""
+    f = field.get(key)
+    if not isinstance(f, dict):
+        return 1.0
+    try:
+        ok, fail = int(f.get("ok", 0)), int(f.get("fail", 0))
+    except Exception:
+        return 1.0
+    if ok > 0:
+        return FIELD_BOOST
+    return 0.0 if fail > 0 else 1.0
 
 
 def select_top(pool: list, sc: dict, info: dict, uri_of: dict, tags: dict) -> list:
@@ -593,12 +625,14 @@ def write_feed(verdicts: dict, history: dict, uri_of: dict, t, stamp: str,
         if (r.get("d") or 99999) > FEED_MAX_DELAY or (r.get("sp") or 0) < FEED_MIN_SPEED:
             continue
         pool.append(key)
+    field = load_field(t=t)
+    pool = [k for k in pool if field_factor(k, field) > 0]
     info = {k: proto_of(uri_of[k]) for k in pool}
     crowd = load_crowd()
     reach = {k: reach_of(split_key(k)[0], sni_of(uri_of[k]), *info[k]) for k in pool}
     tags = {k: reach[k][1] for k in pool}
     sc = {k: round(feed_score(history[k]) * iran_fit(*info[k]) * reach[k][0]
-                   * crowd_factor(k, crowd), 1) for k in pool}
+                   * crowd_factor(k, crowd) * field_factor(k, field), 1) for k in pool}
     pool.sort(key=lambda k: -sc[k])
 
     top = select_top(pool, sc, info, uri_of, tags)
@@ -615,6 +649,8 @@ def write_feed(verdicts: dict, history: dict, uri_of: dict, t, stamp: str,
              "cdn": reach[key][2], "tierTag": tags[key]}
         if r.get("loc"):
             e["loc"] = r["loc"]
+        if field_factor(key, field) > 1:
+            e["ir"] = True
         if old_top and key not in old_top:
             e["new"] = True
         entries.append(e)
@@ -626,7 +662,7 @@ def write_feed(verdicts: dict, history: dict, uri_of: dict, t, stamp: str,
     dead += [k for k in old_dead if verdicts.get(k) in failing and k not in dead]
     if not top:
         H.log("verify feed: no server passed the fast filter, feed.json left as it was")
-        return 0
+        return []
     n_o = sum(1 for v in verdicts.values() if v == "o")
     FEED_PATH.parent.mkdir(parents=True, exist_ok=True)
     H.save_json(FEED_PATH, {
@@ -639,8 +675,9 @@ def write_feed(verdicts: dict, history: dict, uri_of: dict, t, stamp: str,
     write_bundle("top", [e["u"] for e in top[:FEED_TOP_TXT]],
                  f"The {FEED_TOP_TXT} fastest servers that opened real sites at {stamp}, "
                  "best first. Refreshed every 3 hours.")
-    H.log(f"verify feed: {len(pool)} fast of {n_o} ok, top {len(top)}, dead {len(dead)}")
-    return len(top)
+    H.log(f"verify feed: {len(pool)} fast of {n_o} ok, top {len(top)}, dead {len(dead)}, "
+          f"field {len(field)} keys")
+    return [e["k"] for e in top]
 
 
 def cmd_apply(args) -> int:
@@ -801,7 +838,8 @@ def cmd_apply(args) -> int:
     write_bundle("verified-lite", [uri_of[k] for k in verified[:VERIFIED_LITE]], note)
     write_bundle("verified-iran", [uri_of[k] for k in verified
                                    if any(m in uri_of[k].lower() for m in H.IRAN_MARKERS)], note)
-    n_feed = write_feed(verdicts, history, uri_of, t, stamp, prev_verified)
+    feed_keys = write_feed(verdicts, history, uri_of, t, stamp, prev_verified)
+    n_feed = len(feed_keys)
 
     # ---- rewrite harvest's bundles: bad out, verified first
     hosts_set, nets_set = set(bl_hosts), set(bl_nets)
@@ -884,11 +922,17 @@ def cmd_apply(args) -> int:
         f"**top 30, fastest** ({min(n_feed, 30)}): `{base}/top.txt`"]))
 
     # Top picks for people who paste one config by hand: one copyable block each.
-    top = verified[:BEST_N]
+    # Same ranking as the app: fast only (ping < 2.5 s, > 40 kB/s), Iran-fit protocols,
+    # crowd reports and inside-Iran field results. verified[] is ranked by reliability
+    # alone and put slow US-only servers on top, so it is only the fallback.
+    top = feed_keys[:BEST_N] or verified[:BEST_N]
+    fld = load_field(t=t)
+    n_ir = sum(1 for k in top if field_factor(k, fld) > 1)
+    ir_note = f" {n_ir} of these also opened from inside Iran (🇮🇷 field test)." if n_ir else ""
     H.update_readme_block("BEST", "\n".join(
-        [f"🕒 Tested on real sites at {stamp}. "
+        [f"🕒 Tested on real sites at {stamp}; only fast ones (ping < 2.5 s, > 40 kB/s).{ir_note} "
          "Press the copy icon on a block, then import from clipboard.", ""] +
-        [f"#### {MEDALS.get(i, '🏅')} {i} · {uri_of[k].split('://', 1)[0].upper()}\n```text\n{uri_of[k]}\n```\n"
+        [f"#### {MEDALS.get(i, '🏅')} {i} · {uri_of[k].split('://', 1)[0].upper()}{' · 🇮🇷' if field_factor(k, fld) > 1 else ''}\n```text\n{uri_of[k]}\n```\n"
          for i, k in enumerate(top, 1)]))
 
     H.log(f"verify apply: {len(verdicts)} tested, o={counts['o']} w={counts['w']} "
