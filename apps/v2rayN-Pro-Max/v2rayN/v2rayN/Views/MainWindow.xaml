@@ -311,10 +311,14 @@
                             Margin="{StaticResource MarginLeftRight8}"
                             Background="Orange"
                             BorderBrush="Orange"
-                            Content="automode"
+                            MinWidth="150"
+                            Height="38"
+                            Content="Auto Connect"
+                            FontSize="14"
+                            FontWeight="SemiBold"
                             Foreground="Black"
                             Style="{StaticResource DefButton}"
-                            ToolTip="Sample subscription sources, test what really works, keep the fastest 10" />
+                            ToolTip="One click: find servers that really work here, keep the best pool, connect. Press again to stop." />
 
                         <Button
                             x:Name="btnAutoModeSources"

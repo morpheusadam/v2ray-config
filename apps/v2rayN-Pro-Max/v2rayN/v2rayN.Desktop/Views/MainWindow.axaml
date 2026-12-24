@@ -111,10 +111,15 @@
 
                 <Button
                     x:Name="btnAutoMode"
+                    MinWidth="150"
+                    Height="38"
+                    Margin="8,0"
                     Classes="RayPulseAccent"
-                    Content="automode"
+                    Content="Auto Connect"
                     DockPanel.Dock="Right"
-                    ToolTip.Tip="Sample subscription sources, test what really works, keep the fastest 10" />
+                    FontSize="14"
+                    FontWeight="SemiBold"
+                    ToolTip.Tip="One click: find servers that really work here, keep the best pool, connect. Press again to stop." />
 
                 <!--  Docked after the button, so it sits to its left and vanishes when idle.  -->
                 <TextBlock
