@@ -73,56 +73,56 @@ https://cdn.jsdelivr.net/gh/morpheusadam/v2ray-config@main/subs/bundles/verified
 ## 🏆 前 10 名配置：复制一个即可连接
 
 <!-- BEST:START -->
-🕒 Tested on real sites at 2026-12-24T20:42:39Z; only fast ones (ping < 2.5 s, > 40 kB/s). Press the copy icon on a block, then import from clipboard.
+🕒 Tested on real sites at 2026-12-24T22:38:34Z; only fast ones (ping < 2.5 s, > 40 kB/s). Press the copy icon on a block, then import from clipboard.
 
 #### 🥇 1 · VLESS
 ```text
-vless://a3d18bab-1760-4002-8d81-41cb3b9fa77a@199.195.254.136:27393?security=reality&encryption=none&pbk=QNCSQOamj8nmYHLUNfsQ9ZhwexU5eGUW3TiNGzCxl3w&headerType=none&fp=chrome&type=tcp&sni=www.apple.com&sid=a827c5c49e9bcf48#🇺🇸
+vless://a3d18bab-1760-4002-8d81-41cb3b9fa77a@199.195.254.136:27393?security=reality&encryption=none&pbk=QNCSQOamj8nmYHLUNfsQ9ZhwexU5eGUW3TiNGzCxl3w&headerType=none&fp=chrome&type=tcp&sni=www.apple.com&sid=a827c5c49e9bcf48#%F0%9F%87%BA%F0%9F%87%B8%20USA-Vless-%5B%40BS1388%5D%20%2383
 ```
 
 #### 🥈 2 · VLESS
 ```text
-vless://48b0e993-c3a4-4f7e-a771-36c64095fb0e@154.40.137.87:443?encryption=none&flow=xtls-rprx-vision&type=raw&headerType=none&security=reality&fp=safari&pbk=6f45-R8BVMbqU6BUjTTw-edUuD-Ec3IFVu9jlL-f-ng&sni=www.apple.com&sid=93923204863bd5bd#🇺🇸
+vless://48b0e993-c3a4-4f7e-a771-36c64095fb0e@154.40.137.87:443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.apple.com&fp=safari&pbk=6f45-R8BVMbqU6BUjTTw-edUuD-Ec3IFVu9jlL-f-ng&sid=93923204863bd5bd&type=tcp&headerType=none#🇺🇸
 ```
 
 #### 🥉 3 · VLESS
 ```text
-vless://0aa4c943-cb18-4c8c-80be-34424b93ee29@47.251.163.147:443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.microsoft.com&fp=chrome&pbk=MMrWC_Whh5pSNr4KM9D7X8FqLHsvdIt7qBk44mP2OVA&sid=d981ca1f40d41290&type=tcp&headerType=none#US
+vless://0aa4c943-cb18-4c8c-80be-34424b93ee29@47.251.163.147:443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.microsoft.com&fp=chrome&pbk=MMrWC_Whh5pSNr4KM9D7X8FqLHsvdIt7qBk44mP2OVA&sid=d981ca1f40d41290&type=tcp&headerType=none#4FreeIran-cbf6611235
 ```
 
 #### 🏅 4 · VLESS
 ```text
-vless://e09c2ee4-ccec-47b9-fe5c-9d3a3de10a8a@kala.fortresshost.ir:443?type=xhttp&encryption=mlkem768x25519plus.native.0rtt.0Vh97j6xS7KWSt0KJUlPGDqvOnB6YEWo0xWQ3HQgYm4&path=%2FMeh%3Fdi%3D443&host=kala.fortresshost.ir&mode=auto&extra=%7B%22scMaxBufferedPosts%22%3A30%2C%22scMaxEachPostBytes%22%3A%221000000%22%2C%22scStreamUpServerSecs%22%3A%2220-80%22%2C%22xPaddingBytes%22%3A%22100-1000%22%2C%22scMinPostsIntervalMs%22%3A%2230%22%2C%22xmux%22%3A%7B%22maxConcurrency%22%3A%2216-32%22%2C%22hMaxRequestTimes%22%3A%22600-900%22%2C%22hMaxReusableSecs%22%3A%221800-3000%22%7D%7D&security=tls&fp=chrome&alpn=h2&sni=kala.fortresshost.ir#%F0%9F%87%A9%F0%9F%87%AA%20DE%20tls-0130
+vless://bd6c11e0-0233-4fb1-ba97-8d5f16d7155f@188.114.99.137:2083?security=tls&encryption=none&insecure=0&host=site.check-looks.space&fp=qq&type=ws&allowInsecure=0&sni=site.check-looks.space#DE
 ```
 
 #### 🏅 5 · VLESS
 ```text
-vless://bd6c11e0-0233-4fb1-ba97-8d5f16d7155f@188.114.99.137:2083?security=tls&sni=site.check-looks.space&type=ws&host=site.check-looks.space&path=%2F%3FTELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI%3Fed%3D2560&fp=qq&allowInsecure=0#🔒
+vless://e09c2ee4-ccec-47b9-fe5c-9d3a3de10a8a@kala.fortresshost.ir:443?type=xhttp&encryption=mlkem768x25519plus.native.0rtt.0Vh97j6xS7KWSt0KJUlPGDqvOnB6YEWo0xWQ3HQgYm4&path=%2FMeh%3Fdi%3D443&host=kala.fortresshost.ir&mode=auto&extra=%7B%22scMaxBufferedPosts%22%3A30%2C%22scMaxEachPostBytes%22%3A%221000000%22%2C%22scStreamUpServerSecs%22%3A%2220-80%22%2C%22xPaddingBytes%22%3A%22100-1000%22%2C%22scMinPostsIntervalMs%22%3A%2230%22%2C%22xmux%22%3A%7B%22maxConcurrency%22%3A%2216-32%22%2C%22hMaxRequestTimes%22%3A%22600-900%22%2C%22hMaxReusableSecs%22%3A%221800-3000%22%7D%7D&security=tls&fp=chrome&alpn=h2&sni=kala.fortresshost.ir#%F0%9F%87%A9%F0%9F%87%AA%20DE%20tls-0130
 ```
 
 #### 🏅 6 · VLESS
 ```text
-vless://59ded0dc-106a-4c00-aef8-1d7a6ffb931c@23.106.155.178:802?encryption=none&security=tls&sni=mymi.zhmajcl.dpdns.org&fp=random&type=ws&host=mymi.zhmajcl.dpdns.org&path=%2F
+vless://3a4a4cef-d1b9-4b7e-9f92-038208791fb9@us1.relaysurf.icu:8443?type=xhttp&security=tls&fp=chrome&sni=us1.relaysurf.icu&path=/connect&mode=packet-up#🇺🇸
 ```
 
 #### 🏅 7 · VLESS
 ```text
-vless://3a4a4cef-d1b9-4b7e-9f92-038208791fb9@us1.relaysurf.icu:8443?type=xhttp&security=tls&fp=chrome&sni=us1.relaysurf.icu&path=/connect&mode=packet-up#🇺🇸
+vless://59ded0dc-106a-4c00-aef8-1d7a6ffb931c@23.106.155.178:802?encryption=none&security=tls&sni=mymi.zhmajcl.dpdns.org&fp=random&type=ws&host=mymi.zhmajcl.dpdns.org&path=%2F
 ```
 
 #### 🏅 8 · VLESS
 ```text
-vless://b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b@138.124.86.230:48115?security=tls&sni=138-124-86-230.sslip.io&fp=&type=grpc&serviceName=138-124-86-230-sslip-io&packetEncoding=xudp&encryption=none#Notorgames_0
+vless://b9e92e24-c983-4e6d-9b9f-f36fc8d29ee7@usir.vgs.net.tr:443?security=tls&type=xhttp&path=%2Frequestdatasources&host=usir.vgs.net.tr&packetEncoding=none&alpn=h2%2Chttp%2F1.1&sni=digikala.vgs.net.tr&fp=firefox&mode=auto&extra=%7B%22xPaddingBytes%22%3A%22100-1000%22%7D&encryption=mlkem768x25519plus.native.0rtt.LwKhz4TCnv9sz8Rwkf8MP7dn9SQVb7MYNIWF9QcCsAc#%F0%9F%87%BA%F0%9F%87%B8%20AetrisVPN
 ```
 
-#### 🏅 9 · VMESS
+#### 🏅 9 · VLESS
 ```text
-vmess://eyJhZGQiOiIxODUuMjMwLjIzMC4xNSIsImFpZCI6IjAiLCJhbHBuIjoiIiwiZnAiOiIiLCJob3N0IjoiIiwiaWQiOiI1YzA0MGYxZC00NWRiLTQzYmQtOGQ0Ni1lNDk1MGU0MzM3MzUiLCJpbnNlY3VyZSI6IjAiLCJuZXQiOiJ0Y3AiLCJwYXRoIjoiIiwicG9ydCI6IjExMzcxIiwicHMiOiJARmFyYXpWMnJheSIsInNjeSI6ImF1dG8iLCJzbmkiOiJ4bWZobHB5LmNvbSIsInRscyI6InRscyIsInR5cGUiOiJub25lIiwidiI6IjIifQ==#🇺🇸
+vless://54a84681-99f5-4cff-b42a-832746b0877d@172.64.156.164:443?encryption=none&security=tls&sni=xx.jimobenpao.com&fp=chrome&alpn=http%2F1.1&type=ws&host=xx.jimobenpao.com&path=%2F&insecure=0#%F0%9F%87%BA%F0%9F%87%B8%20AetrisVPN
 ```
 
-#### 🏅 10 · VMESS
+#### 🏅 10 · VLESS
 ```text
-vmess://eyJhZGQiOiIxNDIuMjAyLjQ5LjEwNiIsImFpZCI6IjAiLCJhbHBuIjpudWxsLCJmcCI6bnVsbCwiaG9zdCI6IiIsImlkIjoiNWMwNDBmMWQtNDVkYi00M2JkLThkNDYtZTQ5NTBlNDMzNzM1IiwibmFtZSI6IlVTIPCfh7rwn4e4IHwgQFJheWRpa2FseCB8IDcyNDVFRiIsIm5ldCI6InRjcCIsInBhdGgiOiIvIiwicG9ydCI6MTEzNzEsInBzIjoiVVMg8J+HuvCfh7ggfCBAUmF5ZGlrYWx4IHwgNzI0NUVGIiwic2N5IjoiYXV0byIsInNuaSI6InhtZmhscHkuY29tIiwidGxzIjoidGxzIiwidHlwZSI6bnVsbCwidiI6bnVsbH0=
+vless://b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b@138.124.86.230:48115?security=tls&type=grpc&path=138-124-86-230-sslip-io&serviceName=138-124-86-230-sslip-io&sni=138-124-86-230.sslip.io&fp=firefox#ProxyRift%20070
 ```
 
 <!-- BEST:END -->
