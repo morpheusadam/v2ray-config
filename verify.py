@@ -61,6 +61,7 @@ POOL_TOP = 6000          # harvest rank below which a config counts as "the best
 VERIFIED_CAP = 500
 VERIFIED_LITE = 100
 BEST_N = 10
+MEDALS = {1: '🥇', 2: '🥈', 3: '🥉'}  # gold, silver, bronze; the rest get 🏅
 PER_NET = 2              # diversity: at most this many per /24, per host, ...
 PER_HOST = 2
 PER_SNI = 4
@@ -570,9 +571,9 @@ def cmd_apply(args) -> int:
     # Top picks for people who paste one config by hand: one copyable block each.
     top = verified[:BEST_N]
     H.update_readme_block("BEST", "\n".join(
-        [f"Top {len(top)} configs, opened real sites at {stamp}. "
-         "Hover a block, press the copy icon, then import from clipboard.", ""] +
-        [f"**{i}. {uri_of[k].split('://', 1)[0].upper()}**\n```text\n{uri_of[k]}\n```\n"
+        [f"🕒 Tested on real sites at {stamp}. "
+         "Press the copy icon on a block, then import from clipboard.", ""] +
+        [f"#### {MEDALS.get(i, '🏅')} {i} · {uri_of[k].split('://', 1)[0].upper()}\n```text\n{uri_of[k]}\n```\n"
          for i, k in enumerate(top, 1)]))
 
     H.log(f"verify apply: {len(verdicts)} tested, o={counts['o']} w={counts['w']} "
