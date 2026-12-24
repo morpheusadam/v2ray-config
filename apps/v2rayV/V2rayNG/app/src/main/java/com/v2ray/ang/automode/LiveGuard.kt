@@ -108,7 +108,7 @@ object LiveGuard {
             while (true) { // sleeps in 1 s slices so a nudge() can wake the probe early
                 val t = System.currentTimeMillis()
                 val na = nudgeAt
-                if (na in 1..t) { nudgeAt = 0L; nextHealthAt = minOf(nextHealthAt, t); break }
+                if (na in 1..t) { nudgeAt = 0L; nextHealthAt = LiveTiming.nudgedHealthAt(nextHealthAt, t, holdUntil); break }
                 if (t >= due) break
                 delay(minOf(due - t, 1_000L))
             }
@@ -227,7 +227,7 @@ object LiveGuard {
         val markAs = if (!mark) null else if (verdict == LiveVerdict.SLOW) ZombieReason.FLAKY
             else if (lastWhitelist) ZombieReason.WHITELIST else ZombieReason.DEAD_AFTER_CONNECT
         // UDP config that connected and died within ~30 s: count it towards a pool demotion (bounded, 2 strikes).
-        if (mark && !dropNoted) try { dropNoted = true; MmkvManager.decodeServerConfig(guid)?.let { com.v2ray.ang.automode.ai.KeyOutcomes.fail(it); LastGoodPool.noteEarlyDrop(it, System.currentTimeMillis() - connectedAt) } } catch (_: Throwable) {}
+        if (mark && !dropNoted) try { dropNoted = true; MmkvManager.decodeServerConfig(guid)?.let { com.v2ray.ang.automode.ai.KeyOutcomes.fail(it); if (LiveTiming.countsAsEarlyDrop(verdict)) LastGoodPool.noteEarlyDrop(it, System.currentTimeMillis() - connectedAt) } } catch (_: Throwable) {}
         var res = Supervisor.request(ctx, reason, why, guid, markAs)
         while (res.kind == Supervisor.Kind.NO_CANDIDATE) {
             LogUtil.i(AppConfig.TAG, "$TAG: no verified alternative yet, searching")

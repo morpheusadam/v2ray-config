@@ -1,5 +1,7 @@
 package com.v2ray.ang.automode.sup
 
+import com.v2ray.ang.automode.LiveVerdict
+
 /**
  * Pure decisions of the P3 Supervisor (single owner of "switch the live config"). No Android, no
  * I/O: everything here is unit tested.
@@ -73,6 +75,12 @@ object LiveTiming {
     const val NUDGE_MIN_GAP_MS = 10_000L
 
     fun mayNudge(lastNudgeAt: Long, now: Long): Boolean = now - lastNudgeAt >= NUDGE_MIN_GAP_MS
+
+    /** A nudge pulls the next probe forward to [now] but never inside the switch hold-off ([holdUntil]). */
+    fun nudgedHealthAt(nextHealthAt: Long, now: Long, holdUntil: Long): Long = maxOf(minOf(nextHealthAt, now), holdUntil)
+
+    /** Only a dead / no-traffic drop counts towards a pool demotion; a merely slow line must not. */
+    fun countsAsEarlyDrop(verdict: LiveVerdict): Boolean = verdict != LiveVerdict.SLOW
 
     /** After a failed tunnel probe the next probe comes quickly; healthy = the normal tick. */
     fun nextHealthDelay(consecutiveFails: Int): Long = if (consecutiveFails > 0) HARD_RECHECK_MS else HEALTH_MS

@@ -576,8 +576,9 @@ object CoreOutboundBuilder {
 
         if (profileItem.finalMask.isNullOrEmpty()) {
             val forced = try {
+                refreshNetworkKeyThrottled()
                 com.v2ray.ang.automode.brain.FragmentTuner.forcedFor(
-                    profileItem.server, profileItem.serverPort,
+                    profileItem,
                     com.v2ray.ang.automode.AutoModeHistory.networkKey
                 )
             } catch (_: Throwable) {
@@ -585,6 +586,22 @@ object CoreOutboundBuilder {
             }
             updateOutboundFragment(streamSettings, forced)
         }
+    }
+
+    @Volatile
+    private var netKeyAt = 0L
+
+    /**
+     * The service process never runs the Auto Mode engine, so its AutoModeHistory.networkKey stays "unknown" and the
+     * learned fragment variant (stored under the real key by the app process) would never be found. Refresh it here,
+     * at most every 5 s, only when the tuner is on.
+     */
+    private fun refreshNetworkKeyThrottled() {
+        if (!com.v2ray.ang.automode.brain.Brain.fragmentOn()) return
+        val now = System.currentTimeMillis()
+        if (now - netKeyAt < 5_000L && com.v2ray.ang.automode.AutoModeHistory.networkKey != "unknown") return
+        netKeyAt = now
+        com.v2ray.ang.automode.AutoModeHistory.refreshNetworkKey(com.v2ray.ang.AngApplication.application)
     }
 
     /**
@@ -668,7 +685,10 @@ object CoreOutboundBuilder {
             }
 
             prependMask("tcp", fragmentMask)
-            if (forced == null || forced.noise) prependMask("udp", noiseMask)
+            // A forced variant keeps the user's own noise setting: the noise mask is added when the variant wants it
+            // or when the user already has the fragment feature (which carries the noise mask) switched on.
+            val userFragment = MmkvManager.decodeSettingsBool(AppConfig.PREF_FRAGMENT_ENABLED, false)
+            if (forced == null || forced.noise || userFragment) prependMask("udp", noiseMask)
             streamSettings.finalmask = finalMaskObj
         } catch (e: Exception) {
             LogUtil.e(AppConfig.TAG, "Failed to update outbound fragment", e)

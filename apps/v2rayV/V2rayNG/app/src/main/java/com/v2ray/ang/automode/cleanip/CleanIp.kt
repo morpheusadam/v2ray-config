@@ -162,7 +162,9 @@ object CleanIpScanner {
             val out = ArrayList<CleanIpEntry>()
             futures.forEachIndexed { i, f ->
                 val left = (deadline - System.currentTimeMillis()).coerceAtLeast(1)
-                val ms = try { f.get(left, TimeUnit.MILLISECONDS) } catch (_: Throwable) { f.cancel(true); -1L }
+                val ms = try { f.get(left, TimeUnit.MILLISECONDS) }
+                catch (e: InterruptedException) { throw e } // cancelled by the caller: stop at once (finally shuts the pool down)
+                catch (_: Throwable) { f.cancel(true); -1L }
                 if (ms in 0..PER_IP_MS * 2) out += CleanIpEntry(ips[i], ms, now)
             }
             return out.sortedBy { it.ms }

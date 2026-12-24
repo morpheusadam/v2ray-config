@@ -21,7 +21,9 @@ class AdaptiveTimeouts(private val kv: KV) {
         private const val IDX = "qidx"
 
         /** Pure rule. [samples] are successful times in ms. */
-        fun timeout(base: Long, samples: List<Long>): Long {
+        fun timeout(base: Long, samples: List<Long>, lastRaceSuccesses: Int? = null): Long {
+            // The previous race on this network found nothing: the line is bad, give the probes the full base time.
+            if (lastRaceSuccesses == 0) return base
             if (samples.size < MIN_SAMPLES) return base
             val p90 = Quantiles.of(samples, 0.9) ?: return base
             val raw = (p90 * P90_FACTOR).toLong()
@@ -57,13 +59,30 @@ class AdaptiveTimeouts(private val kv: KV) {
         idx.add(net)
         while (idx.size > MAX_NETS) {
             val old = idx.removeAt(0)
-            listOf("tcp", "probe").forEach { kv.remove(key(old, it)) }
+            listOf("tcp", "probe", "race").forEach { kv.remove(key(old, it)) }
         }
         kv.put(IDX, idx.joinToString(";"))
     }
 
+    /** Remembers how many configs the last race on [net] verified (0 = a bad line: the next race uses base timeouts). */
+    @Synchronized
+    fun recordRace(net: String, successes: Int, now: Long = System.currentTimeMillis()) {
+        if (net == "unknown") return
+        kv.put(key(net, "race"), "$now|${successes.coerceAtLeast(0)}")
+        touch(net)
+    }
+
+    /** Successes of the last race on [net], or null when unknown or stale. */
+    @Synchronized
+    fun lastRaceSuccesses(net: String, now: Long = System.currentTimeMillis()): Int? {
+        val raw = kv.get(key(net, "race")) ?: return null
+        val at = raw.substringBefore('|').toLongOrNull() ?: return null
+        if (now - at > STALE_MS) return null
+        return raw.substringAfter('|').toIntOrNull()
+    }
+
     fun timeoutFor(net: String, series: String, base: Long, now: Long = System.currentTimeMillis()): Long =
-        timeout(base, samples(net, series, now))
+        timeout(base, samples(net, series, now), lastRaceSuccesses(net, now))
 }
 
 /** Call-site helpers: never throw, and "off" or "failure" means the base constant. */
@@ -76,6 +95,7 @@ object Timeouts {
         if (!Brain.timeoutsOn()) base else AdaptiveTimeouts.shared.timeoutFor(net, "probe", base)
     } catch (_: Throwable) { base }
 
+    fun recordRace(net: String, successes: Int) { try { if (Brain.timeoutsOn()) AdaptiveTimeouts.shared.recordRace(net, successes) } catch (_: Throwable) {} }
     fun recordTcp(net: String, ms: Long) { try { if (Brain.timeoutsOn()) AdaptiveTimeouts.shared.add(net, "tcp", ms) } catch (_: Throwable) {} }
     fun recordProbe(net: String, ms: Long) { try { if (Brain.timeoutsOn()) AdaptiveTimeouts.shared.add(net, "probe", ms) } catch (_: Throwable) {} }
 }

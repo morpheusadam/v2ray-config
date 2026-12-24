@@ -68,7 +68,7 @@ object NationalGate {
             withTimeoutOrNull(left()) { ul.await() }
             val d = down.get()
             val u = up.get()
-            Outcome(NationalGateLogic.verdict(true, d, u, needUpload), d, u, elapsed(), viaDoh)
+            Outcome(NationalGateLogic.verdict(true, d, u, needUpload, viaDoh), d, u, elapsed(), viaDoh)
         } finally {
             scope.cancel()
             warm.stop()

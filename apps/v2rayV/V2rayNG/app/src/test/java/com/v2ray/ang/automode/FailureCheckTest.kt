@@ -52,4 +52,18 @@ class FailureCheckTest {
         assertFalse(LiveTiming.mayNudge(1_000_000L, 1_005_000L))
         assertTrue(LiveTiming.mayNudge(1_000_000L, 1_010_000L))
     }
+
+    @Test fun nudgeNeverPullsTheProbeInsideTheHoldOff() {
+        // no hold-off: the probe is pulled forward to now
+        assertEquals(1_000L, LiveTiming.nudgedHealthAt(31_000L, 1_000L, 0L))
+        // switch hold-off active (debounce): the nudge must not undercut it
+        assertEquals(20_000L, LiveTiming.nudgedHealthAt(31_000L, 1_000L, 20_000L))
+        // never later than the planned probe when the hold-off is already over
+        assertEquals(5_000L, LiveTiming.nudgedHealthAt(5_000L, 9_000L, 0L))
+    }
+
+    @Test fun onlyDeadDropsCountTowardsPoolDemotion() {
+        assertFalse(LiveTiming.countsAsEarlyDrop(LiveVerdict.SLOW))
+        assertTrue(LiveTiming.countsAsEarlyDrop(LiveVerdict.ZOMBIE))
+    }
 }

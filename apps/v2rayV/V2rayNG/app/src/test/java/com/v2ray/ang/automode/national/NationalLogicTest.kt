@@ -188,6 +188,10 @@ class NationalGateLogicTest {
         assertEquals(NVerdict.FAIL, NationalGateLogic.verdict(true, 0, 0, false))
         assertEquals(NVerdict.SOFT, NationalGateLogic.verdict(true, 100_000, 100, true))
         assertEquals(NVerdict.PASS, NationalGateLogic.verdict(true, 100_000, 9_000, true))
+        // a pass that needed the DNS fallback ranks as SOFT; a clean pass stays PASS; a fail stays FAIL
+        assertEquals(NVerdict.SOFT, NationalGateLogic.verdict(true, 100_000, 9_000, true, viaDnsFallback = true))
+        assertEquals(NVerdict.PASS, NationalGateLogic.verdict(true, 100_000, 9_000, true, viaDnsFallback = false))
+        assertEquals(NVerdict.FAIL, NationalGateLogic.verdict(true, 0, 0, false, viaDnsFallback = true))
     }
     @Test fun pick() {
         val v = listOf(NVerdict.SOFT, NVerdict.FAIL, NVerdict.PASS, NVerdict.PASS)

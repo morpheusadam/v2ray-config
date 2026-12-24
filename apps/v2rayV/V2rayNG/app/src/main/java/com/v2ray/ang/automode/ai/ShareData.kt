@@ -86,14 +86,21 @@ object KeyOutcomes {
     private val mm by lazy { com.tencent.mmkv.MMKV.mmkvWithID("AUTO_MODE_KEYSTATS", com.tencent.mmkv.MMKV.MULTI_PROCESS_MODE) }
     private const val MAX = 200
 
+    /** The keys to drop so at most [max] remain: the ones with the OLDEST stored timestamp (MMKV key order is not age order). */
+    fun evictable(stamps: Map<String, Long>, max: Int): List<String> =
+        if (stamps.size <= max) emptyList() else stamps.entries.sortedBy { it.value }.take(stamps.size - max).map { it.key }
+
     private fun bump(p: ProfileItem, okInc: Int, failInc: Int) { try {
         val k = com.v2ray.ang.automode.RemoteFeed.keyOf(p)
         val cur = mm.decodeString(k)?.split(",")
         val ok = (cur?.getOrNull(0)?.toIntOrNull() ?: 0) + okInc
         val fail = (cur?.getOrNull(1)?.toIntOrNull() ?: 0) + failInc
-        mm.encode(k, "$ok,$fail")
+        mm.encode(k, "$ok,$fail,${System.currentTimeMillis()}")
         val keys = mm.allKeys()
-        if (keys != null && keys.size > MAX) keys.take(keys.size - MAX).forEach { mm.removeValueForKey(it) }
+        if (keys != null && keys.size > MAX) {
+            val stamps = keys.associateWith { key -> mm.decodeString(key)?.split(",")?.getOrNull(2)?.toLongOrNull() ?: 0L }
+            evictable(stamps, MAX).forEach { mm.removeValueForKey(it) }
+        }
     } catch (_: Throwable) {} }
 
     fun ok(p: ProfileItem) = bump(p, 1, 0)

@@ -3,6 +3,7 @@ package com.v2ray.ang.automode.brain
 import com.google.gson.JsonArray
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
+import com.v2ray.ang.dto.entities.ProfileItem
 import java.util.concurrent.ConcurrentHashMap
 
 /**
@@ -36,10 +37,21 @@ object FragmentTuner {
     /** In-process trial: set while one config is being gated/verified with a variant, so the real build matches the probe. */
     private val trial = ConcurrentHashMap<String, Variant>()
 
-    fun profileKey(server: String?, port: String?): String = "${server.orEmpty()}:${port.orEmpty()}"
+    /**
+     * Cache key of a profile: endpoint + SNI + security, so a variant learned for one profile never leaks to another
+     * profile that merely shares the same host:port (shared CDN/IP, different SNI or security).
+     */
+    fun profileKey(server: String?, port: String?, sni: String? = null, security: String? = null): String =
+        "${server.orEmpty()}:${port.orEmpty()}|${sni.orEmpty().lowercase()}|${security.orEmpty().lowercase()}"
 
-    fun beginTrial(pk: String, v: Variant) { if (v != Variant.NONE) trial[pk] = v }
-    fun endTrial(pk: String) { trial.remove(pk) }
+    fun profileKey(p: ProfileItem): String = profileKey(p.server, p.serverPort, p.sni, p.security)
+
+    /** Trial key: the cache key plus what tells two profiles of the same endpoint apart, so a trial only matches its own probe. */
+    fun trialKey(p: ProfileItem): String =
+        profileKey(p) + "|" + p.network.orEmpty() + "|" + p.path.orEmpty() + "|" + (p.password.orEmpty() + p.username.orEmpty()).hashCode()
+
+    fun beginTrial(tk: String, v: Variant) { if (v != Variant.NONE) trial[tk] = v }
+    fun endTrial(tk: String) { trial.remove(tk) }
 
     private fun key(net: String, pk: String) = "f|$net|$pk"
 
@@ -68,10 +80,9 @@ object FragmentTuner {
     }
 
     /** What the core builder should force for this server right now: an active trial, else the cached winner. Never throws. */
-    fun forcedFor(server: String?, port: String?, net: String): Variant? = try {
+    fun forcedFor(p: ProfileItem, net: String): Variant? = try {
         if (!Brain.fragmentOn()) null else {
-            val pk = profileKey(server, port)
-            trial[pk] ?: winner(net, pk)
+            trial[trialKey(p)] ?: winner(net, profileKey(p))
         }
     } catch (_: Throwable) { null }
 
@@ -148,5 +159,5 @@ object FragmentTuner {
      * or silently black-holed). Certificate, DNS, whitelist, HTTP and plain-flaky failures are NOT rescued.
      */
     fun rescuable(reasonName: String): Boolean = reasonName in RESCUABLE
-    private val RESCUABLE = setOf("TLS_HANDSHAKE_FAILURE", "TIMEOUT", "CONN_REFUSED", "DEAD_AFTER_CONNECT")
+    private val RESCUABLE = setOf("TLS_HANDSHAKE_FAILURE", "CONN_REFUSED", "DEAD_AFTER_CONNECT")
 }

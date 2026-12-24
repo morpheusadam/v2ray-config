@@ -14,7 +14,7 @@ object NationalGateLogic {
     const val UPLOAD_MIN_OK = 8 * 1024L
 
     /** [needUpload]: white-SNI variants must also move upload bytes, otherwise a pass is only SOFT. */
-    fun verdict(g1: Boolean, downBytes: Long, upBytes: Long, needUpload: Boolean): NVerdict {
+    fun verdict(g1: Boolean, downBytes: Long, upBytes: Long, needUpload: Boolean, viaDnsFallback: Boolean = false): NVerdict {
         if (!g1) return NVerdict.FAIL
         val base = when {
             downBytes >= PASS_BYTES -> NVerdict.PASS
@@ -22,6 +22,9 @@ object NationalGateLogic {
             else -> NVerdict.FAIL
         }
         if (base == NVerdict.PASS && needUpload && upBytes < UPLOAD_MIN_OK) return NVerdict.SOFT
+        // The first request only worked after the DoH-by-IP retry: the config needs poisoned-DNS help, so it
+        // ranks below a clean PASS (accepted as SOFT when nothing better turned up).
+        if (base == NVerdict.PASS && viaDnsFallback) return NVerdict.SOFT
         return base
     }
 

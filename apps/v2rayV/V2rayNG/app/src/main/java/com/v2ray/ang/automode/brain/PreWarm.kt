@@ -81,6 +81,7 @@ object PreWarm {
     fun run(now: Long = System.currentTimeMillis()) {
         try {
             if (!Brain.prewarmOn()) return
+            if (vpnUp()) return // tunnel already running (app open while connected): nothing to warm
             if (!PreWarmPlan.mayRun(last, now)) return
             if (job?.isActive == true) return
             last = now
@@ -88,9 +89,18 @@ object PreWarm {
         } catch (_: Throwable) {}
     }
 
+    /** Cross-process check (the core runs in another process): is a VPN the default network right now? */
+    private fun vpnUp(): Boolean = try {
+        val app = com.v2ray.ang.AngApplication.application
+        val cm = app.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
+        val caps = cm?.activeNetwork?.let { cm.getNetworkCapabilities(it) }
+        caps?.hasTransport(NetworkCapabilities.TRANSPORT_VPN) == true
+    } catch (_: Throwable) { false }
+
     private suspend fun warm() {
-        val items = LastGoodPool.refs().mapNotNull { r ->
-            val p = r.profile
+        // read-only view of the pool: refs() would also rewrite server configs and log, which a warm-up must not do
+        val items = LastGoodPool.snapshot().mapNotNull { r ->
+            val p = r.profile ?: return@mapNotNull null
             if (FastConnect.isUdpTransport(p) || p.configType.isComplexType()) return@mapNotNull null
             val port = p.serverPort?.toIntOrNull() ?: return@mapNotNull null
             val host = p.server ?: return@mapNotNull null

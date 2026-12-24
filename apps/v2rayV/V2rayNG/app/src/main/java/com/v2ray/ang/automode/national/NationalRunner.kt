@@ -53,13 +53,28 @@ object NationalRunner {
      * Clean Cloudflare IPs for the white-SNI stage: cached (6 h) or freshly scanned (<= 6 s) against the SNI of the first
      * CDN-fronted config of the pool. Empty when there is no such config or nothing answers; never throws.
      */
-    private fun scannedCleanIps(pool: List<ProfileItem>, net: String, now: Long): List<String> = runCatching {
-        val sni = pool.firstOrNull { WhiteSni.isCdnFronted(it) }?.let { WhiteSni.frontDomain(it) } ?: return@runCatching emptyList()
-        val cache = com.v2ray.ang.automode.cleanip.CleanIpCache.parse(NationalEnv.cleanIpRaw())
-        val (ips, next) = com.v2ray.ang.automode.cleanip.CleanIpScanner.find(net, sni, cache, now)
-        if (next != cache) NationalEnv.putCleanIpRaw(next.encode())
-        ips
-    }.getOrDefault(emptyList())
+    private suspend fun scannedCleanIps(pool: List<ProfileItem>, net: String, now: Long): List<String> {
+        // national ladder = past the normal race, so the policy always allows it; gating keeps the rule in one place
+        if (!com.v2ray.ang.automode.cleanip.CleanIpPolicy.mayRun(national = true, raceAgeMs = 0L, raceHasLive = false)) return emptyList()
+        val sni = pool.firstOrNull { WhiteSni.isCdnFronted(it) }?.let { WhiteSni.frontDomain(it) } ?: return emptyList()
+        return try {
+            // the scan blocks on socket I/O: run it interruptibly with a hard cap so a cancelled ladder stops at once
+            kotlinx.coroutines.withTimeout(com.v2ray.ang.automode.cleanip.CleanIpScanner.TOTAL_MS + 2_000L) {
+                kotlinx.coroutines.runInterruptible(kotlinx.coroutines.Dispatchers.IO) {
+                    val cache = com.v2ray.ang.automode.cleanip.CleanIpCache.parse(NationalEnv.cleanIpRaw())
+                    val (ips, next) = com.v2ray.ang.automode.cleanip.CleanIpScanner.find(net, sni, cache, now)
+                    if (next != cache) NationalEnv.putCleanIpRaw(next.encode())
+                    ips
+                }
+            }
+        } catch (_: kotlinx.coroutines.TimeoutCancellationException) {
+            emptyList()
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (_: Throwable) {
+            emptyList()
+        }
+    }
 
     /** ARCHIVE -> GOLDEN -> STARLINK -> WHITE_SNI. Null when none of them yields a working config. */
     suspend fun climb(context: Context, state: NetworkState?, report: (String) -> Unit): Win? {

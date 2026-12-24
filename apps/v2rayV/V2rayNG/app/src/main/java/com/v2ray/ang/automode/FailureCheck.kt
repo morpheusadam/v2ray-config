@@ -59,16 +59,24 @@ object FailureWatcher {
     @Volatile private var proc: Process? = null
     @Volatile private var thread: Thread? = null
 
+    /** Bumped by every start()/stop(): a watcher whose number is no longer current must exit. */
+    @Volatile private var generation = 0
+
     @Synchronized
     fun start() {
         stop()
+        val my = ++generation
         thread = Thread({
+            var p: Process? = null
             try {
-                val p = ProcessBuilder("logcat", "-v", "brief", "-T", "1").redirectErrorStream(true).start()
-                proc = p
+                p = ProcessBuilder("logcat", "-v", "brief", "-T", "1").redirectErrorStream(true).start()
+                synchronized(FailureWatcher) {
+                    if (generation != my) return@Thread // stopped / replaced while starting: the finally destroys p
+                    proc = p
+                }
                 p.inputStream.bufferedReader().useLines { lines ->
                     for (l in lines) {
-                        if (Thread.currentThread().isInterrupted) break
+                        if (Thread.currentThread().isInterrupted || generation != my) break
                         val now = System.currentTimeMillis()
                         if (FailureLog.isSuccess(l)) { window.onSuccess(); continue }
                         val h = FailureLog.failedHost(l) ?: continue
@@ -78,12 +86,17 @@ object FailureWatcher {
                         }
                     }
                 }
-            } catch (_: Throwable) {}
+            } catch (_: Throwable) {
+            } finally {
+                try { p?.destroy() } catch (_: Throwable) {}
+                synchronized(FailureWatcher) { if (proc === p) proc = null }
+            }
         }, "FailureWatcher").also { it.isDaemon = true; it.start() }
     }
 
     @Synchronized
     fun stop() {
+        generation++
         try { proc?.destroy() } catch (_: Throwable) {}
         proc = null
         thread?.interrupt()

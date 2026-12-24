@@ -39,7 +39,8 @@ class SwitchLearner(private val kv: KV) {
             if (p50 <= 0.0) return Factors.DEFAULT
             val v = (p75 - p25) / p50 // relative spread: ~0.2 steady, ~1.0 very uneven
             val t = ((v - 0.5) / 0.5).coerceIn(-1.0, 1.0) // -1 steady .. +1 uneven
-            val gate = (1.0 - BAND * t).coerceIn(1.0 - BAND, 1.0 + BAND)
+            // The speed gate may only be LOWERED (0.7..1.0 of today's value): a steady line never makes it stricter.
+            val gate = (1.0 - BAND * t).coerceIn(1.0 - BAND, 1.0)
             val slow = (BASE_SLOW_FRACTION * (1.0 - BAND * t)).coerceIn(BASE_SLOW_FRACTION * (1.0 - BAND), BASE_SLOW_FRACTION * (1.0 + BAND))
             val prefer = (BASE_PREFER_RATIO * (1.0 + BAND * t)).coerceIn(MIN_PREFER, BASE_PREFER_RATIO * (1.0 + BAND))
             return Factors(gate, slow, prefer)
@@ -84,11 +85,11 @@ object LearnedSwitch {
         if (!Brain.switchOn()) SwitchLearner.Factors.DEFAULT else SwitchLearner.shared.factorsFor(net)
     } catch (_: Throwable) { SwitchLearner.Factors.DEFAULT }
 
-    /** The live speed gate (KB/s), scaled within +-30 %. A gate of 0 stays 0. */
+    /** The live speed gate (KB/s), scaled within 0.7..1.0x of [base] (it may only lower the threshold). A gate of 0 stays 0. */
     fun gateKBps(base: Long, net: String): Long {
         if (base <= 0L) return base
         val f = factors(net).gateFactor
-        return Math.round(base * f).coerceIn(Math.round(base * 0.7), Math.round(base * 1.3))
+        return Math.round(base * f).coerceIn(Math.round(base * 0.7), base)
     }
 
     fun slowFraction(net: String): Double = factors(net).slowFraction

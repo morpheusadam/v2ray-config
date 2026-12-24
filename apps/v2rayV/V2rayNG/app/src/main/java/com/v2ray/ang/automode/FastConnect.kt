@@ -163,8 +163,9 @@ class FastConnect(
         if (p.variant == FragmentTuner.Variant.NONE) return if (v3) gateVerify(p) else verify(p)
         // 2.7: the probe only passed with an anti-DPI variant. The gate / real connect rebuild the config from the
         // profile, so announce the variant for them, and remember it for this network when the config is accepted.
-        val pk = FragmentTuner.profileKey(p.ref.profile.server, p.ref.profile.serverPort)
-        FragmentTuner.beginTrial(pk, p.variant)
+        val pk = FragmentTuner.profileKey(p.ref.profile)
+        val tk = FragmentTuner.trialKey(p.ref.profile)
+        FragmentTuner.beginTrial(tk, p.variant)
         try {
             val v = if (v3) gateVerify(p) else verify(p)
             if (v != null || soft.any { it.ref.guid == p.ref.guid }) {
@@ -173,7 +174,7 @@ class FastConnect(
             }
             return v
         } finally {
-            FragmentTuner.endTrial(pk)
+            FragmentTuner.endTrial(tk)
         }
     }
     private val probes = java.util.concurrent.atomic.AtomicInteger(0)
@@ -234,7 +235,7 @@ class FastConnect(
         ) {
             rescues.incrementAndGet()
             val net = AutoModeHistory.networkKey
-            val pk = FragmentTuner.profileKey(p.server, p.serverPort)
+            val pk = FragmentTuner.profileKey(p)
             if (FragmentTuner.winner(net, pk) != null) FragmentTuner.forget(net, pk) // cached variant no longer works
             val limit = minOf(probeMs, FragmentTuner.RESCUE_PROBE_MS)
             val won = try {
@@ -262,19 +263,19 @@ class FastConnect(
     private suspend fun verify(p: Probe): Verified? {
         val urls = VerifyTargets.list(iranMode)
         val extra = coroutineScope {
-            listOf(urls[1], urls[2]).map { u -> async { NativeProbe.measure(p.content, u, probeMs) } }.awaitAll()
+            listOf(urls[1], urls[2]).map { u -> async { NativeProbe.measure(p.content, u, PROBE_MS) } }.awaitAll()
         }
         var ds = (listOf(p.d1) + extra).filter { it > 0 }
         var webOk = iranMode || extra[1] > 0
         if (ds.size < 2 || !webOk) {
             val again = coroutineScope {
-                listOf(urls[1], urls[2]).map { u -> async { NativeProbe.measure(p.content, u, probeMs) } }.awaitAll()
+                listOf(urls[1], urls[2]).map { u -> async { NativeProbe.measure(p.content, u, PROBE_MS) } }.awaitAll()
             }
             if (ds.size < 2) ds = (listOf(p.d1) + again).filter { it > 0 }
             webOk = webOk || again[1] > 0
         }
         // Check URLs answer but YouTube does not: one more real site before calling it whitelist-only.
-        if (ds.size >= 2 && !webOk) webOk = NativeProbe.measure(p.content, VerifyTargets.OPEN_WEB[1], probeMs) > 0
+        if (ds.size >= 2 && !webOk) webOk = NativeProbe.measure(p.content, VerifyTargets.OPEN_WEB[1], PROBE_MS) > 0
         if (ds.size < 2 || !webOk) {
             ZombieGuard.markZombie(p.ref.profile, if (ds.size >= 2) ZombieReason.WHITELIST else ZombieReason.HTTP_FAIL)
             return null
@@ -487,6 +488,8 @@ class FastConnect(
             watchdog.cancel()
         }
         AutoModeHistory.flushNow()
+        // 2.7: a race that found nothing (and was not cut short) tells the next one on this network to use the base timeouts.
+        if (!isStopped() && probes.get() > 0) Timeouts.recordRace(AutoModeHistory.networkKey, verified.size)
 
         val ordered = verified.sortedByDescending { it.score }
         val all = ordered.map { it.ref } + working.filter { w -> ordered.none { it.ref.guid == w.guid } }

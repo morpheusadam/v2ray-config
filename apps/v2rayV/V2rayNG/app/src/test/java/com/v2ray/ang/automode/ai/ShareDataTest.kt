@@ -6,6 +6,13 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class ShareDataTest {
+    @Test fun keyOutcomesEvictOldestByStoredTimestamp() {
+        val stamps = linkedMapOf("z-new" to 900L, "a-old" to 100L, "m-mid" to 500L, "legacy" to 0L)
+        assertEquals(emptyList<String>(), KeyOutcomes.evictable(stamps, 4))
+        assertEquals(listOf("legacy"), KeyOutcomes.evictable(stamps, 3))
+        assertEquals(listOf("legacy", "a-old"), KeyOutcomes.evictable(stamps, 2))
+    }
+
     private val secrets = listOf(
         "SECRET-PASSWORD-123", "11111111-2222-3333-4444-555555555555", "PRIVATEKEY-ABC", "PUBKEY-XYZ",
         "SHORTID-77", "PSK-999", "OBFS-PW-5", "USERNAME-ZZ", "SNI.secret.example", "/secret/path",
