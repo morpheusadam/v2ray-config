@@ -31,6 +31,10 @@ object NationalEnv {
         )
     }
 
+    /** Clean-IP scanner cache (one string, see CleanIpCache); same multi-process file as the book. */
+    fun cleanIpRaw(): String? = runCatching { mm.decodeString("CIP") }.getOrNull()
+    fun putCleanIpRaw(s: String) { runCatching { mm.encode("CIP", s) } }
+
     // ---- detected state, shared by the UI process (monitor) and the core process (engine) ----
 
     fun saveState(state: NetworkState) {

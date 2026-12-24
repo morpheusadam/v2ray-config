@@ -49,6 +49,18 @@ object NationalRunner {
 
     private val regLock = Any()
 
+    /**
+     * Clean Cloudflare IPs for the white-SNI stage: cached (6 h) or freshly scanned (<= 6 s) against the SNI of the first
+     * CDN-fronted config of the pool. Empty when there is no such config or nothing answers; never throws.
+     */
+    private fun scannedCleanIps(pool: List<ProfileItem>, net: String, now: Long): List<String> = runCatching {
+        val sni = pool.firstOrNull { WhiteSni.isCdnFronted(it) }?.let { WhiteSni.frontDomain(it) } ?: return@runCatching emptyList()
+        val cache = com.v2ray.ang.automode.cleanip.CleanIpCache.parse(NationalEnv.cleanIpRaw())
+        val (ips, next) = com.v2ray.ang.automode.cleanip.CleanIpScanner.find(net, sni, cache, now)
+        if (next != cache) NationalEnv.putCleanIpRaw(next.encode())
+        ips
+    }.getOrDefault(emptyList())
+
     /** ARCHIVE -> GOLDEN -> STARLINK -> WHITE_SNI. Null when none of them yields a working config. */
     suspend fun climb(context: Context, state: NetworkState?, report: (String) -> Unit): Win? {
         val t0 = System.currentTimeMillis()
@@ -66,7 +78,7 @@ object NationalRunner {
                 Stage.GOLDEN -> GoldenStage.candidates()
                 Stage.STARLINK -> NationalLadder.starlinkCandidates(pool, tried, NationalEnv::keyOf)
                 Stage.WHITE_SNI -> NationalLadder.whiteSniCandidates(
-                    pool, NationalBook.cfIps(data, net), (now / 86_400_000L).toInt(), NationalEnv::keyOf,
+                    pool, scannedCleanIps(pool, net, now) + NationalBook.cfIps(data, net), (now / 86_400_000L).toInt(), NationalEnv::keyOf,
                 )
                 else -> emptyList()
             }.filter { tried.add(NationalEnv.keyOf(it.profile)) }
