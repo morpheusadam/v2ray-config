@@ -94,33 +94,33 @@ More bundles (per protocol, Reality, TLS, all 70k+) are in **📊 All bundles** 
 ## 🏆 Top 10 configs: copy all of them in one go
 
 <!-- BEST:START -->
-<sub>🕒 Last test <b>2026-12-24T22:38:34Z</b> · only fast servers (ping &lt; 2.5 s, &gt; 40 kB/s)</sub>
+<sub>🕒 Last test <b>2026-12-24T23:52:24Z</b> · only fast servers (ping &lt; 2.5 s, &gt; 40 kB/s)</sub>
 
 | Rank | Protocol | Security | Transport | Server | Ping | Speed |
 |:-:|:--|:--|:--|:-:|--:|--:|
-| 🥇 1 | **VLESS** | 🛡️ Reality | TCP | 🇺🇸 US | 151 ms | 1.7 MB/s |
-| 🥈 2 | **VLESS** | 🛡️ Reality | TCP | 🇺🇸 US | 222 ms | 1.5 MB/s |
-| 🥉 3 | **VLESS** | 🛡️ Reality | TCP | 🇺🇸 US | 240 ms | 1.4 MB/s |
-| 🏅 4 | **VLESS** | 🔒 TLS | WebSocket | 🇩🇪 DE | 922 ms | 171 kB/s |
-| 🏅 5 | **VLESS** | 🔒 TLS | XHTTP | 🇩🇪 DE | 756 ms | 869 kB/s |
-| 🏅 6 | **VLESS** | 🔒 TLS | XHTTP | 🇺🇸 US | 173 ms | 2.5 MB/s |
-| 🏅 7 | **VLESS** | 🔒 TLS | WebSocket | 🌐 | 288 ms | 289 kB/s |
-| 🏅 8 | **VLESS** | 🔒 TLS | XHTTP | 🌐 | — | — |
-| 🏅 9 | **VLESS** | 🔒 TLS | WebSocket | 🇭🇰 HK | 471 ms | 785 kB/s |
-| 🏅 10 | **VLESS** | 🔒 TLS | gRPC | 🇸🇪 SE | 690 ms | 336 kB/s |
+| 🥇 1 | **VLESS** | 🛡️ Reality | TCP | 🇺🇸 US | 214 ms | 2.2 MB/s |
+| 🥈 2 | **VLESS** | 🛡️ Reality | TCP | 🇺🇸 US | 210 ms | 1.5 MB/s |
+| 🥉 3 | **VLESS** | 🛡️ Reality | TCP | 🇺🇸 US | 257 ms | 1.3 MB/s |
+| 🏅 4 | **VLESS** | 🔒 TLS | WebSocket | 🇩🇪 DE | 864 ms | 248 kB/s |
+| 🏅 5 | **VLESS** | 🔒 TLS | XHTTP | 🇩🇪 DE | 833 ms | 808 kB/s |
+| 🏅 6 | **VLESS** | 🔒 TLS | XHTTP | 🇺🇸 US | 219 ms | 1.6 MB/s |
+| 🏅 7 | **VLESS** | 🔒 TLS | XHTTP | 🇺🇸 US | 461 ms | 2.4 MB/s |
+| 🏅 8 | **VLESS** | 🔒 TLS | WebSocket | 🌐 | 234 ms | 305 kB/s |
+| 🏅 9 | **VLESS** | 🔒 TLS | WebSocket | 🇺🇸 US | 524 ms | 1.3 MB/s |
+| 🏅 10 | **VLESS** | 🔒 TLS | gRPC | 🇸🇪 SE | 754 ms | 322 kB/s |
 
 **📋 All 10 in one box.** Press the copy icon at the top right of the box, then in your app choose **Import from clipboard**: every line becomes one server.
 
 ```text
+vless://0aa4c943-cb18-4c8c-80be-34424b93ee29@47.251.163.147:443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.microsoft.com&fp=chrome&pbk=MMrWC_Whh5pSNr4KM9D7X8FqLHsvdIt7qBk44mP2OVA&sid=d981ca1f40d41290&type=tcp&headerType=none#4FreeIran-cbf6611235
 vless://a3d18bab-1760-4002-8d81-41cb3b9fa77a@199.195.254.136:27393?security=reality&encryption=none&pbk=QNCSQOamj8nmYHLUNfsQ9ZhwexU5eGUW3TiNGzCxl3w&headerType=none&fp=chrome&type=tcp&sni=www.apple.com&sid=a827c5c49e9bcf48#%F0%9F%87%BA%F0%9F%87%B8%20USA-Vless-%5B%40BS1388%5D%20%2383
 vless://48b0e993-c3a4-4f7e-a771-36c64095fb0e@154.40.137.87:443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.apple.com&fp=safari&pbk=6f45-R8BVMbqU6BUjTTw-edUuD-Ec3IFVu9jlL-f-ng&sid=93923204863bd5bd&type=tcp&headerType=none#🇺🇸
-vless://0aa4c943-cb18-4c8c-80be-34424b93ee29@47.251.163.147:443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.microsoft.com&fp=chrome&pbk=MMrWC_Whh5pSNr4KM9D7X8FqLHsvdIt7qBk44mP2OVA&sid=d981ca1f40d41290&type=tcp&headerType=none#4FreeIran-cbf6611235
 vless://bd6c11e0-0233-4fb1-ba97-8d5f16d7155f@188.114.99.137:2083?security=tls&encryption=none&insecure=0&host=site.check-looks.space&fp=qq&type=ws&allowInsecure=0&sni=site.check-looks.space#DE
 vless://e09c2ee4-ccec-47b9-fe5c-9d3a3de10a8a@kala.fortresshost.ir:443?type=xhttp&encryption=mlkem768x25519plus.native.0rtt.0Vh97j6xS7KWSt0KJUlPGDqvOnB6YEWo0xWQ3HQgYm4&path=%2FMeh%3Fdi%3D443&host=kala.fortresshost.ir&mode=auto&extra=%7B%22scMaxBufferedPosts%22%3A30%2C%22scMaxEachPostBytes%22%3A%221000000%22%2C%22scStreamUpServerSecs%22%3A%2220-80%22%2C%22xPaddingBytes%22%3A%22100-1000%22%2C%22scMinPostsIntervalMs%22%3A%2230%22%2C%22xmux%22%3A%7B%22maxConcurrency%22%3A%2216-32%22%2C%22hMaxRequestTimes%22%3A%22600-900%22%2C%22hMaxReusableSecs%22%3A%221800-3000%22%7D%7D&security=tls&fp=chrome&alpn=h2&sni=kala.fortresshost.ir#%F0%9F%87%A9%F0%9F%87%AA%20DE%20tls-0130
 vless://3a4a4cef-d1b9-4b7e-9f92-038208791fb9@us1.relaysurf.icu:8443?type=xhttp&security=tls&fp=chrome&sni=us1.relaysurf.icu&path=/connect&mode=packet-up#🇺🇸
-vless://59ded0dc-106a-4c00-aef8-1d7a6ffb931c@23.106.155.178:802?encryption=none&security=tls&sni=mymi.zhmajcl.dpdns.org&fp=random&type=ws&host=mymi.zhmajcl.dpdns.org&path=%2F
 vless://b9e92e24-c983-4e6d-9b9f-f36fc8d29ee7@usir.vgs.net.tr:443?security=tls&type=xhttp&path=%2Frequestdatasources&host=usir.vgs.net.tr&packetEncoding=none&alpn=h2%2Chttp%2F1.1&sni=digikala.vgs.net.tr&fp=firefox&mode=auto&extra=%7B%22xPaddingBytes%22%3A%22100-1000%22%7D&encryption=mlkem768x25519plus.native.0rtt.LwKhz4TCnv9sz8Rwkf8MP7dn9SQVb7MYNIWF9QcCsAc#%F0%9F%87%BA%F0%9F%87%B8%20AetrisVPN
-vless://54a84681-99f5-4cff-b42a-832746b0877d@172.64.156.164:443?encryption=none&security=tls&sni=xx.jimobenpao.com&fp=chrome&alpn=http%2F1.1&type=ws&host=xx.jimobenpao.com&path=%2F&insecure=0#%F0%9F%87%BA%F0%9F%87%B8%20AetrisVPN
+vless://59ded0dc-106a-4c00-aef8-1d7a6ffb931c@23.106.155.178:802?encryption=none&security=tls&sni=mymi.zhmajcl.dpdns.org&fp=random&type=ws&host=mymi.zhmajcl.dpdns.org&path=%2F
+vless://54a84681-99f5-4cff-b42a-832746b0877d@104.17.139.169:443?type=ws&security=tls&sni=xx.jimobenpao.com&path=%2F&host=xx.jimobenpao.com&fp=chrome#%F0%9F%87%BA%F0%9F%87%B8%20AetrisVPN
 vless://b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b@138.124.86.230:48115?security=tls&type=grpc&path=138-124-86-230-sslip-io&serviceName=138-124-86-230-sslip-io&sni=138-124-86-230.sslip.io&fp=firefox#ProxyRift%20070
 ```
 <!-- BEST:END -->
@@ -154,15 +154,15 @@ vless://b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b@138.124.86.230:48115?security=tls&t
 <summary><b>📊 All bundles and the latest test numbers</b></summary>
 
 <!-- VERIFIED:START -->
-Last check 2026-12-24T22:38:34Z: 5000 servers tested through real sites (YouTube, Wikipedia, BBC), not just a ping.
+Last check 2026-12-24T23:52:24Z: 5000 servers tested through real sites (YouTube, Wikipedia, BBC), not just a ping.
 
 | Result | Servers |
 |---|---|
-| ✅ opened real sites | 2661 |
-| 🚫 whitelist-only (ping works, sites don't) | 5 |
+| ✅ opened real sites | 2699 |
+| 🚫 whitelist-only (ping works, sites don't) | 2 |
 | 🧊 froze under load | 0 |
-| ⚠️ partial | 72 |
-| ❌ dead | 2262 |
+| ⚠️ partial | 86 |
+| ❌ dead | 2213 |
 
 **verified** (500): `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/verified.txt` · **verified-lite**: `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/verified-lite.txt` · **verified-iran**: `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/verified-iran.txt` · **top 30, fastest** (30): `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/top.txt`
 <!-- VERIFIED:END -->
