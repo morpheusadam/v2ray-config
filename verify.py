@@ -834,12 +834,18 @@ def cmd_apply(args) -> int:
     H.BUNDLE_DIR.mkdir(parents=True, exist_ok=True)
     note = f"Opened real sites through GitHub Actions at {stamp}, best first."
     prev_verified = {k for k in map(key_of, read_bundle("verified")) if k}
+    feed_keys = write_feed(verdicts, history, uri_of, t, stamp, prev_verified)
+    n_feed = len(feed_keys)
+    # fast feed picks lead the bundles (what users copy first), then the
+    # reliability-ranked rest; same members, only the order changes.
+    vset = set(verified)
+    fast = [k for k in feed_keys if k in vset]
+    fset = set(fast)
+    verified = fast + [k for k in verified if k not in fset]
     write_bundle("verified", [uri_of[k] for k in verified], note)
     write_bundle("verified-lite", [uri_of[k] for k in verified[:VERIFIED_LITE]], note)
     write_bundle("verified-iran", [uri_of[k] for k in verified
                                    if any(m in uri_of[k].lower() for m in H.IRAN_MARKERS)], note)
-    feed_keys = write_feed(verdicts, history, uri_of, t, stamp, prev_verified)
-    n_feed = len(feed_keys)
 
     # ---- rewrite harvest's bundles: bad out, verified first
     hosts_set, nets_set = set(bl_hosts), set(bl_nets)
