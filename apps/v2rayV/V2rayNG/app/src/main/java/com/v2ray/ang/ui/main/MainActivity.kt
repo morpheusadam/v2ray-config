@@ -97,11 +97,37 @@ class MainActivity : HelperBaseComponentActivity() {
         mainViewModel.onAction(MainAction.Initialize)
 
         checkAndRequestPermission(PermissionType.POST_NOTIFICATIONS) {}
+        try {
+            val bp = com.tencent.mmkv.MMKV.mmkvWithID("UX_PROMPTS", com.tencent.mmkv.MMKV.MULTI_PROCESS_MODE)
+            bp.encode("launches", bp.decodeInt("launches", 0) + 1)
+        } catch (_: Throwable) {}
     }
 
     override fun onResume() {
         super.onResume()
         maybeAskShare()
+        maybeAskBattery()
+    }
+
+    /**
+     * One-time offer to exempt the app from battery optimization (Doze kills idle VPNs).
+     * Never on the first launch, never while a run is connecting or when nothing is connected,
+     * and never again after one answer. The system dialog itself is the existing keep-alive intent.
+     */
+    private fun maybeAskBattery() {
+        try {
+            val bp = com.tencent.mmkv.MMKV.mmkvWithID("UX_PROMPTS", com.tencent.mmkv.MMKV.MULTI_PROCESS_MODE)
+            if (bp.decodeBool("batteryAsked", false) || bp.decodeInt("launches", 0) < 2) return
+            val st = mainViewModel.uiState.value
+            if (!st.isRunning || st.autoMode.running) return
+            if (BatteryOptimizationHandler.isExempt(this)) { bp.encode("batteryAsked", true); return }
+            bp.encode("batteryAsked", true)
+            android.app.AlertDialog.Builder(this)
+                .setMessage(R.string.battery_prompt_msg)
+                .setPositiveButton(R.string.battery_prompt_yes) { _, _ -> requestKeepAlive() }
+                .setNegativeButton(R.string.battery_prompt_later, null)
+                .show()
+        } catch (_: Throwable) {}
     }
 
     /** Same opt-in question as the tools screen (3 d, then every 7 d); the data itself is only built after a yes + preview. */

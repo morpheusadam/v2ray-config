@@ -625,4 +625,17 @@
     <string name="health_bad_switched">افت شدید — جابه‌جا شد</string>
     <string name="health_measuring">در حال سنجش</string>
     <string name="health_detail">پینگ %1$d ms (قبلاً %2$d) · سرعت %3$d KB/s (قبلاً %4$d)</string>
+    <string name="title_pref_bypass_iran_apps">عبور مستقیم برنامه‌های بانکی ایران</string>
+    <string name="summary_pref_bypass_iran_apps">برنامه‌های شناخته‌شدهٔ بانکی و پرداخت ایرانی بیرون از VPN می‌مانند تا عادی کار کنند. به‌طور پیش‌فرض خاموش است؛ از اتصال بعدی اعمال می‌شود.</string>
+    <string name="title_pref_ech_global">ECH (رمزگذاری ClientHello) برای همهٔ TLS</string>
+    <string name="summary_pref_ech_global">نام سایت را در دست‌دهی TLS با جستجوی DNS-over-HTTPS پنهان می‌کند. پیش‌فرض خاموش؛ پروفایل‌هایی که ECH خودشان را دارند همان را نگه می‌دارند.</string>
+    <string name="pool_title">فهرست زندهٔ کانفیگ‌ها</string>
+    <string name="pool_empty">هنوز کانفیگ تأییدشده‌ای نیست</string>
+    <string name="pool_active">فعال</string>
+    <string name="battery_prompt_msg">برای اینکه VPN با خاموش‌شدن صفحه قطع نشود، اجازه بدهید v2rayV از بهینه‌سازی باتری مستثنا باشد.</string>
+    <string name="battery_prompt_yes">اجازه می‌دهم</string>
+    <string name="battery_prompt_later">بعداً</string>
+    <string name="widget_status_on">متصل</string>
+    <string name="widget_status_off">قطع</string>
+    <string name="title_import_url">درون‌ریزی قوانین از لینک (لینک داخل کلیپ‌بورد)</string>
 </resources>

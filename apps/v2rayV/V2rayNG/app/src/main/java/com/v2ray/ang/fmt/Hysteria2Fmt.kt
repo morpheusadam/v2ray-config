@@ -35,7 +35,8 @@ object Hysteria2Fmt : FmtBase() {
 
             config.security = queryParam["security"] ?: AppConfig.TLS
             config.obfsPassword = queryParam["obfs-password"]
-            config.portHopping = queryParam["mport"]
+            config.portHopping = com.v2ray.ang.handler.PortHop.normalize(queryParam["mport"])
+            config.portHoppingInterval = com.v2ray.ang.handler.PortHop.intervalFrom(queryParam)
             config.pinnedCA256 = queryParam["pinSHA256"]
 
         }
@@ -63,6 +64,7 @@ object Hysteria2Fmt : FmtBase() {
         }
         if (config.portHopping.isNotNullEmpty()) {
             dicQuery["mport"] = config.portHopping.orEmpty()
+            com.v2ray.ang.handler.PortHop.interval(config.portHoppingInterval)?.let { dicQuery["hop-interval"] = it }
         }
         if (config.pinnedCA256.isNotNullEmpty()) {
             dicQuery["pinSHA256"] = config.pinnedCA256.orEmpty()
