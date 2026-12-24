@@ -37,10 +37,33 @@ v2rayV — бесплатный V2Ray / Xray клиент с открытым и
 
 ---
 
+## Семья проектов
+
+Три проекта, которые работают вместе. GitHub проверяет конфиги и ранжирует их. Затем каждое приложение пробует верх списка на собственном соединении пользователя, запоминает, какие конфиги работают в этой сети, и продолжает ими пользоваться.
+
+| Проект | Что делает | Получить |
+|---|---|---|
+| **[v2ray-config](https://github.com/morpheusadam/v2ray-config)** | Бесплатная проверенная лента подписок. GitHub Action каждые 3 часа открывает реальные сайты через каждый конфиг, ранжирует результат и добавляет оценку доступности из Ирана и оценку по отчётам пользователей. Без регистрации. | <a href="https://morpheusadam.github.io/v2ray-config/"><img alt="Subscription links" src="https://img.shields.io/badge/Subscription%20links-00A868?style=for-the-badge"></a> |
+| **v2rayV** | Приложение для Android (форк v2rayNG). Гонка «сначала подключиться» стремится дать рабочее соединение меньше чем за 20 секунд, затем его поддерживают пул из 6 серверов и живой контроль. Версия 2.7.0 запоминает вашу сеть. | <a href="https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.7.0"><img alt="Download v2rayV 2.7.0" src="https://img.shields.io/badge/Download-2.7.0-3DDC84?style=for-the-badge&logo=android&logoColor=white"></a> |
+| **[v2rayN-Pro-Max](https://github.com/morpheusadam/v2ray-config/tree/main/apps/v2rayN-Pro-Max)** | Приложение для Windows, Linux и macOS (форк v2rayN). Тот же мозг Auto Mode, что и в v2rayV, и переработанный интерфейс. Версия 7.25.0. | <a href="https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayN-Pro-Max-7.25.0"><img alt="Download v2rayN-Pro-Max 7.25.0" src="https://img.shields.io/badge/Download-7.25.0-F15A2B?style=for-the-badge&logo=windows&logoColor=white"></a> |
+
+---
+
+## Что нового в 2.7.0
+
+- **Мозг на устройстве.** Таймауты масштабируются под сеть (от 0,6x до 1,5x), пороги переключения подстраиваются под каждую сеть, подбор фрагментации запоминает результат на 24 часа для каждой сети, два верхних сервера пула прогреваются заранее.
+- **Гонка «сначала подключиться».** Цель: рабочее соединение меньше чем за 20 секунд, проверенное на реальном интернете.
+- **Пул из 6 разных серверов** (настраивается от 3 до 10): сервер Reality или за CDN плюс обычный TCP. **Живой контроль** переключает, когда соединение падает или скорость резко снижается.
+- **Режим национального интернета.** Повтор через DNS-over-HTTPS и сканер чистых IP Cloudflare (лимит 6 секунд, кэш на 6 часов).
+- **Набор обхода** для 25 иранских банковских, платёжных и операторских приложений. По умолчанию выключен.
+- Также: живая карточка, виджет и карточка обновления, необязательная еженедельная отправка анонимных счётчиков ok/fail по host:port, напоминание об оптимизации батареи, ядро Xray 26.12.22 и 558 юнит-тестов.
+
+---
+
 > [!NOTE]
 > **Ранний этап.** Auto Mode проверен на реальном устройстве от начала до конца — от нажатия
 > Подписанные APK лежат на
-> странице [Releases](../../releases). Обходной путь для заблокированных сетей (необязательное зеркало →
+> странице [Releases](https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.7.0). Обходной путь для заблокированных сетей (необязательное зеркало →
 > найденные прокси) компилируется и покрыт юнит-тестами, но ещё не проверялся в сети, где
 > GitHub действительно закрыт.
 
@@ -187,7 +210,7 @@ flowchart LR
 
 ## Установка
 
-Подписанные APK лежат на странице [Releases](../../releases) — по одному на каждый ABI плюс
+Подписанные APK лежат на странице [Releases](https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.7.0) — по одному на каждый ABI плюс
 сборка `universal`, если вы не знаете, какой у вас. Почти всем телефонам с 2018 года нужен
 `arm64-v8a`. Рядом с каждым APK лежит отделённая GPG-подпись и открытый ключ, так что файл,
 пришедший через зеркало или мессенджер, можно проверить до установки.
@@ -208,8 +231,8 @@ Android 7.0 (API 24) и новее.
 Нужны **JDK 21**, **Android SDK platform 37** с **build-tools 37.0.0** и **NDK 29**.
 
 ```bash
-git clone --recurse-submodules https://github.com/morpheusadam/v2rayV.git
-cd v2rayV/V2rayNG
+git clone --recurse-submodules https://github.com/morpheusadam/v2ray-config.git
+cd v2ray-config/apps/v2rayV/V2rayNG
 
 ./gradlew assemblePlaystoreDebug -PABI_FILTERS=arm64-v8a
 ./gradlew testPlaystoreDebugUnitTest --tests "com.v2ray.ang.automode.*"
@@ -309,10 +332,7 @@ v2rayV — форк [v2rayNG](https://github.com/2dust/v2rayNG) от
 [AndroidLibXrayLite](https://github.com/2dust/AndroidLibXrayLite) ·
 [hev-socks5-tunnel](https://github.com/heiher/hev-socks5-tunnel)
 
-Из этого же проекта: **[v2rayN-Pro-Max](https://github.com/morpheusadam/v2rayN-Pro-Max)**
-(десктоп, откуда пошёл Auto Mode) и
-**[v2ray-config](https://github.com/morpheusadam/v2ray-config)** (ежедневно пересобираемые
-списки).
+В этом же репозитории: **[v2rayN-Pro-Max](https://github.com/morpheusadam/v2ray-config/tree/main/apps/v2rayN-Pro-Max)** (настольное приложение, откуда пошёл Auto Mode) и **[v2ray-config](https://github.com/morpheusadam/v2ray-config)** (проверенная лента подписок). См. раздел «Семья проектов».
 
 ---
 

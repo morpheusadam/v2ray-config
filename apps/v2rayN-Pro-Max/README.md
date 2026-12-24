@@ -1,6 +1,6 @@
 # v2rayN Pro Max
 
-v2rayN Pro Max is a V2Ray / Xray client for Windows and Linux, for people who use free subscription links and would rather have the client test and pick working servers than do it by hand.
+v2rayN Pro Max is a V2Ray / Xray client for Windows, Linux and macOS, for people who use free subscription links and would rather have the client test and pick working servers than do it by hand.
 
 <div align="center">
 
@@ -11,15 +11,15 @@ v2rayN Pro Max is a V2Ray / Xray client for Windows and Linux, for people who us
 <p>Press one button. It reads your subscription links, tests what is actually alive, measures real speed, and leaves the fastest servers ready to use.</p>
 
 <p>
-<img alt="Platform" src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-1f1f22?style=for-the-badge&labelColor=F15A2B">
+<img alt="Platform" src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-1f1f22?style=for-the-badge&labelColor=F15A2B">
 <img alt="Based on v2rayN 7.24.4" src="https://img.shields.io/badge/based%20on-v2rayN%207.24.4-1f1f22?style=for-the-badge&labelColor=F15A2B">
 <img alt="Cores" src="https://img.shields.io/badge/cores-Xray%20%7C%20sing--box%20%7C%20mihomo-1f1f22?style=for-the-badge&labelColor=F15A2B">
-<img alt="113 tests passing" src="https://img.shields.io/badge/tests-113%20passing-1f1f22?style=for-the-badge&labelColor=2E9E6B">
 </p>
 
 <p>
-<a href="https://github.com/morpheusadam/v2rayN-Pro-Max/releases/latest/download/v2rayN-Pro-Max-windows-64.zip"><img alt="Download for Windows x64" src="https://img.shields.io/badge/Download-Windows%20x64-F15A2B?style=for-the-badge&logo=windows&logoColor=white"></a>
-<a href="https://github.com/morpheusadam/v2rayN-Pro-Max/releases/latest/download/v2rayN-Pro-Max-linux-64.zip"><img alt="Download for Linux x64" src="https://img.shields.io/badge/Download-Ubuntu%20x64-F15A2B?style=for-the-badge&logo=ubuntu&logoColor=white"></a>
+<a href="https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayN-Pro-Max-7.25.0"><img alt="Download for Windows x64" src="https://img.shields.io/badge/Download-Windows%20x64-F15A2B?style=for-the-badge&logo=windows&logoColor=white"></a>
+<a href="https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayN-Pro-Max-7.25.0"><img alt="Download for Linux x64" src="https://img.shields.io/badge/Download-Ubuntu%20x64-F15A2B?style=for-the-badge&logo=ubuntu&logoColor=white"></a>
+<a href="https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayN-Pro-Max-7.25.0"><img alt="Download for macOS" src="https://img.shields.io/badge/Download-macOS-F15A2B?style=for-the-badge&logo=apple&logoColor=white"></a>
 </p>
 
 <img src="docs/images/demo.gif" alt="Screen recording: pressing automode, watching the run test subscription sources, and the fastest servers landing in the Auto Mode group" width="92%">
@@ -33,6 +33,28 @@ v2rayN Pro Max is a V2Ray / Xray client for Windows and Linux, for people who us
 <sub><a href="README.fa.md">فارسی</a> · <a href="README.zh-CN.md">简体中文</a></sub>
 
 </div>
+
+---
+
+## The family
+
+Three projects that work together. GitHub tests the configs and ranks them. Each app then tries the top of that ranking on its own connection, learns which configs work on that network, and keeps using those.
+
+| Project | What it does | Get it |
+|---|---|---|
+| **[v2ray-config](https://github.com/morpheusadam/v2ray-config)** | Free subscription feed. A GitHub Action opens real sites through every config every 3 hours, ranks the results and adds an Iran-reachability score and a crowd score. No signup. | <a href="https://morpheusadam.github.io/v2ray-config/"><img alt="Subscription links" src="https://img.shields.io/badge/Subscription%20links-00A868?style=for-the-badge"></a> |
+| **[v2rayV](https://github.com/morpheusadam/v2ray-config/tree/main/apps/v2rayV)** | Android app (fork of v2rayNG). A connect-first race aims for a working connection in under 20 seconds, then a pool of 6 servers and a live guard keep it up. Version 2.7.0 learns your network. | <a href="https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.7.0"><img alt="Download v2rayV 2.7.0" src="https://img.shields.io/badge/Download-2.7.0-3DDC84?style=for-the-badge&logo=android&logoColor=white"></a> |
+| **v2rayN-Pro-Max** | Windows, Linux and macOS app (fork of v2rayN). The same Auto Mode brain as v2rayV, with a redesigned desktop interface. Version 7.25.0. | <a href="https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayN-Pro-Max-7.25.0"><img alt="Download v2rayN-Pro-Max 7.25.0" src="https://img.shields.io/badge/Download-7.25.0-F15A2B?style=for-the-badge&logo=windows&logoColor=white"></a> |
+
+---
+
+## What is new in 7.25.0
+
+- **The Auto Mode brain from v2rayV 2.7.0**, ported with tests: adaptive timeouts, a live guard that switches on failure or a big speed drop, a pool of varied servers, a national-internet gate with a clean-IP scan, and golden configs.
+- **Connect-first race**, a pool of configs verified in the last 6 hours that is tried first, and a reader for the published feed. The feed is treated as a hint: the app's own tests outweigh it, and a missing or stale feed changes nothing.
+- Settings and a pool view in both the Windows (WPF) and the Avalonia interfaces.
+- **A redesigned, more professional desktop interface.**
+- Windows, Linux and macOS are the supported platforms.
 
 ---
 
@@ -188,8 +210,9 @@ source.
 
 | Platform | Download |
 |---|---|
-| Windows 10 / 11, x64 | [v2rayN-Pro-Max-windows-64.zip](https://github.com/morpheusadam/v2rayN-Pro-Max/releases/latest/download/v2rayN-Pro-Max-windows-64.zip) |
-| Ubuntu and derivatives, x64 | [v2rayN-Pro-Max-linux-64.zip](https://github.com/morpheusadam/v2rayN-Pro-Max/releases/latest/download/v2rayN-Pro-Max-linux-64.zip) |
+| Windows 10 / 11, x64 | [7.25.0 release page](https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayN-Pro-Max-7.25.0) |
+| Ubuntu and derivatives, x64 | [7.25.0 release page](https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayN-Pro-Max-7.25.0) |
+| macOS | [7.25.0 release page](https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayN-Pro-Max-7.25.0) |
 
 Both are self-contained, so no .NET runtime is required, and both ship the proxy cores and
 geo rule files in a `bin` folder inside the archive. That is what makes the archives large —
@@ -216,8 +239,8 @@ None of them are operated by this project.
 ## Build from source
 
 ```
-git clone https://github.com/morpheusadam/v2rayN-Pro-Max.git
-cd v2rayN-Pro-Max/v2rayN
+git clone https://github.com/morpheusadam/v2ray-config.git
+cd v2ray-config/apps/v2rayN-Pro-Max/v2rayN
 dotnet build v2rayN.Desktop/v2rayN.Desktop.csproj -c Release
 ```
 
@@ -293,4 +316,4 @@ If this project is useful to you, a star helps other people find it.
 
 ---
 
-Prebuilt releases: https://github.com/morpheusadam/v2rayN-Pro-Max/releases (binaries are not stored in this folder).
+Prebuilt releases: https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayN-Pro-Max-7.25.0 (binaries are not stored in this folder).

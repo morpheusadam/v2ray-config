@@ -35,9 +35,32 @@ v2rayV 是一个免费开源的安卓 V2Ray / Xray 客户端，做给那些用�
 
 ---
 
+## 项目家族
+
+三个互相配合的项目。GitHub 负责测试配置并排序。随后每个应用在用户自己的网络上试用排名靠前的配置，记住这个网络里哪些能用，并继续使用它们。
+
+| 项目 | 作用 | 获取 |
+|---|---|---|
+| **[v2ray-config](https://github.com/morpheusadam/v2ray-config)** | 免费的已验证订阅源。GitHub Action 每 3 小时通过每个配置打开真实网站，对结果排序，并加上伊朗可达性评分和用户反馈评分。无需注册。 | <a href="https://morpheusadam.github.io/v2ray-config/"><img alt="Subscription links" src="https://img.shields.io/badge/Subscription%20links-00A868?style=for-the-badge"></a> |
+| **v2rayV** | Android 应用（v2rayNG 的分支）。“先连上再说”的竞速机制力求在 20 秒内建立可用连接，之后由 6 台服务器的连接池和实时守护维持。2.7.0 版会学习你的网络。 | <a href="https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.7.0"><img alt="Download v2rayV 2.7.0" src="https://img.shields.io/badge/Download-2.7.0-3DDC84?style=for-the-badge&logo=android&logoColor=white"></a> |
+| **[v2rayN-Pro-Max](https://github.com/morpheusadam/v2ray-config/tree/main/apps/v2rayN-Pro-Max)** | Windows、Linux 和 macOS 应用（v2rayN 的分支）。与 v2rayV 相同的 Auto Mode 大脑，界面经过重新设计。版本 7.25.0。 | <a href="https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayN-Pro-Max-7.25.0"><img alt="Download v2rayN-Pro-Max 7.25.0" src="https://img.shields.io/badge/Download-7.25.0-F15A2B?style=for-the-badge&logo=windows&logoColor=white"></a> |
+
+---
+
+## 2.7.0 的新内容
+
+- **设备上的“大脑”。**超时随网络按 0.6 到 1.5 倍缩放，切换阈值按网络分别调整，分片调节器把救援结果按网络记住 24 小时，连接池里排名前 2 的服务器会提前预热。
+- **先连上再说的竞速。**目标是在 20 秒内建立可用连接，并用真实互联网验证。
+- **6 台各不相同的服务器组成连接池**（可在 3 到 10 之间调整），混合一台 Reality 或 CDN 服务器和一台普通 TCP 服务器；**实时守护**在连接失败或速度骤降时切换。
+- **国家网络模式。**通过 DNS-over-HTTPS 重试，并带有干净 Cloudflare IP 扫描器（6 秒限时，缓存 6 小时）。
+- **绕行预设**，覆盖 25 个伊朗银行、支付和电信类应用，默认关闭。
+- 另有：实时卡片、小组件和更新卡片，可选的每周匿名 host:port ok/fail 计数分享，电池优化提示，Xray 内核 26.12.22，以及 558 个单元测试。
+
+---
+
 > [!NOTE]
 > **早期阶段。** Auto Mode 已在真机上完整验证。已签名的
-> APK 发在 [Releases](../../releases) 页面。被封锁网络下的备用路径（可选镜像 → 发现的代理）能编译、
+> APK 发在 [Releases](https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.7.0) 页面。被封锁网络下的备用路径（可选镜像 → 发现的代理）能编译、
 > 有单元测试，但还没有在真正封锁 GitHub 的网络里跑过。
 
 ## 为什么会有这个东西
@@ -168,7 +191,7 @@ Auto Mode 按钮，全在一屏里。节点列表向右滑一下就是。
 
 ## 安装
 
-已签名的 APK 发在 [Releases](../../releases) 页面 —— 每个 ABI 一个，另外还有一个 `universal`
+已签名的 APK 发在 [Releases](https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.7.0) 页面 —— 每个 ABI 一个，另外还有一个 `universal`
 构建，适合不确定自己手机架构的人。2018 年之后的手机基本都要 `arm64-v8a`。每个 APK 旁边都附有
 分离式 GPG 签名和公钥，所以通过镜像或聊天软件拿到的文件可以在安装前先校验。
 
@@ -187,8 +210,8 @@ Auto Mode 按钮，全在一屏里。节点列表向右滑一下就是。
 需要 **JDK 21**、带 **build-tools 37.0.0** 的 **Android SDK platform 37**，以及 **NDK 29**。
 
 ```bash
-git clone --recurse-submodules https://github.com/morpheusadam/v2rayV.git
-cd v2rayV/V2rayNG
+git clone --recurse-submodules https://github.com/morpheusadam/v2ray-config.git
+cd v2ray-config/apps/v2rayV/V2rayNG
 
 ./gradlew assemblePlaystoreDebug -PABI_FILTERS=arm64-v8a
 ./gradlew testPlaystoreDebugUnitTest --tests "com.v2ray.ang.automode.*"
@@ -279,9 +302,7 @@ v2rayV 是 [2dust](https://github.com/2dust) 的 [v2rayNG](https://github.com/2d
 [AndroidLibXrayLite](https://github.com/2dust/AndroidLibXrayLite) ·
 [hev-socks5-tunnel](https://github.com/heiher/hev-socks5-tunnel)
 
-同一个项目下还有：**[v2rayN-Pro-Max](https://github.com/morpheusadam/v2rayN-Pro-Max)**（桌面端，
-Auto Mode 最早的出处）和 **[v2ray-config](https://github.com/morpheusadam/v2ray-config)**（每天重建
-的列表）。
+同一仓库里还有：**[v2rayN-Pro-Max](https://github.com/morpheusadam/v2ray-config/tree/main/apps/v2rayN-Pro-Max)**（桌面端，Auto Mode 最早的出处）和 **[v2ray-config](https://github.com/morpheusadam/v2ray-config)**（已验证的订阅源）。见“项目家族”一节。
 
 ---
 

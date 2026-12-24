@@ -22,6 +22,26 @@
 
 ---
 
+## Семья проектов
+
+Три проекта, которые работают вместе. GitHub проверяет конфиги и ранжирует их. Затем каждое приложение пробует верх списка на собственном соединении пользователя, запоминает, какие конфиги работают в этой сети, и продолжает ими пользоваться.
+
+| Проект | Что делает | Получить |
+|---|---|---|
+| **v2ray-config** | Бесплатная проверенная лента подписок. GitHub Action каждые 3 часа открывает реальные сайты через каждый конфиг, ранжирует результат и добавляет оценку доступности из Ирана и оценку по отчётам пользователей. Без регистрации. | <a href="https://morpheusadam.github.io/v2ray-config/"><img alt="Subscription links" src="https://img.shields.io/badge/Subscription%20links-00A868?style=for-the-badge"></a> |
+| **[v2rayV](https://github.com/morpheusadam/v2ray-config/tree/main/apps/v2rayV)** | Приложение для Android (форк v2rayNG). Гонка «сначала подключиться» стремится дать рабочее соединение меньше чем за 20 секунд, затем его поддерживают пул из 6 серверов и живой контроль. Версия 2.7.0 запоминает вашу сеть. | <a href="https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.7.0"><img alt="Download v2rayV 2.7.0" src="https://img.shields.io/badge/Download-2.7.0-3DDC84?style=for-the-badge&logo=android&logoColor=white"></a> |
+| **[v2rayN-Pro-Max](https://github.com/morpheusadam/v2ray-config/tree/main/apps/v2rayN-Pro-Max)** | Приложение для Windows, Linux и macOS (форк v2rayN). Тот же мозг Auto Mode, что и в v2rayV, и переработанный интерфейс. Версия 7.25.0. | <a href="https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayN-Pro-Max-7.25.0"><img alt="Download v2rayN-Pro-Max 7.25.0" src="https://img.shields.io/badge/Download-7.25.0-F15A2B?style=for-the-badge&logo=windows&logoColor=white"></a> |
+
+---
+
+## Быстрый старт
+
+**Телефон (Android 7.0+):** скачайте APK v2rayV из [релиза 2.7.0](https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.7.0), установите, откройте и нажмите кнопку питания. Приложение загрузит ленту, проверит её и подключится.
+
+**Компьютер (Windows, Linux, macOS):** скачайте v2rayN-Pro-Max для своей системы из [релиза 7.25.0](https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayN-Pro-Max-7.25.0) и запустите. Auto Mode читает ту же ленту.
+
+**Любой другой клиент:** вставьте одну из ссылок на подписку ниже.
+
 ## 📋 Ссылки на подписку
 
 **✅ Проверенные (рекомендуется)**: только конфиги, открывшие реальные сайты.
@@ -113,8 +133,8 @@ wireguard://%2BHV83BM2P8siuUsJUUcPeEIlg36dGqYiZ1zefPoJcFk%3D@188.114.96.60:939?a
 
 | Клиент | Платформа | Как |
 |---|---|---|
-| [v2rayV](https://github.com/morpheusadam/v2rayV) | Android | Сделан под этот список. Одно нажатие — сам импортирует, тестирует и подключается. |
-| [v2rayN-Pro-Max](https://github.com/morpheusadam/v2rayN-Pro-Max) | Windows, Linux | Настольный собрат, где Auto Mode и появился. Тоже сделан под этот список. |
+| [v2rayV](https://github.com/morpheusadam/v2ray-config/tree/main/apps/v2rayV) | Android | Сделан под этот список. Одно нажатие: сам импортирует, проверяет и подключается. Последняя версия: [2.7.0](https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.7.0). |
+| [v2rayN-Pro-Max](https://github.com/morpheusadam/v2ray-config/tree/main/apps/v2rayN-Pro-Max) | Windows, Linux, macOS | Настольный собрат с тем же мозгом Auto Mode. Последняя версия: [7.25.0](https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayN-Pro-Max-7.25.0). |
 | [v2rayNG](https://github.com/2dust/v2rayNG) | Android | Подписки → **+** → вставить ссылку |
 | [v2rayN](https://github.com/2dust/v2rayN) | Windows, macOS, Linux | Subscriptions → Add → вставить |
 | [NekoBox](https://github.com/MatsuriDayo/NekoBoxForAndroid) | Android | Groups → **+** → Subscription |
@@ -123,6 +143,14 @@ wireguard://%2BHV83BM2P8siuUsJUUcPeEIlg36dGqYiZ1zefPoJcFk%3D@188.114.96.60:939?a
 | [Clash Meta / Mihomo](https://github.com/MetaCubeX/mihomo) | Все | Нужен конвертер — здесь сырые URI, не Clash YAML |
 | [Streisand](https://apps.apple.com/app/streisand/id6450534064) · [V2Box](https://apps.apple.com/app/v2box-v2ray-client/id6446814690) | iOS | Add subscription → вставить |
 
+
+## Как это работает, простыми словами
+
+1. **Сбор.** `harvest.py` собирает конфиги из множества открытых источников и убирает дубликаты.
+2. **Проверка.** Каждые 3 часа GitHub Action поднимает для каждого кандидата настоящий туннель и открывает через него реальные сайты (YouTube, Wikipedia, BBC). Конфиги, которые их открыли, попадают в набор verified.
+3. **Ранжирование.** Рабочие конфиги ранжируются. Добавляются две небольшие поправки: вероятность доступности из Ирана (конфиги за CDN и Reality с популярным SNI получают чуть больше, чистый TLS на неизвестный адрес чуть меньше) и, когда у сервера есть хотя бы 5 анонимных отчётов приложений, то, что пользователи видели на самом деле.
+4. **Публикация.** Результат выходит как ссылки на подписку выше и как `app/feed.json`, который читают приложения.
+5. **Выбор на устройстве.** Приложение проверяет верх списка на собственном соединении пользователя. Таймауты подстраиваются под сеть, гонка выбирает первый конфиг, который достаёт до реального интернета, наготове стоит пул из 6 разных серверов, а живой контроль переключает, когда соединение падает или скорость резко снижается. Что сработало в сети, запоминается для этой сети. Когда международный интернет отрезан, национальный режим повторяет попытки через DNS-over-HTTPS и ищет чистые адреса Cloudflare.
 
 <details>
 <summary><b>📊 Все наборы и последние результаты проверки</b></summary>

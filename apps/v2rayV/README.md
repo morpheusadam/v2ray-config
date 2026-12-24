@@ -22,14 +22,14 @@ actually fast enough for you.</b></p>
 </p>
 
 <p>
-<a href="../../releases"><img alt="Releases" src="https://img.shields.io/badge/Download-Releases-3DDC84?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.7.0"><img alt="Releases" src="https://img.shields.io/badge/Download-2.7.0-3DDC84?style=for-the-badge&logo=android&logoColor=white"></a>
 <a href="#building-from-source"><img alt="Build from source" src="https://img.shields.io/badge/Build%20from%20source-1f1f22?style=for-the-badge&logo=gradle&logoColor=white"></a>
 <a href="https://github.com/morpheusadam/v2ray-config"><img alt="The lists it ships with" src="https://img.shields.io/badge/Subscription%20lists-00A868?style=for-the-badge"></a>
 </p>
 
 <p>
-<a href="../../stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/morpheusadam/v2rayV?style=flat-square&color=yellow"></a>
-<a href="../../commits"><img alt="Last commit" src="https://img.shields.io/github/last-commit/morpheusadam/v2rayV?style=flat-square&color=blue"></a>
+<a href="https://github.com/morpheusadam/v2ray-config/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/morpheusadam/v2ray-config?style=flat-square&color=yellow"></a>
+<a href="https://github.com/morpheusadam/v2ray-config/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/morpheusadam/v2ray-config?path=apps%2Fv2rayV&style=flat-square&color=blue"></a>
 <a href="https://kotlinlang.org"><img alt="Kotlin" src="https://img.shields.io/badge/Kotlin-2.4.0-7f52ff?style=flat-square&logo=kotlin&logoColor=white"></a>
 <a href="https://github.com/morpheusadam/v2ray-config"><img alt="Bundled sources" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmorpheusadam%2Fv2ray-config%2Fmain%2Fsubs%2Fbadge.json&style=flat-square&label=bundled%20sources&color=00c853"></a>
 </p>
@@ -52,9 +52,32 @@ actually fast enough for you.</b></p>
 
 ---
 
+## The family
+
+Three projects that work together. GitHub tests the configs and ranks them. Each app then tries the top of that ranking on its own connection, learns which configs work on that network, and keeps using those.
+
+| Project | What it does | Get it |
+|---|---|---|
+| **[v2ray-config](https://github.com/morpheusadam/v2ray-config)** | Free subscription feed. A GitHub Action opens real sites through every config every 3 hours, ranks the results and adds an Iran-reachability score and a crowd score. No signup. | <a href="https://morpheusadam.github.io/v2ray-config/"><img alt="Subscription links" src="https://img.shields.io/badge/Subscription%20links-00A868?style=for-the-badge"></a> |
+| **v2rayV** | Android app (fork of v2rayNG). A connect-first race aims for a working connection in under 20 seconds, then a pool of 6 servers and a live guard keep it up. Version 2.7.0 learns your network. | <a href="https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.7.0"><img alt="Download v2rayV 2.7.0" src="https://img.shields.io/badge/Download-2.7.0-3DDC84?style=for-the-badge&logo=android&logoColor=white"></a> |
+| **[v2rayN-Pro-Max](https://github.com/morpheusadam/v2ray-config/tree/main/apps/v2rayN-Pro-Max)** | Windows, Linux and macOS app (fork of v2rayN). The same Auto Mode brain as v2rayV, with a redesigned desktop interface. Version 7.25.0. | <a href="https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayN-Pro-Max-7.25.0"><img alt="Download v2rayN-Pro-Max 7.25.0" src="https://img.shields.io/badge/Download-7.25.0-F15A2B?style=for-the-badge&logo=windows&logoColor=white"></a> |
+
+---
+
+## What is new in 2.7.0
+
+- **An on-device brain.** Timeouts scale with the network (0.6x to 1.5x), switch thresholds adapt per network, the fragment tuner remembers its rescue result for 24 hours per network, and the top 2 pool servers are pre-warmed.
+- **Connect-first race.** It aims for a working connection in under 20 seconds, checked against the real internet.
+- **A pool of 6 varied servers** (adjustable from 3 to 10), mixing a Reality or CDN server with a plain TCP one, and a **live guard** that switches when a connection fails or its speed drops sharply.
+- **National-internet mode.** DNS-over-HTTPS retry and a clean Cloudflare IP scanner (6 second limit, cached for 6 hours).
+- **Bypass preset** for 25 Iranian bank, payment and telecom apps. It is off by default.
+- Also: a live card, a widget and an update card, optional weekly sharing of anonymous host:port ok/fail counts, a battery-optimization prompt, Xray core 26.12.22 and 558 unit tests.
+
+---
+
 > [!NOTE]
 > **Early days.** Auto Mode is verified end to end on a real device. Signed APKs are on the
-> [Releases](../../releases) page. The censored-network fallback (an optional mirror →
+> [Releases](https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.7.0) page. The censored-network fallback (an optional mirror →
 > discovered proxies) compiles and is unit-tested, but has not been exercised on a network
 > that actually blocks GitHub.
 
@@ -362,7 +385,7 @@ the entire server list.
 
 ## Install
 
-Signed APKs are on the [Releases](../../releases) page — one per ABI, plus a `universal`
+Signed APKs are on the [Releases](https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.7.0) page — one per ABI, plus a `universal`
 build if you are unsure which your phone is. Most phones since about 2018 want `arm64-v8a`.
 Each APK ships with a detached GPG signature and the public key, so a download that came via
 a mirror or a chat app can be checked before it is installed.
@@ -383,8 +406,8 @@ Android 7.0 (API 24) or newer.
 Requires **JDK 21**, **Android SDK platform 37** with **build-tools 37.0.0**, and **NDK 29**.
 
 ```bash
-git clone --recurse-submodules https://github.com/morpheusadam/v2rayV.git
-cd v2rayV/V2rayNG
+git clone --recurse-submodules https://github.com/morpheusadam/v2ray-config.git
+cd v2ray-config/apps/v2rayV/V2rayNG
 
 ./gradlew assemblePlaystoreDebug -PABI_FILTERS=arm64-v8a
 ./gradlew testPlaystoreDebugUnitTest --tests "com.v2ray.ang.automode.*"
@@ -531,9 +554,7 @@ Cores and components:
 [AndroidLibXrayLite](https://github.com/2dust/AndroidLibXrayLite) ·
 [hev-socks5-tunnel](https://github.com/heiher/hev-socks5-tunnel)
 
-Also from this project: **[v2rayN-Pro-Max](https://github.com/morpheusadam/v2rayN-Pro-Max)**
-(desktop, where Auto Mode started) and
-**[v2ray-config](https://github.com/morpheusadam/v2ray-config)** (the daily-rebuilt lists).
+Also in this repository: **[v2rayN-Pro-Max](https://github.com/morpheusadam/v2ray-config/tree/main/apps/v2rayN-Pro-Max)** (the desktop app, where Auto Mode started) and **[v2ray-config](https://github.com/morpheusadam/v2ray-config)** (the verified subscription feed). See [The family](#the-family).
 
 ---
 
@@ -566,4 +587,4 @@ If this project is useful to you, a star helps other people find it.
 
 ---
 
-Prebuilt releases: https://github.com/morpheusadam/v2rayV/releases (binaries are not stored in this folder).
+Prebuilt releases: https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.7.0 (binaries are not stored in this folder).

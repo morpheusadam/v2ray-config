@@ -10,15 +10,15 @@
 یک دکمه بزنید. لینک‌های اشتراکتان را می‌خواند، تست می‌کند کدام واقعاً زنده است، سرعت واقعی را اندازه می‌گیرد، و سریع‌ترین سرورها را آماده می‌گذارد.</p>
 
 <p>
-<img alt="پلتفرم" src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-1f1f22?style=for-the-badge&labelColor=F15A2B">
+<img alt="پلتفرم" src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-1f1f22?style=for-the-badge&labelColor=F15A2B">
 <img alt="بر پایه v2rayN 7.24.4" src="https://img.shields.io/badge/based%20on-v2rayN%207.24.4-1f1f22?style=for-the-badge&labelColor=F15A2B">
 <img alt="هسته‌ها" src="https://img.shields.io/badge/cores-Xray%20%7C%20sing--box%20%7C%20mihomo-1f1f22?style=for-the-badge&labelColor=F15A2B">
-<img alt="۱۱۳ تست سبز" src="https://img.shields.io/badge/tests-113%20passing-1f1f22?style=for-the-badge&labelColor=2E9E6B">
 </p>
 
 <p>
-<a href="https://github.com/morpheusadam/v2rayN-Pro-Max/releases/latest/download/v2rayN-Pro-Max-windows-64.zip"><img alt="دانلود برای ویندوز x64" src="https://img.shields.io/badge/Download-Windows%20x64-F15A2B?style=for-the-badge&logo=windows&logoColor=white"></a>
-<a href="https://github.com/morpheusadam/v2rayN-Pro-Max/releases/latest/download/v2rayN-Pro-Max-linux-64.zip"><img alt="دانلود برای لینوکس x64" src="https://img.shields.io/badge/Download-Ubuntu%20x64-F15A2B?style=for-the-badge&logo=ubuntu&logoColor=white"></a>
+<a href="https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayN-Pro-Max-7.25.0"><img alt="دانلود برای ویندوز x64" src="https://img.shields.io/badge/Download-Windows%20x64-F15A2B?style=for-the-badge&logo=windows&logoColor=white"></a>
+<a href="https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayN-Pro-Max-7.25.0"><img alt="دانلود برای لینوکس x64" src="https://img.shields.io/badge/Download-Ubuntu%20x64-F15A2B?style=for-the-badge&logo=ubuntu&logoColor=white"></a>
+<a href="https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayN-Pro-Max-7.25.0"><img alt="دانلود برای مک" src="https://img.shields.io/badge/Download-macOS-F15A2B?style=for-the-badge&logo=apple&logoColor=white"></a>
 </p>
 
 <img src="docs/images/demo.gif" alt="ضبط صفحه: فشردن automode، تست شدن لینک‌های اشتراک، و نشستن سریع‌ترین سرورها در گروه Auto Mode" width="92%">
@@ -30,6 +30,36 @@
 <br><br>
 
 <sub><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a></sub>
+
+</div>
+
+---
+
+<div dir="rtl">
+
+## خانوادهٔ ما
+
+سه پروژه که کنار هم کار می‌کنند. گیت‌هاب کانفیگ‌ها را تست و رتبه‌بندی می‌کند. هر برنامه بعد از آن بالای فهرست را روی اینترنت خود کاربر امتحان می‌کند، یاد می‌گیرد روی آن شبکه کدام کانفیگ‌ها کار می‌کنند و همان‌ها را نگه می‌دارد.
+
+| پروژه | چه کار می‌کند | دریافت |
+|---|---|---|
+| **[v2ray-config](https://github.com/morpheusadam/v2ray-config)** | ساب رایگان و تست‌شده. یک Action در گیت‌هاب هر ۳ ساعت با هر کانفیگ سایت‌های واقعی را باز می‌کند، نتیجه را رتبه‌بندی می‌کند و امتیاز دسترسی از ایران و امتیاز جمعی کاربران را اضافه می‌کند. بدون ثبت‌نام. | <a href="https://morpheusadam.github.io/v2ray-config/"><img alt="Subscription links" src="https://img.shields.io/badge/Subscription%20links-00A868?style=for-the-badge"></a> |
+| **[v2rayV](https://github.com/morpheusadam/v2ray-config/tree/main/apps/v2rayV)** | برنامهٔ اندروید (فورک v2rayNG). مسابقهٔ «اول وصل شو» هدفش اتصال کارکرد در کمتر از ۲۰ ثانیه است؛ بعد یک استخر ۶ سروری و نگهبان زنده اتصال را نگه می‌دارند. نسخهٔ 2.7.0 شبکهٔ تو را یاد می‌گیرد. | <a href="https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.7.0"><img alt="Download v2rayV 2.7.0" src="https://img.shields.io/badge/Download-2.7.0-3DDC84?style=for-the-badge&logo=android&logoColor=white"></a> |
+| **v2rayN-Pro-Max** | برنامهٔ ویندوز، لینوکس و مک (فورک v2rayN). همان مغز Auto Mode برنامهٔ v2rayV، با رابط دسکتاپ بازطراحی‌شده. نسخهٔ 7.25.0. | <a href="https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayN-Pro-Max-7.25.0"><img alt="Download v2rayN-Pro-Max 7.25.0" src="https://img.shields.io/badge/Download-7.25.0-F15A2B?style=for-the-badge&logo=windows&logoColor=white"></a> |
+
+</div>
+
+---
+
+<div dir="rtl">
+
+## تازه‌ها در 7.25.0
+
+- **مغز Auto Mode از v2rayV 2.7.0** که همراه با تست منتقل شده: زمان‌های انتظار تطبیقی، نگهبان زنده که با قطع شدن یا افت شدید سرعت عوض می‌کند، استخر سرورهای متنوع، دروازهٔ اینترنت ملی با اسکن IP تمیز، و کانفیگ‌های golden.
+- **مسابقهٔ «اول وصل شو»**، استخری از کانفیگ‌هایی که در ۶ ساعت اخیر راستی‌آزمایی شده‌اند و اول امتحان می‌شوند، و خواننده‌ای برای فید منتشرشده. فید فقط یک اشاره است: تست‌های خود برنامه وزن بیشتری دارند و نبودن یا کهنه‌بودن فید چیزی را عوض نمی‌کند.
+- تنظیمات و نمای استخر هم در رابط ویندوز (WPF) و هم در رابط Avalonia.
+- **رابط دسکتاپ بازطراحی‌شده و حرفه‌ای‌تر.**
+- ویندوز، لینوکس و مک پلتفرم‌های پشتیبانی‌شده‌اند.
 
 </div>
 
@@ -182,8 +212,9 @@ geo همگی از مخازن خودشان به‌روز می‌شوند، که �
 
 | پلتفرم | دانلود |
 |---|---|
-| ویندوز ۱۰ / ۱۱، x64 | [v2rayN-Pro-Max-windows-64.zip](https://github.com/morpheusadam/v2rayN-Pro-Max/releases/latest/download/v2rayN-Pro-Max-windows-64.zip) |
-| اوبونتو و مشتقاتش، x64 | [v2rayN-Pro-Max-linux-64.zip](https://github.com/morpheusadam/v2rayN-Pro-Max/releases/latest/download/v2rayN-Pro-Max-linux-64.zip) |
+| ویندوز ۱۰ / ۱۱، x64 | [صفحهٔ انتشار 7.25.0](https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayN-Pro-Max-7.25.0) |
+| اوبونتو و مشتقاتش، x64 | [صفحهٔ انتشار 7.25.0](https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayN-Pro-Max-7.25.0) |
+| مک | [صفحهٔ انتشار 7.25.0](https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayN-Pro-Max-7.25.0) |
 
 هر دو self-contained هستند، پس به .NET runtime نیاز نیست، و هر دو هسته‌های پروکسی و فایل‌های
 قوانین geo را در پوشه‌ی `bin` داخل آرشیو دارند. حجم زیاد آرشیوها دقیقاً به همین دلیل است —
@@ -209,8 +240,8 @@ geo همگی از مخازن خودشان به‌روز می‌شوند، که �
 ## build از سورس
 
 ```
-git clone https://github.com/morpheusadam/v2rayN-Pro-Max.git
-cd v2rayN-Pro-Max/v2rayN
+git clone https://github.com/morpheusadam/v2ray-config.git
+cd v2ray-config/apps/v2rayN-Pro-Max/v2rayN
 dotnet build v2rayN.Desktop/v2rayN.Desktop.csproj -c Release
 ```
 

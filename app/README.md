@@ -1,5 +1,7 @@
 # notice.json — the message slot in v2rayV
 
+> Part of the v2ray-config family: [v2rayV](https://github.com/morpheusadam/v2ray-config/tree/main/apps/v2rayV) (Android app), [v2rayN-Pro-Max](https://github.com/morpheusadam/v2ray-config/tree/main/apps/v2rayN-Pro-Max) (desktop app) and the [verified feed](https://github.com/morpheusadam/v2ray-config) they share.
+
 `notice.json` is the only way to say something to a copy of v2rayV that is already
 installed on someone's phone. The app reads it every six hours and draws whatever it finds
 in the space below the Auto Mode card on the dashboard.

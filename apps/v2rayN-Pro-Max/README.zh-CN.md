@@ -10,15 +10,15 @@
 按一下按钮。它读取你的订阅链接，测出哪些真的还活着，量出真实速度，把最快的节点准备好。</p>
 
 <p>
-<img alt="平台" src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-1f1f22?style=for-the-badge&labelColor=F15A2B">
+<img alt="平台" src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-1f1f22?style=for-the-badge&labelColor=F15A2B">
 <img alt="基于 v2rayN 7.24.4" src="https://img.shields.io/badge/based%20on-v2rayN%207.24.4-1f1f22?style=for-the-badge&labelColor=F15A2B">
 <img alt="内核" src="https://img.shields.io/badge/cores-Xray%20%7C%20sing--box%20%7C%20mihomo-1f1f22?style=for-the-badge&labelColor=F15A2B">
-<img alt="113 项测试通过" src="https://img.shields.io/badge/tests-113%20passing-1f1f22?style=for-the-badge&labelColor=2E9E6B">
 </p>
 
 <p>
-<a href="https://github.com/morpheusadam/v2rayN-Pro-Max/releases/latest/download/v2rayN-Pro-Max-windows-64.zip"><img alt="下载 Windows x64" src="https://img.shields.io/badge/Download-Windows%20x64-F15A2B?style=for-the-badge&logo=windows&logoColor=white"></a>
-<a href="https://github.com/morpheusadam/v2rayN-Pro-Max/releases/latest/download/v2rayN-Pro-Max-linux-64.zip"><img alt="下载 Linux x64" src="https://img.shields.io/badge/Download-Ubuntu%20x64-F15A2B?style=for-the-badge&logo=ubuntu&logoColor=white"></a>
+<a href="https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayN-Pro-Max-7.25.0"><img alt="下载 Windows x64" src="https://img.shields.io/badge/Download-Windows%20x64-F15A2B?style=for-the-badge&logo=windows&logoColor=white"></a>
+<a href="https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayN-Pro-Max-7.25.0"><img alt="下载 Linux x64" src="https://img.shields.io/badge/Download-Ubuntu%20x64-F15A2B?style=for-the-badge&logo=ubuntu&logoColor=white"></a>
+<a href="https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayN-Pro-Max-7.25.0"><img alt="下载 macOS" src="https://img.shields.io/badge/Download-macOS-F15A2B?style=for-the-badge&logo=apple&logoColor=white"></a>
 </p>
 
 <img src="docs/images/demo.gif" alt="屏幕录制：按下 automode，看它逐个测试订阅源，最快的节点落入 Auto Mode 分组" width="92%">
@@ -32,6 +32,28 @@
 <sub><a href="README.md">English</a> · <a href="README.fa.md">فارسی</a></sub>
 
 </div>
+
+---
+
+## 项目家族
+
+三个互相配合的项目。GitHub 负责测试配置并排序。随后每个应用在用户自己的网络上试用排名靠前的配置，记住这个网络里哪些能用，并继续使用它们。
+
+| 项目 | 作用 | 获取 |
+|---|---|---|
+| **[v2ray-config](https://github.com/morpheusadam/v2ray-config)** | 免费的已验证订阅源。GitHub Action 每 3 小时通过每个配置打开真实网站，对结果排序，并加上伊朗可达性评分和用户反馈评分。无需注册。 | <a href="https://morpheusadam.github.io/v2ray-config/"><img alt="Subscription links" src="https://img.shields.io/badge/Subscription%20links-00A868?style=for-the-badge"></a> |
+| **[v2rayV](https://github.com/morpheusadam/v2ray-config/tree/main/apps/v2rayV)** | Android 应用（v2rayNG 的分支）。“先连上再说”的竞速机制力求在 20 秒内建立可用连接，之后由 6 台服务器的连接池和实时守护维持。2.7.0 版会学习你的网络。 | <a href="https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.7.0"><img alt="Download v2rayV 2.7.0" src="https://img.shields.io/badge/Download-2.7.0-3DDC84?style=for-the-badge&logo=android&logoColor=white"></a> |
+| **v2rayN-Pro-Max** | Windows、Linux 和 macOS 应用（v2rayN 的分支）。与 v2rayV 相同的 Auto Mode 大脑，界面经过重新设计。版本 7.25.0。 | <a href="https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayN-Pro-Max-7.25.0"><img alt="Download v2rayN-Pro-Max 7.25.0" src="https://img.shields.io/badge/Download-7.25.0-F15A2B?style=for-the-badge&logo=windows&logoColor=white"></a> |
+
+---
+
+## 7.25.0 的新内容
+
+- **来自 v2rayV 2.7.0 的 Auto Mode 大脑**，连同测试一起移植：自适应超时、在失败或速度骤降时切换的实时守护、多样化的服务器池、带干净 IP 扫描的国家网络开关，以及 golden 配置。
+- **先连上再说的竞速**、一个优先尝试的“最近 6 小时内验证过”的配置池，以及发布订阅源的读取器。订阅源只当作提示：应用自己的测试权重更高，订阅源缺失或过期不会改变任何行为。
+- Windows（WPF）和 Avalonia 两套界面里都有设置项和连接池视图。
+- **重新设计、更专业的桌面界面。**
+- 支持的平台是 Windows、Linux 和 macOS。
 
 ---
 
@@ -170,8 +192,9 @@ SOCKS。一个都不勾就是不限。
 
 | 平台 | 下载 |
 |---|---|
-| Windows 10 / 11, x64 | [v2rayN-Pro-Max-windows-64.zip](https://github.com/morpheusadam/v2rayN-Pro-Max/releases/latest/download/v2rayN-Pro-Max-windows-64.zip) |
-| Ubuntu 及其衍生版, x64 | [v2rayN-Pro-Max-linux-64.zip](https://github.com/morpheusadam/v2rayN-Pro-Max/releases/latest/download/v2rayN-Pro-Max-linux-64.zip) |
+| Windows 10 / 11, x64 | [7.25.0 发布页](https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayN-Pro-Max-7.25.0) |
+| Ubuntu 及其衍生版, x64 | [7.25.0 发布页](https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayN-Pro-Max-7.25.0) |
+| macOS | [7.25.0 发布页](https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayN-Pro-Max-7.25.0) |
 
 两者都是自包含的，不需要 .NET 运行时；两者的压缩包内都带有 `bin` 目录，里面是代理内核和 geo 规则
 文件。压缩包之所以大就是因为这个 —— 第一次测试之前不需要再下载任何东西。
@@ -194,8 +217,8 @@ SOCKS。一个都不勾就是不限。
 ## 从源码构建
 
 ```
-git clone https://github.com/morpheusadam/v2rayN-Pro-Max.git
-cd v2rayN-Pro-Max/v2rayN
+git clone https://github.com/morpheusadam/v2ray-config.git
+cd v2ray-config/apps/v2rayN-Pro-Max/v2rayN
 dotnet build v2rayN.Desktop/v2rayN.Desktop.csproj -c Release
 ```
 

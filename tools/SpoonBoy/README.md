@@ -1,5 +1,7 @@
 # SpoonBoy
 
+> Part of the v2ray-config family: [v2rayV](https://github.com/morpheusadam/v2ray-config/tree/main/apps/v2rayV) (Android app), [v2rayN-Pro-Max](https://github.com/morpheusadam/v2ray-config/tree/main/apps/v2rayN-Pro-Max) (desktop app) and the [verified feed](https://github.com/morpheusadam/v2ray-config) they share.
+
 SpoonBoy is a bundle of V2Ray and Xray subscription lists, node lists, and ready-to-use client configurations, for users in restricted networks who want a working setup without assembling one themselves.
 
 <p align="center">

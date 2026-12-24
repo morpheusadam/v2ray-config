@@ -22,6 +22,26 @@
 
 ---
 
+## The family
+
+Three projects that work together. GitHub tests the configs and ranks them. Each app then tries the top of that ranking on its own connection, learns which configs work on that network, and keeps using those.
+
+| Project | What it does | Get it |
+|---|---|---|
+| **v2ray-config** | Free subscription feed. A GitHub Action opens real sites through every config every 3 hours, ranks the results and adds an Iran-reachability score and a crowd score. No signup. | <a href="https://morpheusadam.github.io/v2ray-config/"><img alt="Subscription links" src="https://img.shields.io/badge/Subscription%20links-00A868?style=for-the-badge"></a> |
+| **[v2rayV](https://github.com/morpheusadam/v2ray-config/tree/main/apps/v2rayV)** | Android app (fork of v2rayNG). A connect-first race aims for a working connection in under 20 seconds, then a pool of 6 servers and a live guard keep it up. Version 2.7.0 learns your network. | <a href="https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.7.0"><img alt="Download v2rayV 2.7.0" src="https://img.shields.io/badge/Download-2.7.0-3DDC84?style=for-the-badge&logo=android&logoColor=white"></a> |
+| **[v2rayN-Pro-Max](https://github.com/morpheusadam/v2ray-config/tree/main/apps/v2rayN-Pro-Max)** | Windows, Linux and macOS app (fork of v2rayN). The same Auto Mode brain as v2rayV, with a redesigned desktop interface. Version 7.25.0. | <a href="https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayN-Pro-Max-7.25.0"><img alt="Download v2rayN-Pro-Max 7.25.0" src="https://img.shields.io/badge/Download-7.25.0-F15A2B?style=for-the-badge&logo=windows&logoColor=white"></a> |
+
+---
+
+## Quick start
+
+**Phone (Android 7.0+):** download the v2rayV APK from the [2.7.0 release](https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.7.0), install it, open it and press the power button. It loads the feed, tests it and connects.
+
+**Desktop (Windows, Linux, macOS):** download v2rayN-Pro-Max from the [7.25.0 release](https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayN-Pro-Max-7.25.0) for your system and start it. Auto Mode reads the same feed.
+
+**Any other client:** paste one of the subscription links below.
+
 ## 📋 Subscription links
 
 **✅ Verified (recommended)**: only configs that opened real sites on the last test.
@@ -113,8 +133,8 @@ wireguard://%2BHV83BM2P8siuUsJUUcPeEIlg36dGqYiZ1zefPoJcFk%3D@188.114.96.60:939?a
 
 | Client | Platform | How |
 |---|---|---|
-| [v2rayV](https://github.com/morpheusadam/v2rayV) | Android | Built for this list. Press power once — it imports, tests and connects on its own. |
-| [v2rayN-Pro-Max](https://github.com/morpheusadam/v2rayN-Pro-Max) | Windows, Linux | The desktop sibling, where Auto Mode started. Also built for this list. |
+| [v2rayV](https://github.com/morpheusadam/v2ray-config/tree/main/apps/v2rayV) | Android | Built for this list. Press power once: it imports, tests and connects on its own. Latest: [2.7.0](https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.7.0). |
+| [v2rayN-Pro-Max](https://github.com/morpheusadam/v2ray-config/tree/main/apps/v2rayN-Pro-Max) | Windows, Linux, macOS | The desktop sibling, with the same Auto Mode brain. Latest: [7.25.0](https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayN-Pro-Max-7.25.0). |
 | [v2rayNG](https://github.com/2dust/v2rayNG) | Android | Subscription settings → **+** → paste a link |
 | [v2rayN](https://github.com/2dust/v2rayN) | Windows, macOS, Linux | Subscriptions → Add → paste |
 | [NekoBox](https://github.com/MatsuriDayo/NekoBoxForAndroid) | Android | Groups → **+** → Subscription |
@@ -123,6 +143,14 @@ wireguard://%2BHV83BM2P8siuUsJUUcPeEIlg36dGqYiZ1zefPoJcFk%3D@188.114.96.60:939?a
 | [Clash Meta / Mihomo](https://github.com/MetaCubeX/mihomo) | All | Needs a converter — this repo publishes raw URIs, not Clash YAML |
 | [Streisand](https://apps.apple.com/app/streisand/id6450534064) · [V2Box](https://apps.apple.com/app/v2box-v2ray-client/id6446814690) | iOS | Add subscription → paste |
 
+
+## How it works, in plain words
+
+1. **Collect.** `harvest.py` gathers configs from many public sources and removes duplicates.
+2. **Test.** Every 3 hours a GitHub Action starts a real tunnel for each candidate and opens real sites (YouTube, Wikipedia, BBC) through it. Configs that load them go into the verified bundle.
+3. **Rank.** The working configs are ranked. Two small adjustments are applied: how likely a config is to be reachable from Iran (CDN-fronted configs and Reality configs with a popular SNI score a little higher, plain TLS to an unknown address a little lower) and, once a server has at least 5 anonymous app reports, what users actually saw.
+4. **Publish.** The result goes out as the subscription links above and as `app/feed.json`, which the apps read.
+5. **Pick on the device.** The app tests the top of the list on the user's own connection. Timeouts adapt to the network, a race picks the first config that reaches the real internet, a pool of 6 varied servers stands by, and a live guard switches when a connection fails or its speed drops sharply. What worked on a network is remembered for that network. When the international internet is cut, national mode retries over DNS-over-HTTPS and scans for clean Cloudflare addresses.
 
 <details>
 <summary><b>📊 All bundles and the latest test numbers</b></summary>

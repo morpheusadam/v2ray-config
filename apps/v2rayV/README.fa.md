@@ -40,9 +40,40 @@ v2rayV یک کلاینت رایگان و متن‌باز V2Ray / Xray برای �
 
 <div dir="rtl">
 
+## خانوادهٔ ما
+
+سه پروژه که کنار هم کار می‌کنند. گیت‌هاب کانفیگ‌ها را تست و رتبه‌بندی می‌کند. هر برنامه بعد از آن بالای فهرست را روی اینترنت خود کاربر امتحان می‌کند، یاد می‌گیرد روی آن شبکه کدام کانفیگ‌ها کار می‌کنند و همان‌ها را نگه می‌دارد.
+
+| پروژه | چه کار می‌کند | دریافت |
+|---|---|---|
+| **[v2ray-config](https://github.com/morpheusadam/v2ray-config)** | ساب رایگان و تست‌شده. یک Action در گیت‌هاب هر ۳ ساعت با هر کانفیگ سایت‌های واقعی را باز می‌کند، نتیجه را رتبه‌بندی می‌کند و امتیاز دسترسی از ایران و امتیاز جمعی کاربران را اضافه می‌کند. بدون ثبت‌نام. | <a href="https://morpheusadam.github.io/v2ray-config/"><img alt="Subscription links" src="https://img.shields.io/badge/Subscription%20links-00A868?style=for-the-badge"></a> |
+| **v2rayV** | برنامهٔ اندروید (فورک v2rayNG). مسابقهٔ «اول وصل شو» هدفش اتصال کارکرد در کمتر از ۲۰ ثانیه است؛ بعد یک استخر ۶ سروری و نگهبان زنده اتصال را نگه می‌دارند. نسخهٔ 2.7.0 شبکهٔ تو را یاد می‌گیرد. | <a href="https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.7.0"><img alt="Download v2rayV 2.7.0" src="https://img.shields.io/badge/Download-2.7.0-3DDC84?style=for-the-badge&logo=android&logoColor=white"></a> |
+| **[v2rayN-Pro-Max](https://github.com/morpheusadam/v2ray-config/tree/main/apps/v2rayN-Pro-Max)** | برنامهٔ ویندوز، لینوکس و مک (فورک v2rayN). همان مغز Auto Mode برنامهٔ v2rayV، با رابط دسکتاپ بازطراحی‌شده. نسخهٔ 7.25.0. | <a href="https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayN-Pro-Max-7.25.0"><img alt="Download v2rayN-Pro-Max 7.25.0" src="https://img.shields.io/badge/Download-7.25.0-F15A2B?style=for-the-badge&logo=windows&logoColor=white"></a> |
+
+</div>
+
+---
+
+<div dir="rtl">
+
+## تازه‌ها در 2.7.0
+
+- **مغز روی دستگاه.** زمان‌های انتظار با شبکه مقیاس می‌گیرند (از 0.6 تا 1.5 برابر)، آستانهٔ عوض‌کردن سرور برای هر شبکه جدا تنظیم می‌شود، تنظیم‌کنندهٔ fragment نتیجهٔ نجاتش را ۲۴ ساعت برای هر شبکه به خاطر می‌سپارد و ۲ سرور بالای استخر از قبل گرم می‌شوند.
+- **مسابقهٔ «اول وصل شو».** هدفش اتصال کارکرد در کمتر از ۲۰ ثانیه است و روی اینترنت واقعی راستی‌آزمایی می‌شود.
+- **استخر ۶ سروریِ متنوع** (از ۳ تا ۱۰ قابل تنظیم) که یک سرور Reality یا CDN و یک سرور TCP ساده را با هم دارد، و **نگهبان زنده** که وقتی اتصال قطع شود یا سرعت یکدفعه بیفتد عوض می‌کند.
+- **حالت اینترنت ملی.** تلاش دوباره با DNS-over-HTTPS و اسکنر IP تمیز Cloudflare (سقف ۶ ثانیه، ۶ ساعت کش).
+- **پریست bypass** برای ۲۵ برنامهٔ بانکی، پرداخت و مخابراتی ایران. پیش‌فرض خاموش است.
+- همچنین: کارت زنده، ویجت و کارت به‌روزرسانی، اشتراک‌گذاری اختیاری و هفتگی شمارش ok/fail ناشناسِ host:port، یادآوری بهینه‌سازی باتری، هستهٔ Xray 26.12.22 و ۵۵۸ تست واحد.
+
+</div>
+
+---
+
+<div dir="rtl">
+
 > [!NOTE]
 > **روزهای اول.** Auto Mode روی دستگاه واقعی سرتاسر تست شده — از فشار دکمهٔ پاور تا وصل‌شدن
-> APK های امضاشده در صفحهٔ [Releases](../../releases) هستند.
+> APK های امضاشده در صفحهٔ [Releases](https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.7.0) هستند.
 > مسیر جایگزین برای شبکهٔ فیلترشده (میرور اختیاری ← پروکسی‌های کشف‌شده) کامپایل و unit-test
 > شده، ولی هنوز روی شبکه‌ای که واقعاً GitHub را بسته امتحان نشده.
 
@@ -255,7 +286,7 @@ GitHub لازم داری، روی خود GitHub است.
 
 ## نصب
 
-APK های امضاشده در صفحهٔ [Releases](../../releases) هستند — یکی برای هر ABI، به‌علاوهٔ یک
+APK های امضاشده در صفحهٔ [Releases](https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.7.0) هستند — یکی برای هر ABI، به‌علاوهٔ یک
 build با نام `universal` اگر مطمئن نیستی گوشی‌ات کدام است. تقریباً هر گوشی‌ای از حدود ۲۰۱۸
 به بعد `arm64-v8a` می‌خواهد. کنار هر APK یک امضای GPG جدا و کلید عمومی هم هست، پس فایلی که
 از mirror یا تلگرام رسیده را می‌شود قبل از نصب بررسی کرد.
@@ -278,8 +309,8 @@ build از سورس هم کار می‌کند و پایین‌تر توضیح د
 </div>
 
 ```bash
-git clone --recurse-submodules https://github.com/morpheusadam/v2rayV.git
-cd v2rayV/V2rayNG
+git clone --recurse-submodules https://github.com/morpheusadam/v2ray-config.git
+cd v2ray-config/apps/v2rayV/V2rayNG
 
 ./gradlew assemblePlaystoreDebug -PABI_FILTERS=arm64-v8a
 ./gradlew testPlaystoreDebugUnitTest --tests "com.v2ray.ang.automode.*"
@@ -376,10 +407,7 @@ v2rayV یک fork از [v2rayNG](https://github.com/2dust/v2rayNG) ساختهٔ
 [AndroidLibXrayLite](https://github.com/2dust/AndroidLibXrayLite) ·
 [hev-socks5-tunnel](https://github.com/heiher/hev-socks5-tunnel)
 
-از همین پروژه: **[v2rayN-Pro-Max](https://github.com/morpheusadam/v2rayN-Pro-Max)** (دسکتاپ،
-جایی که Auto Mode از آن شروع شد) و
-**[v2ray-config](https://github.com/morpheusadam/v2ray-config)** (لیست‌هایی که هر روز
-بازسازی می‌شوند).
+در همین مخزن: **[v2rayN-Pro-Max](https://github.com/morpheusadam/v2ray-config/tree/main/apps/v2rayN-Pro-Max)** (برنامهٔ دسکتاپ، جایی که Auto Mode از آن شروع شد) و **[v2ray-config](https://github.com/morpheusadam/v2ray-config)** (ساب تست‌شده). بخش «خانوادهٔ ما» را ببین.
 
 </div>
 
