@@ -927,24 +927,68 @@ def cmd_apply(args) -> int:
         f"**verified-iran**: `{base}/verified-iran.txt` · "
         f"**top 30, fastest** ({min(n_feed, 30)}): `{base}/top.txt`"]))
 
-    # Top picks for people who paste one config by hand: one copyable block each.
+    # Top picks for people who paste configs by hand: a table, then all of them in one box.
     # Same ranking as the app: fast only (ping < 2.5 s, > 40 kB/s), Iran-fit protocols,
     # crowd reports and inside-Iran field results. verified[] is ranked by reliability
     # alone and put slow US-only servers on top, so it is only the fallback.
     top = feed_keys[:BEST_N] or verified[:BEST_N]
     fld = load_field(t=t)
-    n_ir = sum(1 for k in top if field_factor(k, fld) > 1)
-    ir_note = f" {n_ir} of these also opened from inside Iran (🇮🇷 field test)." if n_ir else ""
-    H.update_readme_block("BEST", "\n".join(
-        [f"🕒 Tested on real sites at {stamp}; only fast ones (ping < 2.5 s, > 40 kB/s).{ir_note} "
-         "Press the copy icon on a block, then import from clipboard.", ""] +
-        [f"#### {MEDALS.get(i, '🏅')} {i} · {uri_of[k].split('://', 1)[0].upper()}{' · 🇮🇷' if field_factor(k, fld) > 1 else ''}\n```text\n{uri_of[k]}\n```\n"
-         for i, k in enumerate(top, 1)]))
+    H.update_readme_block("BEST", best_block(
+        stamp, [(uri_of[k], history.get(k) or {}, field_factor(k, fld) > 1) for k in top]))
 
     H.log(f"verify apply: {len(verdicts)} tested, o={counts['o']} w={counts['w']} "
           f"f={counts['f']} p={counts['p']} d={counts['d']}; verified {len(verified)}; "
           f"blocked {len(bl_hosts)} hosts / {len(bl_nets)} nets; removed {removed} bundle lines")
     return 0
+
+
+NET_LABEL = {"tcp": "TCP", "ws": "WebSocket", "grpc": "gRPC", "xhttp": "XHTTP", "splithttp": "XHTTP",
+             "httpupgrade": "HTTPUpgrade", "h2": "HTTP/2", "http": "HTTP/2", "kcp": "mKCP",
+             "quic": "QUIC", "udp": "QUIC"}
+SEC_LABEL = {"reality": "🛡️ Reality", "tls": "🔒 TLS", "none": "—"}
+PROTO_LABEL = {"vless": "VLESS", "vmess": "VMess", "trojan": "Trojan", "ss": "Shadowsocks",
+               "shadowsocks": "Shadowsocks", "hysteria2": "Hysteria2", "tuic": "TUIC",
+               "wireguard": "WireGuard"}
+
+
+def _flag(cc) -> str:
+    """'US' -> 🇺🇸 US; unknown -> 🌐."""
+    cc = str(cc or "").strip().upper()
+    if len(cc) == 2 and cc.isascii() and cc.isalpha():
+        return "".join(chr(0x1F1E6 + ord(c) - 65) for c in cc) + f" {cc}"
+    return "🌐"
+
+
+def _best_row(i: int, uri: str, rec: dict, iran: bool | None) -> str:
+    """One row of the README top-10 table; iran None = no Iran column."""
+    p, net, sec = proto_of(uri)
+    if p in ("ss", "shadowsocks"):
+        net, sec = "tcp", "none"
+    d, sp = rec.get("d"), rec.get("sp")
+    ping = f"{int(round(d))} ms" if d else "—"
+    speed = "—" if not sp else (f"{sp / 1000:.1f} MB/s" if sp >= 1000 else f"{int(round(sp))} kB/s")
+    return (f"| {MEDALS.get(i, '🏅')} {i} | **{PROTO_LABEL.get(p, p.upper())}** | "
+            f"{SEC_LABEL.get(sec, sec)} | {NET_LABEL.get(net, net.upper())} | {_flag(rec.get('loc'))} | "
+            f"{ping} | {speed} |" + ("" if iran is None else f" {'✅' if iran else '·'} |"))
+
+
+def best_block(stamp: str, picks: list) -> str:
+    """README top-10: a summary table, then every config in ONE copyable box.
+
+    picks = [(uri, history record, opened from inside Iran?)] in rank order."""
+    n_ir = sum(1 for _, _, ir in picks if ir)
+    ir_note = f" · 🇮🇷 {n_ir} also opened from inside Iran" if n_ir else ""
+    return "\n".join(
+        [f"<sub>🕒 Last test <b>{stamp}</b> · only fast servers (ping &lt; 2.5 s, &gt; 40 kB/s){ir_note}</sub>",
+         "",
+         "| Rank | Protocol | Security | Transport | Server | Ping | Speed |" + (" Iran |" if n_ir else ""),
+         "|:-:|:--|:--|:--|:-:|--:|--:|" + (":-:|" if n_ir else "")] +
+        [_best_row(i, u, rec, ir if n_ir else None) for i, (u, rec, ir) in enumerate(picks, 1)] +
+        ["",
+         f"**📋 All {len(picks)} in one box.** Press the copy icon at the top right of the box, "
+         "then in your app choose **Import from clipboard**: every line becomes one server.",
+         "",
+         "```text"] + [u for u, _, _ in picks] + ["```"])
 
 
 def main() -> int:
