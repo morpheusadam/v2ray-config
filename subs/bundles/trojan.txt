@@ -1,6 +1,6 @@
 # format: v1
-# trojan — 9412 configs, generated 2026-12-24T00:15:31Z by harvest.py
-# trojan only, best source first. Verified first, dead/whitelist-only removed (2026-12-24T00:15:28Z).
+# trojan — 9412 configs, generated 2026-12-24T00:27:07Z by harvest.py
+# trojan only, best source first. Verified first, dead/whitelist-only removed (2026-12-24T00:27:05Z).
 # Built from sources this project fetched, decoded and scored itself.
 # https://github.com/morpheusadam/v2ray-config
 
@@ -23,11 +23,9 @@ trojan://xhl549341@172.64.145.158:443?security=tls&sni=tro.baiyi.cloudns.org&alp
 trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@217.217.222.230:20003?sni=hk.catxstar.com#🔒
 trojan://UX82473651@94.177.131.173:443?sni=logical-kodiak.otter826.click&type=tcp#🔒
 trojan://e7TTceggMwUMg%2BaFN%3AF4@172.66.47.18:443?security=tls&sni=APkD964o1oghlTghHt0L0Of.pAgeS.Dev&type=ws&path=%2Ftr%2FSIeRkg2QvR2Zcpu0SeEMow%3Fed%3D2560&allowInsecure=0#🔒
-trojan://SvCfTrojanbcdd0a945ddc@172.67.155.224:443?security=tls&sni=proxy.csctvawtfagent.com&type=ws&host=proxy.csctvawtfagent.com&path=%2Ftrojan-cf#🔒
 trojan://e9f9014a-5c7e-4110-92bf-3823df3d1398@152.175.12.244:55619?sni=www.biliimg.com&allowInsecure=1#🔒
 trojan://UX82473651@185.14.47.138:443?sni=peaceful-lamprey.otter826.click&type=tcp#🔒
 trojan://UX82473651@45.135.228.80:443?sni=faithful-lemming.otter826.click&type=tcp&allowInsecure=1#🔒
-trojan://SvCfTrojanbcdd0a945ddc@104.21.13.111:443?security=tls&sni=proxy.csctvawtfagent.com&type=ws&path=%2Ftrojan-cf&allowInsecure=0#🔒
 trojan://dHv013vydkcElOjBP24jhj@107.174.218.92:8443?sni=107.174.218.92&allowInsecure=1#🔒
 trojan://5931134d1cde66bf83a54acdfebe7ab2@47.250.84.25:443?sni=47.250.84.25&type=tcp&fp=chrome&allowInsecure=1#🔒
 trojan://GanNiNiangJiBai-Gun@190.93.246.83:443?allowInsecure=0&sni=ganniniang-hahaha.pages.dev&type=ws&path=%2F&host=ganniniang-hahaha.pages.dev
@@ -38,6 +36,8 @@ trojan://ec1fa47d-4eac-4b3f-8cae-4a2982d43e2f@172.64.146.66:8443?sni=jiangjc.pag
 trojan://f426d3c9-fb43-43c0-868b-898dfa451a74@107.189.2.206:8443?security=tls&sni=likejennie.pages.dev&type=ws&path=/
 trojan://f426d3c9-fb43-43c0-868b-898dfa451a74@194.9.62.42:8443?security=tls&sni=likejennie.pages.dev&type=ws&path=/
 trojan://bpb-trojan@104.26.4.57:443?sni=kargar001.pages.dev&type=ws&path=%2Ftr%3Fed%3D2560&alpn=h3&fp=chrome#%F0%9F%87%BA%F0%9F%87%B8US_863%7C1.2MB%2Fs%7CM003-260806%20%5B00f1b27a7f16%5D
+trojan://SvCfTrojanbcdd0a945ddc@172.67.155.224:443?security=tls&sni=proxy.csctvawtfagent.com&type=ws&host=proxy.csctvawtfagent.com&path=%2Ftrojan-cf#🔒
+trojan://SvCfTrojanbcdd0a945ddc@104.21.13.111:443?security=tls&sni=proxy.csctvawtfagent.com&type=ws&path=%2Ftrojan-cf&allowInsecure=0#🔒
 trojan://abcaabc-baca-aacb-adcb-cabbcabacbca@127.0.0.1:1080?security=tls&type=tcp#🔄
 trojan://3723507166611775488@80.240.112.32:443?security=tls&sni=oriented-terrier.boa152.lol&type=tcp&allowInsecure=1#🔒
 trojan://NISHIKUITAN111@104.26.6.233:443?#🔒
