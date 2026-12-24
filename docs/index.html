@@ -1,129 +1,420 @@
 <!doctype html>
-<html lang="en">
+<html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free V2Ray Subscription Links, tested daily: VLESS, VMess, Trojan, Reality, Hysteria2</title>
-<meta name="description" content="Free V2Ray, Xray and sing-box subscription links rebuilt from measurement every day. Copy a link or scan a QR code into v2rayNG, v2rayN, NekoBox, Hiddify or Streisand. No signup, no tracking.">
+<title>اتصال با یک لمس: لینک رایگان V2Ray | Free V2Ray subscription, one tap</title>
+<meta name="description" content="لینک اشتراک رایگان V2Ray/Xray؛ با یک لمس به v2rayNG، Hiddify، NekoBox، Streisand و v2Box اضافه کن. کانفیگ‌های تأییدشده با تونل واقعی هر ۳ ساعت. Free V2Ray subscription links: copy, scan a QR code or add to your app in one tap. No signup, no tracking.">
 <link rel="canonical" href="https://morpheusadam.github.io/v2ray-config/">
-<meta property="og:title" content="Free V2Ray subscription links, rebuilt every day">
-<meta property="og:description" content="Copy one link into your client. Every config was fetched, decoded and tested before it was published.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="اتصال با یک لمس: لینک رایگان V2Ray / Free V2Ray in one tap">
+<meta property="og:description" content="Verified V2Ray configs, re-tested through a real tunnel every 3 hours. Copy, scan or add to your app in one tap.">
+<meta property="og:url" content="https://morpheusadam.github.io/v2ray-config/">
 <meta property="og:image" content="https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/docs/banner.svg">
-<meta name="theme-color" content="#141416">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" media="print" onload="this.media='all'">
 <style>
-:root{--bg:#141416;--card:#1f1f22;--line:#2e2e33;--fg:#ececf1;--muted:#a3a3ad;--green:#00c27a;--violet:#8b72ff;--radius:14px}
+:root{--bg:#f5f6f8;--card:#fff;--line:#dfe2e8;--fg:#14171c;--muted:#566070;--acc:#00774a;--accfg:#fff;--acc2:#5b3fd6;--hero:#e8f6ef;--r:14px;--font:Vazirmatn,Tahoma,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#181b21;--line:#2a2f38;--fg:#eceef3;--muted:#a1a8b5;--acc:#19d08a;--accfg:#04120b;--acc2:#a493ff;--hero:#10261c}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-a{color:var(--green)}
-.wrap{max-width:880px;margin:0 auto;padding:32px 18px 64px}
-header h1{font-size:clamp(1.6rem,4.5vw,2.4rem);line-height:1.2;margin:0 0 10px}
-header p{color:var(--muted);margin:0 0 6px}
-.stats{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
-.stats img{height:20px}
-h2{font-size:1.25rem;margin:36px 0 12px}
-.grid{display:grid;gap:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
-.card.primary{border-color:var(--green)}
-.top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
-.name{font-weight:700}
-.tag{font-size:.8rem;color:var(--bg);background:var(--green);border-radius:99px;padding:2px 9px;font-weight:700}
-.desc{color:var(--muted);font-size:.92rem;margin:4px 0 10px}
-code.url{display:block;overflow-x:auto;white-space:nowrap;background:#111113;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:.85rem;color:#d7d7e0}
-.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-button{min-height:44px;min-width:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:#2a2a30;color:var(--fg);font:inherit;font-weight:600;cursor:pointer;transition:background .15s}
-button:hover{background:#34343b}
-button:focus-visible,select:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
-button.copy{background:var(--green);color:#06140e;border-color:var(--green)}
-button.copy:hover{background:#19d68e}
-.qr{display:none;margin-top:12px;background:#fff;border-radius:10px;padding:12px;width:max-content;max-width:100%}
-.qr.show{display:block}
-.qr img{display:block;width:220px;height:220px;image-rendering:pixelated}
-label{font-weight:600;margin-right:8px}
-select{min-height:44px;background:#2a2a30;color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit}
-table{width:100%;border-collapse:collapse;font-size:.92rem}
-td,th{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--muted);font-weight:600}
-footer{margin-top:48px;color:var(--muted);font-size:.85rem}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--green);color:#06140e;font-weight:700;padding:10px 18px;border-radius:99px;opacity:0;transition:opacity .2s;pointer-events:none}
-.toast.show{opacity:1}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 var(--font)}
+a{color:var(--acc2)}
+.wrap{max-width:900px;margin:0 auto;padding:16px 16px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+button,.btn{font:inherit;cursor:pointer}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:99px;padding:4px 14px;font-size:.9rem;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.chip:hover{border-color:var(--acc)}
+h1{font-size:clamp(1.55rem,5.5vw,2.3rem);line-height:1.35;margin:.3em 0 .2em;font-weight:800}
+h2{font-size:1.25rem;margin:0 0 .6em}
+h3{margin:0;font-size:1.05rem}
+p{margin:.3em 0}
+.sub{color:var(--muted)}
+.gh{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;align-items:center}
+.star{background:var(--acc);color:var(--accfg);border-color:var(--acc);font-weight:600}
+section{margin-top:30px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.mir{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;color:var(--fg);padding:6px 12px;font-size:.88rem}
+.seg button[aria-pressed=true]{background:var(--acc);color:var(--accfg);font-weight:600}
+.hero{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:720px){.hero{grid-template-columns:1fr 1fr}}
+.sc{display:flex;flex-direction:column;gap:10px}
+.sc.big{background:var(--hero);border-color:var(--acc)}
+.badge{display:inline-block;font-size:.78rem;padding:1px 10px;border-radius:99px;background:var(--acc);color:var(--accfg);font-weight:600;margin-inline-start:8px;vertical-align:middle}
+.url{direction:ltr;text-align:left;font:.82rem/1.4 ui-monospace,Menlo,Consolas,monospace;word-break:break-all;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 8px;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.cp{flex:1 1 150px;background:var(--acc);color:var(--accfg);border:0;border-radius:12px;padding:14px 16px;font-size:1.1rem;font-weight:800}
+.cp:active{transform:scale(.98)}
+.qb{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:12px;padding:12px 16px;font-weight:600}
+.dl{display:flex;flex-wrap:wrap;gap:6px}
+.dl a{border:1px solid var(--line);background:var(--card);color:var(--fg);text-decoration:none;border-radius:10px;padding:7px 12px;font-size:.92rem;font-weight:600}
+.dl a:hover{border-color:var(--acc2)}
+.dl a small{color:var(--muted);font-weight:400;margin-inline-start:4px}
+.note{font-size:.84rem;color:var(--muted)}
+ol.steps{list-style:none;padding:0;margin:0;display:grid;gap:10px;counter-reset:s}
+ol.steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start}
+ol.steps li:before{content:counter(s);flex:none;width:32px;height:32px;border-radius:50%;background:var(--acc2);color:#fff;display:grid;place-items:center;font-weight:800}
+.cfgs{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:720px){.cfgs{grid-template-columns:1fr 1fr}}
+.cfg{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cfg .pr{font:700 .78rem ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase;background:var(--acc2);color:#fff;border-radius:6px;padding:2px 8px}
+.cfg .h{flex:1 1 130px;direction:ltr;text-align:left;font:.88rem ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
+.cfg button{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:9px;padding:6px 12px;font-size:.88rem}
+.apps{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:640px){.apps{grid-template-columns:repeat(3,1fr)}}
+.apps ul{margin:.4em 0 0;padding-inline-start:1.1em}
+.apps li{margin:.25em 0}
+ul.new{margin:0;padding-inline-start:1.2em}
+ul.new li{margin:.4em 0}
+details.more>summary{cursor:pointer;font-weight:600;padding:8px 0}
+.mb{display:grid;gap:10px;margin-top:8px}
+.mb .card{padding:12px}
+dialog{border:1px solid var(--line);border-radius:var(--r);background:var(--card);color:var(--fg);padding:16px;max-width:92vw}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog canvas{display:block;width:min(78vw,340px);height:auto;image-rendering:pixelated;background:#fff;border-radius:8px;margin:0 auto 10px}
+.sh{background:#fff;border-radius:var(--r);padding:8px;text-align:center}
+.sh img{max-width:100%;height:auto}
+footer{margin-top:36px;color:var(--muted);font-size:.88rem;text-align:center}
+:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.sr{position:absolute;left:-9999px}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header>
-<h1>Free V2Ray subscription links, rebuilt every day</h1>
-<p>VLESS, VMess, Trojan, Shadowsocks, Reality, Hysteria2 and TUIC configs for v2rayNG, v2rayN, NekoBox, Hiddify, sing-box and Streisand.</p>
-<p>Every link was fetched, decoded and proved to carry working configs before it was published. No signup, no tracking.</p>
-<div class="stats">
-<img alt="Live subscriptions" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmorpheusadam%2Fv2ray-config%2Fmain%2Fsubs%2Fbadge.json&style=flat-square&color=00c853">
-<img alt="Daily rebuild" src="https://img.shields.io/github/actions/workflow/status/morpheusadam/v2ray-config/daily.yml?style=flat-square&label=daily%20rebuild">
-<img alt="Last update" src="https://img.shields.io/github/last-commit/morpheusadam/v2ray-config?style=flat-square&label=last%20update&color=blue">
-<img alt="GitHub stars" src="https://img.shields.io/github/stars/morpheusadam/v2ray-config?style=flat-square">
+<div class="top">
+  <span class="chip" aria-hidden="true">V2Ray / Xray / sing-box</span>
+  <button id="lang" class="chip" type="button" aria-label="Switch language">EN</button>
 </div>
+
+<header>
+  <h1 data-i="h1">اتصال با یک لمس</h1>
+  <p class="sub" data-i="lead">یک دکمه بزن، لینک وارد برنامه‌ات می‌شود. بدون ثبت‌نام، بدون ردیابی.</p>
+  <div class="gh">
+    <a class="chip star" id="starbtn" href="https://github.com/morpheusadam/v2ray-config" rel="noopener"><span aria-hidden="true">★</span> <span data-i="star">ستاره در GitHub</span> <span id="stars"></span></a>
+    <span class="chip" id="forks" hidden></span>
+  </div>
+  <div class="mir" role="group" aria-labelledby="mirl">
+    <strong id="mirl" data-i="mirror">اگر باز نشد، آدرس را عوض کن:</strong>
+    <span class="seg" id="mirseg"></span>
+  </div>
 </header>
 
 <main>
-<h2>1. Pick a link</h2>
-<p>
-<label for="host">Host</label>
-<select id="host">
-<option value="https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/">GitHub raw (default)</option>
-<option value="https://cdn.jsdelivr.net/gh/morpheusadam/v2ray-config@main/">jsDelivr mirror (if GitHub is blocked)</option>
-<option value="https://raw.githack.com/morpheusadam/v2ray-config/main/">raw.githack mirror</option>
-</select>
-</p>
-<div class="grid" id="links"></div>
+<section aria-labelledby="t-hero">
+  <h2 id="t-hero" data-i="heroT">پیشنهاد اول: کانفیگ‌های تأییدشده</h2>
+  <p class="sub" data-i="heroD">این کانفیگ‌ها واقعاً از داخل یک تونل واقعی سایت باز کرده‌اند و هر ۳ ساعت دوباره آزمایش می‌شوند.</p>
+  <div class="hero" id="hero" style="margin-top:12px"></div>
+  <p class="note" data-i="dlnote" style="margin-top:10px">دکمه‌های «افزودن به برنامه» فقط وقتی کار می‌کنند که آن برنامه روی گوشی یا رایانه نصب باشد.</p>
+</section>
 
-<h2>2. Add it to your client</h2>
-<table>
-<tr><th>Client</th><th>Platform</th><th>Where to paste</th></tr>
-<tr><td><a href="https://github.com/morpheusadam/v2rayV">v2rayV</a></td><td>Android</td><td>Built for this list: press power once, it imports, tests and connects.</td></tr>
-<tr><td><a href="https://github.com/2dust/v2rayNG">v2rayNG</a></td><td>Android</td><td>Subscription group settings → + → paste the link (or scan the QR)</td></tr>
-<tr><td><a href="https://github.com/2dust/v2rayN">v2rayN</a></td><td>Windows, macOS, Linux</td><td>Subscription group → Add → paste</td></tr>
-<tr><td><a href="https://github.com/MatsuriDayo/NekoBoxForAndroid">NekoBox</a></td><td>Android</td><td>Groups → + → Subscription</td></tr>
-<tr><td><a href="https://github.com/hiddify/hiddify-next">Hiddify</a></td><td>All</td><td>New profile → From URL / clipboard</td></tr>
-<tr><td>Streisand, V2Box</td><td>iOS</td><td>Add subscription → paste</td></tr>
-</table>
-<p>Then update the subscription and run a latency/real-delay test; keep the servers that answer.</p>
+<section aria-labelledby="t-how">
+  <h2 id="t-how" data-i="howT">سه قدم برای مبتدی‌ها</h2>
+  <div class="card"><ol class="steps">
+    <li data-i="s1">یک برنامه نصب کن (پایین همین صفحه، بخش «کدام برنامه؟»).</li>
+    <li data-i="s2">روی «افزودن به برنامه» برنامه‌ات بزن. اگر دکمه‌اش را نداشت، «کپی لینک» را بزن و در برنامه، از بخش اشتراک (Subscription) جای‌گذاری کن.</li>
+    <li data-i="s3">در برنامه یک بار «به‌روزرسانی اشتراک» را بزن و بعد دکمهٔ اتصال را بزن. اگر وصل نشد، یک کانفیگ دیگر را امتحان کن.</li>
+  </ol></div>
+</section>
 
-<h2>Why this list</h2>
-<p>Sources are scored on how many configs they carry, how many actually connect, and whether they keep updating. A source that stops changing for 12 days is retired. The full method, live standings and the source code are on <a href="https://github.com/morpheusadam/v2ray-config">GitHub</a>.</p>
+<section aria-labelledby="t-best">
+  <h2 id="t-best" data-i="bestT">بهترین کانفیگ‌ها همین حالا</h2>
+  <p class="sub"><span data-i="bestD">۱۰ کانفیگ اول از verified-lite.txt، زنده خوانده می‌شود.</span> <span id="upd"></span></p>
+  <div class="cfgs" id="cfgs" style="margin-top:10px" aria-live="polite"><div class="card sub" data-i="loading">در حال بارگذاری…</div></div>
+  <p class="note" data-i="cfgnote" style="margin-top:8px">هر کارت یک کانفیگ تکی است: کپی کن یا QR را در برنامه اسکن کن. نشانی سرور برای حریم خصوصی نیمه‌پنهان است.</p>
+</section>
+
+<section aria-labelledby="t-more">
+  <h2 id="t-more" data-i="moreT">لینک‌های بیشتر</h2>
+  <details class="more" open>
+    <summary data-i="moreS">همهٔ بسته‌ها (کوچک، بزرگ، بر اساس پروتکل)</summary>
+    <div class="mb" id="more"></div>
+  </details>
+</section>
+
+<section aria-labelledby="t-app">
+  <h2 id="t-app" data-i="appT">کدام برنامه؟</h2>
+  <div class="apps">
+    <div class="card"><h3>Android</h3><ul>
+      <li><a href="https://github.com/2dust/v2rayNG/releases" rel="noopener">v2rayNG</a></li>
+      <li><a href="https://github.com/hiddify/hiddify-next/releases" rel="noopener">Hiddify</a></li>
+      <li><a href="https://github.com/morpheusadam/v2rayV" rel="noopener">v2rayV</a> <span class="note" data-i="v2v">(ساخته‌شده برای همین لیست، حالت خودکار)</span></li></ul></div>
+    <div class="card"><h3>iOS</h3><ul>
+      <li><a href="https://apps.apple.com/app/streisand/id6450534064" rel="noopener">Streisand</a></li>
+      <li><a href="https://apps.apple.com/app/v2box-v2ray-client/id6446814690" rel="noopener">V2Box</a></li>
+      <li><a href="https://github.com/hiddify/hiddify-next/releases" rel="noopener">Hiddify</a></li></ul></div>
+    <div class="card"><h3>Windows / macOS</h3><ul>
+      <li><a href="https://github.com/hiddify/hiddify-next/releases" rel="noopener">Hiddify</a></li>
+      <li><a href="https://github.com/2dust/v2rayN/releases" rel="noopener">v2rayN</a></li>
+      <li><a href="https://github.com/morpheusadam/v2rayN-Pro-Max" rel="noopener">v2rayN-Pro-Max</a></li></ul></div>
+  </div>
+</section>
+
+<section aria-labelledby="t-new">
+  <h2 id="t-new" data-i="newT">چه چیزی تازه است</h2>
+  <div class="card"><ul class="new">
+    <li data-i="n1">آزمایش با تونل واقعی هر ۳ ساعت در GitHub Actions: کانفیگ تأییدشده یعنی سایت واقعی را باز کرده است.</li>
+    <li data-i="n2">فهرست سیاه سرور: سروری که آدرس‌های آزمایشی را رد می‌کند ولی سایت‌های واقعی را قطع می‌کند، حذف می‌شود.</li>
+    <li data-i="n3">پنجرهٔ تازگی ۴۲ ساعته برای کانفیگ‌ها.</li>
+    <li data-i="n4">برنامهٔ اندروید v2rayV با «حالت خودکار» (Auto Mode): وارد می‌کند، آزمایش می‌کند و وصل می‌شود.</li>
+  </ul></div>
+</section>
+
+<section aria-labelledby="t-hist">
+  <h2 id="t-hist" data-i="histT">تاریخچهٔ ستاره‌ها</h2>
+  <div class="sh"><a href="https://github.com/morpheusadam/v2ray-config/stargazers" rel="noopener"><img loading="lazy" decoding="async" width="600" height="360" alt="Star history of morpheusadam/v2ray-config" src="https://api.star-history.com/svg?repos=morpheusadam/v2ray-config&amp;type=Date"></a></div>
+</section>
 </main>
 
 <footer>
-<p>None of these servers are operated by this project; they are public configs published by others, collected and tested automatically. Assume a free public server can see your traffic and use end-to-end encryption. MIT licensed. Want a source added? <a href="https://github.com/morpheusadam/v2ray-config/issues/new/choose">Suggest it</a>.</p>
+  <p><a href="https://github.com/morpheusadam/v2ray-config" rel="noopener">GitHub</a> · <a href="https://github.com/morpheusadam/v2ray-config#readme" rel="noopener">README</a> · <a href="https://github.com/morpheusadam/v2ray-config/issues" rel="noopener">Issues</a></p>
+  <p data-i="foot">رایگان و متن‌باز. این صفحه هیچ ردیاب یا آمارگیری ندارد. استفاده از آن به عهدهٔ خودتان و مطابق قوانین کشورتان است.</p>
 </footer>
 </div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+
+<dialog id="qd" aria-label="QR">
+  <canvas id="qc" width="1" height="1"></canvas>
+  <p class="note" id="qt" style="text-align:center;margin:0 0 8px"></p>
+  <div class="row" style="justify-content:center"><button class="qb" id="qx" type="button" data-i="close">بستن</button></div>
+</dialog>
+
 <script>
-const LINKS=[
- ["best","subs/bundles/best.txt","Recommended: the configs from the best-scoring sources.",true],
- ["iran","subs/bundles/iran.txt","Tuned for heavily censored networks."],
- ["lite","subs/bundles/lite.txt","300 configs, for slow lines and phones."],
- ["mini","subs/bundles/mini.txt","100 configs, the smallest bundle."],
- ["reality","subs/bundles/reality.txt","VLESS Reality only."],
- ["vless","subs/bundles/vless.txt","All VLESS configs."],
- ["hysteria2","subs/bundles/hysteria2.txt","Hysteria2 only (UDP based)."],
- ["all","subs/bundles/all.txt","Everything, deduplicated. Large."],
- ["proxies","proxies/all.txt","HTTP/SOCKS proxies proved to reach GitHub. Not a V2Ray subscription."]
+(function(){
+"use strict";
+var REPO="morpheusadam/v2ray-config";
+var MIRRORS=[
+ {id:"raw",n:"GitHub raw",b:"https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/"},
+ {id:"jsd",n:"jsDelivr",b:"https://cdn.jsdelivr.net/gh/morpheusadam/v2ray-config@main/subs/bundles/"},
+ {id:"hack",n:"raw.githack",b:"https://raw.githack.com/morpheusadam/v2ray-config/main/subs/bundles/"}
 ];
-const box=document.getElementById('links'),host=document.getElementById('host'),toast=document.getElementById('toast');
-function say(t){toast.textContent=t;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1600)}
-function render(){
- box.innerHTML='';
- for(const [name,path,desc,primary] of LINKS){
-  const url=host.value+path,c=document.createElement('div');
-  c.className='card'+(primary?' primary':'');
-  c.innerHTML=`<div class="top"><span class="name">${name}</span>${primary?'<span class="tag">start here</span>':''}</div><div class="desc">${desc}</div><code class="url">${url}</code><div class="row"><button class="copy" type="button">Copy link</button><button type="button" aria-expanded="false">Show QR</button></div><div class="qr"></div>`;
-  const [copy,qrb]=c.querySelectorAll('button'),q=c.querySelector('.qr');
-  copy.onclick=async()=>{try{await navigator.clipboard.writeText(url)}catch(e){const r=document.createRange();r.selectNode(c.querySelector('code'));getSelection().removeAllRanges();getSelection().addRange(r);document.execCommand('copy')}say('Copied: '+name)};
-  qrb.onclick=()=>{if(!q.firstChild&&window.qrcode){const g=qrcode(0,'M');g.addData(url);g.make();q.innerHTML=g.createImgTag(6,0,'QR code for the '+name+' link')}q.classList.toggle('show');const o=q.classList.contains('show');qrb.setAttribute('aria-expanded',o);qrb.textContent=o?'Hide QR':'Show QR'};
-  box.appendChild(c);
- }
+var HERO=[
+ {f:"verified.txt",big:1,fa:"تأییدشده (پیشنهادی)",en:"Verified (recommended)",dfa:"کانفیگ‌هایی که با تونل واقعی آزمایش شده‌اند. اول این را امتحان کن.",den:"Configs proven through a real tunnel. Try this one first."},
+ {f:"verified-lite.txt",big:1,fa:"تأییدشده سبک",en:"Verified lite",dfa:"همان ایده، کوچک‌تر: برای اینترنت کند.",den:"Same idea, smaller: for slow connections."}
+];
+var MORE=[
+ {f:"best.txt",fa:"بهترین",en:"Best",dfa:"۲۰۰۰ کانفیگ با امتیاز بالا",den:"2000 top-scored configs"},
+ {f:"iran.txt",fa:"ایران",en:"Iran",dfa:"برای شبکه‌های سانسورشده",den:"For censored networks"},
+ {f:"lite.txt",fa:"سبک",en:"Lite",dfa:"۳۰۰ کانفیگ",den:"300 configs"},
+ {f:"mini.txt",fa:"مینی",en:"Mini",dfa:"۱۰۰ کانفیگ، برای اینترنت خیلی کند",den:"100 configs, very slow lines"},
+ {f:"medium.txt",fa:"متوسط",en:"Medium",dfa:"۱۰۰۰ کانفیگ",den:"1000 configs"},
+ {f:"all.txt",fa:"همه",en:"All",dfa:"همهٔ کانفیگ‌ها (حجیم)",den:"Every config (large)"},
+ {f:"reality.txt",fa:"Reality",en:"Reality",dfa:"فقط Reality",den:"Reality only"},
+ {f:"vless.txt",fa:"VLESS",en:"VLESS",dfa:"فقط VLESS",den:"VLESS only"},
+ {f:"vmess.txt",fa:"VMess",en:"VMess",dfa:"فقط VMess",den:"VMess only"},
+ {f:"trojan.txt",fa:"Trojan",en:"Trojan",dfa:"فقط Trojan",den:"Trojan only"},
+ {f:"shadowsocks.txt",fa:"Shadowsocks",en:"Shadowsocks",dfa:"فقط Shadowsocks",den:"Shadowsocks only"},
+ {f:"hysteria2.txt",fa:"Hysteria2",en:"Hysteria2",dfa:"فقط Hysteria2",den:"Hysteria2 only"}
+];
+var T={
+fa:{h1:"اتصال با یک لمس",lead:"یک دکمه بزن، لینک وارد برنامه‌ات می‌شود. بدون ثبت‌نام، بدون ردیابی.",star:"ستاره در GitHub",mirror:"اگر باز نشد، آدرس را عوض کن:",heroT:"پیشنهاد اول: کانفیگ‌های تأییدشده",heroD:"این کانفیگ‌ها از داخل یک تونل واقعی سایت‌های واقعی را باز کرده‌اند و هر ۳ ساعت دوباره آزمایش می‌شوند.",dlnote:"دکمه‌های «افزودن به برنامه» فقط وقتی کار می‌کنند که آن برنامه روی دستگاهت نصب باشد.",howT:"سه قدم برای مبتدی‌ها",s1:"یک برنامه نصب کن (پایین همین صفحه، بخش «کدام برنامه؟»).",s2:"روی «افزودن به برنامه» برنامه‌ات بزن. اگر دکمه‌اش را نداشت، «کپی لینک» را بزن و در برنامه، در بخش اشتراک (Subscription) جای‌گذاری کن.",s3:"در برنامه یک بار اشتراک را به‌روزرسانی کن و بعد دکمهٔ اتصال را بزن. اگر وصل نشد، یک کانفیگ دیگر را امتحان کن.",bestT:"بهترین کانفیگ‌ها همین حالا",bestD:"۱۰ کانفیگ اول از verified-lite.txt، زنده خوانده می‌شود.",loading:"در حال بارگذاری…",cfgnote:"هر کارت یک کانفیگ تکی است: کپی کن یا QR را در برنامه اسکن کن. نشانی سرور برای حریم خصوصی نیمه‌پنهان است.",moreT:"لینک‌های بیشتر",moreS:"همهٔ بسته‌ها (کوچک، بزرگ، بر اساس پروتکل)",appT:"کدام برنامه؟",v2v:"(ساخته‌شده برای همین لیست، با حالت خودکار)",newT:"چه چیزی تازه است",n1:"آزمایش با تونل واقعی هر ۳ ساعت در GitHub Actions: «تأییدشده» یعنی سایت واقعی را باز کرده است.",n2:"فهرست سیاه سرور: سروری که آدرس‌های آزمایشی را رد می‌کند ولی سایت‌های واقعی را قطع می‌کند، حذف می‌شود.",n3:"پنجرهٔ تازگی ۴۲ ساعته برای کانفیگ‌ها.",n4:"برنامهٔ اندروید v2rayV با «حالت خودکار» (Auto Mode): وارد می‌کند، آزمایش می‌کند و وصل می‌شود.",histT:"تاریخچهٔ ستاره‌ها",foot:"رایگان و متن‌باز. این صفحه هیچ ردیاب یا آمارگیری ندارد. مسئولیت استفاده با خودتان و مطابق قوانین کشورتان است.",close:"بستن",copy:"کپی لینک",copied:"کپی شد ✓",qr:"QR",addto:"افزودن به برنامه:",fail:"خواندن لیست ممکن نشد. آدرس دیگری را از بالا انتخاب کن.",notyet:"فهرست تأییدشده هنوز منتشر نشده؛ این‌ها از بستهٔ سبک هستند.",upd:"آخرین به‌روزرسانی:",forks:"فورک",qrbig:"این متن برای QR خیلی بلند است؛ کپی کنید.",scan:"با برنامه اسکن کن"},
+en:{h1:"Connect in one tap",lead:"Tap a button and the link goes straight into your app. No signup, no tracking.",star:"Star on GitHub",mirror:"If it won't load, switch host:",heroT:"Start here: verified configs",heroD:"These configs opened real sites through a real tunnel, and are re-tested every 3 hours.",dlnote:"\"Add to app\" buttons only work if that app is installed on your device.",howT:"Three steps for beginners",s1:"Install an app (see \"Which app?\" further down).",s2:"Tap \"Add to app\" for your app. No button for it? Tap \"Copy link\" and paste it in the app's Subscription section.",s3:"Update the subscription once in the app, then tap Connect. If it fails, try another config.",bestT:"Best configs right now",bestD:"Top 10 from verified-lite.txt, read live.",loading:"Loading…",cfgnote:"Each card is a single config: copy it or scan the QR in your app. Server addresses are partly masked for privacy.",moreT:"More links",moreS:"All bundles (small, large, by protocol)",appT:"Which app?",v2v:"(built for this list, with Auto Mode)",newT:"What's new",n1:"Real-tunnel verification every 3 hours in GitHub Actions: \"verified\" means it opened real sites.",n2:"Server blocklist: servers that pass test URLs but reset real sites are banned.",n3:"42-hour freshness window for configs.",n4:"v2rayV Android app with Auto Mode: it imports, tests and connects on its own.",histT:"Star history",foot:"Free and open source. This page has no trackers or analytics. Use it responsibly and under your local laws.",close:"Close",copy:"Copy link",copied:"Copied ✓",qr:"QR",addto:"Add to app:",fail:"Could not load the list. Pick another host above.",notyet:"The verified list is not published yet; these come from the lite bundle.",upd:"Last updated:",forks:"forks",qrbig:"Too long for a QR code; use Copy.",scan:"Scan with your app"}
+};
+var lang="fa",mir=0,$=function(s,r){return (r||document).querySelector(s)};
+try{lang=localStorage.getItem("lang")||"fa";mir=+localStorage.getItem("mir")||0;if(mir>=MIRRORS.length)mir=0}catch(e){}
+function t(k){return T[lang][k]||k}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+
+/* ---------- clipboard ---------- */
+function copy(text,btn){
+ var done=function(){var o=btn.getAttribute("data-o")||btn.textContent;btn.setAttribute("data-o",o);btn.textContent=t("copied");clearTimeout(btn._t);btn._t=setTimeout(function(){btn.textContent=btn.getAttribute("data-o");btn.removeAttribute("data-o")},1800)};
+ var fb=function(){var a=document.createElement("textarea");a.value=text;a.setAttribute("readonly","");a.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(a);a.select();a.setSelectionRange(0,a.value.length);try{document.execCommand("copy")}catch(e){}document.body.removeChild(a);done()};
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,fb)}else fb()
 }
-host.onchange=render;render();
+
+/* ---------- deep links ---------- */
+function os(){var u=navigator.userAgent||"";return /iPhone|iPad|iPod/.test(u)?"i":/Android/.test(u)?"a":"d"}
+function links(url,name){
+ var u=encodeURIComponent(url),n=encodeURIComponent(name);
+ return [
+  {n:"v2rayNG",p:"a",h:"v2rayng://install-sub?url="+u+"&name="+n},
+  {n:"Hiddify",p:"x",h:"hiddify://import/"+url+"#"+n},
+  {n:"NekoBox",p:"a",h:"sn://subscription?url="+u+"&name="+n},
+  {n:"Streisand",p:"i",h:"streisand://import/"+url},
+  {n:"v2Box",p:"i",h:"v2box://install-sub?url="+u+"&name="+n},
+  {n:"Karing",p:"x",h:"karing://install-config?url="+u+"&name="+n}
+ ];
+}
+var OS=os();
+function ordered(a){return a.slice().sort(function(x,y){var f=function(l){return l.p===OS?0:l.p==="x"?1:2};return f(x)-f(y)})}
+
+/* ---------- bundle cards ---------- */
+function bundleCard(b){
+ var url=MIRRORS[mir].b+b.f,nm=lang==="fa"?b.fa:b.en;
+ var c=el("div","card sc"+(b.big?" big":""));
+ var h=el("h3",null,"");h.appendChild(document.createTextNode(nm));
+ if(b.big&&b.f==="verified.txt"){h.appendChild(el("span","badge","★"))}
+ c.appendChild(h);
+ c.appendChild(el("p","sub",lang==="fa"?b.dfa:b.den));
+ c.appendChild(el("div","url",url));
+ var r=el("div","row"),cp=el("button","cp",t("copy"));cp.type="button";cp.onclick=function(){copy(url,cp)};
+ var q=el("button","qb",t("qr"));q.type="button";q.setAttribute("aria-label","QR "+nm);q.onclick=function(){showQR(url,nm)};
+ r.appendChild(cp);r.appendChild(q);c.appendChild(r);
+ c.appendChild(el("div","note",t("addto")));
+ var d=el("div","dl");
+ ordered(links(url,"v2ray-config "+b.f.replace(".txt",""))).forEach(function(l){var a=el("a",null,l.n);a.href=l.h;d.appendChild(a)});
+ c.appendChild(d);
+ return c;
+}
+function renderBundles(){
+ var h=$("#hero");h.textContent="";HERO.forEach(function(b){h.appendChild(bundleCard(b))});
+ var m=$("#more");m.textContent="";MORE.forEach(function(b){m.appendChild(bundleCard(b))});
+}
+
+/* ---------- mirror switcher ---------- */
+function renderMirrors(){
+ var s=$("#mirseg");s.textContent="";
+ MIRRORS.forEach(function(m,i){var b=el("button",null,m.n);b.type="button";b.setAttribute("aria-pressed",i===mir);b.onclick=function(){mir=i;try{localStorage.setItem("mir",i)}catch(e){}renderMirrors();renderBundles();loadConfigs()};s.appendChild(b)});
+}
+
+/* ---------- fetch with timeout ---------- */
+function ftxt(url,ms){
+ var c=window.AbortController?new AbortController():null,tm=setTimeout(function(){c&&c.abort()},ms||6000);
+ return fetch(url,{signal:c?c.signal:undefined,cache:"no-cache"}).then(function(r){clearTimeout(tm);if(!r.ok)throw new Error(r.status);return r.text()},function(e){clearTimeout(tm);throw e});
+}
+function fromMirrors(file){
+ var order=[];for(var i=0;i<MIRRORS.length;i++)order.push(MIRRORS[(mir+i)%MIRRORS.length]);
+ var p=Promise.reject();
+ order.forEach(function(m){p=p.catch(function(){return ftxt(m.b+file,6000)})});
+ return p;
+}
+
+/* ---------- single configs ---------- */
+var PROTO=/^(vless|vmess|trojan|ss|hysteria2|hy2|tuic|wireguard):\/\//i;
+function maskHost(h){
+ if(!h)return"?";
+ if(/^\d+\.\d+\.\d+\.\d+$/.test(h)){var p=h.split(".");return p[0]+"."+p[1]+".*.*"}
+ if(h.indexOf(":")>-1)return h.slice(0,4)+"::*";
+ var parts=h.split(".");if(parts.length<2)return h.slice(0,2)+"***";
+ return parts[0].slice(0,2)+"***."+parts.slice(1).join(".");
+}
+function parseCfg(line){
+ var proto=line.split("://")[0].toLowerCase(),host="",port="",sec="";
+ try{
+  if(proto==="vmess"){var j=JSON.parse(atob(line.slice(8).replace(/-/g,"+").replace(/_/g,"/")));host=j.add;port=j.port;sec=j.tls||""}
+  else{
+   var u=new URL(line);host=u.hostname;port=u.port;sec=u.searchParams.get("security")||"";
+   if(!host&&proto==="ss"){var m=atob(line.slice(5).split("#")[0].replace(/-/g,"+").replace(/_/g,"/")).match(/@(.+):(\d+)$/);if(m){host=m[1];port=m[2]}}
+  }
+ }catch(e){}
+ return {proto:proto,host:host,port:port,sec:sec,raw:line};
+}
+function loadConfigs(){
+ var box=$("#cfgs");box.textContent="";box.appendChild(el("div","card sub",t("loading")));
+ var notyet=false;
+ fromMirrors("verified-lite.txt").catch(function(){notyet=true;return fromMirrors("lite.txt")}).then(function(txt){
+  var lines=txt.split(/\r?\n/).map(function(s){return s.trim()}).filter(function(s){return PROTO.test(s)}).slice(0,10);
+  box.textContent="";
+  if(!lines.length)throw new Error("empty");
+  if(notyet){var n=el("div","card note",t("notyet"));n.style.gridColumn="1/-1";box.appendChild(n)}
+  lines.forEach(function(l){
+   var c=parseCfg(l),card=el("div","card cfg");
+   card.appendChild(el("span","pr",c.proto==="hysteria2"?"hy2":c.proto));
+   card.appendChild(el("span","h",maskHost(c.host)+(c.port?":"+c.port:"")+(c.sec&&c.sec!=="none"?" · "+c.sec:"")));
+   var cb=el("button",null,t("copy"));cb.type="button";cb.onclick=function(){copy(l,cb)};
+   var qb=el("button",null,t("qr"));qb.type="button";qb.setAttribute("aria-label","QR "+c.proto);qb.onclick=function(){showQR(l,c.proto.toUpperCase()+" "+maskHost(c.host))};
+   card.appendChild(cb);card.appendChild(qb);box.appendChild(card);
+  });
+ }).catch(function(){box.textContent="";box.appendChild(el("div","card sub",t("fail")))});
+ loadUpdated();
+}
+function loadUpdated(){
+ var s=$("#upd");s.textContent="";
+ var k="cm1",c;try{c=JSON.parse(sessionStorage.getItem(k))}catch(e){}
+ var show=function(d){var dt=new Date(d);if(isNaN(dt))return;var mins=Math.round((Date.now()-dt)/6e4),txt;
+  try{var rf=new Intl.RelativeTimeFormat(lang,{numeric:"auto"});txt=mins<90?rf.format(-mins,"minute"):mins<2880?rf.format(-Math.round(mins/60),"hour"):rf.format(-Math.round(mins/1440),"day")}catch(e){txt=dt.toLocaleString(lang)}
+  s.textContent=t("upd")+" "+txt};
+ if(c){show(c);return}
+ ftxt("https://api.github.com/repos/"+REPO+"/commits?path=subs/bundles/verified-lite.txt&per_page=1",6000).then(function(x){var d=JSON.parse(x)[0].commit.committer.date;try{sessionStorage.setItem(k,JSON.stringify(d))}catch(e){}show(d)}).catch(function(){});
+}
+
+/* ---------- stars ---------- */
+function loadStars(){
+ var k="repo1",c;try{c=JSON.parse(sessionStorage.getItem(k))}catch(e){}
+ var show=function(r){if(r&&typeof r.stargazers_count==="number"){$("#stars").textContent=r.stargazers_count.toLocaleString(lang==="fa"?"fa-IR":"en-US");var f=$("#forks");f.hidden=false;f.textContent="⑂ "+r.forks_count.toLocaleString(lang==="fa"?"fa-IR":"en-US")+" "+t("forks")}};
+ if(c){show(c);return}
+ ftxt("https://api.github.com/repos/"+REPO,6000).then(function(x){var r=JSON.parse(x);try{sessionStorage.setItem(k,JSON.stringify({stargazers_count:r.stargazers_count,forks_count:r.forks_count}))}catch(e){}show(r)}).catch(function(){});
+}
+
+/* ---------- QR code (byte mode, ECC L) ---------- */
+var QR=(function(){
+ var EC=[-1,7,10,15,20,26,18,20,24,30,18,20,24,26,30,22,24,28,30,28,28,28,28,30,30,26,28,30,30,30,30,30,30,30,30,30,30,30,30,30,30];
+ var NB=[-1,1,1,1,1,1,2,2,2,2,4,4,4,4,4,6,6,6,6,7,8,8,9,9,10,12,12,12,13,14,15,16,17,18,19,19,20,21,22,24,25];
+ function raw(v){var r=(16*v+128)*v+64;if(v>=2){var a=Math.floor(v/7)+2;r-=(25*a-10)*a-55;if(v>=7)r-=36}return r}
+ function mul(x,y){var z=0;for(var i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11D);z^=((y>>>i)&1)*x}return z}
+ function gen(d){var r=[],i,j,root=1;for(i=0;i<d;i++)r.push(0);r[d-1]=1;for(i=0;i<d;i++){for(j=0;j<d;j++){r[j]=mul(r[j],root);if(j+1<d)r[j]^=r[j+1]}root=mul(root,2)}return r}
+ function rs(data,div){var r=div.map(function(){return 0});data.forEach(function(b){var f=b^r.shift();r.push(0);div.forEach(function(c,i){r[i]^=mul(c,f)})});return r}
+ function penalty(m,n){
+  var p=0,x,y,run,i,bs=0;
+  for(var pass=0;pass<2;pass++){for(y=0;y<n;y++){run=1;var hist="";for(x=0;x<n;x++){var c=pass?m[x][y]:m[y][x];hist+=c?"1":"0";if(x>0){if(c===(pass?m[x-1][y]:m[y][x-1])){run++;if(run===5)p+=3;else if(run>5)p++}else run=1}}
+   var s=hist,k;for(k=s.indexOf("10111010000");k>-1;k=s.indexOf("10111010000",k+1))p+=40;for(k=s.indexOf("00001011101");k>-1;k=s.indexOf("00001011101",k+1))p+=40}}
+  for(y=0;y<n-1;y++)for(x=0;x<n-1;x++){var q=m[y][x];if(q===m[y][x+1]&&q===m[y+1][x]&&q===m[y+1][x+1])p+=3}
+  for(y=0;y<n;y++)for(x=0;x<n;x++)if(m[y][x])bs++;
+  p+=(Math.ceil(Math.abs(bs*20-n*n*10)/(n*n))-1)*10;return p;
+ }
+ return function(text,forceMask){
+  var d=Array.prototype.slice.call(new TextEncoder().encode(text)),v,cap;
+  for(v=1;v<=40;v++){var cc=v<10?8:16;if(4+cc+8*d.length<=(Math.floor(raw(v)/8)-EC[v]*NB[v])*8)break}
+  if(v>40)return null;
+  var cc2=v<10?8:16,bits=[];
+  function put(val,len){for(var i=len-1;i>=0;i--)bits.push((val>>>i)&1)}
+  put(4,4);put(d.length,cc2);d.forEach(function(b){put(b,8)});
+  cap=(Math.floor(raw(v)/8)-EC[v]*NB[v])*8;
+  put(0,Math.min(4,cap-bits.length));while(bits.length%8)bits.push(0);
+  for(var pb=0xEC;bits.length<cap;pb^=0xEC^0x11)put(pb,8);
+  var cw=[];for(var i=0;i<bits.length;i+=8){var o=0;for(var j=0;j<8;j++)o=(o<<1)|bits[i+j];cw.push(o)}
+  var nb=NB[v],el_=EC[v],rawcw=Math.floor(raw(v)/8),ns=nb-rawcw%nb,sl=Math.floor(rawcw/nb),div=gen(el_),blocks=[],k=0;
+  for(i=0;i<nb;i++){var dat=cw.slice(k,k+sl-el_+(i<ns?0:1));k+=dat.length;var e=rs(dat,div);if(i<ns)dat.push(0);blocks.push(dat.concat(e))}
+  var all=[];for(i=0;i<blocks[0].length;i++)blocks.forEach(function(b,j){if(i!==sl-el_||j>=ns)all.push(b[i])});
+  var n=v*4+17,m=[],fn=[],x,y;
+  for(y=0;y<n;y++){m.push([]);fn.push([]);for(x=0;x<n;x++){m[y].push(false);fn[y].push(false)}}
+  function sf(x,y,c){m[y][x]=!!c;fn[y][x]=true}
+  for(i=0;i<n;i++){sf(6,i,i%2===0);sf(i,6,i%2===0)}
+  function finder(cx,cy){for(var dy=-4;dy<=4;dy++)for(var dx=-4;dx<=4;dx++){var dist=Math.max(Math.abs(dx),Math.abs(dy)),xx=cx+dx,yy=cy+dy;if(xx>=0&&xx<n&&yy>=0&&yy<n)sf(xx,yy,dist!==2&&dist!==4)}}
+  finder(3,3);finder(n-4,3);finder(3,n-4);
+  var ap=[];if(v>1){var na=Math.floor(v/7)+2,st=v===32?26:Math.ceil((v*4+4)/(na*2-2))*2;ap=[6];for(var pos=n-7;ap.length<na;pos-=st)ap.splice(1,0,pos)}
+  ap.forEach(function(ay,a){ap.forEach(function(ax,b){if((a===0&&b===0)||(a===0&&b===ap.length-1)||(a===ap.length-1&&b===0))return;for(var dy=-2;dy<=2;dy++)for(var dx=-2;dx<=2;dx++)sf(ax+dx,ay+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1)})});
+  function fmt(mask){var dd=(1<<3)|mask,r=dd;for(var q=0;q<10;q++)r=(r<<1)^((r>>>9)*0x537);var bt=((dd<<10)|r)^0x5412;function g(q){return((bt>>>q)&1)!==0}
+   for(var q=0;q<=5;q++)sf(8,q,g(q));sf(8,7,g(6));sf(8,8,g(7));sf(7,8,g(8));for(q=9;q<15;q++)sf(14-q,8,g(q));
+   for(q=0;q<8;q++)sf(n-1-q,8,g(q));for(q=8;q<15;q++)sf(8,n-15+q,g(q));sf(8,n-8,true)}
+  fmt(0);
+  if(v>=7){var r2=v;for(i=0;i<12;i++)r2=(r2<<1)^((r2>>>11)*0x1F25);var vb=(v<<12)|r2;for(i=0;i<18;i++){var cb=((vb>>>i)&1)!==0,a2=n-11+i%3,b2=Math.floor(i/3);sf(a2,b2,cb);sf(b2,a2,cb)}}
+  var bi=0;
+  for(var right=n-1;right>=1;right-=2){if(right===6)right=5;for(var vert=0;vert<n;vert++)for(var jj=0;jj<2;jj++){x=right-jj;y=((right+1)&2)===0?n-1-vert:vert;if(!fn[y][x]&&bi<all.length*8){m[y][x]=((all[bi>>>3]>>>(7-(bi&7)))&1)!==0;bi++}}}
+  function mk(mask){for(var y=0;y<n;y++)for(var x=0;x<n;x++){var inv;switch(mask){case 0:inv=(x+y)%2===0;break;case 1:inv=y%2===0;break;case 2:inv=x%3===0;break;case 3:inv=(x+y)%3===0;break;case 4:inv=(Math.floor(x/3)+Math.floor(y/2))%2===0;break;case 5:inv=x*y%2+x*y%3===0;break;case 6:inv=(x*y%2+x*y%3)%2===0;break;default:inv=((x+y)%2+x*y%3)%2===0}if(!fn[y][x]&&inv)m[y][x]=!m[y][x]}}
+  var best=forceMask!=null?forceMask:0,bp=1e9;
+  if(forceMask==null)for(var mm=0;mm<8;mm++){mk(mm);fmt(mm);var pp=penalty(m,n);if(pp<bp){bp=pp;best=mm}mk(mm)}
+  mk(best);fmt(best);return m;
+ };
+})();
+function showQR(text,label){
+ var m=QR(text);if(!m){alert(t("qrbig"));return}
+ var n=m.length,q=4,s=Math.max(3,Math.floor(680/(n+2*q))),c=$("#qc"),W=(n+2*q)*s;
+ c.width=c.height=W;var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,W,W);g.fillStyle="#000";
+ for(var y=0;y<n;y++)for(var x=0;x<n;x++)if(m[y][x])g.fillRect((x+q)*s,(y+q)*s,s,s);
+ $("#qt").textContent=label+" · "+t("scan");
+ var d=$("#qd");if(d.showModal)d.showModal();else d.setAttribute("open","")
+}
+window.__QR=QR;
+
+/* ---------- language ---------- */
+function applyLang(){
+ var h=document.documentElement;h.lang=lang;h.dir=lang==="fa"?"rtl":"ltr";
+ document.querySelectorAll("[data-i]").forEach(function(e){var k=e.getAttribute("data-i");if(T[lang][k])e.textContent=T[lang][k]});
+ $("#lang").textContent=lang==="fa"?"EN":"فارسی";
+ $("#lang").setAttribute("aria-label",lang==="fa"?"Switch to English":"تغییر به فارسی");
+ document.title=lang==="fa"?"اتصال با یک لمس: لینک رایگان V2Ray":"Free V2Ray subscription, connect in one tap";
+ renderBundles();loadConfigs();loadStars();
+}
+$("#lang").onclick=function(){lang=lang==="fa"?"en":"fa";try{localStorage.setItem("lang",lang)}catch(e){}applyLang()};
+$("#qx").onclick=function(){$("#qd").close?$("#qd").close():$("#qd").removeAttribute("open")};
+$("#qd").addEventListener("click",function(e){if(e.target===this&&this.close)this.close()});
+renderMirrors();applyLang();
+})();
 </script>
 </body>
 </html>

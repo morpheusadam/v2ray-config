@@ -6,6 +6,8 @@ name: Verify configs
 on:
   schedule:
     - cron: "17 */3 * * *"
+    # extra re-tests through the Iran evening peak (14:30-20:30 UTC)
+    - cron: "50 13,16,19 * * *"
   workflow_dispatch:
     inputs:
       budget:
