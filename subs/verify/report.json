@@ -1,17 +1,93 @@
 {
- "ranAt": "2026-12-24T18:25:08Z",
+ "ranAt": "2026-12-24T20:00:39Z",
  "tested": 5000,
  "verdicts": {
-  "o": 2054,
-  "w": 3,
+  "o": 2114,
+  "w": 8,
   "f": 0,
-  "p": 77,
-  "d": 2866
+  "p": 114,
+  "d": 2764
  },
  "verified": 500,
- "blockedHosts": 22,
+ "blockedHosts": 30,
  "blockedNets": 1,
- "removedFromBundles": 12,
- "history": 24784,
- "topSources": []
+ "removedFromBundles": 6210,
+ "history": 27221,
+ "topSources": [
+  [
+   "https://raw.githubusercontent.com/LeilaoMi/AutoMergePublicNodes-Optimized/main/output/global.txt",
+   0.987,
+   146
+  ],
+  [
+   "https://raw.githubusercontent.com/miraali1372/mirsub/main/subscription.txt",
+   0.98,
+   147
+  ],
+  [
+   "https://raw.githubusercontent.com/drmikecrypto/PulseConfigs/HEAD/protocols/shadowsocks_base64.txt",
+   0.968,
+   314
+  ],
+  [
+   "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/shadowsocks.txt",
+   0.965,
+   111
+  ],
+  [
+   "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/by-country/v2ray-base64-US.txt",
+   0.95,
+   37
+  ],
+  [
+   "https://raw.githubusercontent.com/Mahdi0024/ProxyCollector/master/sub/proxies.txt",
+   0.935,
+   28
+  ],
+  [
+   "https://raw.githubusercontent.com/EPODONIOSz/ARISTON/data/validated.txt",
+   0.933,
+   27
+  ],
+  [
+   "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/best.txt",
+   0.929,
+   25
+  ],
+  [
+   "https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/data/githubmirror/ru-sni/vless.txt",
+   0.92,
+   22
+  ],
+  [
+   "https://ghafas.github.io/hamyarvpnproxy-sub/warp/wireguard.txt",
+   0.917,
+   21
+  ],
+  [
+   "https://raw.githubusercontent.com/whoahaow/rjsxrd/main/githubmirror/bypass/bypass-5.txt",
+   0.909,
+   74
+  ],
+  [
+   "https://raw.githubusercontent.com/Mai-kun/vless-sub-hub/main/docs/sub/all.txt",
+   0.905,
+   18
+  ],
+  [
+   "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/v2ray-base64.txt",
+   0.903,
+   28
+  ],
+  [
+   "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/google/configs_base64.txt",
+   0.894,
+   63
+  ],
+  [
+   "https://raw.githubusercontent.com/EEvanescence/4Diana/main/By-protocol/warp.txt",
+   0.893,
+   25
+  ]
+ ]
 }
