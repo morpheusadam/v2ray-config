@@ -59,6 +59,14 @@ object LastGoodPool {
         save(b)
     }
 
+    /** Last verified time per host:port key (guids change on every re-import, keys do not). */
+    @Synchronized
+    fun lastOkByKey(): Map<String, Long> {
+        val m = HashMap<String, Long>()
+        load().items.forEach { i -> i.profile?.let { p -> m.merge(RemoteFeed.keyOf(p), i.at) { a, b -> maxOf(a, b) } } }
+        return m
+    }
+
     @Synchronized
     fun drop(guid: String) {
         val b = load()
@@ -69,6 +77,7 @@ object LastGoodPool {
     @Synchronized
     fun refs(now: Long = System.currentTimeMillis()): List<AutoModeEngine.ServerRef> =
         freshItems(now) { ZombieGuard.isBlocked(it) }
+            .filter { !RemoteFeed.isDead(it.profile!!, now, it.at) }
             .map { MmkvManager.encodeServerConfig(it.guid, it.profile!!); AutoModeEngine.ServerRef(it.guid, it.profile!!) }
             .also { if (it.isNotEmpty()) LogUtil.i("V2rayV-Purge", "last-good pool tried first: ${it.size}") }
 }

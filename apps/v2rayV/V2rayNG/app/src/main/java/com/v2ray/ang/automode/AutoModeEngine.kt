@@ -518,7 +518,10 @@ class AutoModeEngine(
                 val fc = FastConnect(context, store.iranMode, maxDelay(store.iranMode), ::report, ::isStopped)
                 val connected = AtomicBoolean(false)
                 fun goLive(ref: ServerRef, delays: Map<String, Long>) {
-                    if (connected.compareAndSet(false, true)) publishProvisional(listOf(ref), delays, store.iranMode)
+                    if (connected.compareAndSet(false, true)) {
+                        RemoteFeed.noteOk(RemoteFeed.keyOf(ref.profile))
+                        publishProvisional(listOf(ref), delays, store.iranMode)
+                    }
                 }
                 var lineKBps = 0L
                 var lineSummary = ""
@@ -780,6 +783,12 @@ class AutoModeEngine(
             // Configs that passed a real-site check in the last few hours lead the candidates.
             AutoModeSourceManager.ensureSource(AutoModeNetwork.VERIFIED_SOURCE_URL)
 
+            // Smart feed: fetched in parallel with its own 4 s cap (cached copy when not yet due);
+            // the scope waits for it, so it never adds more than that to the run.
+            async {
+                try { RemoteFeed.refresh(context, proxy) } catch (e: CancellationException) { throw e } catch (_: Exception) { null }
+            }
+
             // Best-effort, small timeout: servers the Actions check saw refusing real sites.
             try {
                 kotlinx.coroutines.withTimeoutOrNull(BLOCKLIST_TIMEOUT_MS) {
@@ -863,6 +872,10 @@ class AutoModeEngine(
         val stale = java.util.concurrent.atomic.AtomicInteger(0)
         val seen = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
         try {
+            // The feed's top list leads, in its own order, ahead of verified.txt.
+            try { importFeedTop(store, plan, feed) } catch (e: CancellationException) { throw e } catch (e: Exception) {
+                LogUtil.w(AppConfig.TAG, "AutoMode: feed lead skipped: ${e.message}")
+            }
             coroutineScope {
                 sources.mapIndexed { index, source ->
                     launch {
@@ -894,6 +907,24 @@ class AutoModeEngine(
             feed.close()
         }
         purgeHistory(stale.get(), removed.get())
+    }
+
+    /** Imports a fresh feed's top configs into their own scratch group and offers them first. */
+    private fun importFeedTop(store: AutoModeStore, plan: FastPlan, feed: CandidateFeed<ServerRef>) {
+        val f = RemoteFeed.current ?: return
+        if (f.top.isEmpty() || f.isStale(System.currentTimeMillis())) return
+        val poolId = "${POOL_GROUP_PREFIX}feed"
+        ensureGroup(poolId, "pool feed")
+        val payload = stripSubscriptionUrls(extractUris(f.top.joinToString("\n") { it.uri }).joinToString("\n"))
+        if (payload.isBlank()) return
+        AngConfigManager.importBatchConfig(payload, poolId, false)
+        val order = f.top.withIndex().associate { it.value.key to it.index }
+        val refs = applyFilters(loadGroup(poolId), store).sortedBy { order[RemoteFeed.keyOf(it.profile)] ?: Int.MAX_VALUE }
+        if (refs.isEmpty()) return
+        plan.addSource("feed", refs)
+        plan.lead(refs)
+        feed.offer(plan.top(refs))
+        LogUtil.i(AppConfig.TAG, "AutoMode: feed leads with ${refs.size} configs")
     }
 
     /** Configs the user added by hand (default group, no subscription), minus trashed ones. */

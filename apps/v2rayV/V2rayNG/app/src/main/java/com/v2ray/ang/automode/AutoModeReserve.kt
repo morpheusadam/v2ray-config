@@ -16,9 +16,18 @@ import com.v2ray.ang.handler.MmkvManager
 object AutoModeReserve {
 
     /** Servers currently held, best first, skipping any whose profile has gone. */
-    fun servers(): List<String> =
-        MmkvManager.decodeServerList(AutoModeEngine.TOP_GROUP_ID)
-            .filter { g -> MmkvManager.decodeServerConfig(g)?.let { !runCatching { ZombieGuard.isBlocked(it) }.getOrDefault(false) } == true }
+    fun servers(): List<String> {
+        val now = System.currentTimeMillis()
+        val ok = LastGoodPool.lastOkByKey()
+        return MmkvManager.decodeServerList(AutoModeEngine.TOP_GROUP_ID)
+            .filter { g ->
+                MmkvManager.decodeServerConfig(g)?.let {
+                    val k = RemoteFeed.keyOf(it)
+                    !runCatching { ZombieGuard.isBlocked(it) }.getOrDefault(false) &&
+                        !RemoteFeed.isDead(k, now, ok[k] ?: 0L)
+                } == true
+            }
+    }
 
     fun size(): Int = servers().size
 

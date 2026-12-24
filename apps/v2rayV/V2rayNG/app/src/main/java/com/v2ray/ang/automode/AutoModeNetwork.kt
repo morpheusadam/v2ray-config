@@ -54,6 +54,10 @@ object AutoModeNetwork {
     const val BLOCKLIST_URL =
         "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/verify/blocklist.json"
 
+    /** The small ranked "smart feed" (top configs, dead keys, family rates). See [RemoteFeed]. */
+    const val FEED_URL =
+        "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/app/feed.json"
+
     /**
      * The catalog of other people's subscription links, kept as a second source of variety.
      *

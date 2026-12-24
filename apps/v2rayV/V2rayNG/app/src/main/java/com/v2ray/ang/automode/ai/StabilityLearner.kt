@@ -80,6 +80,12 @@ class StabilityLearner(private val kv: KeyValue? = null) {
         val c = decayed("c:$fp", now); return c.a + c.b - 2.0 >= 0.5
     }
 
+    /** Checks seen for this exact config (stable across re-imports: keyed by fingerprint). */
+    @Synchronized
+    fun observations(fp: String, now: Long = System.currentTimeMillis()): Double {
+        val c = decayed("c:$fp", now); return (c.a + c.b - 2.0).coerceAtLeast(0.0)
+    }
+
     fun score(fp: String, sub: String, bucket: String, now: Long = System.currentTimeMillis()): Double {
         val (a, b) = posterior(fp, sub, bucket, now); return a / (a + b)
     }

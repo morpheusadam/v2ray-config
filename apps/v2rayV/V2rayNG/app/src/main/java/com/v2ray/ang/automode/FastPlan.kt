@@ -17,6 +17,7 @@ class FastPlan(
     private val nInSub = HashMap<String, Int>()
     private val pool = NamePool()
     private val pinned = HashSet<String>()
+    private val leadRank = HashMap<String, Double>()
 
     private val mu = sources.associate { it.url to it.score }
 
@@ -59,7 +60,12 @@ class FastPlan(
                 val fh = if (hist) f.copy(hasHistory = true, stability = sl.mean("c:$fp")) else f
                 feats[r.guid] = fh
                 // Stability is a term of the logistic now (history weight set), no longer a multiplier.
-                val base = ConfigScorer.draw(ConfigScorer.pWorks(fh), FastConnect.random())
+                // GitHub's score / family rate is a prior that fades as own probes accumulate.
+                val pw = RemoteFeed.blend(
+                    ConfigScorer.pWorks(fh), RemoteFeed.keyOf(pr), RemoteFeed.familyKey(pr),
+                    sl.observations(fp), System.currentTimeMillis(),
+                )
+                val base = ConfigScorer.draw(pw, FastConnect.random())
                 draws[r.guid] = withSpeed(base, SpeedStore.signal(r.guid))
             }
         }
@@ -69,18 +75,29 @@ class FastPlan(
 
     fun pin(refs: List<AutoModeEngine.ServerRef>) { refs.forEach { pinned.add(it.guid) } }
 
-    fun priority(r: AutoModeEngine.ServerRef): Double = if (r.guid in pinned) 10.0 else (draws[r.guid] ?: 0.0)
+    /** The feed's top list in its own order; they outrank everything but nothing else. */
+    fun lead(refs: List<AutoModeEngine.ServerRef>) {
+        refs.forEachIndexed { i, r -> leadRank[RemoteFeed.keyOf(r.profile)] = 20.0 - i * 0.001 }
+    }
 
-    /** Dedupe, drop Trash and static-deny, then the best [n] by draw. */
+    fun priority(r: AutoModeEngine.ServerRef): Double =
+        leadRank[RemoteFeed.keyOf(r.profile)] ?: if (r.guid in pinned) 10.0 else (draws[r.guid] ?: 0.0)
+
+    /** Dedupe, drop Trash, static-deny and feed-dead, then the best [n] by draw. */
     @Synchronized
     fun top(all: List<AutoModeEngine.ServerRef>, n: Int = TOP_N): List<AutoModeEngine.ServerRef> {
-        val d = ConfigDedupe.dedupeProfiles(all) { it.profile }
+        val now = System.currentTimeMillis()
+        val ok = LastGoodPool.lastOkByKey()
+        val d = ConfigDedupe.dedupeProfiles(all) { it.profile }.filter {
+            val k = RemoteFeed.keyOf(it.profile)
+            !RemoteFeed.isDead(k, now, ok[k] ?: 0L)
+        }
         val k = ZombieGuard.prefilter(d) { it.profile }
         return k.sortedByDescending { priority(it) }.take(n)
     }
 
     fun learn(r: AutoModeEngine.ServerRef, ok: Boolean) {
-        if (ok) LastGoodPool.record(r.guid, r.profile) else LastGoodPool.drop(r.guid)
+        if (ok) { LastGoodPool.record(r.guid, r.profile); RemoteFeed.noteOk(RemoteFeed.keyOf(r.profile)) } else LastGoodPool.drop(r.guid)
         if (ok) NationalEnv.recordIfRestricted(r.profile, true)
         feats[r.guid]?.let { ConfigScorer.learn(it, ok) }
         tmplOf[r.guid]?.let { TemplateBook.credit(it, ok, nInSub[r.guid] ?: 1) }
