@@ -1,6 +1,6 @@
 # format: v1
-# trojan — 9412 configs, generated 2026-12-24T01:10:16Z by harvest.py
-# trojan only, best source first. Verified first, dead/whitelist-only removed (2026-12-24T01:10:14Z).
+# trojan — 9412 configs, generated 2026-12-24T02:08:45Z by harvest.py
+# trojan only, best source first. Verified first, dead/whitelist-only removed (2026-12-24T02:08:42Z).
 # Built from sources this project fetched, decoded and scored itself.
 # https://github.com/morpheusadam/v2ray-config
 
@@ -9,15 +9,12 @@ trojan://trojan@104.18.12.229:8443?sni=longwanghen.pages.dev&type=ws&path=/&fp=c
 trojan://TsX0XJKMa2h$CbKr0k@188.114.97.9:443?sni=IDB8onmVBntUyt5T7T6cEjFW8VLRB.PAGES.DeV&type=ws&path=/tr/mPwnfIHtx0vldKy0A5AGJTZB&alpn=http/1.1&fp=chrome#%F0%9F%87%AB%F0%9F%87%B7FR_2522%7C355KB%2Fs%7CS004-260618%2001
 trojan://bpb-trojan@104.26.5.57:443?sni=kargar001.pages.dev&type=ws&path=/tr&host=kargar001.pages.dev#%F0%9F%87%A9%F0%9F%87%AA%20953
 trojan://ec1fa47d-4eac-4b3f-8cae-4a2982d43e2f@www.wto.org:8443?allowInsecure=1&sni=jiangjc.pages.dev&type=ws&host=jiangjc.pages.dev&path=/#%F0%9F%87%B8%F0%9F%87%AC%5Bwww.v2nodes.com%5D%20trojan-SG-...%20%233
-trojan://ff5aeddc-8fea-4d17-b504-1a9fdacca802@45.130.125.160:443?sni=go.appsflyer.com.r3xxe.eu.cc&type=ws&path=/br-orcl&fp=chrome#%F0%9F%87%AB%F0%9F%87%B7FR_1715%7C602KB%2Fs%7CC002-260622%2001
-trojan://74480619-b6a8-4ab8-94e1-1132fc18b2fa@104.16.72.70:443?sni=unnes.ac.id.r3xxe.eu.cc&type=ws&path=/au-mt&fp=chrome#%F0%9F%87%AB%F0%9F%87%B7FR_1592%7C478KB%2Fs%7CC002-260622%2001
 trojan://bpb-trojan@russia.com:443?allowInsecure=0&sni=kargar001.pages.dev&alpn=h3&type=ws&path=/tr?ed=2560#4Kian-aabf7ae27b
 trojan://bpb-trojan@singapore.com:443?sni=kargar001.pages.dev&alpn=h3&type=ws&path=%2Ftr&ed=2560&eh=Sec-WebSocket-Protocol#%F0%9F%87%BA%F0%9F%87%B8US_109%7C931KB/s%7CB004-260618%20%5Bfbd74336103e%5D
 trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@157.254.38.210:20003?allowInsecure=1&sni=157.254.38.210&type=tcp#%F0%9F%87%A9%F0%9F%87%AA%20%E5%BE%B7%E5%9B%BD%200541
 trojan://trojan@104.18.35.86:8443?security=tls&sni=longwanghen.pages.dev&type=ws&path=/&Host=longwanghen.pages.dev
 trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@217.217.222.230:20003?sni=hk.catxstar.com#🔒
 trojan://UX82473651@94.177.131.173:443?sni=logical-kodiak.otter826.click&type=tcp#🔒
-trojan://e7TTceggMwUMg%2BaFN%3AF4@172.66.47.18:443?security=tls&sni=APkD964o1oghlTghHt0L0Of.pAgeS.Dev&type=ws&path=%2Ftr%2FSIeRkg2QvR2Zcpu0SeEMow%3Fed%3D2560&allowInsecure=0#🔒
 trojan://UX82473651@185.14.47.138:443?sni=peaceful-lamprey.otter826.click&type=tcp#🔒
 trojan://UX82473651@45.135.228.80:443?sni=faithful-lemming.otter826.click&type=tcp&allowInsecure=1#🔒
 trojan://dHv013vydkcElOjBP24jhj@107.174.218.92:8443?sni=107.174.218.92&allowInsecure=1#🔒
@@ -30,6 +27,9 @@ trojan://f426d3c9-fb43-43c0-868b-898dfa451a74@194.9.62.42:8443?security=tls&sni=
 trojan://bpb-trojan@104.26.4.57:443?sni=kargar001.pages.dev&type=ws&path=%2Ftr%3Fed%3D2560&alpn=h3&fp=chrome#%F0%9F%87%BA%F0%9F%87%B8US_863%7C1.2MB%2Fs%7CM003-260806%20%5B00f1b27a7f16%5D
 trojan://UX82473651@87.121.33.34:443?allowInsecure=1&sni=liked-doe.otter826.click
 trojan://UX82473651@logical-kodiak.otter826.click:443?allowInsecure=1#hamedp71%3A%3A%F0%9F%8F%B4%E2%80%8D%E2%98%A0%EF%B8%8F
+trojan://ff5aeddc-8fea-4d17-b504-1a9fdacca802@45.130.125.160:443?sni=go.appsflyer.com.r3xxe.eu.cc&type=ws&path=/br-orcl&fp=chrome#%F0%9F%87%AB%F0%9F%87%B7FR_1715%7C602KB%2Fs%7CC002-260622%2001
+trojan://74480619-b6a8-4ab8-94e1-1132fc18b2fa@104.16.72.70:443?sni=unnes.ac.id.r3xxe.eu.cc&type=ws&path=/au-mt&fp=chrome#%F0%9F%87%AB%F0%9F%87%B7FR_1592%7C478KB%2Fs%7CC002-260622%2001
+trojan://e7TTceggMwUMg%2BaFN%3AF4@172.66.47.18:443?security=tls&sni=APkD964o1oghlTghHt0L0Of.pAgeS.Dev&type=ws&path=%2Ftr%2FSIeRkg2QvR2Zcpu0SeEMow%3Fed%3D2560&allowInsecure=0#🔒
 trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@45.129.228.124:20003?allowInsecure=1&sni=
 trojan://2aef2302-fc3f-4e92-81c4-0edea047d6ff@mf-panel-7d4y9.mohammad-ahmadzadegan98.workers.dev:443?path=%2Fapi%2Fv1%2Fstream%2Fmain%2Ft%2F2aef2302-fc3f-4e92-81c4-0edea047d6ff&security=tls&insecure=0&host=mf-panel-7d4y9.mohammad-ahmadzadegan98.workers.dev&fp=chrome&type=ws&allowInsecure=0&sni=mf-panel-7d4y9.mohammad-ahmadzadegan98.workers.dev#4Sarina-d097b99a93
 trojan://xhl549341@104.18.43.174:443?security=tls&alpn=h3&insecure=0&fp=chrome&type=ws&allowInsecure=0&sni=tro.baiyi.cloudns.org
