@@ -1,3 +1,5 @@
+using ServiceLib.AutoMode;
+
 namespace ServiceLib.Services;
 
 /// <summary>
@@ -157,6 +159,11 @@ public class AutoModeService
             var candidates = poolBySource.Values.SelectMany(t => t).ToList();
             var beforeFilter = candidates.Count;
             candidates = ApplyFilters(candidates, store);
+            var guard = store.Guard;
+            if (guard.Enabled)
+            {
+                candidates = await PrefilterCandidates(candidates, guard);
+            }
             result.Candidates = candidates.Count;
 
             await Report(candidates.Count == beforeFilter
@@ -177,6 +184,16 @@ public class AutoModeService
             // ---- liveness (drop dead endpoints; never used for ranking) ----------
             // First projection, from the work now known to be ahead. The later stages
             // replace it with figures measured from this machine and this network.
+            if (guard.Enabled && guard.ConnectFirst)
+            {
+                await ConnectFirst(candidates, guard);
+            }
+
+            if (_stopped)
+            {
+                return Cancelled(result);
+            }
+
             Estimate(TimeSpan.FromSeconds(
                 (Math.Min(candidates.Count, MaxTcping) / 24.0)
                 + (RealPingBatch * MaxRealPingRounds / 3.0)
@@ -232,6 +249,10 @@ public class AutoModeService
             result.TopCount = winners.Count;
 
             await PublishWinners(winners);
+            if (guard.Enabled)
+            {
+                LearnWinners(winners, guard);
+            }
             AutoModeSourceManager.AdaptSourceCount(store, working.Count, target);
 
             result.Success = winners.Count > 0;
@@ -479,7 +500,7 @@ public class AutoModeService
     /// </summary>
     private async Task<List<ProfileItem>> RealPingStage(List<ProfileItem> live, int target, HashSet<string> testedIds)
     {
-        var queue = live.OrderBy(_ => Random.Shared.Next()).ToList();
+        var queue = OrderByPriority(live);
         var working = new List<ProfileItem>();
         var tested = 0;
         var round = 0;
@@ -504,6 +525,7 @@ public class AutoModeService
             var delays = await GetDelays(batch.Select(t => t.IndexId));
             var passed = batch.Where(t => delays.TryGetValue(t.IndexId, out var d) && d is > 0 and <= MaxAcceptableDelay).ToList();
             working.AddRange(passed);
+            MarkZombies(batch, passed, delays);
 
             await Report($"  tunnel test {tested}/{Math.Min(live.Count, MaxRealPing)} — {working.Count} working so far.");
 
@@ -615,7 +637,7 @@ public class AutoModeService
     /// Move the winners into the top group and label them with their measured numbers,
     /// then clear out whatever used to be there.
     /// </summary>
-    private async Task PublishWinners(List<ProfileItem> winners)
+    private async Task PublishWinners(List<ProfileItem> winners, bool prune = true)
     {
         if (winners.Count == 0)
         {
@@ -627,7 +649,7 @@ public class AutoModeService
 
         var previous = await AppManager.Instance.ProfileItems(TopGroupId) ?? [];
         var stale = previous.Where(t => !keep.Contains(t.IndexId)).ToList();
-        if (stale.Count > 0)
+        if (prune && stale.Count > 0)
         {
             await ConfigHandler.RemoveServers(_config, stale);
         }
@@ -668,6 +690,111 @@ public class AutoModeService
     #endregion stages
 
     #region helpers
+
+    // ---- Connect-first, feed, zombie guard and last-good (ported from v2rayV 2.7.0) ----
+
+    private RemoteFeed.Parsed? _feed;
+    private LiveGuardSettings _guard = new();
+    private LastGoodPool? _lastGood;
+    private ZombieGuard? _zombies;
+    private Dictionary<string, long> _lastOk = new();
+
+    private static string KeyOf(ProfileItem p) => RemoteFeed.KeyOf(p.Address, p.Port);
+
+    private async Task<List<ProfileItem>> PrefilterCandidates(List<ProfileItem> candidates, LiveGuardSettings g)
+    {
+        _guard = g;
+        _lastGood = ConnectState.Pool(g);
+        _zombies = ConnectState.Zombies(g);
+        _lastOk = _lastGood.LastOkByKey();
+        _feed = g.UseFeed ? await ConnectState.LoadFeedAsync(u => new DownloadService().TryDownloadString(u, false, string.Empty)) : null;
+        var now = ConnectState.NowMs;
+        var before = candidates.Count;
+        var kept = _zombies.Prefilter(candidates, p => (p.Address, p.Port, p.Sni, p.Password));
+        if (_feed is not null)
+        {
+            kept = kept.Where(p => !RemoteFeed.IsDead(KeyOf(p), now, _lastOk.GetValueOrDefault(KeyOf(p)), _feed)).ToList();
+        }
+        if (kept.Count != before)
+        {
+            await Report($"Dropped {before - kept.Count} known-dead servers (zombie list / feed).");
+        }
+        return kept;
+    }
+
+    private List<ProfileItem> OrderByPriority(List<ProfileItem> items)
+    {
+        var now = ConnectState.NowMs;
+        return items
+            .Select(p => (p, s: ConnectState.Priority(p.Address, p.Port, p.ConfigType.ToString(), p.StreamSecurity, p.Network,
+                _lastOk.ContainsKey(KeyOf(p)), now, _feed)))
+            .OrderByDescending(t => t.s)
+            .Select(t => t.p)
+            .ToList();
+    }
+
+    /// <summary>Race the best-looking candidates through the real tunnel (generate_204) and publish the first pool fast.</summary>
+    private async Task ConnectFirst(List<ProfileItem> candidates, LiveGuardSettings g)
+    {
+        var ordered = OrderByPriority(candidates).Take(120).ToList();
+        var byId = ordered.ToDictionary(p => p.IndexId);
+        var cands = ordered.Select(p => new FastConnectRace.Cand(p.IndexId,
+            new PoolItem(p.IndexId, p.ConfigType.ToString(), p.Network ?? "", p.StreamSecurity ?? ""), ZombieBook.Net24(p.Address))).ToList();
+        var started = DateTime.UtcNow;
+        await Report($"Connect-first: racing {cands.Count} servers (budget {g.ConnectBudgetSec}s)...");
+        var res = await FastConnectRace.RunAsync(cands, async (batch, ct) =>
+        {
+            var items = batch.Select(c => byId[c.Id]).ToList();
+            var run = GetSpeedtest().RunAwaitableAsync(ESpeedActionType.Realping, items);
+            var done = await Task.WhenAny(run, Task.Delay(Timeout.Infinite, ct).ContinueWith(_ => { }, TaskContinuationOptions.None));
+            if (done != run)
+            {
+                GetSpeedtest().ExitLoop();
+                try { await run.WaitAsync(TimeSpan.FromSeconds(3)); } catch { /* abandoned */ }
+            }
+            var d = await GetDelays(items.Select(t => t.IndexId));
+            return d.ToDictionary(k => k.Key, k => (long)k.Value);
+        }, g.ClampedPool, g.ConnectBudgetSec, () => (long)(DateTime.UtcNow - started).TotalMilliseconds, () => _stopped);
+
+        if (res.Verified.Count == 0)
+        {
+            await Report("Connect-first: nothing verified in the budget, continuing with the full search.");
+            return;
+        }
+        var winners = res.Verified.OrderBy(v => v.DelayMs).Select(v => byId[v.Cand.Id]).ToList();
+        await PublishWinners(winners, prune: false);
+        LearnWinners(winners, g);
+        await Report($"Connect-first: {winners.Count} verified server(s) ready in {(DateTime.UtcNow - started).TotalSeconds:0.0}s (first after {res.FirstMs / 1000.0:0.0}s).");
+    }
+
+    private void LearnWinners(List<ProfileItem> winners, LiveGuardSettings g)
+    {
+        var pool = _lastGood ?? ConnectState.Pool(g);
+        var now = ConnectState.NowMs;
+        foreach (var p in winners)
+        {
+            pool.Record(new LastGoodPool.Item
+            {
+                Guid = p.IndexId, Key = KeyOf(p), Protocol = p.ConfigType.ToString(), Network = p.Network ?? "",
+                Security = p.StreamSecurity ?? "", Remarks = StripRank(p.Remarks),
+            });
+            RemoteFeed.NoteOk(KeyOf(p), now);
+        }
+    }
+
+    /// <summary>A server that answered TCP but failed the tunnel test while the batch had survivors is a timeout zombie.</summary>
+    private void MarkZombies(List<ProfileItem> batch, List<ProfileItem> passed, Dictionary<string, int> delays)
+    {
+        if (_zombies is null || passed.Count == 0)
+        {
+            return;
+        }
+        var ok = passed.Select(t => t.IndexId).ToHashSet();
+        foreach (var p in batch.Where(t => !ok.Contains(t.IndexId) && delays.TryGetValue(t.IndexId, out var d) && d < 0))
+        {
+            _zombies.Mark(p.Address, p.Port, p.Sni, p.Password, ZombieReason.Timeout);
+        }
+    }
 
     private SpeedtestService GetSpeedtest()
     {

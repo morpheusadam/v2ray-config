@@ -73,6 +73,9 @@ public class AutoModeStore
     /// <summary>How many sources to fetch per run. Adapts to how well recent runs went.</summary>
     public int SourcesPerRun { get; set; } = 8;
 
+    /// <summary>Connect-first, feed, zombie guard, pool size and brain switches (all default on).</summary>
+    public ServiceLib.AutoMode.LiveGuardSettings Guard { get; set; } = new();
+
     public int RunCount { get; set; }
 
     public long LastRunTicks { get; set; }

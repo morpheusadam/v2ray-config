@@ -530,3 +530,42 @@ public static class FastConnectRace
 
     public static bool Diverse(IEnumerable<(Cand, long)> v, bool _) => Diverse(v.Select(x => (x.Item1, x.Item2)));
 }
+
+/// <summary>Shared persistent state (one file in the config folder) used by the service and the UI pool view.</summary>
+public static class ConnectState
+{
+    private static FileKv? _kv;
+    public static IKv Kv => _kv ??= new FileKv(Utils.GetConfigPath("automode-state.json"));
+
+    public static long NowMs => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+
+    public static LastGoodPool Pool(LiveGuardSettings g) => new(Kv, () => g.ClampedPool);
+
+    public static ZombieGuard Zombies(LiveGuardSettings g) => new(Kv, () => g.Enabled && g.TrashZombies);
+
+    /// <summary>Cached feed, refetched when due (4 s timeout, never throws).</summary>
+    public static async Task<RemoteFeed.Parsed?> LoadFeedAsync(Func<string, Task<string?>> download)
+    {
+        var cached = RemoteFeed.Parse(Kv.Get("feed.cache"));
+        if (RemoteFeed.ShouldRefetch(cached, NowMs))
+        {
+            try
+            {
+                var body = await download(RemoteFeed.FeedUrl).WaitAsync(TimeSpan.FromMilliseconds(4000));
+                var p = RemoteFeed.Parse(body);
+                if (p is not null) { Kv.Put("feed.cache", body!); cached = p; }
+            }
+            catch { /* offline or blocked: keep the cached copy */ }
+        }
+        RemoteFeed.Current = cached;
+        return cached;
+    }
+
+    /// <summary>Probability-like priority: feed prior blended with local history, last-good first.</summary>
+    public static double Priority(string host, int port, string proto, string? sec, string? net, bool lastGood, long now, RemoteFeed.Parsed? feed)
+    {
+        var key = RemoteFeed.KeyOf(host, port);
+        var p = RemoteFeed.Blend(0.2, key, RemoteFeed.FamilyKey(proto, sec, net), lastGood ? 1 : 0, now, feed);
+        return (lastGood ? 10.0 : 0.0) + p + Random.Shared.NextDouble() * 0.1;
+    }
+}

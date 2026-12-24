@@ -37,6 +37,10 @@ public sealed class FileKv : IKv
 public sealed class LiveGuardSettings
 {
     public bool Enabled { get; set; } = true;
+    public bool ConnectFirst { get; set; } = true;
+    public bool UseFeed { get; set; } = true;
+    public bool TrashZombies { get; set; } = true;
+    public bool UpdateNotice { get; set; } = true;
     public int PoolSize { get; set; } = 6;
     public int ConnectBudgetSec { get; set; } = 20;
     public bool NationalMode { get; set; }

@@ -1,3 +1,4 @@
+using ServiceLib.AutoMode;
 namespace ServiceLib.ViewModels;
 
 /// <summary>
@@ -65,6 +66,32 @@ public class AutoModeSourcesViewModel : MyReactiveObject
     [Reactive]
     public int TopCount { get; set; } = 10;
 
+    [Reactive]
+    public bool GuardEnabled { get; set; } = true;
+
+    [Reactive]
+    public bool ConnectFirst { get; set; } = true;
+
+    [Reactive]
+    public bool UseFeed { get; set; } = true;
+
+    [Reactive]
+    public bool TrashZombies { get; set; } = true;
+
+    [Reactive]
+    public bool UpdateNotice { get; set; } = true;
+
+    [Reactive]
+    public int PoolSize { get; set; } = 6;
+
+    /// <summary>The last-good pool (verified in the last 6 h) shown as one line per server.</summary>
+    [Reactive]
+    public string PoolText { get; set; } = string.Empty;
+
+    /// <summary>Set when a newer Pro-Max release exists and the notice is on.</summary>
+    [Reactive]
+    public string UpdateText { get; set; } = string.Empty;
+
     public ReactiveCommand<Unit, Unit> SaveCmd { get; }
     public ReactiveCommand<Unit, Unit> ImportFileCmd { get; }
     public ReactiveCommand<Unit, Unit> ResetStatsCmd { get; }
@@ -102,8 +129,45 @@ public class AutoModeSourcesViewModel : MyReactiveObject
 
         SourceText = string.Join(Environment.NewLine, store.Sources.Select(t => t.Url));
         TopCount = store.TopCount;
+        var g = store.Guard;
+        GuardEnabled = g.Enabled;
+        ConnectFirst = g.ConnectFirst;
+        UseFeed = g.UseFeed;
+        TrashZombies = g.TrashZombies;
+        UpdateNotice = g.UpdateNotice;
+        PoolSize = g.ClampedPool;
+        RefreshPool(g);
 
         await RefreshStats();
+        if (g.UpdateNotice)
+        {
+            _ = CheckUpdateNotice();
+        }
+    }
+
+    private void RefreshPool(LiveGuardSettings g)
+    {
+        var items = ConnectState.Pool(g).Fresh();
+        PoolText = items.Count == 0
+            ? "Pool is empty: it fills after the first Auto Mode run."
+            : string.Join(Environment.NewLine, items.Select((t, i) =>
+                $"{i + 1}. {t.Protocol}/{t.Network}/{t.Security}  {t.Key}  ·  {(ConnectState.NowMs - t.At) / 60000} min ago"));
+    }
+
+    private async Task CheckUpdateNotice()
+    {
+        try
+        {
+            var r = await new UpdateService(_config, (_, _) => Task.CompletedTask).CheckHasUpdateOnly(ECoreType.v2rayN, false);
+            if (r.Success && r.Version is not null)
+            {
+                UpdateText = $"A newer version is available: {r.Version} {r.Url}".Trim();
+            }
+        }
+        catch
+        {
+            // the notice is best effort
+        }
     }
 
     private void BuildChoices(IObservableCollection<FilterChoice> target, IEnumerable<FilterChoice> choices, List<string> selected, Action onChanged)
@@ -208,6 +272,14 @@ public class AutoModeSourcesViewModel : MyReactiveObject
         // speed test, which is the slowest stage of a run.
         store.TopCount = Math.Clamp(TopCount, 1, 50);
         TopCount = store.TopCount;
+        store.Guard.Enabled = GuardEnabled;
+        store.Guard.ConnectFirst = ConnectFirst;
+        store.Guard.UseFeed = UseFeed;
+        store.Guard.TrashZombies = TrashZombies;
+        store.Guard.UpdateNotice = UpdateNotice;
+        store.Guard.PoolSize = Math.Clamp(PoolSize, 3, 10);
+        PoolSize = store.Guard.PoolSize;
+        RefreshPool(store.Guard);
         store.ProtocolFilter = ProtocolChoices.Where(t => t.IsSelected).Select(t => t.Value).ToList();
         store.CountryFilter = CountryChoices.Where(t => t.IsSelected).Select(t => t.Value).ToList();
 

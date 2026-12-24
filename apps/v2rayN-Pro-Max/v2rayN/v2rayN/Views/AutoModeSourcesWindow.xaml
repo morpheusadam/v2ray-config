@@ -72,6 +72,27 @@
             DockPanel.Dock="Bottom"
             Opacity="0.75" />
 
+        <StackPanel DockPanel.Dock="Bottom" Margin="8,4">
+            <TextBlock x:Name="txtUpdate" Foreground="OrangeRed" FontWeight="SemiBold" />
+            <WrapPanel Margin="0,4">
+                <CheckBox x:Name="chkGuard" Margin="0,0,16,0" Content="Auto Mode on" />
+                <CheckBox x:Name="chkConnectFirst" Margin="0,0,16,0" Content="Connect first (20 s)" />
+                <CheckBox x:Name="chkFeed" Margin="0,0,16,0" Content="Use published feed" />
+                <CheckBox x:Name="chkZombies" Margin="0,0,16,0" Content="Trash dead servers" />
+                <CheckBox x:Name="chkUpdate" Margin="0,0,16,0" Content="Update notice" />
+                <TextBlock VerticalAlignment="Center" Text="Pool size (3-10): " />
+                <Slider x:Name="sldPool" Width="120" Minimum="3" Maximum="10" TickFrequency="1" IsSnapToTickEnabled="True" />
+                <TextBlock x:Name="txtPoolSize" Margin="6,0,0,0" VerticalAlignment="Center" />
+            </WrapPanel>
+            <TextBlock Opacity="0.75" Text="Pool (last verified servers):" />
+            <TextBox
+                x:Name="txtPool"
+                MaxHeight="110"
+                FontFamily="Consolas"
+                IsReadOnly="True"
+                VerticalScrollBarVisibility="Auto" />
+        </StackPanel>
+
         <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="2*" />

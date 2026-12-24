@@ -31,6 +31,15 @@ public partial class AutoModeSourcesWindow : WindowBase<AutoModeSourcesViewModel
                     value => (int)(value ?? 10))
                 .DisposeWith(disposables);
 
+            this.Bind(ViewModel, vm => vm.GuardEnabled, v => v.chkGuard.IsChecked, b => b, b => b == true).DisposeWith(disposables);
+            this.Bind(ViewModel, vm => vm.ConnectFirst, v => v.chkConnectFirst.IsChecked, b => b, b => b == true).DisposeWith(disposables);
+            this.Bind(ViewModel, vm => vm.UseFeed, v => v.chkFeed.IsChecked, b => b, b => b == true).DisposeWith(disposables);
+            this.Bind(ViewModel, vm => vm.TrashZombies, v => v.chkZombies.IsChecked, b => b, b => b == true).DisposeWith(disposables);
+            this.Bind(ViewModel, vm => vm.UpdateNotice, v => v.chkUpdate.IsChecked, b => b, b => b == true).DisposeWith(disposables);
+            this.Bind(ViewModel, vm => vm.PoolSize, v => v.numPool.Value, n => (decimal?)n, v => (int)(v ?? 6)).DisposeWith(disposables);
+            this.OneWayBind(ViewModel, vm => vm.PoolText, v => v.txtPool.Text).DisposeWith(disposables);
+            this.OneWayBind(ViewModel, vm => vm.UpdateText, v => v.txtUpdate.Text).DisposeWith(disposables);
+
             this.BindCommand(ViewModel, vm => vm.SaveCmd, v => v.btnSave).DisposeWith(disposables);
             this.BindCommand(ViewModel, vm => vm.ImportFileCmd, v => v.btnImportFile).DisposeWith(disposables);
             this.BindCommand(ViewModel, vm => vm.ResetStatsCmd, v => v.btnResetStats).DisposeWith(disposables);
