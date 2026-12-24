@@ -26,8 +26,9 @@ name: Daily update
 
 on:
   schedule:
-    - cron: "37 12 * * *"
-    - cron: "43 19 * * *"
+    # Iran evening peak = 14:30-20:30 UTC (18:00-24:00 IRST): fresh lists land just before it.
+    - cron: "7 13 * * *"
+    - cron: "37 17 * * *"
   workflow_dispatch:
     inputs:
       skip_proxies:

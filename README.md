@@ -1,41 +1,110 @@
-# Free V2Ray Subscription Links — VLESS, VMess, Trojan, Shadowsocks, Hysteria2
-
-A subscription catalog for V2Ray, Xray and sing-box clients, rebuilt from measurement every
-day. Every link was fetched, decoded and proved to carry working configs; every proxy opened
-a real TLS tunnel to GitHub before it was allowed in. Nothing is in these files on trust.
-
 <div align="center">
 
-<img src="docs/banner.svg" alt="v2ray-config — free V2Ray subscription links, rebuilt from measurement every day" width="100%">
+<img src="docs/banner.svg" alt="v2ray-config: free V2Ray subscription links, rebuilt from measurement every day" width="100%">
 
-<p><b>Copy one link into your client. That is the whole setup.</b></p>
+# Free V2Ray Subscription Links: VLESS, VMess, Trojan, Shadowsocks, Hysteria2
 
-<p><a href="https://morpheusadam.github.io/v2ray-config/"><b>Open the one-page version</b></a> with copy buttons and QR codes for every link.</p>
+**Copy one link into your client. Every config is tested through a real tunnel to real websites, every 3 hours.**
 
-<p>
-<img alt="Protocols" src="https://img.shields.io/badge/VLESS%20%C2%B7%20VMess%20%C2%B7%20Trojan%20%C2%B7%20SS%20%C2%B7%20Hysteria2-1f1f22?style=for-the-badge&labelColor=00A868&label=protocols">
-<img alt="Rebuilt daily" src="https://img.shields.io/badge/every%2024%20hours-1f1f22?style=for-the-badge&labelColor=6C4EF5&label=rebuilt">
-<img alt="No account" src="https://img.shields.io/badge/no%20signup%20%C2%B7%20no%20tracking-1f1f22?style=for-the-badge&labelColor=2E9E6B&label=free">
-</p>
+<a href="https://morpheusadam.github.io/v2ray-config/"><img alt="One-tap connect" src="https://img.shields.io/badge/%E2%9A%A1%20One--tap%20connect%20%E2%86%92%20Pages%20site-00A868?style=for-the-badge&labelColor=1f1f22"></a>
+
+<sub>Add to your app with one tap, copy buttons, QR codes: <a href="https://morpheusadam.github.io/v2ray-config/">https://morpheusadam.github.io/v2ray-config/</a></sub>
 
 <p>
-<a href="https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/all.txt"><img alt="Open the subscription catalog" src="https://img.shields.io/badge/Subscription%20catalog-00A868?style=for-the-badge&logo=v&logoColor=white"></a>
-<a href="https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/proxies/all.txt"><img alt="Open the proxy list" src="https://img.shields.io/badge/Proxy%20list-6C4EF5?style=for-the-badge&logo=socket.io&logoColor=white"></a>
-<a href="subs/STATUS.md"><img alt="See the standings" src="https://img.shields.io/badge/Live%20standings-1f1f22?style=for-the-badge"></a>
+<a href="../../stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/morpheusadam/v2ray-config?style=flat-square&color=yellow"></a>
+<a href="../../forks"><img alt="Forks" src="https://img.shields.io/github/forks/morpheusadam/v2ray-config?style=flat-square&color=blue"></a>
+<a href="../../commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/morpheusadam/v2ray-config?style=flat-square&label=last%20commit&color=blue"></a>
+<a href="../../actions/workflows/daily.yml"><img alt="Daily rebuild" src="https://img.shields.io/github/actions/workflow/status/morpheusadam/v2ray-config/daily.yml?style=flat-square&label=daily%20rebuild&logo=githubactions&logoColor=white"></a>
+<a href="../../actions/workflows/verify.yml"><img alt="Verify" src="https://img.shields.io/github/actions/workflow/status/morpheusadam/v2ray-config/verify.yml?style=flat-square&label=verify%20(3h)&logo=githubactions&logoColor=white"></a>
+<a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/morpheusadam/v2ray-config?style=flat-square&color=lightgrey"></a>
 </p>
 
 <p>
 <a href="subs/all.txt"><img alt="Live subscriptions" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmorpheusadam%2Fv2ray-config%2Fmain%2Fsubs%2Fbadge.json&style=flat-square&color=00c853"></a>
 <a href="proxies/all.txt"><img alt="Proxies" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmorpheusadam%2Fv2ray-config%2Fmain%2Fproxies%2Fbadge.json&style=flat-square&color=6c4ef5"></a>
 <a href="proxies/STATUS.md"><img alt="Density" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmorpheusadam%2Fv2ray-config%2Fmain%2Fproxies%2Fdensity-badge.json&style=flat-square&color=0aa36b"></a>
-<a href="../../actions"><img alt="Daily rebuild" src="https://img.shields.io/github/actions/workflow/status/morpheusadam/v2ray-config/daily.yml?style=flat-square&label=daily%20rebuild&logo=githubactions&logoColor=white"></a>
-<a href="../../commits/main"><img alt="Last update" src="https://img.shields.io/github/last-commit/morpheusadam/v2ray-config?style=flat-square&label=last%20update&color=blue"></a>
-<a href="../../stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/morpheusadam/v2ray-config?style=flat-square&color=yellow"></a>
 </p>
 
 <sub><b>English</b> · <a href="README.fa.md">فارسی</a> · <a href="README.ru.md">Русский</a> · <a href="README.zh.md">中文</a></sub>
 
-<br><br>
+</div>
+
+---
+
+**Contents:** [Quick start](#quick-start-copy-one-link) · [Best configs](#best-configs--copy-one-and-connect) · [What's new](#whats-new) · [Get the subscription](#get-the-subscription) · [Which client?](#which-client) · [Live numbers](#live-numbers) · [How this is built](#how-this-is-built) · [Algorithms](#the-algorithms-in-detail) · [Proxy list](#the-proxy-list-is-a-different-problem) · [FAQ](#questions-people-actually-ask) · [Star history](#star-history)
+
+---
+
+## Quick start: copy one link
+
+Click the copy button on a block, paste it into your client as a subscription URL. Done.
+New to this? Open the [one-tap page](https://morpheusadam.github.io/v2ray-config/) and press **Add to app**.
+
+**1. Verified (recommended).** Only configs that opened real websites through a real tunnel on the last run, re-tested every 3 hours:
+
+```text
+https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/verified.txt
+```
+
+**2. Verified lite.** The same idea, a short list for a slow line or a small phone:
+
+```text
+https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/verified-lite.txt
+```
+
+**3. Best.** 2,000 configs from the sources that scored 85 or better:
+
+```text
+https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/best.txt
+```
+
+**raw.githubusercontent.com blocked where you are?** Same files through the jsDelivr mirror:
+
+```text
+https://cdn.jsdelivr.net/gh/morpheusadam/v2ray-config@main/subs/bundles/verified.txt
+```
+
+```text
+https://cdn.jsdelivr.net/gh/morpheusadam/v2ray-config@main/subs/bundles/verified-lite.txt
+```
+
+```text
+https://cdn.jsdelivr.net/gh/morpheusadam/v2ray-config@main/subs/bundles/best.txt
+```
+
+A censored network? Try `verified-iran.txt` (same folder), or the `iran.txt` bundle below. Client not sure what to do with the link? See [Which client?](#which-client).
+
+---
+
+## Best configs — copy one and connect
+
+The ten best live-tested configs, one per block, so you can copy a single config straight into your client. This list is refreshed every 3 hours by the verification run.
+
+<!-- BEST:START -->
+<!-- BEST:END -->
+
+---
+
+## What's new
+
+- **Real-tunnel verification.** A GitHub Actions workflow ([`verify.yml`](.github/workflows/verify.yml), every 3 hours) pushes thousands of configs through real Xray tunnels with xray-knife and checks them against real sites (YouTube, Wikipedia, BBC), not just a test URL. Many servers answer `generate_204` and then reset the TLS handshake of any real site. They look connected and nothing opens. This catches them. See [`verify.py`](verify.py).
+- **New bundles:** `verified.txt`, `verified-lite.txt` and `verified-iran.txt`: only servers that opened real sites on the last run. Dead and whitelist-only servers are also removed from the existing bundles, and verified servers go first.
+- **`subs/verify/blocklist.json`:** servers that pass the check URLs but reset TLS on real sites, together with their /24 siblings. The [v2rayV](apps/v2rayV) Android app downloads it and skips them.
+- **v2rayV Auto Mode:** keeps a pool of 5-6 servers, connects fast, switches by itself when speed drops, and treats subscriptions older than 42 hours as stale.
+
+---
+
+## Also in this repo
+
+Three related projects were merged here (their original repositories are archived):
+
+- [apps/v2rayV](apps/v2rayV): an Android V2Ray client written in Kotlin, built to keep working on Iran's National Internet (whitelists and total shutdowns included).
+- [apps/v2rayN-Pro-Max](apps/v2rayN-Pro-Max): a Windows V2Ray client written in C#.
+- [tools/SpoonBoy](tools/SpoonBoy): a V2Ray / Xray toolkit with ready-made configs and rules.
+
+Prebuilt releases stay on the original repositories' Releases pages.
+
+<div align="center">
 
 <img src="docs/stats.svg" alt="Live statistics: live sources, configs behind them, ready-made bundles, proven proxies" width="100%">
 
@@ -62,18 +131,6 @@ a real TLS tunnel to GitHub before it was allowed in. Nothing is in these files 
 </table>
 
 </div>
-
----
-
-## Also in this repo
-
-Three related projects were merged here (their original repositories are archived):
-
-- [apps/v2rayV](apps/v2rayV): an Android V2Ray client written in Kotlin, built to keep working on Iran's National Internet (whitelists and total shutdowns included).
-- [apps/v2rayN-Pro-Max](apps/v2rayN-Pro-Max): a Windows V2Ray client written in C#.
-- [tools/SpoonBoy](tools/SpoonBoy): a V2Ray / Xray toolkit with ready-made configs and rules.
-
-Prebuilt releases stay on the original repositories' Releases pages.
 
 ## Get the subscription
 
@@ -120,35 +177,24 @@ lines. Each also exists as `-base64.txt` for clients that insist on it.
 <!-- BUNDLES:START -->
 | Bundle | Configs | Link |
 |---|---|---|
-| **all** | 72777 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/all.txt` |
+| **all** | 73415 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/all.txt` |
 | **mini** | 100 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/mini.txt` |
 | **lite** | 300 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/lite.txt` |
 | **medium** | 1000 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/medium.txt` |
-| **vless** | 34786 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/vless.txt` |
-| **vmess** | 10694 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/vmess.txt` |
-| **trojan** | 9412 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/trojan.txt` |
-| **shadowsocks** | 14626 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/shadowsocks.txt` |
-| **hysteria2** | 2055 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/hysteria2.txt` |
+| **vless** | 34971 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/vless.txt` |
+| **vmess** | 10614 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/vmess.txt` |
+| **trojan** | 9774 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/trojan.txt` |
+| **shadowsocks** | 14791 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/shadowsocks.txt` |
+| **hysteria2** | 2114 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/hysteria2.txt` |
 | **tuic** | 275 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/tuic.txt` |
-| **wireguard** | 709 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/wireguard.txt` |
-| **reality** | 12829 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/reality.txt` |
-| **tls** | 28634 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/tls.txt` |
+| **wireguard** | 663 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/wireguard.txt` |
+| **reality** | 12900 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/reality.txt` |
+| **tls** | 29135 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/tls.txt` |
 | **best** | 2000 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/best.txt` |
 | **iran** | 3000 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/iran.txt` |
 <!-- BUNDLES:END -->
 
 <!-- VERIFIED:START -->
-Last check 2026-12-24T00:15:28Z: 5000 servers tested through real sites (YouTube, Wikipedia, BBC), not just a ping.
-
-| Result | Servers |
-|---|---|
-| ✅ opened real sites | 777 |
-| 🚫 whitelist-only (ping works, sites don't) | 15 |
-| 🧊 froze under load | 0 |
-| ⚠️ partial | 49 |
-| ❌ dead | 4159 |
-
-**verified** (272): `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/verified.txt` · **verified-lite**: `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/verified-lite.txt` · **verified-iran**: `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/verified-iran.txt`
 <!-- VERIFIED:END -->
 
 Pick `mini` or `lite` on a slow connection, `vless` or `reality` if you know what your
@@ -173,19 +219,19 @@ these.
 <!-- SUBS-STATS:START -->
 | | |
 |---|---|
-| **Live subscription links** | 4133 |
-| **Links on record** | 30879 |
-| **Configs behind them** | 918,958+ |
-| **Last rebuild** | 2026-12-23T19:36:25Z |
+| **Live subscription links** | 4077 |
+| **Links on record** | 30149 |
+| **Configs behind them** | 927,436+ |
+| **Last rebuild** | 2026-12-22T19:56:28Z |
 <!-- SUBS-STATS:END -->
 
 <!-- PROXY-STATS:START -->
 | | |
 |---|---|
-| **Proxies in the list** | 4135 |
-| **Reached GitHub on re-check** | 48% (285 of 600 drawn at random) |
-| **Protocols** | http 3201, socks5 926, socks4 8 |
-| **Last rebuild** | 2026-12-23T23:50:42Z |
+| **Proxies in the list** | 3122 |
+| **Reached GitHub on re-check** | 27% (161 of 600 drawn at random) |
+| **Protocols** | http 2435, socks5 681, socks4 6 |
+| **Last rebuild** | 2026-12-22T19:56:28Z |
 <!-- PROXY-STATS:END -->
 
 Full standings, with per-link history and dates: [subs/STATUS.md](subs/STATUS.md) ·
@@ -216,21 +262,21 @@ Ranked by the score below, rebuilt every day. Paste any of these straight into a
 <!-- SUBS-TOP:START -->
 | # | Score | Subscription link | Configs | Reachable |
 |---|---|---|---|---|
-| 1 | **96** | `https://raw.githubusercontent.com/coldwater-10/V2ray-Config/main/Splitted-By-Protocol/trojan.txt` | 324 | 100% |
-| 2 | **95** | `https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/data/githubmirror/clean/trojan.txt` | 327 | 100% |
-| 3 | **95** | `https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/1000/014.txt` | 545 | 100% |
-| 4 | **94** | `https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/normal/10ium-telegram-configs-collector-trojan` | 334 | 100% |
-| 5 | **94** | `https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/1000/011.txt` | 415 | 100% |
-| 6 | **94** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/lite.txt` | 300 | 100% |
-| 7 | **93** | `https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/10ium-telegram-configs-collector-trojan` | 262 | 100% |
-| 8 | **93** | `https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/mini/m1n1-5ub-17.txt` | 558 | 100% |
-| 9 | **92** | `https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/refs/heads/main/configs/USA.txt` | 279 | 92% |
-| 10 | **92** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/tls.txt` | 531 | 100% |
-| 11 | **92** | `https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/mini/m1n1-5ub-22.txt` | 422 | 92% |
-| 12 | **92** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/best.txt` | 530 | 100% |
-| 13 | **92** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/medium.txt` | 530 | 100% |
-| 14 | **92** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/all.txt` | 531 | 100% |
-| 15 | **92** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/trojan.txt` | 531 | 100% |
+| 1 | **96** | `https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/1000/012.txt` | 517 | 100% |
+| 2 | **95** | `https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/1000/014.txt` | 545 | 100% |
+| 3 | **95** | `https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/data/githubmirror/clean/trojan.txt` | 328 | 100% |
+| 4 | **94** | `https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-13.txt` | 594 | 100% |
+| 5 | **94** | `https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/normal/10ium-telegram-configs-collector-trojan` | 334 | 100% |
+| 6 | **94** | `https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/1000/011.txt` | 415 | 100% |
+| 7 | **94** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/vless.txt` | 586 | 100% |
+| 8 | **93** | `https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/10ium-telegram-configs-collector-trojan` | 262 | 100% |
+| 9 | **93** | `https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-78.txt` | 312 | 100% |
+| 10 | **93** | `https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/data/githubmirror/clean/ss.txt` | 161 | 100% |
+| 11 | **93** | `https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/mini/m1n1-5ub-18.txt` | 420 | 100% |
+| 12 | **93** | `https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/data/githubmirror/clean/vless.txt` | 488 | 100% |
+| 13 | **92** | `https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/output/vless.txt` | 474 | 100% |
+| 14 | **92** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/shadowsocks.txt` | 288 | 92% |
+| 15 | **92** | `https://raw.githubusercontent.com/MahanKenway/Freedom-V2Ray/HEAD/configs/trojan_sub.txt` | 246 | 100% |
 <!-- SUBS-TOP:END -->
 
 The full ranked list of every source lives in [`subs/all.txt`](subs/all.txt).
@@ -238,6 +284,24 @@ The full ranked list of every source lives in [`subs/all.txt`](subs/all.txt).
 ---
 
 ## How this is built
+
+The whole pipeline, end to end:
+
+```mermaid
+flowchart LR
+    H["harvest<br/>search GitHub, collect links"] --> S["score<br/>reach · freshness · uniqueness"]
+    S --> V["real-tunnel verify<br/>Xray against real sites, every 3 h"]
+    V --> B["bundles<br/>verified.txt · best.txt · ..."]
+    V --> K["blocklist.json<br/>whitelist-only servers"]
+    B --> A["apps<br/>v2rayV · v2rayN · Hiddify ..."]
+    K --> A
+```
+
+A subscription catalog for V2Ray, Xray and sing-box clients, rebuilt from measurement every
+day. Every link was fetched, decoded and proved to carry working configs; every proxy opened
+a real TLS tunnel to GitHub before it was allowed in. Nothing is in these files on trust.
+
+The first stage, in detail:
 
 ```mermaid
 flowchart LR
@@ -562,6 +626,14 @@ disappear.
 
 ---
 
+## Star history
+
+[![Star History Chart](https://api.star-history.com/svg?repos=morpheusadam/v2ray-config&type=Date)](https://star-history.com/#morpheusadam/v2ray-config&Date)
+
+If this saved you an afternoon, please star the repo (top right of this page). It costs nothing, and it is what lets other people find a working link instead of a dead one. Thank you.
+
+---
+
 ## Legal and honest
 
 Published for research, education, and reaching the open internet where it is restricted.
@@ -581,7 +653,6 @@ that reads this list and connects itself in one press.
 
 If this saved you an afternoon, a ⭐ helps other people find it.
 
-<a href="https://star-history.com/#morpheusadam/v2ray-config&Date"><img alt="Star history" src="https://api.star-history.com/svg?repos=morpheusadam/v2ray-config&type=Date" width="560"></a>
 
 <sub>Keywords: free v2ray config · v2ray subscription link · vless subscription · vmess free
 config · trojan config · shadowsocks free · hysteria2 subscription · reality config ·

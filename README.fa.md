@@ -9,6 +9,10 @@
 هر لینک اینجا دانلود، decode و ثابت شده که کانفیگ سالم دارد. هر پروکسی اینجا قبل از ورود،
 یک تونل TLS واقعی به GitHub باز کرده. هیچ‌چیز روی حرف قبول نشده.
 
+<a href="https://morpheusadam.github.io/v2ray-config/"><img alt="اتصال با یک لمس" src="https://img.shields.io/badge/%E2%9A%A1%20%D8%A7%D8%AA%D8%B5%D8%A7%D9%84%20%D8%A8%D8%A7%20%DB%8C%DA%A9%20%D9%84%D9%85%D8%B3-00A868?style=for-the-badge&labelColor=1f1f22"></a>
+
+<sub>افزودن به اپ با یک لمس، دکمهٔ کپی و QR: <a href="https://morpheusadam.github.io/v2ray-config/">https://morpheusadam.github.io/v2ray-config/</a></sub>
+
 <p>
 <a href="https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/all.txt"><img alt="Subscription catalog" src="https://img.shields.io/badge/%D9%84%DB%8C%D9%86%DA%A9%20%D8%B3%D8%A7%D8%A8-00A868?style=for-the-badge"></a>
 <a href="https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/proxies/all.txt"><img alt="Proxy list" src="https://img.shields.io/badge/%D9%84%DB%8C%D8%B3%D8%AA%20%D9%BE%D8%B1%D9%88%DA%A9%D8%B3%DB%8C-6C4EF5?style=for-the-badge"></a>
@@ -21,12 +25,102 @@
 
 [![Daily update](https://img.shields.io/github/actions/workflow/status/morpheusadam/v2ray-config/daily.yml?style=flat-square&label=daily%20rebuild&logo=githubactions&logoColor=white)](../../actions)
 [![Last commit](https://img.shields.io/github/last-commit/morpheusadam/v2ray-config?style=flat-square&label=last%20update&color=blue)](../../commits/main)
+[![Stars](https://img.shields.io/github/stars/morpheusadam/v2ray-config?style=flat-square&color=yellow)](../../stargazers)
+[![Forks](https://img.shields.io/github/forks/morpheusadam/v2ray-config?style=flat-square&color=blue)](../../forks)
+[![Verify](https://img.shields.io/github/actions/workflow/status/morpheusadam/v2ray-config/verify.yml?style=flat-square&label=verify%20(3h)&logo=githubactions&logoColor=white)](../../actions/workflows/verify.yml)
+[![License](https://img.shields.io/github/license/morpheusadam/v2ray-config?style=flat-square&color=lightgrey)](LICENSE)
 
 [English](README.md) · **فارسی** · [Русский](README.ru.md) · [中文](README.zh.md)
 
 </div>
 
 ---
+
+<div dir="rtl">
+
+**فهرست:** [شروع سریع](#شروع-سریع) · [ده کانفیگ برتر](#ده-کانفیگ-برتر) · [چه چیز جدید است](#چه-چیز-جدید-است) · [لینک ساب](#لینک-ساب-را-بردار) · [کدام کلاینت؟](#کدام-کلاینت) · [عددهای زنده](#عددهای-زنده) · [چطور ساخته می‌شود](#چطور-ساخته-میشود) · [Star History](#star-history)
+
+---
+
+## شروع سریع
+
+روی دکمهٔ کپیِ هر کادر بزن و در کلاینتت به‌عنوان لینک ساب (subscription) paste کن. تمام. اگر اولین باری است که این کار را می‌کنی، [صفحهٔ یک‌لمسی](https://morpheusadam.github.io/v2ray-config/) را باز کن و روی **Add to app** بزن.
+
+**۱. Verified (پیشنهادی).** فقط کانفیگ‌هایی که در آخرین اجرا از یک تونل واقعی سایت‌های واقعی را باز کرده‌اند؛ هر ۳ ساعت دوباره تست می‌شود:
+
+</div>
+
+```text
+https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/verified.txt
+```
+
+<div dir="rtl">
+
+**۲. Verified lite.** همین ایده، اما کوتاه، برای اینترنت ضعیف یا گوشی کم‌حافظه:
+
+</div>
+
+```text
+https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/verified-lite.txt
+```
+
+<div dir="rtl">
+
+**۳. Best.** ۲۰۰۰ کانفیگ از منابعی که امتیازشان ۸۵ یا بیشتر بود:
+
+</div>
+
+```text
+https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/best.txt
+```
+
+<div dir="rtl">
+
+**raw.githubusercontent.com پیش تو بسته است؟** همین فایل‌ها از آینهٔ jsDelivr:
+
+</div>
+
+```text
+https://cdn.jsdelivr.net/gh/morpheusadam/v2ray-config@main/subs/bundles/verified.txt
+```
+
+```text
+https://cdn.jsdelivr.net/gh/morpheusadam/v2ray-config@main/subs/bundles/verified-lite.txt
+```
+
+```text
+https://cdn.jsdelivr.net/gh/morpheusadam/v2ray-config@main/subs/bundles/best.txt
+```
+
+<div dir="rtl">
+
+روی شبکهٔ فیلترشده `verified-iran.txt` (همان پوشه) را هم امتحان کن. نمی‌دانی کلاینتت لینک را کجا می‌گیرد؟ [کدام کلاینت؟](#کدام-کلاینت) را ببین.
+
+---
+
+## ده کانفیگ برتر
+
+ده کانفیگ برتر که زنده تست شده‌اند، هرکدام در یک کادر جدا تا یک کانفیگ را مستقیم کپی کنی. این لیست هر ۳ ساعت با اجرای تأیید (verify) به‌روز می‌شود.
+
+</div>
+
+<!-- BEST:START -->
+<!-- BEST:END -->
+
+<div dir="rtl">
+
+---
+
+## چه چیز جدید است
+
+- **تأیید با تونل واقعی.** یک workflow در GitHub Actions ([`verify.yml`](.github/workflows/verify.yml)، هر ۳ ساعت) هزاران کانفیگ را با xray-knife از تونل‌های واقعی Xray رد می‌کند و روی سایت‌های واقعی (YouTube، Wikipedia، BBC) می‌آزماید، نه فقط یک URL تست. خیلی از سرورها به `generate_204` جواب می‌دهند و بعد TLS هر سایت واقعی را reset می‌کنند: روی گوشی «وصل» دیده می‌شوند و هیچ‌چیز باز نمی‌شود. این مرحله آن‌ها را می‌گیرد. جزئیات در [`verify.py`](verify.py).
+- **بسته‌های جدید:** `verified.txt` و `verified-lite.txt` و `verified-iran.txt`، فقط سرورهایی که در آخرین اجرا سایت واقعی باز کرده‌اند. سرورهای مرده و whitelist-only از بسته‌های قبلی هم حذف می‌شوند و سرورهای تأییدشده اول می‌آیند.
+- **`subs/verify/blocklist.json`:** سرورهایی که URLهای تست را رد می‌کنند ولی TLS سایت‌های واقعی را reset می‌کنند، همراه با همسایه‌هایشان در همان /24. اپ اندروید [v2rayV](apps/v2rayV) این فایل را دانلود می‌کند و از آن‌ها رد می‌شود.
+- **Auto Mode در v2rayV:** یک استخر ۵ تا ۶ تایی از سرورها نگه می‌دارد، سریع وصل می‌شود، با افت سرعت خودش سرور را عوض می‌کند و ساب‌های قدیمی‌تر از ۴۲ ساعت را کهنه حساب می‌کند.
+
+---
+
+</div>
 
 <div dir="rtl">
 
@@ -80,19 +174,19 @@ https://raw.githack.com/morpheusadam/v2ray-config/main/subs/all.txt
 <!-- SUBS-STATS:START -->
 | | |
 |---|---|
-| **Live subscription links** | 4133 |
-| **Links on record** | 30879 |
-| **Configs behind them** | 918,958+ |
-| **Last rebuild** | 2026-12-23T19:36:25Z |
+| **Live subscription links** | 4077 |
+| **Links on record** | 30149 |
+| **Configs behind them** | 927,436+ |
+| **Last rebuild** | 2026-12-22T19:56:28Z |
 <!-- SUBS-STATS:END -->
 
 <!-- PROXY-STATS:START -->
 | | |
 |---|---|
-| **Proxies in the list** | 4135 |
-| **Reached GitHub on re-check** | 48% (285 of 600 drawn at random) |
-| **Protocols** | http 3201, socks5 926, socks4 8 |
-| **Last rebuild** | 2026-12-23T23:50:42Z |
+| **Proxies in the list** | 3122 |
+| **Reached GitHub on re-check** | 27% (161 of 600 drawn at random) |
+| **Protocols** | http 2435, socks5 681, socks4 6 |
+| **Last rebuild** | 2026-12-22T19:56:28Z |
 <!-- PROXY-STATS:END -->
 
 <div dir="rtl">
@@ -131,21 +225,21 @@ https://raw.githack.com/morpheusadam/v2ray-config/main/subs/all.txt
 <!-- SUBS-TOP:START -->
 | # | Score | Subscription link | Configs | Reachable |
 |---|---|---|---|---|
-| 1 | **96** | `https://raw.githubusercontent.com/coldwater-10/V2ray-Config/main/Splitted-By-Protocol/trojan.txt` | 324 | 100% |
-| 2 | **95** | `https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/data/githubmirror/clean/trojan.txt` | 327 | 100% |
-| 3 | **95** | `https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/1000/014.txt` | 545 | 100% |
-| 4 | **94** | `https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/normal/10ium-telegram-configs-collector-trojan` | 334 | 100% |
-| 5 | **94** | `https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/1000/011.txt` | 415 | 100% |
-| 6 | **94** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/lite.txt` | 300 | 100% |
-| 7 | **93** | `https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/10ium-telegram-configs-collector-trojan` | 262 | 100% |
-| 8 | **93** | `https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/mini/m1n1-5ub-17.txt` | 558 | 100% |
-| 9 | **92** | `https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/refs/heads/main/configs/USA.txt` | 279 | 92% |
-| 10 | **92** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/tls.txt` | 531 | 100% |
-| 11 | **92** | `https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/mini/m1n1-5ub-22.txt` | 422 | 92% |
-| 12 | **92** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/best.txt` | 530 | 100% |
-| 13 | **92** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/medium.txt` | 530 | 100% |
-| 14 | **92** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/all.txt` | 531 | 100% |
-| 15 | **92** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/trojan.txt` | 531 | 100% |
+| 1 | **96** | `https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/1000/012.txt` | 517 | 100% |
+| 2 | **95** | `https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/1000/014.txt` | 545 | 100% |
+| 3 | **95** | `https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/data/githubmirror/clean/trojan.txt` | 328 | 100% |
+| 4 | **94** | `https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-13.txt` | 594 | 100% |
+| 5 | **94** | `https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/normal/10ium-telegram-configs-collector-trojan` | 334 | 100% |
+| 6 | **94** | `https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/1000/011.txt` | 415 | 100% |
+| 7 | **94** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/vless.txt` | 586 | 100% |
+| 8 | **93** | `https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/10ium-telegram-configs-collector-trojan` | 262 | 100% |
+| 9 | **93** | `https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-78.txt` | 312 | 100% |
+| 10 | **93** | `https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/data/githubmirror/clean/ss.txt` | 161 | 100% |
+| 11 | **93** | `https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/mini/m1n1-5ub-18.txt` | 420 | 100% |
+| 12 | **93** | `https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/data/githubmirror/clean/vless.txt` | 488 | 100% |
+| 13 | **92** | `https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/output/vless.txt` | 474 | 100% |
+| 14 | **92** | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/shadowsocks.txt` | 288 | 92% |
+| 15 | **92** | `https://raw.githubusercontent.com/MahanKenway/Freedom-V2Ray/HEAD/configs/trojan_sub.txt` | 246 | 100% |
 <!-- SUBS-TOP:END -->
 
 <div dir="rtl">
@@ -155,6 +249,22 @@ https://raw.githack.com/morpheusadam/v2ray-config/main/subs/all.txt
 ---
 
 ## چطور ساخته می‌شود
+
+</div>
+
+```mermaid
+flowchart LR
+    H["harvest<br/>جست‌وجو و جمع‌آوری لینک"] --> S["score<br/>دسترس‌پذیری · تازگی · یکتایی"]
+    S --> V["تأیید با تونل واقعی<br/>Xray روی سایت‌های واقعی، هر ۳ ساعت"]
+    V --> B["بسته‌ها<br/>verified.txt · best.txt · ..."]
+    V --> K["blocklist.json<br/>سرورهای whitelist-only"]
+    B --> A["اپ‌ها<br/>v2rayV · v2rayN · Hiddify ..."]
+    K --> A
+```
+
+<div dir="rtl">
+
+کل مسیر از ابتدا تا انتها همین است. مرحلهٔ اول، با جزئیات:
 
 </div>
 
@@ -339,6 +449,18 @@ Reality و TLS و Hysteria2 را ترجیح می‌دهد، چون این‌ها
 می‌کند.
 
 </details>
+
+---
+
+## Star History
+
+</div>
+
+[![Star History Chart](https://api.star-history.com/svg?repos=morpheusadam/v2ray-config&type=Date)](https://star-history.com/#morpheusadam/v2ray-config&Date)
+
+<div dir="rtl">
+
+اگر این لیست وقتت را نجات داد، لطفاً به مخزن ستاره (star) بده. هزینه‌ای ندارد و کمک می‌کند بقیه به‌جای لینک مرده، لینک سالم پیدا کنند. ممنون.
 
 ---
 
