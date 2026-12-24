@@ -1,0 +1,6 @@
+{
+  "v": 1,
+  "note": "Latest upstream versions already handled. Bump after merging an upstream update. xray-core must be kept equal to the core inside the app (another agent may bump it to 26.12.22).",
+  "v2rayNG": "2.4.8",
+  "xray-core": "26.11.9"
+}

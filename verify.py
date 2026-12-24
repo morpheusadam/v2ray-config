@@ -396,6 +396,168 @@ def family_of(p: str, net: str, sec: str) -> str:
     return p + "/" + ("reality" if sec == "reality" else f"{net}-tls" if sec == "tls" else net)
 
 
+# Iran reachability (R&D #2, net4people/bbs#630, Jun 2026): Iran filters by a source-IP
+# allowlist plus SNI. CDN-fronted XHTTP/WS/gRPC and Reality with a popular SNI pass best.
+# iran_reach is a multiplier bounded to REACH_MIN..REACH_MAX; it only nudges the score.
+REACH_MIN, REACH_MAX = 0.85, 1.15
+CDN_TRANSPORTS = ("ws", "xhttp", "grpc", "httpupgrade", "splithttp", "h2")
+# Popular domains reported reachable from Iran, used as Reality "camouflage" SNI. Short on
+# purpose: edit when the field reports change. Subdomains match too.
+REACH_SNI = ("www.speedtest.net", "speedtest.net", "www.microsoft.com", "www.apple.com",
+             "discord.com", "www.samsung.com", "dl.google.com")
+CROWD_PATH = H.HERE / "app" / "crowd.json"
+CROWD_QUORUM = 5           # reports before a key's crowd signal counts
+CROWD_MIN, CROWD_MAX = 0.8, 1.2
+FEED_QUOTA_TOP10 = 2       # soft quota: cdn and reality entries in the top 10 each
+
+
+def is_cdn_ip(host: str) -> bool:
+    try:
+        ip = ipaddress.ip_address(host)
+    except ValueError:
+        return False
+    return ip.version == 4 and any(ip in n for n in CLOUDFLARE)
+
+
+def reach_of(host: str, sni: str, p: str, net: str, sec: str) -> tuple[float, str, bool]:
+    """(iran_reach factor, tierTag 'cdn'|'reality'|'other', cdn flag)."""
+    is_ip = True
+    try:
+        ipaddress.ip_address(host)
+    except ValueError:
+        is_ip = False
+    cdn_ip = is_cdn_ip(host)
+    # a domain host with TLS on a CDN-friendly transport is almost always CDN-fronted
+    cdn_dom = (not is_ip) and sec == "tls" and net in CDN_TRANSPORTS and p in ("vless", "vmess", "trojan")
+    cdn = cdn_ip or cdn_dom
+    f, tag = 1.0, "other"
+    if cdn and sec != "none" and p in ("vless", "vmess", "trojan"):
+        tag = "cdn"
+        f = 1.12 if cdn_ip and net in CDN_TRANSPORTS else 1.08 if cdn_ip else 1.06
+    elif sec == "reality":
+        tag = "reality"
+        s = sni.lower()
+        f = 1.06 if any(s == d or s.endswith("." + d) for d in REACH_SNI) else 1.0
+    elif sec == "tls" and is_ip and p in ("vless", "vmess", "trojan"):
+        f = 0.92            # plain TLS straight to an unknown non-CDN IP: allowlist risk
+    return max(REACH_MIN, min(REACH_MAX, f)), tag, tag == "cdn"
+
+
+def load_crowd(path=None) -> dict:
+    """app/crowd.json keys -> {'ok','fail','isps'}; {} when missing or malformed."""
+    try:
+        j = json.loads((path or CROWD_PATH).read_text(encoding="utf-8"))
+        keys = j.get("keys") if isinstance(j, dict) and j.get("v") == 1 else None
+        return keys if isinstance(keys, dict) else {}
+    except Exception:
+        return {}
+
+
+def crowd_factor(key: str, crowd: dict) -> float:
+    """0.8..1.2 from ok/(ok+fail), Laplace-smoothed; 1.0 below quorum or on bad data."""
+    try:
+        c = crowd.get(key)
+        ok, fail = int(c["ok"]), int(c["fail"])
+        if ok < 0 or fail < 0 or ok + fail < CROWD_QUORUM:
+            return 1.0
+        rate = (ok + 1) / (ok + fail + 2)
+        return round(max(CROWD_MIN, min(CROWD_MAX, CROWD_MIN + (CROWD_MAX - CROWD_MIN) * rate)), 3)
+    except Exception:
+        return 1.0
+
+
+def select_top(pool: list, sc: dict, info: dict, uri_of: dict, tags: dict) -> list:
+    """Ranked keys: per-/24, per-SNI and family caps, then a soft top-10 quota of
+    FEED_QUOTA_TOP10 cdn and reality entries each (when such candidates exist)."""
+    top, c_net, c_sni, c_fam, picked = [], {}, {}, {}, set()
+
+    def take(key, cap) -> bool:
+        host, _ = split_key(key)
+        n = net24(host) or host
+        sni = sni_of(uri_of[key])
+        fam_k = family_of(*info[key])
+        if key in picked or len(top) >= FEED_MAX:
+            return False
+        if c_net.get(n, 0) >= FEED_PER_NET or (sni and c_sni.get(sni, 0) >= FEED_PER_SNI):
+            return False
+        if c_fam.get(fam_k, 0) >= cap:
+            return False
+        c_net[n] = c_net.get(n, 0) + 1
+        c_fam[fam_k] = c_fam.get(fam_k, 0) + 1
+        if sni:
+            c_sni[sni] = c_sni.get(sni, 0) + 1
+        picked.add(key)
+        top.append(key)
+        return True
+
+    for tag in ("cdn", "reality"):          # seed the quota candidates first
+        got = 0
+        for key in pool:
+            if got >= FEED_QUOTA_TOP10:
+                break
+            if tags[key] == tag and take(key, FEED_FAMILY_TOP10):
+                got += 1
+    for rnd in (0, 1):      # first pass keeps the top 10 varied, second fills the rest
+        for key in pool:
+            cap = FEED_FAMILY_TOP10 if rnd == 0 and len(top) < 10 else FEED_FAMILY_MAX
+            take(key, cap)
+    top.sort(key=lambda k: -sc[k])
+
+    def fam10(extra=None, drop=None) -> dict:
+        c: dict = {}
+        for k in top[:10]:
+            if k != drop:
+                c[family_of(*info[k])] = c.get(family_of(*info[k]), 0) + 1
+        if extra:
+            c[family_of(*info[extra])] = c.get(family_of(*info[extra]), 0) + 1
+        return c
+
+    for _ in range(FEED_MAX):               # re-impose the family cap on the sorted top 10
+        c = fam10()
+        bad = [f for f, n in c.items() if n > FEED_FAMILY_TOP10]
+        if not bad:
+            break
+        victim = next(k for k in reversed(top[:10]) if family_of(*info[k]) == bad[0])
+        cand = None
+        for k in top[10:]:
+            if family_of(*info[k]) != bad[0] and fam10(k, victim).get(family_of(*info[k]), 0) <= FEED_FAMILY_TOP10:
+                cand = k
+                break
+        if cand is None:
+            break
+        i, j = top.index(victim), top.index(cand)
+        top[i], top[j] = top[j], top[i]
+        top[:10] = sorted(top[:10], key=lambda k: -sc[k])
+        top[10:] = sorted(top[10:], key=lambda k: -sc[k])
+    for tag in ("cdn", "reality"):          # pull quota entries into the top 10
+        while sum(1 for k in top[:10] if tags[k] == tag) < FEED_QUOTA_TOP10:
+            cand = None
+            for k in top[10:]:
+                if tags[k] == tag:
+                    cand = k
+                    break
+            if cand is None:
+                break
+            other = "reality" if tag == "cdn" else "cdn"
+            need = {tag: FEED_QUOTA_TOP10, other: FEED_QUOTA_TOP10}
+            victim = None
+            for k in reversed(top[:10]):    # lowest score first
+                t = tags[k]
+                if t not in need or sum(1 for x in top[:10] if tags[x] == t) > need[t]:
+                    victim = k
+                    break
+            if victim is not None and fam10(cand, victim).get(family_of(*info[cand]), 0) > FEED_FAMILY_TOP10:
+                victim = next((k for k in reversed(top[:10]) if family_of(*info[k]) == family_of(*info[cand])
+                               and (tags[k] not in need or sum(1 for x in top[:10] if tags[x] == tags[k]) > need[tags[k]])), None)
+            if victim is None:
+                break
+            i, j = top.index(victim), top.index(cand)
+            top[i], top[j] = top[j], top[i]
+            top[:10] = sorted(top[:10], key=lambda k: -sc[k])
+            top[10:] = sorted(top[10:], key=lambda k: -sc[k])
+    return top
+
+
 def feed_score(r: dict) -> float:
     """record_score with extra weight on what a user feels: ping and speed."""
     d = r.get("d") or FEED_MAX_DELAY
@@ -432,30 +594,14 @@ def write_feed(verdicts: dict, history: dict, uri_of: dict, t, stamp: str,
             continue
         pool.append(key)
     info = {k: proto_of(uri_of[k]) for k in pool}
-    sc = {k: round(feed_score(history[k]) * iran_fit(*info[k]), 1) for k in pool}
+    crowd = load_crowd()
+    reach = {k: reach_of(split_key(k)[0], sni_of(uri_of[k]), *info[k]) for k in pool}
+    tags = {k: reach[k][1] for k in pool}
+    sc = {k: round(feed_score(history[k]) * iran_fit(*info[k]) * reach[k][0]
+                   * crowd_factor(k, crowd), 1) for k in pool}
     pool.sort(key=lambda k: -sc[k])
 
-    top, c_net, c_sni, c_fam, picked = [], {}, {}, {}, set()
-    for rnd in (0, 1):      # first pass keeps the top 10 varied, second fills the rest
-        for key in pool:
-            if key in picked or len(top) >= FEED_MAX:
-                continue
-            host, port = split_key(key)
-            uri = uri_of[key]
-            n = net24(host) or host
-            sni = sni_of(uri)
-            fam_k = family_of(*info[key])
-            cap = FEED_FAMILY_TOP10 if rnd == 0 and len(top) < 10 else FEED_FAMILY_MAX
-            if c_net.get(n, 0) >= FEED_PER_NET or (sni and c_sni.get(sni, 0) >= FEED_PER_SNI):
-                continue
-            if c_fam.get(fam_k, 0) >= cap:
-                continue
-            c_net[n] = c_net.get(n, 0) + 1
-            c_fam[fam_k] = c_fam.get(fam_k, 0) + 1
-            if sni:
-                c_sni[sni] = c_sni.get(sni, 0) + 1
-            picked.add(key)
-            top.append(key)
+    top = select_top(pool, sc, info, uri_of, tags)
     entries = []
     for key in top:
         r = history[key]
@@ -465,7 +611,8 @@ def write_feed(verdicts: dict, history: dict, uri_of: dict, t, stamp: str,
         e = {"u": uri, "k": key, "s": sc[key], "d": int(round(r.get("d") or 0)),
              "sp": int(round(r.get("sp") or 0)), "ok": r.get("ok", 0), "n": r.get("n", 0),
              "st": r.get("st", 0), "lastOk": r.get("lastOk"), "p": p, "net": net, "sec": sec,
-             "tier": 1 if i <= 10 else 2 if i <= 30 else 3}
+             "tier": 1 if i <= 10 else 2 if i <= 30 else 3,
+             "cdn": reach[key][2], "tierTag": tags[key]}
         if r.get("loc"):
             e["loc"] = r["loc"]
         if old_top and key not in old_top:

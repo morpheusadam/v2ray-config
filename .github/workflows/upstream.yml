@@ -1,0 +1,51 @@
+name: Upstream watch
+
+# Opens (or updates) one issue when 2dust/v2rayNG or XTLS/Xray-core publish a release
+# newer than the versions recorded in app/upstream.json. Does not edit any file.
+
+on:
+  schedule:
+    - cron: "23 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare latest releases with app/upstream.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, subprocess
+          rec = json.load(open("app/upstream.json"))
+          def ver(t): return tuple(int(x) for x in re.findall(r"\d+", t)[:4])
+          def latest(repo):
+              out = subprocess.run(["gh", "api", f"repos/{repo}/releases/latest", "--jq", ".tag_name"],
+                                   capture_output=True, text=True)
+              return out.stdout.strip() if out.returncode == 0 else ""
+          lines = []
+          for name, repo in (("v2rayNG", "2dust/v2rayNG"), ("xray-core", "XTLS/Xray-core")):
+              tag = latest(repo)
+              known = rec.get(name, "")
+              if tag and ver(tag) > ver(known):
+                  lines.append(f"- **{repo}**: latest `{tag}`, recorded `{known}`")
+          if not lines:
+              print("upstream: nothing newer"); raise SystemExit(0)
+          body = "Newer upstream releases than app/upstream.json:\n\n" + "\n".join(lines) + \
+                 "\n\nAfter updating the app, bump app/upstream.json."
+          title = "Upstream update available"
+          num = subprocess.run(["gh", "issue", "list", "--state", "open", "--search", f'"{title}" in:title',
+                                "--json", "number", "--jq", ".[0].number"], capture_output=True, text=True).stdout.strip()
+          if num:
+              subprocess.run(["gh", "issue", "edit", num, "--body", body], check=True)
+          else:
+              subprocess.run(["gh", "issue", "create", "--title", title, "--body", body], check=True)
+          print("upstream: issue updated/created")
+          PY
