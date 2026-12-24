@@ -344,6 +344,26 @@ FEED_MIN_SPEED = 40        # kB/s
 FEED_PER_NET = 2
 FEED_PER_SNI = 3
 FEED_DEAD_MAX = 300
+FEED_FAMILY_TOP10 = 3      # variety: one blocked protocol must not sink the whole top
+FEED_FAMILY_MAX = 20
+
+# How well each kind of server survives Iran's filtering, 0..1. GitHub tests from
+# abroad, where plain Shadowsocks and WireGuard look fast; inside Iran DPI drops them
+# first, while Reality and TLS through a CDN keep working.
+def iran_fit(p: str, net: str, sec: str) -> float:
+    if p in ("socks", "http", "ssr"):
+        return 0.2
+    if p == "wireguard":
+        return 0.35
+    if p in ("hysteria2", "hysteria", "tuic"):
+        return 0.6          # UDP: throttled hard at busy hours
+    if p == "ss":
+        return 0.5
+    if sec == "reality":
+        return 1.0
+    if sec == "tls":
+        return 0.95 if net in ("ws", "grpc", "xhttp", "httpupgrade", "splithttp", "h2") else 0.8
+    return 0.4              # vless/vmess/trojan without TLS: plain text to the DPI
 
 
 def proto_of(uri: str) -> tuple[str, str, str]:
@@ -411,23 +431,38 @@ def write_feed(verdicts: dict, history: dict, uri_of: dict, t, stamp: str,
         if (r.get("d") or 99999) > FEED_MAX_DELAY or (r.get("sp") or 0) < FEED_MIN_SPEED:
             continue
         pool.append(key)
-    pool.sort(key=lambda k: -feed_score(history[k]))
+    info = {k: proto_of(uri_of[k]) for k in pool}
+    sc = {k: round(feed_score(history[k]) * iran_fit(*info[k]), 1) for k in pool}
+    pool.sort(key=lambda k: -sc[k])
 
-    top, c_net, c_sni = [], {}, {}
-    for key in pool:
-        host, port = split_key(key)
-        uri = uri_of[key]
-        n = net24(host) or host
-        sni = sni_of(uri)
-        if c_net.get(n, 0) >= FEED_PER_NET or (sni and c_sni.get(sni, 0) >= FEED_PER_SNI):
-            continue
-        c_net[n] = c_net.get(n, 0) + 1
-        if sni:
-            c_sni[sni] = c_sni.get(sni, 0) + 1
+    top, c_net, c_sni, c_fam, picked = [], {}, {}, {}, set()
+    for rnd in (0, 1):      # first pass keeps the top 10 varied, second fills the rest
+        for key in pool:
+            if key in picked or len(top) >= FEED_MAX:
+                continue
+            host, port = split_key(key)
+            uri = uri_of[key]
+            n = net24(host) or host
+            sni = sni_of(uri)
+            fam_k = family_of(*info[key])
+            cap = FEED_FAMILY_TOP10 if rnd == 0 and len(top) < 10 else FEED_FAMILY_MAX
+            if c_net.get(n, 0) >= FEED_PER_NET or (sni and c_sni.get(sni, 0) >= FEED_PER_SNI):
+                continue
+            if c_fam.get(fam_k, 0) >= cap:
+                continue
+            c_net[n] = c_net.get(n, 0) + 1
+            c_fam[fam_k] = c_fam.get(fam_k, 0) + 1
+            if sni:
+                c_sni[sni] = c_sni.get(sni, 0) + 1
+            picked.add(key)
+            top.append(key)
+    entries = []
+    for key in top:
         r = history[key]
-        p, net, sec = proto_of(uri)
-        i = len(top) + 1
-        e = {"u": uri, "k": key, "s": feed_score(r), "d": int(round(r.get("d") or 0)),
+        uri = uri_of[key]
+        p, net, sec = info[key]
+        i = len(entries) + 1
+        e = {"u": uri, "k": key, "s": sc[key], "d": int(round(r.get("d") or 0)),
              "sp": int(round(r.get("sp") or 0)), "ok": r.get("ok", 0), "n": r.get("n", 0),
              "st": r.get("st", 0), "lastOk": r.get("lastOk"), "p": p, "net": net, "sec": sec,
              "tier": 1 if i <= 10 else 2 if i <= 30 else 3}
@@ -435,9 +470,8 @@ def write_feed(verdicts: dict, history: dict, uri_of: dict, t, stamp: str,
             e["loc"] = r["loc"]
         if old_top and key not in old_top:
             e["new"] = True
-        top.append(e)
-        if len(top) >= FEED_MAX:
-            break
+        entries.append(e)
+    top = entries
 
     failing = ("d", "f", "w")
     dead = [k for k in sorted((old_top | prev_keys) - {e["k"] for e in top})
