@@ -1,6 +1,6 @@
 # format: v1
-# trojan — 7919 configs, generated 2026-12-24T13:56:42Z by harvest.py
-# trojan only, best source first. Verified first, dead/whitelist-only removed (2026-12-24T13:56:41Z).
+# trojan — 7913 configs, generated 2026-12-24T17:01:35Z by harvest.py
+# trojan only, best source first. Verified first, dead/whitelist-only removed (2026-12-24T17:01:34Z).
 # Built from sources this project fetched, decoded and scored itself.
 # https://github.com/morpheusadam/v2ray-config
 
@@ -16,6 +16,8 @@ trojan://UX82473651@logical-kodiak.otter826.click:443?allowInsecure=1#hamedp71%3
 trojan://UX82473651@glad-mallard.otter826.click:443?type=tcp#hamedp71%3A%3A%F0%9F%87%A6%F0%9F%87%BA
 trojan://UX82473651@liked-doe.otter826.click:443?allowInsecure=1&sni=liked-doe.otter826.click&type=tcp#AU
 trojan://UX82473651@87.121.33.34:443?allowInsecure=1&sni=liked-doe.otter826.click
+trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@45.129.228.124:20003?allowInsecure=1&sni=
+trojan://WvH8ooM9hom4KOOJHFJz1x5umE0aV4R0@43.156.36.253:443?sni=tx-hy2&allowInsecure=1&type=tcp#ًں‡¸ًں‡¬03
 trojan://UX82473651@87.121.33.206:443?allowInsecure=0&sni=inviting-serval.otter826.click
 trojan://UX82473651@inviting-serval.otter826.click:443?allowInsecure=1&type=tcp#AU
 trojan://pH%5B%5DS%5BBh%3A_%3AD6T4k@185.158.133.107:443?sni=AZaDneT-692.PagEs.DEv&fp=chrome&type=ws&path=%2FtrsVu9Ualb1DOfGjpw#%F0%9F%87%BA%F0%9F%87%B8US_1191%7C1.0MB/s%7CM003-260806%20%5B4e6a53c10df7%5D
@@ -31,7 +33,6 @@ trojan://ec1fa47d-4eac-4b3f-8cae-4a2982d43e2f@172.64.146.66:8443?sni=jiangjc.pag
 trojan://f426d3c9-fb43-43c0-868b-898dfa451a74@107.189.2.206:8443?security=tls&sni=likejennie.pages.dev&type=ws&path=/
 trojan://f426d3c9-fb43-43c0-868b-898dfa451a74@194.9.62.42:8443?security=tls&sni=likejennie.pages.dev&type=ws&path=/
 trojan://bpb-trojan@104.26.4.57:443?sni=kargar001.pages.dev&type=ws&path=%2Ftr%3Fed%3D2560&alpn=h3&fp=chrome#%F0%9F%87%BA%F0%9F%87%B8US_863%7C1.2MB%2Fs%7CM003-260806%20%5B00f1b27a7f16%5D
-trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@45.129.228.124:20003?allowInsecure=1&sni=
 trojan://xhl549341@104.18.43.174:443?security=tls&alpn=h3&insecure=0&fp=chrome&type=ws&allowInsecure=0&sni=tro.baiyi.cloudns.org
 trojan://e9f9014a-5c7e-4110-92bf-3823df3d1398@152.175.12.244:55619?sni=www.biliimg.com&allowInsecure=1#🔒
 trojan://xhl549341@104.18.42.98:443?sni=tro.baiyi.cloudns.org&type=ws&path=/?ed=2560&alpn=h3&fp=chrome#%F0%9F%87%AB%F0%9F%87%B7FR_2473%7C320KB%2Fs%7CT001-260618%2001
@@ -42,12 +43,6 @@ trojan://SvCfTrojanbcdd0a945ddc@104.21.13.111:443?security=tls&sni=proxy.csctvaw
 trojan://c08498df-c401-4371-b517-159ccd497137@172.67.128.53:2087?security=tls&sni=vota-hp92.kabe-j644wz.workers.dev&type=ws&host=vota-hp92.kabe-j644wz.workers.dev&path=%2Fstream%2FDEVCOP%2F159ccd497137%2Floc-0%3Fed%3D2048&fp=random&allowInsecure=0#🔒
 trojan://xhl549341@172.67.172.155:443?sni=tro.baiyi.cloudns.org&type=ws&fp=chrome&alpn=h3#🔒
 trojan://xhl549341@104.21.71.249:443?sni=tro.baiyi.cloudns.org&type=ws&fp=chrome&alpn=h3#🔒
-trojan://SyOxpKxC8u5jgNa3DCZ34y3D9CRenFcaABpYATEeqI2RSaXD76zS8YF0Owl3lZ@219.76.13.181:443/?type=tcp&security=tls&sni=arbettp.freetrade.link
-trojan://T%40_WvT8Ho%40LW%25w_,@172.66.44.214:2053/?type=ws&path=%2FtrGPZDfetEwuO25SAs%3Fed%3D2560&security=tls&sni=NOp-55q.pAgEs.dEv
-trojan://T%40_WvT8Ho%40LW%25w_,@172.66.47.42:2053/?type=ws&path=%2FtrGPZDfetEwuO25SAs%3Fed%3D2560&security=tls&sni=NOp-55q.pAgEs.dEv
-trojan://T5mQb1DCbOaJsr5UACQTe0elQ3BBH9Bf_g@185.126.238.78:443?type=tcp&security=tls&headerType=none&sni=www.archiveselector.click&fp=chrome&allowInsecure=1
-trojan://TUFfeTYV56@104.21.112.1:2096/?type=httpupgrade&host=esna.twn24.ir&path=%2F%3Fed%3D2048&security=tls&sni=esna.twn24.ir
-trojan://TUFfeTYV56@104.21.48.1:2096/?type=httpupgrade&host=esna.twn24.ir&path=%2F%3Fed%3D2048&security=tls&sni=esna.twn24.ir&alpn=h3%2Ch2%2Chttp%2F1.1&fp=chrome
 trojan://TUFfeTYV56@104.21.80.1:2096/?type=httpupgrade&host=esna.twn24.ir&path=%2F%3Fed%3D2048&security=tls&sni=esna.twn24.ir&fp=chrome...
 trojan://Tel-DailyConfigs@104.18.7.21:2053/?type=ws&host=kanale-daily-configs.blackoutconnection.ir&security=tls&sni=kanale-daily-configs.blackoutconnection.ir
 trojan://Telegram-Config0plus@104.17.108.189:443?path=/ca-cl&security=tls&insecure=0&host=go.appsflyer.com.r3xxe.eu.cc&type=ws&allowInsecure=0&sni=go.appsflyer.com.r3xxe.eu.cc
@@ -517,7 +512,6 @@ trojan://humanity@172.64.145.133:443?path=%2Fassignment&amp;security=tls&amp;ins
 trojan://humanity@172.64.147.166:443/?type=ws&host=www.multiplydose.com&path=%2Fassignment&security=tls&sni=www.multiplydose.com
 trojan://humanity@172.64.147.236:443?path=%2Fassignment&security=tls&insecure=1&host=www.gossipglove.com&type=ws&allowInsecure=1&sni=www.gossipglove.com
 trojan://humanity@172.64.147.24:443/?type=ws&host=www.gossipglove.com&path=%2Fassignment&security=tls&sni=www.gossipglove.com&allowInsecure=1
-trojan://WvH8ooM9hom4KOOJHFJz1x5umE0aV4R0@43.156.36.253:443?sni=tx-hy2&allowInsecure=1&type=tcp#ًں‡¸ًں‡¬03
 trojan://4f2c305b-9a03-4493-b3e4-2dff2f1af8c9@103.168.56.77:443?security=tls#%F0%9F%87%B2%F0%9F%87%B3MN-103.168.56.77-2933
 trojan://iyinglong@18.140.67.76:443?security=tls#%F0%9F%87%B8%F0%9F%87%ACSG-18.140.67.76-6078
 trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@66.163.112.142:443?security=tls&insecure=0&host=/?TELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI&headerType=none&type=tcp&allowInsecure=0&sni=cdn.unlockyourfuturefindyourperfectcareer.com#@cnetvpn

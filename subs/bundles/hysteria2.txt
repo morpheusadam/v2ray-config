@@ -1,6 +1,6 @@
 # format: v1
-# hysteria2 — 2023 configs, generated 2026-12-24T13:56:41Z by harvest.py
-# hysteria2 only, best source first. Verified first, dead/whitelist-only removed (2026-12-24T13:56:41Z).
+# hysteria2 — 2023 configs, generated 2026-12-24T17:01:34Z by harvest.py
+# hysteria2 only, best source first. Verified first, dead/whitelist-only removed (2026-12-24T17:01:34Z).
 # Built from sources this project fetched, decoded and scored itself.
 # https://github.com/morpheusadam/v2ray-config
 
@@ -18,6 +18,8 @@ hysteria2://HowdyHysteria2023w0W@51.15.19.206:8443/?sni=t.me&obfs=salamander&obf
 hy2://H7mP2xY9kJ4nQ8wR5tF6vB3z@vpn-tw-002.fastervpn.world:443?insecure=1&sni=vpn-tw-002.fastervpn.world#Notorgames_0
 hysteria2://github.com%2FAlvin9999-newpac%2Ffanqiang@62.210.147.2:43115?insecure=1&security=tls&sni=www.microsoft.com#France
 hysteria2://dongtaiwang.com@62.210.124.146:22000/?insecure=1&sni=www.microsoft.com#%F0%94%92%B0%E2%80%8E%20%EF%BC%B3%EF%BC%A5%EF%BC%A7%EF%BC%A1%EF%BC%B2%EF%BC%AF
+hysteria://163.172.117.163:36699?alpn=h3&auth=dongtaiwang.com&downmbps=55&password=dongtaiwang.com&servername=bing.com&insecure=1&peer=bing.com&sub_tag=noCache&upmbps=11&udp=true#073-%F0%9F%87%AB%F0%9F%87%B7%20FR%20tls%20%E2%9C%82%EF%B8%8F@GheychiAmoozesh
+hysteria://dongtaiwang.com@62.210.28.175:24667?upmbps=11&downmbps=55&security=tls&sni=bing.com&insecure=1&alpn=h3#0023
 hysteria2://0eb8aa8e7d845ff385fb1f6307c8a95a@62.60.239.64:8443/?sni=vienna.allgoodvpn.su#ProxyRift%20148
 hysteria2://900c8c92-1979-4c7c-8f2f-63e87d53d8fe@128.254.186.213:13337?insecure=1&security=tls&sni=128.254.186.213#@Ariston_ch-576ms
 hysteria2://1798449136%3A4d35323b-a292-4fc3-b61d-2d9dc5b51cfe%3AeegxCTkvj8Go8eBjADsyWdKtLR37V7rjCujzjESokc0@84.38.185.57:36117?alpn=h3&obfs=salamander&obfs-password=fbc3a41c559ee748addc954c9528734684c2235f486fed5d&sni=us3.lumacache.com#🇺🇸
@@ -68,7 +70,6 @@ hysteria2://900c8c92-1979-4c7c-8f2f-63e87d53d8fe@128.254.186.163:13337?insecure=
 hysteria2://a514150b-0bb6-40c7-8c3a-d6af9671ac1e@138.124.254.136:12443?sni=crt.onecloudstream.com&alpn=h3#🇷🇺
 hysteria2://H7mP2xY9kJ4nQ8wR5tF6vB3z@13.36.234.11:443?insecure=1&security=tls&sni=13.36.234.11#France
 hysteria2://github.com%2FAlvin9999-newpac%2Ffanqiang@62.210.7.139:60111?insecure=1&security=tls&sni=google.com#France
-hysteria://163.172.117.163:36699?alpn=h3&auth=dongtaiwang.com&downmbps=55&password=dongtaiwang.com&servername=bing.com&insecure=1&peer=bing.com&sub_tag=noCache&upmbps=11&udp=true#073-%F0%9F%87%AB%F0%9F%87%B7%20FR%20tls%20%E2%9C%82%EF%B8%8F@GheychiAmoozesh
 hysteria://195.154.44.227:55668?alpn=h3&auth=github.com/Alvin9999-newpac/fanqiang&downmbps=20&insecure=1&upmbps=20&x_toolall-mihomo=true&udp=true#074-%F0%9F%87%AB%F0%9F%87%B7%20FR%20tls%20%E2%9C%82%EF%B8%8F@GheychiAmoozesh
 hysteria://62.210.70.191:33221?alpn=h3&auth=dongtaiwang.com&downmbps=55&protocol=udp&insecure=1&upmbps=11&x_toolall-mihomo=true&udp=true#075-%F0%9F%87%AB%F0%9F%87%B7%20FR%20tls%20%E2%9C%82%EF%B8%8F@GheychiAmoozesh
 hysteria://62.210.124.132:24667?alpn=h3&auth=dongtaiwang.com&downmbps=55&insecure=1&upmbps=11&x_toolall-mihomo=true&udp=true#076-%F0%9F%87%AB%F0%9F%87%B7%20FR%20tls%20%E2%9C%82%EF%B8%8F@GheychiAmoozesh
@@ -248,7 +249,6 @@ hysteria2://YutbgyXL1mGaSlBXDoEucWvYbrDCINgUcQ6R6_At5Pjr2xCc@admin.wwwinternetvi
 hysteria2://YutbgyXL1mGaSlBXDoEucWvYbrDCINgUcQ6R6_At5Pjr2xCc@go.wwwinternetvideo.click:443?insecure=1&sni=admin.wwwinternetvideo.click#RU
 hysteria2://YutbgyXL1mGaSlBXDoEucWvYbrDCINgUcQ6R6_At5Pjr2xCc@go2.wwwinternetvideo.click:443?insecure=1&sni=admin.wwwinternetvideo.click#RU
 hy2://H7mP2xY9kJ4nQ8wR5tF6vB3z@202.146.222.54:443?sni=vpn-hk-004.fastervpn.world&path=%2f&allow_insecure=1#%f0%9f%87%ad%f0%9f%87%b0%20HK%2043
-hysteria://dongtaiwang.com@62.210.28.175:24667?upmbps=11&downmbps=55&security=tls&sni=bing.com&insecure=1&alpn=h3#0023
 hysteria://dongtaiwang.com@137.175.82.42:25671?upmbps=11&downmbps=55&security=tls&sni=bing.com&insecure=1&alpn=h3#0047
 hysteria://204.202.24.22:35678?alpn=h3&auth=dongtaiwang.com&downmbps=20&insecure=1&upmbps=20&x_toolall-mihomo=true#0053
 hy2://kZcIGgZ56NMs0lhYOyHoBdhTmTZoibQU@172.233.38.91:47751?sni=api.push.apple.com&insecure=1&obfs=salamander&obfs-password=wyoOcudctAvHXATWFq6_2dNYgOD3htWY#0064
