@@ -247,8 +247,9 @@ object NotificationManager {
 
         // If the query interval is too short, skip this round to avoid excessive CPU usage
         if (sinceLastQueryIn < QUERY_INTERVAL_MS) {
+            // Counters were not read, so keep the old timestamp: the next read then divides the
+            // accumulated bytes by the true elapsed time instead of a too-short window.
             LogUtil.w(AppConfig.TAG, "Query interval too short: ${sinceLastQueryIn}ms, skipping")
-            lastQueryTime = queryTime
             return lastZeroSpeed
         }
         val sinceLastQueryInSeconds = sinceLastQueryIn / 1000.0
@@ -298,7 +299,8 @@ object NotificationManager {
             updateNotification(text.toString(), proxyTotal, directTotal)
         }
 
-        publishTrafficStats(proxyUplink, proxyDownlink, sinceLastQueryInSeconds)
+        // Dashboard shows everything the tunnel carried (proxied + direct-routed), like the phone does.
+        publishTrafficStats(proxyUplink + directUplink, proxyDownlink + directDownlink, sinceLastQueryInSeconds)
 
         // The only place in the app where live proxied throughput is known — the core's
         // counters reset when read, so there is exactly one reader and this is it.

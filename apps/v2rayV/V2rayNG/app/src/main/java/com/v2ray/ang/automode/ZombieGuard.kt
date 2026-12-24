@@ -236,6 +236,33 @@ class ZombieBook(private val v3: Boolean = true, private val now: () -> Long = {
         rebuild()
     }
 
+    /**
+     * Replaces the entries that came from the published blocklist (WHITELIST, strikes 0) with
+     * [list]. Host entries block that IP:port only (net24 left empty so no /24 spill-over);
+     * net entries are carried as `<a.b.c>.0` with the /24 set, which [rebuild] turns into the
+     * `n:` sibling key. Local marks are untouched. Capped so the book is not flooded.
+     */
+    fun applyRemote(list: RemoteBlocklist.Parsed) {
+        byFp.values.removeAll { it.reason == ZombieReason.WHITELIST && it.strikes == 0 }
+        val t = now()
+        var n = 0
+        for (it in list.hosts) {
+            if (it.untilMs <= t || n >= REMOTE_MAX) continue
+            val host = it.key.substringBeforeLast(':'); val port = it.key.substringAfterLast(':')
+            val fp = sha1("remote|${it.key}")
+            byFp[fp] = Entry(fp, ":$port", "", "", ZombieReason.WHITELIST, it.untilMs, 0, false, "", false, host)
+            n++
+        }
+        for (it in list.nets) {
+            if (it.untilMs <= t || n >= REMOTE_MAX) continue
+            val net = it.key.substringBeforeLast(':'); val port = it.key.substringAfterLast(':')
+            val fp = sha1("remote|net|${it.key}")
+            byFp[fp] = Entry(fp, ":$port", "", net, ZombieReason.WHITELIST, it.untilMs, 0, false, "", false, "$net.0")
+            n++
+        }
+        rebuild()
+    }
+
     fun count(): Int = entries().size
     fun countByReason(): Map<ZombieReason, Int> = entries().groupingBy { it.reason }.eachCount()
 
@@ -271,6 +298,7 @@ class ZombieBook(private val v3: Boolean = true, private val now: () -> Long = {
         val NET_STEPS = longArrayOf(2 * H, 12 * H, 48 * H)
         const val REPEAT_WINDOW_MS = 14 * 24 * H
         const val MAX_ENTRIES = 4000
+        const val REMOTE_MAX = 1500
         private val NET24_RE = Regex("^(\\d{1,3}\\.\\d{1,3}\\.\\d{1,3})\\.\\d{1,3}$")
         private val RANK = compareBy<Entry>({ !it.slow }, { it.until }, { it.strikes }, { it.reason.ordinal }, { it.tls })
 
@@ -374,6 +402,9 @@ object ZombieGuard {
     }
 
     fun restore(fp: String) = write { it.restore(fp) }
+
+    /** Feeds the published blocklist in as WHITELIST marks, replacing the previous remote ones. */
+    fun applyRemoteBlocklist(list: RemoteBlocklist.Parsed) = write { it.purgeExpired(); it.applyRemote(list) }
 
     fun emptyTrash() = write { it.clear() }
 

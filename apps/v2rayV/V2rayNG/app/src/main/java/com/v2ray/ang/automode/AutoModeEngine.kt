@@ -209,6 +209,7 @@ class AutoModeEngine(
 
         private const val FETCH_CONCURRENCY = 6
         private const val FETCH_TIMEOUT_MS = 4_000L
+        private const val BLOCKLIST_TIMEOUT_MS = 6_000L
     }
 
     private val stopped = AtomicBoolean(false)
@@ -775,6 +776,24 @@ class AutoModeEngine(
             if (AutoModeSourceManager.ensureSource(AutoModeNetwork.DEFAULT_SOURCE_URL)) {
                 report("Added the curated source list.")
             }
+            // Added after the bundle so it sits ahead of it; selectSources then pins it first.
+            // Configs that passed a real-site check in the last few hours lead the candidates.
+            AutoModeSourceManager.ensureSource(AutoModeNetwork.VERIFIED_SOURCE_URL)
+
+            // Best-effort, small timeout: servers the Actions check saw refusing real sites.
+            try {
+                kotlinx.coroutines.withTimeoutOrNull(BLOCKLIST_TIMEOUT_MS) {
+                    AutoModeNetwork.fetchText(AutoModeNetwork.BLOCKLIST_URL, proxy)
+                }?.let { body ->
+                    val parsed = RemoteBlocklist.parse(body, System.currentTimeMillis())
+                    ZombieGuard.applyRemoteBlocklist(parsed)
+                    LogUtil.i(AppConfig.TAG, "AutoMode: remote blocklist ${parsed.hosts.size} hosts, ${parsed.nets.size} nets")
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                LogUtil.w(AppConfig.TAG, "AutoMode: remote blocklist skipped: ${e.message}")
+            }
 
             val url = store.subsUrl.ifBlank { AutoModeNetwork.DEFAULT_SUBS_URL }
 
@@ -975,7 +994,10 @@ class AutoModeEngine(
 
         // Not a URI list: Clash YAML, SIP008 JSON and friends. Hand the whole body
         // to the existing parser rather than trying to sample it.
-        val payload = if (uris.isEmpty()) stripSubscriptionUrls(raw) else uris.shuffled().take(quota).joinToString("\n")
+        // The verified list is already ranked best first, so it keeps its order and a larger quota.
+        val payload = if (uris.isEmpty()) stripSubscriptionUrls(raw)
+        else if (source.url == AutoModeNetwork.VERIFIED_SOURCE_URL) uris.take(max(quota, 500)).joinToString("\n")
+        else uris.shuffled().take(quota).joinToString("\n")
         if (payload.isBlank()) return emptyList()
 
         // append = false clears whatever the previous run left in this group.
