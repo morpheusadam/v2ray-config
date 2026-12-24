@@ -1,0 +1,65 @@
+name: Verify configs
+
+# Every 3 hours: test the best candidates through real tunnels (xray-knife),
+# keep a per-server history, block servers that pass the probe URLs but cannot
+# open real sites, and put the verified ones first in every bundle.
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+    inputs:
+      budget:
+        description: "How many configs to test"
+        required: false
+        default: "5000"
+
+concurrency:
+  group: daily-update
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Test configs through real tunnels
+        env:
+          VERIFY_BUDGET: ${{ inputs.budget || '5000' }}
+        run: bash .github/verify.sh
+
+      - name: Commit results
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add subs README*.md
+          if git diff --cached --quiet; then
+            echo "nothing changed"
+            exit 0
+          fi
+          ok=$(grep -cE '^[a-z0-9]+://' subs/bundles/verified.txt || true)
+          git commit -m "Verify: ${ok:-0} configs open real sites"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs && git push && exit 0
+            sleep 10
+          done
+          exit 1
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "## Verify"
+            echo
+            echo "- verified: $(grep -cE '^[a-z0-9]+://' subs/bundles/verified.txt 2>/dev/null || echo 0)"
+            echo "- report: [subs/verify/report.json](subs/verify/report.json)"
+          } >> "$GITHUB_STEP_SUMMARY"

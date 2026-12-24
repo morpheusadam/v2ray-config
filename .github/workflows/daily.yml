@@ -81,6 +81,13 @@ jobs:
             ${{ inputs.skip_proxies && '--skip-proxies' || '' }} \
             ${{ inputs.skip_search && '--skip-search' || '' }}
 
+      - name: Test the best through real tunnels
+        continue-on-error: true
+        timeout-minutes: 55
+        env:
+          VERIFY_BUDGET: "5000"
+        run: bash .github/verify.sh
+
       - name: Commit whatever changed
         run: |
           git config user.name  "github-actions[bot]"
@@ -93,7 +100,11 @@ jobs:
           subs=$(grep -c '^https' subs/all.txt || true)
           proxies=$(grep -cE '^[a-z0-9]+://' proxies/all.txt || true)
           git commit -m "Update: ${subs:-0} subscriptions, ${proxies:-0} proxies"
-          git push
+          for i in 1 2 3; do
+            git push && exit 0
+            git pull --rebase -X theirs || exit 1
+          done
+          exit 1
 
       - name: Summary
         if: always()
