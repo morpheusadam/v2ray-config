@@ -1,0 +1,17 @@
+{
+ "ranAt": "2026-12-24T00:15:28Z",
+ "tested": 5000,
+ "verdicts": {
+  "o": 777,
+  "w": 15,
+  "f": 0,
+  "p": 49,
+  "d": 4159
+ },
+ "verified": 272,
+ "blockedHosts": 15,
+ "blockedNets": 1,
+ "removedFromBundles": 54,
+ "history": 5000,
+ "topSources": []
+}

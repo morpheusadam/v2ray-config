@@ -138,6 +138,17 @@ lines. Each also exists as `-base64.txt` for clients that insist on it.
 <!-- BUNDLES:END -->
 
 <!-- VERIFIED:START -->
+Last check 2026-12-24T00:15:28Z: 5000 servers tested through real sites (YouTube, Wikipedia, BBC), not just a ping.
+
+| Result | Servers |
+|---|---|
+| ✅ opened real sites | 777 |
+| 🚫 whitelist-only (ping works, sites don't) | 15 |
+| 🧊 froze under load | 0 |
+| ⚠️ partial | 49 |
+| ❌ dead | 4159 |
+
+**verified** (272): `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/verified.txt` · **verified-lite**: `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/verified-lite.txt` · **verified-iran**: `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/verified-iran.txt`
 <!-- VERIFIED:END -->
 
 Pick `mini` or `lite` on a slow connection, `vless` or `reality` if you know what your
