@@ -137,6 +137,9 @@ lines. Each also exists as `-base64.txt` for clients that insist on it.
 | **iran** | 3000 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/iran.txt` |
 <!-- BUNDLES:END -->
 
+<!-- VERIFIED:START -->
+<!-- VERIFIED:END -->
+
 Pick `mini` or `lite` on a slow connection, `vless` or `reality` if you know what your
 network tolerates, `best` if you would rather have forty servers that work than four
 thousand that might. The full index is at

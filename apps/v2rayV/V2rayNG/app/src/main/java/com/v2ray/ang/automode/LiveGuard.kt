@@ -157,6 +157,9 @@ object LiveGuard {
     /** The tunnel is healthy only when a real site opens, not just the check URLs. */
     private fun fetchOk(): Boolean = webOk(SpeedProbe.localProxy())
 
+    /** The last [measure] saw the check URLs answer while every real site failed. */
+    @Volatile private var lastWhitelist = false
+
     private fun webOk(proxy: java.net.Proxy): Boolean = VerifyTargets.OPEN_WEB.any {
         SpeedProbe.download(it, proxy, maxBytes = 2048, maxMs = 4000).httpCode in 200..399
     }
@@ -165,13 +168,14 @@ object LiveGuard {
     private fun measure(withSpeed: Boolean, fetchTargets: Boolean = true): Sample {
         val proxy = SpeedProbe.localProxy()
         var ok = 0
+        lastWhitelist = false
         if (fetchTargets) {
             for ((i, url) in VerifyTargets.GLOBAL.withIndex()) {
                 if (SpeedProbe.download(url, proxy, maxBytes = 2048, maxMs = 4000).httpCode in 200..399) ok++
                 if (ok >= LiveCheck.MIN_TARGETS || ok + (VerifyTargets.GLOBAL.size - i - 1) < LiveCheck.MIN_TARGETS) break
             }
             // 2 check URLs alone are not enough: a whitelist-only server passes those.
-            if (ok >= LiveCheck.MIN_TARGETS && !webOk(proxy)) ok = LiveCheck.MIN_TARGETS - 1
+            if (ok >= LiveCheck.MIN_TARGETS && !webOk(proxy)) { ok = LiveCheck.MIN_TARGETS - 1; lastWhitelist = true }
         } else ok = LiveCheck.MIN_TARGETS
         // Too few targets answered: the verdict is ZOMBIE whatever the speed sample says, and
         // that sample costs up to 8 s per URL on a dead tunnel. Skipping it is what lets a
@@ -189,7 +193,8 @@ object LiveGuard {
      */
     private suspend fun fail(ctx: Context, guid: String, verdict: LiveVerdict, why: String, reason: SwitchReason, mark: Boolean = true): Boolean {
         LogUtil.i(AppConfig.TAG, "$TAG: $guid $verdict ($why)")
-        val markAs = if (!mark) null else if (verdict == LiveVerdict.SLOW) ZombieReason.FLAKY else ZombieReason.DEAD_AFTER_CONNECT
+        val markAs = if (!mark) null else if (verdict == LiveVerdict.SLOW) ZombieReason.FLAKY
+            else if (lastWhitelist) ZombieReason.WHITELIST else ZombieReason.DEAD_AFTER_CONNECT
         var res = Supervisor.request(ctx, reason, why, guid, markAs)
         while (res.kind == Supervisor.Kind.NO_CANDIDATE) {
             LogUtil.i(AppConfig.TAG, "$TAG: no verified alternative yet, searching")

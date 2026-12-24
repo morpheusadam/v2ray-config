@@ -83,7 +83,7 @@ object GoLiveGate {
             val dnsRes = withTimeoutOrNull(left()) { dDns.await() } ?: DnsResult.FAIL
             val g3 = withTimeoutOrNull(left()) { d3.await() } ?: false
             val web = withTimeoutOrNull(left()) { dWeb.await() } ?: false
-            if (!web) return@withContext fail(GateFail.HTTP)
+            if (!web) return@withContext fail(GateFail.WHITELIST)
 
             val bytes = prog.bytes.get()
             val kbps = kbpsOf(prog)

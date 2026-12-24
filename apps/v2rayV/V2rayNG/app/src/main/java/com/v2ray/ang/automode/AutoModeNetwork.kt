@@ -43,6 +43,18 @@ object AutoModeNetwork {
         "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/best.txt"
 
     /**
+     * Configs that passed a real-site check in GitHub Actions in the last few hours, ranked
+     * best first (at most 500). Fetched ahead of [DEFAULT_SOURCE_URL] and its configs lead the
+     * candidate list; when it is missing or empty the run simply continues with the bundle.
+     */
+    const val VERIFIED_SOURCE_URL =
+        "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/verified.txt"
+
+    /** Servers the Actions check found refusing real sites, with an expiry each. See [RemoteBlocklist]. */
+    const val BLOCKLIST_URL =
+        "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/verify/blocklist.json"
+
+    /**
      * The catalog of other people's subscription links, kept as a second source of variety.
      *
      * It is where the bundle above ultimately comes from, and a run that samples it can

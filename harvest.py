@@ -630,7 +630,49 @@ def score_sub(record: dict) -> float:
         "modern": record.get("modernRatio", 0.0),
     }
     record["scoreParts"] = {k: round(v, 3) for k, v in parts.items()}
-    return round(100.0 * sum(SUB_WEIGHTS[k] * v for k, v in parts.items()), 2)
+    base = 100.0 * sum(SUB_WEIGHTS[k] * v for k, v in parts.items())
+    # Real traffic beats every proxy for it. Once verify.py has pushed enough of a source's
+    # servers through real sites, that rate carries almost half the score: a list whose
+    # servers answer a ping but open nothing sinks, however fresh and large it is.
+    real_q, real_n = record.get("realQ"), record.get("realTested") or 0
+    if real_q is not None and real_n >= 8:
+        record["scoreParts"]["real"] = round(real_q, 3)
+        base = 0.55 * base + 0.45 * 100.0 * real_q
+    return round(base, 2)
+
+
+VERIFY_DIR = HERE / "subs" / "verify"
+_REAL_CACHE: dict | None = None
+
+
+def attach_real(url: str, record: dict) -> None:
+    """Copies verify.py's per-source real-traffic rate onto a sub record."""
+    global _REAL_CACHE
+    if _REAL_CACHE is None:
+        _REAL_CACHE = load_json(VERIFY_DIR / "sources.json", {}).get("sources", {})
+    real = _REAL_CACHE.get(url)
+    if real:
+        record["realQ"] = real.get("q")
+        record["realTested"] = round(real.get("t", 0), 1)
+
+
+def verify_blocked() -> tuple[set, set]:
+    """host:port and a.b.c:port that verify.py caught passing gstatic but resetting real sites."""
+    data = load_json(VERIFY_DIR / "blocklist.json", {})
+    stamp = now_iso()
+    hosts = {k for k, exp in data.get("hosts", {}).items() if exp > stamp}
+    nets = {k for k, exp in data.get("nets", {}).items() if exp > stamp}
+    return hosts, nets
+
+
+def write_verify_owners(owner: dict) -> None:
+    """host:port -> index of the source it was kept from, for verify.py's per-source rates."""
+    VERIFY_DIR.mkdir(parents=True, exist_ok=True)
+    sources = sorted(set(owner.values()))
+    index = {u: i for i, u in enumerate(sources)}
+    (VERIFY_DIR / "sources.txt").write_text("\n".join(sources) + "\n", encoding="utf-8")
+    (VERIFY_DIR / "owners.tsv").write_text(
+        "".join(f"{k}\t{index[u]}\n" for k, u in owner.items()), encoding="utf-8")
 
 
 # Diagnostic only — proxies/all.txt is deliberately *not* sorted by this. The app shuffles
@@ -1152,6 +1194,7 @@ def stage_prove(args, origin: dict[str, str] | None = None) -> dict:
 
         record["modernRatio"] = round(min(1.0, verdict.markers / max(1, verdict.configs)), 3)
 
+        attach_real(url, record)
         record["score"] = score_sub(record)
 
     status["generatedAt"] = stamp
@@ -1217,6 +1260,9 @@ def write_bundles(results: list, status: dict, geo: bool = False,
     links = status.get("links", {})
     ranked: list[tuple[float, str, str]] = []      # score, scheme, uri
     seen: set[tuple[str, int]] = set()
+    owner: dict[str, str] = {}
+    bl_hosts, bl_nets = verify_blocked()
+    skipped = 0
 
     # Best sources first, so deduplication keeps the copy that came from the better list.
     for url, verdict, _, _ in sorted(
@@ -1229,11 +1275,21 @@ def write_bundles(results: list, status: dict, geo: bool = False,
             if endpoint is None or endpoint in seen:
                 continue
             seen.add(endpoint)
+            key = f"{endpoint[0].lower()}:{endpoint[1]}"
+            net = endpoint[0].rsplit(".", 1)[0] + f":{endpoint[1]}"
+            if key in bl_hosts or net in bl_nets:
+                skipped += 1
+                continue
+            owner[key] = url
             ranked.append((score, uri.split("://", 1)[0].lower(), uri.strip()))
 
     if not ranked:
         log("no configs collected — no bundles written")
         return 0
+
+    if skipped:
+        log(f"bundles: {skipped} whitelist-only endpoints left out (subs/verify/blocklist.json)")
+    write_verify_owners(owner)
 
     BUNDLE_DIR.mkdir(parents=True, exist_ok=True)
     written: list[tuple[str, int]] = []
@@ -1344,8 +1400,9 @@ def stage_write_subs(args, status: dict | None = None) -> int:
 
     # Rescored from the stored measurements every time, so that changing a weight takes
     # effect on the next write rather than only on links measured after the change.
-    for record in links.values():
+    for url, record in links.items():
         if record.get("kind") == "configs":
+            attach_real(url, record)
             record["score"] = score_sub(record)
 
     retired = prune_stale(links, alive_key="lastAlive", change_key="lastChanged",

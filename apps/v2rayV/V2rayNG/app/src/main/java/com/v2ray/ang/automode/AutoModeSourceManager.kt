@@ -452,7 +452,13 @@ object AutoModeSourceManager {
                 .take(wanted)
         }
 
-        return picked
+        return pinVerifiedFirst(picked, live)
+    }
+
+    /** The verified list, when it is live, always rides along and always goes first. */
+    fun pinVerifiedFirst(picked: List<AutoModeSource>, live: List<AutoModeSource>): List<AutoModeSource> {
+        val v = live.firstOrNull { it.url == AutoModeNetwork.VERIFIED_SOURCE_URL } ?: return picked
+        return listOf(v) + picked.filter { it !== v }
     }
 
     /**
