@@ -44,7 +44,7 @@ class FastToolsActivity : AppCompatActivity() {
         setContentView(ScrollView(this).apply { addView(box, ViewGroup.LayoutParams(-1, -2)) })
         if (prefs.decodeLong("firstUse", 0) == 0L) prefs.encode("firstUse", System.currentTimeMillis())
         render()
-        maybeAskShare()
+        if (intent.getBooleanExtra(EXTRA_PREVIEW_SHARE, false)) preview() else maybeAskShare()
     }
 
     private fun btn(text: String, onClick: () -> Unit) = Button(this).apply { this.text = text; setOnClickListener { onClick() } }
@@ -111,6 +111,7 @@ class FastToolsActivity : AppCompatActivity() {
             lineKBps = LineBaseline.cached(AutoModeHistory.networkKey),
             weights = ScoreWeights.current(),
             subStats = sl.stats("s:"), bucketStats = sl.stats("b:"), top = top,
+            keyStats = com.v2ray.ang.automode.ai.KeyOutcomes.snapshot(),
         )
     }
 
@@ -147,11 +148,7 @@ class FastToolsActivity : AppCompatActivity() {
 
     private fun maybeAskShare() {
         val now = System.currentTimeMillis()
-        if (prefs.decodeBool("never", false)) return
-        val first = prefs.decodeLong("firstUse", now)
-        val last = prefs.decodeLong("lastAsk", 0)
-        val due = if (last == 0L) now - first >= 3 * 86_400_000L else now - last >= 7 * 86_400_000L
-        if (!due) return
+        if (!com.v2ray.ang.automode.ai.SharePrompt.due(prefs.decodeLong("firstUse", 0), prefs.decodeLong("lastAsk", 0), prefs.decodeBool("never", false), false, now)) return
         prefs.encode("lastAsk", now)
         AlertDialog.Builder(this)
             .setMessage("با زدن این دکمه اطلاعات کانفیگ‌های پایدار رو با ما به اشتراک می‌ذارید تا برنامه رو سریع‌تر کنیم")
@@ -159,4 +156,5 @@ class FastToolsActivity : AppCompatActivity() {
             .setNeutralButton("بعداً", null)
             .setNegativeButton("دیگه نپرس") { _, _ -> prefs.encode("never", true) }.show()
     }
+    companion object { const val EXTRA_PREVIEW_SHARE = "preview_share" }
 }

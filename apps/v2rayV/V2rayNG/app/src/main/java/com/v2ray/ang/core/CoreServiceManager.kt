@@ -273,6 +273,8 @@ object CoreServiceManager {
      */
     private fun onUpstreamChanged(reason: String) {
         if (!reloadCore()) return
+        // Re-test the live config 2 s after the network moved (rate limited, normal hysteresis applies).
+        try { com.v2ray.ang.automode.LiveGuard.nudge(2_000L) } catch (_: Throwable) {}
 
         // Read after the reload rather than captured when the monitor was built: the callback
         // outlives any one Service instance, and holding one here would keep a stopped service

@@ -99,6 +99,33 @@ class MainActivity : HelperBaseComponentActivity() {
         checkAndRequestPermission(PermissionType.POST_NOTIFICATIONS) {}
     }
 
+    override fun onResume() {
+        super.onResume()
+        maybeAskShare()
+    }
+
+    /** Same opt-in question as the tools screen (3 d, then every 7 d); the data itself is only built after a yes + preview. */
+    private fun maybeAskShare() {
+        try {
+            val prefs = com.tencent.mmkv.MMKV.mmkvWithID("AUTO_MODE_SHARE", com.tencent.mmkv.MMKV.MULTI_PROCESS_MODE)
+            val now = System.currentTimeMillis()
+            // First launch only stamps the clock, so nothing is asked on day one.
+            if (prefs.decodeLong("firstUse", 0) == 0L) { prefs.encode("firstUse", now); return }
+            val st = mainViewModel.uiState.value
+            val busy = st.autoMode.running
+            if (!com.v2ray.ang.automode.ai.SharePrompt.due(prefs.decodeLong("firstUse", 0), prefs.decodeLong("lastAsk", 0), prefs.decodeBool("never", false), busy, now)) return
+            prefs.encode("lastAsk", now)
+            android.app.AlertDialog.Builder(this)
+                .setMessage("با زدن این دکمه اطلاعات کانفیگ‌های پایدار رو با ما به اشتراک می‌ذارید تا برنامه رو سریع‌تر کنیم")
+                .setPositiveButton("اشتراک‌گذاری") { _, _ ->
+                    startActivity(Intent(this, com.v2ray.ang.ui.automode.FastToolsActivity::class.java)
+                        .putExtra(com.v2ray.ang.ui.automode.FastToolsActivity.EXTRA_PREVIEW_SHARE, true))
+                }
+                .setNeutralButton("بعداً", null)
+                .setNegativeButton("دیگه نپرس") { _, _ -> prefs.encode("never", true) }.show()
+        } catch (_: Throwable) {}
+    }
+
     @Composable
     override fun ScreenContent() {
         BackHandler { moveTaskToBack(false) }

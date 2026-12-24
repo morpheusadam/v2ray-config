@@ -69,6 +69,10 @@ object LiveTiming {
     const val HEALTH_MS = 30_000L
     const val HARD_RECHECK_MS = 6_000L
     const val BAD_RECHECK_MS = 45_000L
+    /** Early probes (network change, failing-host burst) at most this often. */
+    const val NUDGE_MIN_GAP_MS = 10_000L
+
+    fun mayNudge(lastNudgeAt: Long, now: Long): Boolean = now - lastNudgeAt >= NUDGE_MIN_GAP_MS
 
     /** After a failed tunnel probe the next probe comes quickly; healthy = the normal tick. */
     fun nextHealthDelay(consecutiveFails: Int): Long = if (consecutiveFails > 0) HARD_RECHECK_MS else HEALTH_MS

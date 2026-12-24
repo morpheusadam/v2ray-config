@@ -43,4 +43,22 @@ class ShareDataTest {
     @Test fun escapeHandlesQuotesAndControls() {
         assertEquals("\"a\\\"b\\\\c d\"", ShareData.esc("a\"b\\c\nd"))
     }
+
+    @Test fun keyStatsAreAggregatedCountsOnly() {
+        val keys = mapOf("a.example.com:443" to (5 to 1), "b.example.com:8443" to (0 to 0), "c.example.com:443" to (2 to 7))
+        val json = ShareData.keysJson(keys)
+        assertEquals("{\"c.example.com:443\":{\"ok\":2,\"fail\":7},\"a.example.com:443\":{\"ok\":5,\"fail\":1}}".length, json.length)
+        assertFalse(json.contains("b.example.com"))
+        val full = ShareData.build("2.7.0", "26.12.22", "wifi", "", 1, DoubleArray(11), emptyMap(), emptyMap(), emptyList(), keys)
+        assertTrue(full.contains("\"keys\":{"))
+        assertTrue(full.contains("\"a.example.com:443\":{\"ok\":5,\"fail\":1}"))
+        for (s in secrets) assertFalse(full.contains(s))
+    }
+
+    @Test fun keyStatsCappedAndDefaultEmpty() {
+        val many = (1..150).associate { "h$it.example.com:443" to (1 to 0) }
+        assertEquals(ShareData.MAX_KEYS, Regex("\"ok\"").findAll(ShareData.keysJson(many)).count())
+        val full = ShareData.build("2.7.0", "x", "wifi", "", 1, DoubleArray(11), emptyMap(), emptyMap(), emptyList())
+        assertTrue(full.endsWith("\"keys\":{}}"))
+    }
 }

@@ -449,6 +449,7 @@ class MainViewModel(
         viewModelScope.launch(ioDispatcher) {
             try {
                 NoticeManager.refresh()
+                com.v2ray.ang.notice.UpdateNotice.refresh()
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (error: Exception) {
@@ -459,7 +460,8 @@ class MainViewModel(
     }
 
     private fun publishNotice() {
-        val notice = NoticeManager.current()
+        // A newer release outranks a remote notice: the red update card is the one thing that must not be missed.
+        val notice = com.v2ray.ang.notice.UpdateNotice.current() ?: NoticeManager.current()
         _uiState.update { it.copy(dashboard = it.dashboard.copy(notice = notice)) }
     }
 

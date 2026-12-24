@@ -45,16 +45,34 @@ object LiveGuard {
     @Volatile private var job: Job? = null
     @Volatile private var settled = false
     @Volatile private var holdUntil = 0L
+    @Volatile private var connectedAt = 0L
+    @Volatile private var dropNoted = false
+    @Volatile private var nudgeAt = 0L
+    @Volatile private var lastNudge = 0L
     private var manualCursor = 0
+
+    /**
+     * Asks for an early health probe (network change +2 s, or a burst of failing hosts). Rate limited;
+     * the probe goes through the normal 2-strike hysteresis and the Supervisor's hold / burst limits,
+     * so a nudge can never cause a switch storm. No-op while no loop runs.
+     */
+    fun nudge(delayMs: Long, now: Long = System.currentTimeMillis()) {
+        if (job == null || !LiveTiming.mayNudge(lastNudge, now)) return
+        lastNudge = now
+        nudgeAt = now + delayMs
+    }
 
     fun start(context: Context) {
         stop()
+        nudgeAt = 0L
+        FailureWatcher.start()
         val app = context.applicationContext
         job = scope.launch { try { loop(app) } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Throwable) { LogUtil.e(AppConfig.TAG, "$TAG failed", e) } }
     }
 
     fun stop() {
         settled = false
+        FailureWatcher.stop()
         job?.cancel()
         job = null
     }
@@ -66,6 +84,8 @@ object LiveGuard {
 
     private suspend fun loop(ctx: Context) {
         settled = false
+        connectedAt = System.currentTimeMillis()
+        dropNoted = false
         delay(SETTLE_MS)
         val current = MmkvManager.getSelectServer() ?: return
         var verdict = judge(measure(withSpeed = true))
@@ -85,7 +105,13 @@ object LiveGuard {
         var recheckAt = 0L
         while (true) {
             val due = if (recheckAt > 0L) minOf(nextHealthAt, recheckAt) else nextHealthAt
-            delay((due - System.currentTimeMillis()).coerceAtLeast(0L))
+            while (true) { // sleeps in 1 s slices so a nudge() can wake the probe early
+                val t = System.currentTimeMillis()
+                val na = nudgeAt
+                if (na in 1..t) { nudgeAt = 0L; nextHealthAt = minOf(nextHealthAt, t); break }
+                if (t >= due) break
+                delay(minOf(due - t, 1_000L))
+            }
             val guid = MmkvManager.getSelectServer() ?: return
             var now = System.currentTimeMillis()
 
@@ -195,6 +221,8 @@ object LiveGuard {
         LogUtil.i(AppConfig.TAG, "$TAG: $guid $verdict ($why)")
         val markAs = if (!mark) null else if (verdict == LiveVerdict.SLOW) ZombieReason.FLAKY
             else if (lastWhitelist) ZombieReason.WHITELIST else ZombieReason.DEAD_AFTER_CONNECT
+        // UDP config that connected and died within ~30 s: count it towards a pool demotion (bounded, 2 strikes).
+        if (mark && !dropNoted) try { dropNoted = true; MmkvManager.decodeServerConfig(guid)?.let { com.v2ray.ang.automode.ai.KeyOutcomes.fail(it); LastGoodPool.noteEarlyDrop(it, System.currentTimeMillis() - connectedAt) } } catch (_: Throwable) {}
         var res = Supervisor.request(ctx, reason, why, guid, markAs)
         while (res.kind == Supervisor.Kind.NO_CANDIDATE) {
             LogUtil.i(AppConfig.TAG, "$TAG: no verified alternative yet, searching")
