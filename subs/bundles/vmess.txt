@@ -1,6 +1,6 @@
 # format: v1
-# vmess — 10694 configs, generated 2026-12-24T01:02:18Z by harvest.py
-# vmess only, best source first. Verified first, dead/whitelist-only removed (2026-12-24T01:02:15Z).
+# vmess — 10694 configs, generated 2026-12-24T01:10:17Z by harvest.py
+# vmess only, best source first. Verified first, dead/whitelist-only removed (2026-12-24T01:10:14Z).
 # Built from sources this project fetched, decoded and scored itself.
 # https://github.com/morpheusadam/v2ray-config
 
