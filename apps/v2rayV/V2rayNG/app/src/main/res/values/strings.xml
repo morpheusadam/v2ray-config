@@ -666,4 +666,17 @@ A mirror serves the same files from somewhere else — but whoever runs it then 
     <string name="health_bad_switched">Big drop - switched</string>
     <string name="health_measuring">Checking</string>
     <string name="health_detail">ping %1$d ms (was %2$d) · speed %3$d KB/s (was %4$d)</string>
+    <string name="title_pref_bypass_iran_apps">Bypass Iranian banking apps</string>
+    <string name="summary_pref_bypass_iran_apps">Keeps known Iranian bank and payment apps outside the VPN so they work normally. Off by default; takes effect on the next connect.</string>
+    <string name="title_pref_ech_global">Encrypted ClientHello (ECH) for all TLS</string>
+    <string name="summary_pref_ech_global">Hides the site name in the TLS handshake using a DNS-over-HTTPS lookup. Off by default; profiles with their own ECH value keep it.</string>
+    <string name="pool_title">Live pool</string>
+    <string name="pool_empty">No verified configs yet</string>
+    <string name="pool_active">active</string>
+    <string name="battery_prompt_msg">To keep the VPN alive when the screen is off, allow v2rayV to ignore battery optimization.</string>
+    <string name="battery_prompt_yes">Allow</string>
+    <string name="battery_prompt_later">Later</string>
+    <string name="widget_status_on">Connected</string>
+    <string name="widget_status_off">Disconnected</string>
+    <string name="title_import_url">Import rulesets from URL (clipboard link)</string>
 </resources>

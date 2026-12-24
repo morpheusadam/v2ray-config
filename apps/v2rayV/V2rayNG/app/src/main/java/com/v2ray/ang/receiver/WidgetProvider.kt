@@ -11,6 +11,7 @@ import com.v2ray.ang.AppConfig
 import com.v2ray.ang.R
 import com.v2ray.ang.core.CoreServiceManager
 import com.v2ray.ang.core.LauncherManager
+import com.v2ray.ang.handler.MmkvManager
 
 class WidgetProvider : AppWidgetProvider() {
     /**
@@ -45,6 +46,12 @@ class WidgetProvider : AppWidgetProvider() {
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
         remoteViews.setOnClickPendingIntent(R.id.layout_switch, pendingIntent)
+        remoteViews.setTextViewText(R.id.text_status, context.getString(if (isRunning) R.string.widget_status_on else R.string.widget_status_off))
+        // Current ping = the stored test delay of the selected server (no new test is run).
+        val ping = if (isRunning) {
+            runCatching { MmkvManager.getSelectServer()?.let { MmkvManager.decodeServerAffiliationInfo(it)?.testDelayMillis } }.getOrNull() ?: 0L
+        } else 0L
+        remoteViews.setTextViewText(R.id.text_ping, if (ping > 0) "${ping}ms" else "")
         if (isRunning) {
             remoteViews.setInt(R.id.image_switch, "setImageResource", R.drawable.ic_stop_24dp)
             remoteViews.setInt(R.id.layout_background, "setBackgroundResource", R.drawable.ic_rounded_corner_active)

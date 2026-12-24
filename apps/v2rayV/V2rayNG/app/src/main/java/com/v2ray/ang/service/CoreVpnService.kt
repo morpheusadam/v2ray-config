@@ -278,6 +278,11 @@ class CoreVpnService : VpnService(), ServiceControl {
         } catch (e: PackageManager.NameNotFoundException) {
             LogUtil.e(AppConfig.TAG, "StartCore-VPN: Failed to exclude self from the tunnel", e)
         }
+        // Optional preset (off by default): Iranian banking/payment apps stay outside the tunnel.
+        // Not-installed packages throw NameNotFoundException, ignored one by one.
+        for (pkg in com.v2ray.ang.handler.BypassPreset.active(MmkvManager.decodeSettingsBool(com.v2ray.ang.handler.BypassPreset.PREF, false))) {
+            try { builder.addDisallowedApplication(pkg) } catch (_: Exception) { }
+        }
     }
 
     /**

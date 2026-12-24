@@ -219,6 +219,7 @@ fun DashboardScreen(
             )
 
             GoldenCard(rows = golden, onTap = onGoldenTap)
+            PoolCard()
             HealthLine(connected = state.connected, measuring = autoModeRunning)
 
             // One slot, two tenants. While a run is finding a server the space belongs to

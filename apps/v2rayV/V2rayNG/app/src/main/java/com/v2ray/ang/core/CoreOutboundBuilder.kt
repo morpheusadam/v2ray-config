@@ -556,7 +556,9 @@ object CoreOutboundBuilder {
             serverName = sni.nullIfBlank(),
             fingerprint = profileItem.fingerPrint.nullIfBlank(),
             alpn = profileItem.alpn?.split(",")?.map { it.trim() }?.filter { it.isNotEmpty() }.takeIf { !it.isNullOrEmpty() },
-            echConfigList = profileItem.echConfigList.nullIfBlank(),
+            echConfigList = com.v2ray.ang.handler.EchPolicy.resolve(
+                MmkvManager.decodeSettingsBool(com.v2ray.ang.handler.EchPolicy.PREF, false),
+                profileItem.echConfigList, streamSecurity, sni, sni.isNotNullEmpty() && Utils.isDomainName(sni)),
             verifyPeerCertByName = profileItem.verifyPeerCertByName.nullIfBlank(),
             pinnedPeerCertSha256 = profileItem.pinnedCA256.nullIfBlank(),
             publicKey = profileItem.publicKey.nullIfBlank(),

@@ -3,4 +3,5 @@
     android:initialLayout="@layout/widget_switch"
     android:minWidth="20dp"
     android:minHeight="20dp"
+    android:updatePeriodMillis="1800000"
     android:widgetCategory="home_screen|keyguard" />

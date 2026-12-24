@@ -82,6 +82,8 @@ fun SettingsScreen(
     var localDns by rememberMmkvBool(AppConfig.PREF_LOCAL_DNS_ENABLED, false)
     var fakeDns by rememberMmkvBool(AppConfig.PREF_FAKE_DNS_ENABLED, false)
     var appendHttpProxy by rememberMmkvBool(AppConfig.PREF_APPEND_HTTP_PROXY, false)
+    var bypassIranApps by rememberMmkvBool(com.v2ray.ang.handler.BypassPreset.PREF, false)
+    var echGlobal by rememberMmkvBool(com.v2ray.ang.handler.EchPolicy.PREF, false)
     var vpnDns by rememberMmkvString(AppConfig.PREF_VPN_DNS, "")
     var vpnBypassLan by rememberMmkvString(AppConfig.PREF_VPN_BYPASS_LAN, "0")
     var vpnInterfaceAddress by rememberMmkvString(AppConfig.PREF_VPN_INTERFACE_ADDRESS_CONFIG_INDEX, "0")
@@ -293,6 +295,19 @@ fun SettingsScreen(
                     checked = appendHttpProxy,
                     enabled = effectiveLocalProxy,
                     onCheckedChange = { appendHttpProxy = it }
+                )
+                SettingsSwitchItem(
+                    title = stringResource(R.string.title_pref_bypass_iran_apps),
+                    summary = stringResource(R.string.summary_pref_bypass_iran_apps),
+                    checked = bypassIranApps,
+                    enabled = isVpn,
+                    onCheckedChange = { bypassIranApps = it }
+                )
+                SettingsSwitchItem(
+                    title = stringResource(R.string.title_pref_ech_global),
+                    summary = stringResource(R.string.summary_pref_ech_global),
+                    checked = echGlobal,
+                    onCheckedChange = { echGlobal = it }
                 )
                 SettingsListItem(
                     title = stringResource(R.string.title_pref_vpn_bypass_lan),

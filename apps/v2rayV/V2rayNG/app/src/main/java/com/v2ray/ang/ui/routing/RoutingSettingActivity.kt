@@ -73,6 +73,7 @@ import sh.calvin.reorderable.rememberReorderableLazyListState
 private enum class RoutingMenuAction(@StringRes val labelRes: Int) {
     ImportPredefined(R.string.routing_settings_import_predefined_rulesets),
     ImportClipboard(R.string.routing_settings_import_rulesets_from_clipboard),
+    ImportUrl(R.string.title_import_url),
     ImportQRCode(R.string.routing_settings_import_rulesets_from_qrcode),
     ExportClipboard(R.string.routing_settings_export_rulesets_to_clipboard)
 }
@@ -110,6 +111,7 @@ class RoutingSettingActivity : HelperBaseComponentActivity() {
             },
             onImportPredefined = { type -> importPredefined(type) },
             onImportClipboard = { importFromClipboard() },
+            onImportUrl = { importFromUrl() },
             onImportQRcode = { importQRcode() },
             onExportClipboard = { export2Clipboard() }
         )
@@ -159,6 +161,29 @@ class RoutingSettingActivity : HelperBaseComponentActivity() {
         }
     }
 
+    /** Rule-set URL: the clipboard holds an http(s) link to a JSON array of rulesets; it is fetched and imported. */
+    private fun importFromUrl() {
+        val link = try { Utils.getClipboard(this).trim() } catch (e: Exception) { toastError(R.string.toast_failure); return }
+        if (!(link.startsWith("http://") || link.startsWith("https://")) || link.contains(' ') || link.contains('\n')) {
+            toastError(R.string.toast_failure)
+            return
+        }
+        lifecycleScope.launch(Dispatchers.IO) {
+            val body = runCatching {
+                com.v2ray.ang.util.HttpUtil.getUrlContent(com.v2ray.ang.dto.UrlContentRequest(url = link, timeout = 15000))
+            }.getOrNull()
+            val ok = !body.isNullOrBlank() && SettingsManager.resetRoutingRulesets(body)
+            withContext(Dispatchers.Main) {
+                if (ok) {
+                    viewModel.reload()
+                    toastSuccess(R.string.toast_success)
+                } else {
+                    toastError(R.string.toast_failure)
+                }
+            }
+        }
+    }
+
     private fun importQRcode() {
         launchQRCodeScanner { scanResult ->
             if (scanResult != null) {
@@ -198,6 +223,7 @@ fun RoutingSettingScreen(
     onDomainStrategySelected: (String) -> Unit,
     onImportPredefined: (RoutingType) -> Unit,
     onImportClipboard: () -> Unit,
+    onImportUrl: () -> Unit,
     onImportQRcode: () -> Unit,
     onExportClipboard: () -> Unit
 ) {
@@ -245,6 +271,7 @@ fun RoutingSettingScreen(
                                 when (action) {
                                     RoutingMenuAction.ImportPredefined -> showPresetDialog = true
                                     RoutingMenuAction.ImportClipboard -> onImportClipboard()
+                                    RoutingMenuAction.ImportUrl -> onImportUrl()
                                     RoutingMenuAction.ImportQRCode -> onImportQRcode()
                                     RoutingMenuAction.ExportClipboard -> onExportClipboard()
                                 }

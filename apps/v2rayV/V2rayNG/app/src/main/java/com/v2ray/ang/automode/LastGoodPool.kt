@@ -59,6 +59,11 @@ object LastGoodPool {
         return fresh
     }
 
+    /** Read-only view for the dashboard: fresh members, newest first. Never prunes or saves. */
+    @Synchronized
+    fun snapshot(now: Long = System.currentTimeMillis()): List<Item> =
+        load().items.filter { it.profile != null && it.at + TTL_MS >= now }.sortedByDescending { it.at }
+
     @Synchronized
     fun record(guid: String, p: ProfileItem, now: Long = System.currentTimeMillis()) {
         val b = load()

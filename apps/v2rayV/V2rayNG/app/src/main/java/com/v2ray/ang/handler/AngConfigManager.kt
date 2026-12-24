@@ -185,7 +185,7 @@ object AngConfigManager {
             count = parseBatchConfig(server, subid, append)
         }
         if (count <= 0 && tunnels <= 0) {
-            count = parseCustomConfigServer(server, subid, append)
+            count = parseCustomConfigServer(server?.let { JsonOutboundImport.wrap(it) } ?: server, subid, append)
         }
         count += tunnels
 
@@ -677,7 +677,7 @@ object AngConfigManager {
             count = parseBatchConfig(server, subid, append)
         }
         if (count <= 0 && tunnels <= 0) {
-            count = parseCustomConfigServer(server, subid, append)
+            count = parseCustomConfigServer(server?.let { JsonOutboundImport.wrap(it) } ?: server, subid, append)
         }
         count += tunnels
         return count
