@@ -30,8 +30,9 @@ object NationalGate {
     private const val DOWN_URL_B = "https://cachefly.cachefly.net/1mb.test"
     private const val UP_URL = "https://speed.cloudflare.com/__up"
     private const val STEP_MS = 4_000
+    private const val DOH_URL = "https://cloudflare-dns.com/dns-query?name=www.gstatic.com&type=A"
 
-    data class Outcome(val verdict: NVerdict, val downBytes: Long, val upBytes: Long, val ms: Long)
+    data class Outcome(val verdict: NVerdict, val downBytes: Long, val upBytes: Long, val ms: Long, val dnsFallback: Boolean = false)
 
     suspend fun run(context: Context, guid: String, needUpload: Boolean): Outcome = withContext(Dispatchers.IO) {
         val t0 = System.currentTimeMillis()
@@ -48,7 +49,16 @@ object NationalGate {
         val proxy = warm.proxy!!
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
         try {
-            val g1 = httpOk(proxy, G1_URL, minOf(STEP_MS.toLong(), left()))
+            var g1 = httpOk(proxy, G1_URL, minOf(STEP_MS.toLong(), left()))
+            var viaDoh = false
+            if (!g1 && NationalGateLogic.shouldRetryViaDoh(false, false, left())) {
+                // P5: the first request may have died only on DNS (poisoned/timeout). One DoH lookup through the tunnel,
+                // then one retry by IP. Bounded by the gate's own cap; a pass is flagged dnsFallback.
+                val ip = dohLookup(proxy, minOf(STEP_MS.toLong(), left()))
+                if (ip != null && httpOk(proxy, "http://$ip/generate_204", minOf(STEP_MS.toLong(), left()), "www.gstatic.com")) {
+                    g1 = true; viaDoh = true
+                }
+            }
             if (!g1) return@withContext fail()
             val down = AtomicLong(0)
             val up = AtomicLong(0)
@@ -58,7 +68,7 @@ object NationalGate {
             withTimeoutOrNull(left()) { ul.await() }
             val d = down.get()
             val u = up.get()
-            Outcome(NationalGateLogic.verdict(true, d, u, needUpload), d, u, elapsed())
+            Outcome(NationalGateLogic.verdict(true, d, u, needUpload), d, u, elapsed(), viaDoh)
         } finally {
             scope.cancel()
             warm.stop()
@@ -75,11 +85,23 @@ object NationalGate {
         return c
     }
 
-    private fun httpOk(proxy: Proxy, url: String, budgetMs: Long): Boolean {
+    private fun dohLookup(proxy: Proxy, budgetMs: Long): String? {
+        if (budgetMs <= 100) return null
+        var c: HttpURLConnection? = null
+        return try {
+            c = open(proxy, DOH_URL, budgetMs.toInt())
+            c.setRequestProperty("Accept", "application/dns-json")
+            if (c.responseCode != 200) null
+            else NationalGateLogic.firstPublicA(c.inputStream.bufferedReader().readText().take(4096))
+        } catch (_: Throwable) { null } finally { try { c?.disconnect() } catch (_: Throwable) {} }
+    }
+
+    private fun httpOk(proxy: Proxy, url: String, budgetMs: Long, hostHeader: String? = null): Boolean {
         if (budgetMs <= 100) return false
         var c: HttpURLConnection? = null
         return try {
             c = open(proxy, url, budgetMs.toInt())
+            if (hostHeader != null) c.setRequestProperty("Host", hostHeader)
             c.responseCode in 200..399
         } catch (_: Throwable) { false } finally { try { c?.disconnect() } catch (_: Throwable) {} }
     }

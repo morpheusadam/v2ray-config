@@ -36,4 +36,17 @@ object NationalGateLogic {
         }
         return best
     }
+
+    // ---- DNS fallback (audit row 34 P5), bounded: at most ONE DoH lookup and ONE retry per gate run ----
+
+    const val DNS_RETRY_MIN_LEFT_MS = 2_500L
+
+    /** Retry the first request once, by IP, only when it failed, no retry ran yet and enough budget is left. */
+    fun shouldRetryViaDoh(g1Ok: Boolean, alreadyRetried: Boolean, leftMs: Long): Boolean =
+        !g1Ok && !alreadyRetried && leftMs >= DNS_RETRY_MIN_LEFT_MS
+
+    /** First plausible public IPv4 (poisoned answers such as 10.10.34.x, 0.0.0.0, RFC1918 are skipped) from a DoH JSON reply. */
+    fun firstPublicA(dohJson: String): String? =
+        Regex("\"data\"\\s*:\\s*\"(\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3})\"").findAll(dohJson)
+            .map { it.groupValues[1] }.firstOrNull { DnsWire.isPlausiblePublicIp(it) }
 }
