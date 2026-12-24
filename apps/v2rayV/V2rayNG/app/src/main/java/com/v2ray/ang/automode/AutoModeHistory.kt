@@ -69,7 +69,12 @@ object AutoModeHistory {
     fun draw(guid: String, now: Long = System.currentTimeMillis()): Double? {
         val r = book().recs.firstOrNull { it.guid == guid } ?: return null
         val d = decay(r, now)
-        return BetaSampler.sample(1 + (r.alpha - 1) * d, 1 + (r.beta - 1) * d)
+        val a = 1 + (r.alpha - 1) * d
+        val b = 1 + (r.beta - 1) * d
+        // 2.7 contextual stats: blend in this context's own evidence (network + hour bucket) only once it has
+        // enough samples; otherwise (a, b) is exactly the global posterior as before.
+        val (ca, cb) = com.v2ray.ang.automode.brain.Contextual.adjust(networkKey, guid, a, b)
+        return BetaSampler.sample(ca, cb)
     }
 
     /** Guids ordered best-first by one Thompson draw each; unknown guids go last. */
@@ -104,6 +109,7 @@ object AutoModeHistory {
             while (b.recs.size > KEEP) b.recs.removeAt(b.recs.size - 1)
         }
         flush()
+        com.v2ray.ang.automode.brain.Contextual.record(networkKey, guid, ok)
     }
 
     /** A DEGRADED connect: half a failure in the posterior (the config worked, but worse than before). */

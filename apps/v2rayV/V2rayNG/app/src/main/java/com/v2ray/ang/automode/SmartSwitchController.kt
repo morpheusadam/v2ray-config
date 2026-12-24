@@ -28,6 +28,11 @@ object SmartSwitchController {
     private var switcher: SmartSwitch? = null
     private var switcherGuid: String? = null
 
+    /** Today's defaults; only slowFraction moves, by at most +-30%, from this network's own speed history (2.7). */
+    private fun learnedConfig(): SmartSwitch.Config = try {
+        SmartSwitch.Config(slowFraction = com.v2ray.ang.automode.brain.LearnedSwitch.slowFraction(AutoModeHistory.networkKey))
+    } catch (_: Throwable) { SmartSwitch.Config() }
+
     /**
      * Feeds one tick of proxied traffic, in bytes per second.
      *
@@ -58,7 +63,7 @@ object SmartSwitchController {
             // A new server is judged against its own measurement, and starts with a clean
             // slate — evidence gathered through the last tunnel says nothing about this one.
             switcherGuid = guid
-            switcher = SmartSwitch(referenceMbps = store.speedByGuid[guid] ?: 0.0)
+            switcher = SmartSwitch(referenceMbps = store.speedByGuid[guid] ?: 0.0, config = learnedConfig())
                 .also { it.reset(System.currentTimeMillis()) }
             return
         }
@@ -82,7 +87,8 @@ object SmartSwitchController {
                 MmkvManager.setSelectServer(next.guid)
                 switcherGuid = next.guid
                 switcher = SmartSwitch(
-                    referenceMbps = AutoModeSourceManager.getStore().speedByGuid[next.guid] ?: 0.0
+                    referenceMbps = AutoModeSourceManager.getStore().speedByGuid[next.guid] ?: 0.0,
+                    config = learnedConfig(),
                 ).also { it.reset(System.currentTimeMillis()) }
 
                 MessageHelper.sendMsg2UI(context, AppConfig.MSG_SMART_SWITCH, reason)
