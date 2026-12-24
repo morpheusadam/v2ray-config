@@ -1,5 +1,7 @@
 package com.v2ray.ang.ui.dashboard
 
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -46,7 +48,16 @@ fun SwitchTile(
     modifier: Modifier = Modifier,
 ) {
     SecuroCard(modifier = modifier) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        // The whole row flips the switch: people tap the title, not the small thumb.
+        Row(
+            modifier = Modifier.fillMaxWidth().toggleable(
+                value = checked,
+                enabled = enabled,
+                role = Role.Switch,
+                onValueChange = onCheckedChange,
+            ),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
             Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
                 SecuroLabel(
                     text = title,
@@ -63,7 +74,7 @@ fun SwitchTile(
             }
             Switch(
                 checked = checked,
-                onCheckedChange = onCheckedChange,
+                onCheckedChange = null,
                 enabled = enabled,
                 colors = SwitchDefaults.colors(
                     checkedTrackColor = Securo.Green,
