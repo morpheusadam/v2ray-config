@@ -1,4 +1,4505 @@
 {
- "sources": {},
- "updatedAt": "2026-12-24T20:04:01Z"
+ "sources": {
+  "https://raw.githubusercontent.com/thealiiakbarii-ai/VCC/main/configs/lite.txt": {
+   "t": 61,
+   "o": 15,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/0xRadikal-Free-v2ray-fast.txt": {
+   "t": 34,
+   "o": 31,
+   "w": 0,
+   "q": 0.865
+  },
+  "https://raw.githubusercontent.com/aghorbani84/ray-finder/iran-v2ray-config-aggregator-a43af/output/sub.txt": {
+   "t": 82,
+   "o": 49,
+   "w": 0,
+   "q": 0.588
+  },
+  "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/by-country/v2ray-base64-US.txt": {
+   "t": 40,
+   "o": 40,
+   "w": 0,
+   "q": 0.953
+  },
+  "https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/data/githubmirror/clean/ss.txt": {
+   "t": 54,
+   "o": 31,
+   "w": 0,
+   "q": 0.561
+  },
+  "https://raw.githubusercontent.com/EEvanescence/4Diana/main/By-protocol/warp.txt": {
+   "t": 24,
+   "o": 22,
+   "w": 0,
+   "q": 0.852
+  },
+  "https://raw.githubusercontent.com/drmikecrypto/PulseConfigs/HEAD/protocols/shadowsocks_base64.txt": {
+   "t": 319,
+   "o": 309,
+   "w": 0,
+   "q": 0.963
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/10ium-telegram-configs-collector-non-tls": {
+   "t": 3,
+   "o": 1,
+   "w": 0,
+   "q": 0.333
+  },
+  "https://raw.githubusercontent.com/miraali1372/mirsub/main/subscription.txt": {
+   "t": 148,
+   "o": 147,
+   "w": 0,
+   "q": 0.98
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/normal/0xRadikal-Free-v2ray-fast.txt": {
+   "t": 12,
+   "o": 12,
+   "w": 0,
+   "q": 0.867
+  },
+  "https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/mini/m1n1-5ub-24.txt": {
+   "t": 58,
+   "o": 29,
+   "w": 1,
+   "q": 0.492
+  },
+  "https://ghafas.github.io/hamyarvpnproxy-sub/wireguard.txt": {
+   "t": 3,
+   "o": 0,
+   "w": 1,
+   "q": 0.167
+  },
+  "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/google/configs_base64.txt": {
+   "t": 60,
+   "o": 55,
+   "w": 0,
+   "q": 0.889
+  },
+  "https://raw.githubusercontent.com/whoahaow/rjsxrd/main/githubmirror/bypass/bypass-5.txt": {
+   "t": 74,
+   "o": 69,
+   "w": 0,
+   "q": 0.909
+  },
+  "https://raw.githubusercontent.com/zueston/proxy-hub/main/out/plain.txt": {
+   "t": 16,
+   "o": 16,
+   "w": 0,
+   "q": 0.895
+  },
+  "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/shadowsocks.txt": {
+   "t": 114,
+   "o": 110,
+   "w": 0,
+   "q": 0.949
+  },
+  "https://raw.githubusercontent.com/mani-moh/pattn/master/subs/verified.txt": {
+   "t": 16,
+   "o": 16,
+   "w": 0,
+   "q": 0.895
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/flaafix-AetrisVPN-white-list-lite-AetrisVPN.txt": {
+   "t": 44,
+   "o": 40,
+   "w": 0,
+   "q": 0.872
+  },
+  "https://raw.githubusercontent.com/EEvanescence/4Diana/refs/heads/main/By-country/Unknown.txt": {
+   "t": 10,
+   "o": 10,
+   "w": 0,
+   "q": 0.846
+  },
+  "https://raw.githubusercontent.com/whoahaow/rjsxrd/main/githubmirror/bypass/bypass-4.txt": {
+   "t": 46,
+   "o": 43,
+   "w": 0,
+   "q": 0.898
+  },
+  "https://amirrezafarnamtaheri.github.io/ConfigStream/chosen/base64.txt": {
+   "t": 4,
+   "o": 4,
+   "w": 0,
+   "q": 0.714
+  },
+  "https://raw.githubusercontent.com/EEvanescence/4Diana/refs/heads/main/By-country/US.txt": {
+   "t": 4,
+   "o": 4,
+   "w": 0,
+   "q": 0.714
+  },
+  "https://clashxw.github.io/uploads/2026/12/2-20261222.txt": {
+   "t": 5,
+   "o": 5,
+   "w": 0,
+   "q": 0.75
+  },
+  "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/wireguard.txt": {
+   "t": 13,
+   "o": 13,
+   "w": 0,
+   "q": 0.875
+  },
+  "https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/output/vless.txt": {
+   "t": 19,
+   "o": 1,
+   "w": 0,
+   "q": 0.091
+  },
+  "https://raw.githubusercontent.com/Diversan313/apex-parser/main/subs/other/countries/US/alive_US.txt": {
+   "t": 47,
+   "o": 43,
+   "w": 0,
+   "q": 0.88
+  },
+  "https://raw.githubusercontent.com/hamedcode/port-based-v2ray-configs/main/sub/port_443.txt": {
+   "t": 101,
+   "o": 29,
+   "w": 0,
+   "q": 0.288
+  },
+  "https://raw.githubusercontent.com/farshid78/Free-v2ray-Configs/main/secure/configs_base64.txt": {
+   "t": 8,
+   "o": 8,
+   "w": 0,
+   "q": 0.818
+  },
+  "https://raw.githubusercontent.com/CAA-Family/CAA_V2ray/main/splitted/iran-verified.txt": {
+   "t": 4,
+   "o": 4,
+   "w": 0,
+   "q": 0.714
+  },
+  "https://raw.githubusercontent.com/noahclanman/free-xray-gcp/main/output/Countries/United_States.txt": {
+   "t": 2,
+   "o": 2,
+   "w": 0,
+   "q": 0.6
+  },
+  "https://raw.githubusercontent.com/Mahdi0024/ProxyCollector/master/sub/proxies.txt": {
+   "t": 30,
+   "o": 30,
+   "w": 0,
+   "q": 0.939
+  },
+  "https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt": {
+   "t": 3,
+   "o": 3,
+   "w": 0,
+   "q": 0.667
+  },
+  "https://raw.githubusercontent.com/BS1388/SUB-USA/main/USA-Vless-%5B%40BS1388%5D_b64.txt": {
+   "t": 13,
+   "o": 13,
+   "w": 0,
+   "q": 0.875
+  },
+  "https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/data/githubmirror/ru-sni/vless.txt": {
+   "t": 22,
+   "o": 22,
+   "w": 0,
+   "q": 0.92
+  },
+  "https://raw.githubusercontent.com/CAA-Family/CAA_V2ray/main/splitted/iran-verified-base64.txt": {
+   "t": 5,
+   "o": 5,
+   "w": 0,
+   "q": 0.75
+  },
+  "https://raw.githubusercontent.com/drmikecrypto/PulseConfigs/HEAD/verified/configs.txt": {
+   "t": 44,
+   "o": 24,
+   "w": 2,
+   "q": 0.532
+  },
+  "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/best.txt": {
+   "t": 25,
+   "o": 23,
+   "w": 0,
+   "q": 0.857
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/split/datacenters/cloudflare.txt": {
+   "t": 1,
+   "o": 1,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://raw.githubusercontent.com/farshid78/Free-v2ray-Configs/main/google/configs.txt": {
+   "t": 3,
+   "o": 3,
+   "w": 0,
+   "q": 0.667
+  },
+  "https://raw.githubusercontent.com/cbusifabcap/daily_free_vpn/main/Z.txt": {
+   "t": 4,
+   "o": 4,
+   "w": 0,
+   "q": 0.714
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/split/protocols/vless.txt": {
+   "t": 27,
+   "o": 24,
+   "w": 0,
+   "q": 0.833
+  },
+  "https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/mini/m1n1-5ub-8.txt": {
+   "t": 9,
+   "o": 9,
+   "w": 0,
+   "q": 0.833
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/flaafix-AetrisVPN-black-list-configs.txt": {
+   "t": 3,
+   "o": 3,
+   "w": 0,
+   "q": 0.667
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/normal/gheychiamoozesh_mix_count_500": {
+   "t": 3,
+   "o": 3,
+   "w": 0,
+   "q": 0.667
+  },
+  "https://raw.githubusercontent.com/EPODONIOSz/ARISTON/data/validated.txt": {
+   "t": 27,
+   "o": 27,
+   "w": 0,
+   "q": 0.933
+  },
+  "https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/mini/m1n1-5ub-14.txt": {
+   "t": 1,
+   "o": 1,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/1000/008.txt": {
+   "t": 2,
+   "o": 2,
+   "w": 0,
+   "q": 0.6
+  },
+  "https://raw.githubusercontent.com/arsalan-codes/configx2ray-singbox/main/dist/arsalanConfs.txt": {
+   "t": 14,
+   "o": 12,
+   "w": 0,
+   "q": 0.765
+  },
+  "https://raw.githubusercontent.com/hamedcode/port-based-v2ray-configs/main/sub/port_19999.txt": {
+   "t": 1,
+   "o": 1,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://raw.githubusercontent.com/farshid78/Free-v2ray-Configs/main/secure/configs.txt": {
+   "t": 3,
+   "o": 3,
+   "w": 0,
+   "q": 0.667
+  },
+  "https://raw.githubusercontent.com/LeilaoMi/AutoMergePublicNodes-Optimized/main/output/global.txt": {
+   "t": 167,
+   "o": 166,
+   "w": 0,
+   "q": 0.982
+  },
+  "https://raw.githubusercontent.com/koffecito/KnetaProxy/main/sub/all.txt": {
+   "t": 5,
+   "o": 3,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://raw.githubusercontent.com/Kurdeus/V2ray-Workflow/main/configs/healthy.txt": {
+   "t": 8,
+   "o": 8,
+   "w": 0,
+   "q": 0.818
+  },
+  "https://raw.githubusercontent.com/elvisl8/sub-collector/main/out/merged-v2ray.txt": {
+   "t": 15,
+   "o": 15,
+   "w": 0,
+   "q": 0.889
+  },
+  "https://raw.githubusercontent.com/3inker/v2ray-subscription/main/subs/all_not_ru.txt": {
+   "t": 2,
+   "o": 2,
+   "w": 0,
+   "q": 0.6
+  },
+  "https://raw.githubusercontent.com/BIN-Network/Free-VPN-Configs/main/catalog/all.txt": {
+   "t": 13,
+   "o": 13,
+   "w": 0,
+   "q": 0.875
+  },
+  "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/all-verified/v2ray-base64-0001.txt": {
+   "t": 2,
+   "o": 2,
+   "w": 0,
+   "q": 0.6
+  },
+  "https://limilco.github.io/v2r/sub/10.txt#V2R-10": {
+   "t": 4,
+   "o": 4,
+   "w": 0,
+   "q": 0.714
+  },
+  "https://raw.githubusercontent.com/Mai-kun/vless-sub-hub/main/docs/sub/all.txt": {
+   "t": 19,
+   "o": 17,
+   "w": 0,
+   "q": 0.818
+  },
+  "https://raw.githubusercontent.com/CAA-Family/CAA_V2ray/main/splitted/by-country/US.txt": {
+   "t": 15,
+   "o": 15,
+   "w": 0,
+   "q": 0.889
+  },
+  "https://raw.githubusercontent.com/splatedk-web/vless-splate-configs-country/refs/heads/main/subscriptions/ai.txt": {
+   "t": 1,
+   "o": 1,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/fast/configs.txt": {
+   "t": 19,
+   "o": 19,
+   "w": 0,
+   "q": 0.909
+  },
+  "https://ghafas.github.io/hamyarvpnproxy-sub/warp/wireguard.txt": {
+   "t": 23,
+   "o": 21,
+   "w": 0,
+   "q": 0.846
+  },
+  "https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/mini/m1n1-5ub-22.txt": {
+   "t": 1,
+   "o": 1,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/mini/m1n1-5ub-11.txt": {
+   "t": 3,
+   "o": 3,
+   "w": 0,
+   "q": 0.667
+  },
+  "https://raw.githubusercontent.com/ShatakVPN/ConfigForge-V2Ray/main/configs/br/all.txt": {
+   "t": 12,
+   "o": 12,
+   "w": 0,
+   "q": 0.867
+  },
+  "https://raw.githubusercontent.com/DaBao-Lee/V2RayN-NodeShare/main/base64": {
+   "t": 2,
+   "o": 2,
+   "w": 0,
+   "q": 0.6
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/split/countries/CA.txt": {
+   "t": 9,
+   "o": 6,
+   "w": 0,
+   "q": 0.583
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/normal/10ium-telegram-configs-collector-tls": {
+   "t": 37,
+   "o": 4,
+   "w": 0,
+   "q": 0.125
+  },
+  "https://raw.githubusercontent.com/such757/freeip/main/output/v2ray.txt?v=1797512088": {
+   "t": 3,
+   "o": 3,
+   "w": 0,
+   "q": 0.667
+  },
+  "https://amirrezafarnamtaheri.github.io/ConfigStream/base64.txt": {
+   "t": 2,
+   "o": 2,
+   "w": 0,
+   "q": 0.6
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/normal/10ium-VpnClashFaCollector-speed_passed.txt": {
+   "t": 4,
+   "o": 4,
+   "w": 0,
+   "q": 0.714
+  },
+  "https://raw.githubusercontent.com/pie-with-jam/PulseProxy/main/githubmirror/13.txt": {
+   "t": 1,
+   "o": 1,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://raw.githubusercontent.com/whoahaow/rjsxrd/main/githubmirror/bypass/bypass-3.txt": {
+   "t": 1,
+   "o": 1,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://raw.githubusercontent.com/MustafaBaqer/VestraNet-Nodes/main/subscriptions/mix-base64.txt": {
+   "t": 2,
+   "o": 1,
+   "w": 0,
+   "q": 0.4
+  },
+  "https://raw.githubusercontent.com/ndsphonemy/proxy-sub/refs/heads/main/wg.txt": {
+   "t": 1,
+   "o": 1,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://raw.githubusercontent.com/mehrdadmb2/V2ray_Sub/main/Mix.txt": {
+   "t": 2,
+   "o": 2,
+   "w": 0,
+   "q": 0.6
+  },
+  "https://raw.githubusercontent.com/rekt0ro/ProxyRift/main/subscriptions/light-base64.txt": {
+   "t": 3,
+   "o": 3,
+   "w": 0,
+   "q": 0.667
+  },
+  "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/top.txt": {
+   "t": 1,
+   "o": 1,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://raw.githubusercontent.com/NiREvil/vless/refs/heads/main/sub/exclave-wg.txt": {
+   "t": 1,
+   "o": 1,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://raw.githubusercontent.com/mmkeshavarzz/v2ray-configs/HEAD/sub.txt": {
+   "t": 13,
+   "o": 3,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/split/countries/US.txt": {
+   "t": 2,
+   "o": 1,
+   "w": 0,
+   "q": 0.4
+  },
+  "https://raw.githubusercontent.com/noahclanman/free-xray-gcp/main/output/transports/reality_base64.txt": {
+   "t": 1,
+   "o": 1,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/Countries/Canada.txt": {
+   "t": 4,
+   "o": 4,
+   "w": 0,
+   "q": 0.714
+  },
+  "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/google/configs.txt": {
+   "t": 7,
+   "o": 7,
+   "w": 0,
+   "q": 0.8
+  },
+  "https://raw.githubusercontent.com/AmazingCoderA/PypsCFG/main/output/LiteBlackListChecked.txt": {
+   "t": 23,
+   "o": 15,
+   "w": 0,
+   "q": 0.615
+  },
+  "https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/refs/heads/main/configs/Indonesia.txt": {
+   "t": 27,
+   "o": 3,
+   "w": 0,
+   "q": 0.133
+  },
+  "https://raw.githubusercontent.com/cheshi888/freesub-v2/main/output/v2ray.txt": {
+   "t": 3,
+   "o": 3,
+   "w": 0,
+   "q": 0.667
+  },
+  "https://raw.githubusercontent.com/rekt0ro/ProxyRift/main/subscriptions/all-base64.txt": {
+   "t": 1,
+   "o": 1,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://raw.githubusercontent.com/ninjastrikers/Nexus-nodes/main/configs/vless.txt": {
+   "t": 7,
+   "o": 6,
+   "w": 0,
+   "q": 0.7
+  },
+  "https://limilco.github.io/v2r/sub/6.txt": {
+   "t": 2,
+   "o": 2,
+   "w": 0,
+   "q": 0.6
+  },
+  "https://raw.githubusercontent.com/EEvanescence/4Diana/refs/heads/main/By-country/FR.txt": {
+   "t": 6,
+   "o": 6,
+   "w": 0,
+   "q": 0.778
+  },
+  "https://raw.githubusercontent.com/whoahaow/rjsxrd/main/githubmirror/bypass/bypass-2.txt": {
+   "t": 4,
+   "o": 4,
+   "w": 0,
+   "q": 0.714
+  },
+  "https://raw.githubusercontent.com/EPODONIOSz/ARISTON/data/silver.txt": {
+   "t": 8,
+   "o": 7,
+   "w": 0,
+   "q": 0.727
+  },
+  "https://raw.githubusercontent.com/HamoonSoleimani/Pr0xySh4rk/refs/heads/main/Pr0xySh4rk_SubBase64.txt": {
+   "t": 1,
+   "o": 1,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/split/countries/GB.txt": {
+   "t": 4,
+   "o": 3,
+   "w": 0,
+   "q": 0.571
+  },
+  "https://raw.githubusercontent.com/ShatakVPN/ConfigForge-V2Ray/main/configs/ca/all.txt": {
+   "t": 8,
+   "o": 8,
+   "w": 0,
+   "q": 0.818
+  },
+  "https://raw.githubusercontent.com/drmikecrypto/PulseConfigs/main/verified/configs_base64.txt": {
+   "t": 8,
+   "o": 7,
+   "w": 0,
+   "q": 0.727
+  },
+  "https://raw.githubusercontent.com/10ium/ScrapeAndCategorize/refs/heads/main/output_configs/Netherlands.txt": {
+   "t": 23,
+   "o": 1,
+   "w": 0,
+   "q": 0.077
+  },
+  "https://raw.githubusercontent.com/lorenzazy7kenyon/free-vpn-subscriptions/main/output/v2ray-base64.txt": {
+   "t": 3,
+   "o": 1,
+   "w": 0,
+   "q": 0.333
+  },
+  "https://raw.githubusercontent.com/ishalumi/proxy-node-collector/main/output/nodes.txt": {
+   "t": 8,
+   "o": 8,
+   "w": 0,
+   "q": 0.818
+  },
+  "https://raw.githubusercontent.com/ShatakVPN/ConfigForge-V2Ray/main/configs/es/all.txt": {
+   "t": 8,
+   "o": 8,
+   "w": 0,
+   "q": 0.818
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/split/countries/FR.txt": {
+   "t": 1,
+   "o": 1,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/split/countries/NL.txt": {
+   "t": 3,
+   "o": 2,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://raw.githubusercontent.com/mani-moh/pattn/master/subs/countries/fr_base64.txt": {
+   "t": 1,
+   "o": 1,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://raw.githubusercontent.com/mani-moh/pattn/master/subs/countries/us.txt": {
+   "t": 1,
+   "o": 1,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/normal/whoahaow-rjsxrd-bypass-all.txt": {
+   "t": 1,
+   "o": 1,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://raw.githubusercontent.com/EEvanescence/4Diana/refs/heads/main/By-country/CH.txt": {
+   "t": 4,
+   "o": 4,
+   "w": 0,
+   "q": 0.714
+  },
+  "https://raw.githubusercontent.com/Z-ikko/ZikkO-Vpn-configs/main/sub/1.txt": {
+   "t": 1,
+   "o": 1,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://topv2raynode.github.io/uploads/2026/12/1-20261211.txt": {
+   "t": 38,
+   "o": 5,
+   "w": 0,
+   "q": 0.146
+  },
+  "https://raw.githubusercontent.com/EEvanescence/4Diana/refs/heads/main/By-country/GB.txt": {
+   "t": 8,
+   "o": 7,
+   "w": 0,
+   "q": 0.727
+  },
+  "https://raw.githubusercontent.com/Freedom-Guard-Builder/Freedom-Finder/main/out/channels/PSG.txt": {
+   "t": 7,
+   "o": 4,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/normal/10ium-telegram-configs-collector-reality": {
+   "t": 22,
+   "o": 19,
+   "w": 0,
+   "q": 0.8
+  },
+  "https://raw.githubusercontent.com/EPODONIOSz/ARISTON/data/silver.b64": {
+   "t": 15,
+   "o": 15,
+   "w": 0,
+   "q": 0.889
+  },
+  "https://raw.githubusercontent.com/rtwo2/FastNodes/outputs/sub/verified_tls.txt": {
+   "t": 11,
+   "o": 11,
+   "w": 0,
+   "q": 0.857
+  },
+  "https://raw.githubusercontent.com/yafeisun/v2raynode/refs/heads/main/result/karing.txt": {
+   "t": 2,
+   "o": 1,
+   "w": 0,
+   "q": 0.4
+  },
+  "https://raw.githubusercontent.com/thealiiakbarii-ai/VCC/main/configs/all.txt": {
+   "t": 36,
+   "o": 1,
+   "w": 0,
+   "q": 0.051
+  },
+  "https://raw.githubusercontent.com/AmazingCoderA/PypsCFG/main/output/BlackHy2Trojan.txt": {
+   "t": 9,
+   "o": 7,
+   "w": 0,
+   "q": 0.667
+  },
+  "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/vmess.txt": {
+   "t": 6,
+   "o": 3,
+   "w": 0,
+   "q": 0.444
+  },
+  "https://raw.githubusercontent.com/ShatakVPN/ConfigForge-V2Ray/main/configs/nl/all.txt": {
+   "t": 7,
+   "o": 6,
+   "w": 0,
+   "q": 0.7
+  },
+  "https://raw.githubusercontent.com/Mosifree/-FREE2CONFIG/refs/heads/main/Reality": {
+   "t": 4,
+   "o": 1,
+   "w": 0,
+   "q": 0.286
+  },
+  "https://limilco.github.io/v2r/sub/11.txt": {
+   "t": 2,
+   "o": 1,
+   "w": 0,
+   "q": 0.4
+  },
+  "https://raw.githubusercontent.com/gbcwror/v2ray-tester/HEAD/configs/vless/vless-1.txt": {
+   "t": 17,
+   "o": 12,
+   "w": 0,
+   "q": 0.65
+  },
+  "https://raw.githubusercontent.com/itsyebekhe/PSG/refs/heads/main/subscriptions/xray/mix": {
+   "t": 3,
+   "o": 3,
+   "w": 0,
+   "q": 0.667
+  },
+  "https://raw.githubusercontent.com/ShatakVPN/ConfigForge-V2Ray/main/configs/si/all.txt": {
+   "t": 11,
+   "o": 11,
+   "w": 0,
+   "q": 0.857
+  },
+  "https://raw.githubusercontent.com/CAA-Family/CAA_V2ray/main/splitted/by-country/GB.txt": {
+   "t": 1,
+   "o": 1,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/tls.txt": {
+   "t": 68,
+   "o": 54,
+   "w": 0,
+   "q": 0.775
+  },
+  "https://raw.githubusercontent.com/ProblemTheCode/SylphNet-public/main/sub/sub_plain.txt": {
+   "t": 2,
+   "o": 2,
+   "w": 0,
+   "q": 0.6
+  },
+  "https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/1000/026.txt": {
+   "t": 4,
+   "o": 2,
+   "w": 0,
+   "q": 0.429
+  },
+  "https://raw.githubusercontent.com/ShatakVPN/ConfigForge-V2Ray/main/configs/pl/all.txt": {
+   "t": 6,
+   "o": 6,
+   "w": 0,
+   "q": 0.778
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/split/countries/LT.txt": {
+   "t": 4,
+   "o": 4,
+   "w": 0,
+   "q": 0.714
+  },
+  "https://raw.githubusercontent.com/Diversan313/apex-parser/main/subs/main/alive_bl.txt": {
+   "t": 6,
+   "o": 6,
+   "w": 0,
+   "q": 0.778
+  },
+  "https://raw.githubusercontent.com/ShatakVPN/ConfigForge-V2Ray/main/configs/rs/all.txt": {
+   "t": 2,
+   "o": 2,
+   "w": 0,
+   "q": 0.6
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/split/countries/BE.txt": {
+   "t": 2,
+   "o": 1,
+   "w": 0,
+   "q": 0.4
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/split/countries/DE.txt": {
+   "t": 15,
+   "o": 12,
+   "w": 0,
+   "q": 0.722
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/split/countries/GB.txt": {
+   "t": 3,
+   "o": 3,
+   "w": 0,
+   "q": 0.667
+  },
+  "https://raw.githubusercontent.com/EEvanescence/4Diana/refs/heads/main/By-country/DE.txt": {
+   "t": 4,
+   "o": 4,
+   "w": 0,
+   "q": 0.714
+  },
+  "https://raw.githubusercontent.com/CAA-Family/CAA_V2ray/main/splitted/by-country/DE.txt": {
+   "t": 1,
+   "o": 1,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/protocols/Vmess.txt": {
+   "t": 1,
+   "o": 1,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/split/xhttp.txt": {
+   "t": 1,
+   "o": 1,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://raw.githubusercontent.com/indelingDanil/MyAppVPN-subs/output/by-country/DE.txt": {
+   "t": 4,
+   "o": 4,
+   "w": 0,
+   "q": 0.714
+  },
+  "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/trojan.txt": {
+   "t": 14,
+   "o": 12,
+   "w": 0,
+   "q": 0.765
+  },
+  "https://vless.svinakraft.workers.dev/vless.txt": {
+   "t": 4,
+   "o": 4,
+   "w": 0,
+   "q": 0.714
+  },
+  "https://raw.githubusercontent.com/mani-moh/pattn/master/subs/countries/fr.txt": {
+   "t": 2,
+   "o": 1,
+   "w": 0,
+   "q": 0.4
+  },
+  "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/vless.txt": {
+   "t": 9,
+   "o": 8,
+   "w": 0,
+   "q": 0.75
+  },
+  "https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/1000/023.txt": {
+   "t": 1,
+   "o": 1,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://raw.githubusercontent.com/EEvanescence/4Diana/main/By-protocol/vless.txt": {
+   "t": 1,
+   "o": 1,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/1000/025.txt": {
+   "t": 108,
+   "o": 6,
+   "w": 0,
+   "q": 0.063
+  },
+  "https://limilco.github.io/v2r/sub/8.txt": {
+   "t": 1,
+   "o": 1,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://raw.githubusercontent.com/mani-moh/pattn/master/subs/categories/cdn-ws-grpc.txt": {
+   "t": 1,
+   "o": 1,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/1000/021.txt": {
+   "t": 6,
+   "o": 4,
+   "w": 0,
+   "q": 0.556
+  },
+  "https://raw.githubusercontent.com/Mehinator/Derafsh/main/derafsh_servers.txt": {
+   "t": 1,
+   "o": 1,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://raw.githubusercontent.com/EEvanescence/4Diana/refs/heads/main/By-country/PL.txt": {
+   "t": 1,
+   "o": 1,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://raw.githubusercontent.com/hamedcode/port-based-v2ray-configs/main/sub/port_8443.txt": {
+   "t": 35,
+   "o": 31,
+   "w": 0,
+   "q": 0.842
+  },
+  "https://raw.githubusercontent.com/mohammadaz2/v2rayConfigsForYou/main/sub/vless.txt": {
+   "t": 1,
+   "o": 1,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://raw.githubusercontent.com/ssrsub/ssr/master/v2ray": {
+   "t": 2,
+   "o": 2,
+   "w": 0,
+   "q": 0.6
+  },
+  "https://raw.githubusercontent.com/EEvanescence/4Diana/refs/heads/main/By-country/ES.txt": {
+   "t": 1,
+   "o": 1,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://bitbucket.org/igareck/vpn-configs-for-russia/raw/main/BLACK_VLESS_RUS.txt": {
+   "t": 32,
+   "o": 25,
+   "w": 0,
+   "q": 0.743
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/normal/0xRadikal-Free-v2ray-verified.txt": {
+   "t": 8,
+   "o": 5,
+   "w": 0,
+   "q": 0.545
+  },
+  "https://limilco.github.io/v2r/sub/5.txt#V2R-5": {
+   "t": 1,
+   "o": 1,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/iran/configs.txt": {
+   "t": 8,
+   "o": 5,
+   "w": 1,
+   "q": 0.545
+  },
+  "https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/1000/018.txt": {
+   "t": 109,
+   "o": 2,
+   "w": 0,
+   "q": 0.027
+  },
+  "https://raw.githubusercontent.com/Diversan313/apex-parser/main/subs/main/alive_plain_bs.txt": {
+   "t": 2,
+   "o": 2,
+   "w": 0,
+   "q": 0.6
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/split/countries/JP.txt": {
+   "t": 8,
+   "o": 4,
+   "w": 0,
+   "q": 0.455
+  },
+  "https://raw.githubusercontent.com/svinakraft-maker/FlareFeed/main/public/fastest.txt": {
+   "t": 1,
+   "o": 1,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://raw.githubusercontent.com/whoahaow/rjsxrd/main/githubmirror/bypass/bypass-1.txt": {
+   "t": 2,
+   "o": 2,
+   "w": 0,
+   "q": 0.6
+  },
+  "https://raw.githubusercontent.com/EEvanescence/4Diana/refs/heads/main/By-country/EE.txt": {
+   "t": 1,
+   "o": 1,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/mini/m1n1-5ub-19.txt": {
+   "t": 19,
+   "o": 5,
+   "w": 0,
+   "q": 0.273
+  },
+  "https://raw.githubusercontent.com/EEvanescence/4Diana/refs/heads/main/By-country/IL.txt": {
+   "t": 1,
+   "o": 1,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/split/countries/TR.txt": {
+   "t": 1,
+   "o": 1,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/1000/022.txt": {
+   "t": 1,
+   "o": 1,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://raw.githubusercontent.com/shabane/kamaji/master/hub/MX.txt": {
+   "t": 1,
+   "o": 1,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://raw.githubusercontent.com/happ-tmn/happ-tmn-subscriptions/main/sub/grpc.txt": {
+   "t": 23,
+   "o": 7,
+   "w": 0,
+   "q": 0.308
+  },
+  "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/meta/configs_base64.txt": {
+   "t": 1,
+   "o": 1,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://raw.githubusercontent.com/mirrorrepomagic/free-v2ray-public-list/refs/heads/main/vmess_configs.txt": {
+   "t": 1,
+   "o": 1,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://raw.githubusercontent.com/MohammadBahemmat/V2ray-Collector/main/all_servers.txt": {
+   "t": 2,
+   "o": 1,
+   "w": 0,
+   "q": 0.4
+  },
+  "https://raw.githubusercontent.com/pog7x/vpn-configs/refs/heads/master/githubmirror/10.txt": {
+   "t": 5,
+   "o": 0,
+   "w": 0,
+   "q": 0.125
+  },
+  "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/v2ray-base64.txt": {
+   "t": 28,
+   "o": 27,
+   "w": 0,
+   "q": 0.903
+  },
+  "https://raw.githubusercontent.com/splatedk-web/vless-splate-configs-country/refs/heads/main/subscriptions/whitelist.txt": {
+   "t": 33,
+   "o": 3,
+   "w": 0,
+   "q": 0.111
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/split/countries/FI.txt": {
+   "t": 2,
+   "o": 1,
+   "w": 0,
+   "q": 0.4
+  },
+  "https://bitbucket.org/igareck/vpn-configs-for-russia/raw/main/Export/v2rayN_PC/BLACK_VLESS_RUS_mobile_v2rayN.txt": {
+   "t": 3,
+   "o": 1,
+   "w": 0,
+   "q": 0.333
+  },
+  "https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/mini/m1n1-5ub-17.txt": {
+   "t": 18,
+   "o": 1,
+   "w": 0,
+   "q": 0.095
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/split/countries/KR.txt": {
+   "t": 2,
+   "o": 1,
+   "w": 0,
+   "q": 0.4
+  },
+  "https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/data/githubmirror/clean/trojan.txt": {
+   "t": 8,
+   "o": 1,
+   "w": 0,
+   "q": 0.182
+  },
+  "https://raw.githubusercontent.com/happ-tmn/happ-tmn-subscriptions/main/sub/ws.txt": {
+   "t": 145,
+   "o": 4,
+   "w": 0,
+   "q": 0.034
+  },
+  "https://raw.githubusercontent.com/ShatakVPN/ConfigForge-V2Ray/main/configs/id/all.txt": {
+   "t": 2,
+   "o": 2,
+   "w": 0,
+   "q": 0.6
+  },
+  "https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/1000/024.txt": {
+   "t": 1,
+   "o": 1,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/split/countries/SG.txt": {
+   "t": 2,
+   "o": 2,
+   "w": 0,
+   "q": 0.6
+  },
+  "https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/1000/000.txt": {
+   "t": 3,
+   "o": 1,
+   "w": 0,
+   "q": 0.333
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/normal/10ium-telegram-configs-collector-ws": {
+   "t": 39,
+   "o": 1,
+   "w": 0,
+   "q": 0.048
+  },
+  "https://raw.githubusercontent.com/ShatakVPN/ConfigForge-V2Ray/main/configs/sg/all.txt": {
+   "t": 1,
+   "o": 1,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://raw.githack.com/indelingDanil/MyAppVPN-subs/output/reality.txt": {
+   "t": 3,
+   "o": 3,
+   "w": 0,
+   "q": 0.667
+  },
+  "https://raw.githubusercontent.com/happ-tmn/happ-tmn-subscriptions/main/sub/tcp.txt": {
+   "t": 4,
+   "o": 1,
+   "w": 0,
+   "q": 0.286
+  },
+  "https://raw.githubusercontent.com/mani-moh/pattn/master/subs/countries/gb.txt": {
+   "t": 2,
+   "o": 1,
+   "w": 0,
+   "q": 0.4
+  },
+  "https://raw.githubusercontent.com/EEvanescence/4Diana/refs/heads/main/By-country/ZA.txt": {
+   "t": 1,
+   "o": 1,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://raw.githubusercontent.com/ShatakVPN/ConfigForge-V2Ray/main/configs/vmess.txt": {
+   "t": 1,
+   "o": 1,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://raw.githubusercontent.com/q31r/Qode/main/nodes_curated.txt": {
+   "t": 116,
+   "o": 2,
+   "w": 0,
+   "q": 0.025
+  },
+  "https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/mini/m1n1-5ub-18.txt": {
+   "t": 39,
+   "o": 0,
+   "w": 0,
+   "q": 0.024
+  },
+  "https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/1000/031.txt": {
+   "t": 13,
+   "o": 7,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/1000/020.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/1000/029.txt": {
+   "t": 2,
+   "o": 1,
+   "w": 0,
+   "q": 0.4
+  },
+  "https://ghafas.github.io/hamyarvpnproxy-sub/socks.txt": {
+   "t": 2,
+   "o": 1,
+   "w": 0,
+   "q": 0.4
+  },
+  "https://weoknow.com/data/dayupdate/1/z.txt": {
+   "t": 2,
+   "o": 1,
+   "w": 0,
+   "q": 0.4
+  },
+  "https://raw.githack.com/igareck/vpn-configs-for-russia/main/Export/Base64/PROXIES_ONLY/BLACK_VLESS_RUS_base64.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/sakha1370/OpenRay/main/output/country/FR.txt": {
+   "t": 2,
+   "o": 1,
+   "w": 0,
+   "q": 0.4
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/split/countries/PL.txt": {
+   "t": 1,
+   "o": 1,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://raw.githubusercontent.com/CAA-Family/CAA_V2ray/main/splitted/by-country/FR.txt": {
+   "t": 1,
+   "o": 1,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/hamedp-71-Sub_Checker_Creator-final.txt": {
+   "t": 3,
+   "o": 0,
+   "w": 0,
+   "q": 0.167
+  },
+  "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/reality.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/normal/tristan-deng-v2rayNodesSelected-MyNodes.txt": {
+   "t": 1,
+   "o": 1,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://proxypool1999.banyunxiaoxi.icu/clash/proxies": {
+   "t": 1,
+   "o": 1,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/mini/m1n1-5ub-21.txt": {
+   "t": 3,
+   "o": 1,
+   "w": 0,
+   "q": 0.333
+  },
+  "https://raw.githubusercontent.com/pie-with-jam/PulseProxy/main/githubmirror/23.txt": {
+   "t": 1,
+   "o": 1,
+   "w": 0,
+   "q": 0.5
+  },
+  "https://raw.githubusercontent.com/mirrorrepomagic/free-v2ray-public-list/refs/heads/main/trojan_configs.txt": {
+   "t": 66,
+   "o": 0,
+   "w": 0,
+   "q": 0.014
+  },
+  "https://raw.githubusercontent.com/mani-moh/pattn/master/subs/categories/pattn-special.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/data/githubmirror/clean/vless.txt": {
+   "t": 29,
+   "o": 0,
+   "w": 0,
+   "q": 0.031
+  },
+  "https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/1000/027.txt": {
+   "t": 30,
+   "o": 0,
+   "w": 0,
+   "q": 0.03
+  },
+  "https://raw.githubusercontent.com/MahanKenway/Freedom-V2Ray/HEAD/configs/trojan.txt": {
+   "t": 22,
+   "o": 0,
+   "w": 0,
+   "q": 0.04
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/normal/10ium-telegram-configs-collector-trojan": {
+   "t": 3,
+   "o": 0,
+   "w": 0,
+   "q": 0.167
+  },
+  "https://raw.githubusercontent.com/coldwater-10/V2ray-Config/main/Sub9.txt": {
+   "t": 160,
+   "o": 0,
+   "w": 0,
+   "q": 0.006
+  },
+  "https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/1000/028.txt": {
+   "t": 4,
+   "o": 0,
+   "w": 0,
+   "q": 0.143
+  },
+  "https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/1000/009.txt": {
+   "t": 62,
+   "o": 0,
+   "w": 0,
+   "q": 0.015
+  },
+  "https://raw.githubusercontent.com/AmazingCoderA/PypsCFG/main/output/WhiteListChecked.txt": {
+   "t": 22,
+   "o": 0,
+   "w": 0,
+   "q": 0.04
+  },
+  "https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/all_configs.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/10ium/ScrapeAndCategorize/refs/heads/main/output_configs/USA.txt": {
+   "t": 12,
+   "o": 0,
+   "w": 0,
+   "q": 0.067
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/normal/10ium-telegram-configs-collector-vless": {
+   "t": 16,
+   "o": 0,
+   "w": 0,
+   "q": 0.053
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/SoliSpirit-v2ray-configs-ss.txt": {
+   "t": 27,
+   "o": 0,
+   "w": 0,
+   "q": 0.033
+  },
+  "https://raw.githubusercontent.com/q31r/Qode/main/nodes_full.txt": {
+   "t": 103,
+   "o": 0,
+   "w": 0,
+   "q": 0.009
+  },
+  "https://raw.githubusercontent.com/liMilCo/v2r/main/pro/ss.txt#V2R-ShadowSocks": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/mani-moh/pattn/master/subs/categories/iran-optimized.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/split/countries/IT.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/TheCrowCreature/v2rayExtractor/refs/heads/main/trojan.html": {
+   "t": 66,
+   "o": 0,
+   "w": 0,
+   "q": 0.014
+  },
+  "https://raw.githubusercontent.com/Alirewa/V2ray-Configs/HEAD/sub3.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/itsyebekhe/PSG/refs/heads/main/subscriptions/xray/cdn": {
+   "t": 31,
+   "o": 0,
+   "w": 0,
+   "q": 0.029
+  },
+  "https://raw.githubusercontent.com/Shayanthn/V2ray-Tester-Pro/main/subscriptions/subscription.txt": {
+   "t": 3,
+   "o": 0,
+   "w": 0,
+   "q": 0.167
+  },
+  "https://raw.githubusercontent.com/6b3478/telegram-configs-collector2/main/countries/cy/mixed": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/coldwater-10/V2ray-Config/main/Sub6.txt": {
+   "t": 4,
+   "o": 0,
+   "w": 0,
+   "q": 0.143
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/normal/10ium-multi-proxy-config-fetcher-proxy_configs.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/subs/sub10.txt": {
+   "t": 3,
+   "o": 0,
+   "w": 0,
+   "q": 0.167
+  },
+  "https://raw.githubusercontent.com/6b3478/telegram-configs-collector2/main/countries/kz/mixed": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-22.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/TheCrowCreature/v2rayExtractor/refs/heads/main/mix/sub.html": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/RaymondHarris971/ssrsub/master/9a075bdee5.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/coldwater-10/V2ray-Config/main/Sub7.txt": {
+   "t": 8,
+   "o": 0,
+   "w": 0,
+   "q": 0.091
+  },
+  "https://raw.githubusercontent.com/AmirrezaFarnamTaheri/HUNTX/main/outputs_dev/proxies_chunk_0008.txt": {
+   "t": 3,
+   "o": 0,
+   "w": 0,
+   "q": 0.167
+  },
+  "https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/refs/heads/main/configs/Montenegro.txt": {
+   "t": 6,
+   "o": 0,
+   "w": 0,
+   "q": 0.111
+  },
+  "https://raw.githubusercontent.com/6b3478/telegram-configs-collector2/main/countries/ca/mixed": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/split/countries/FR.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/coldwater-10/V2ray-Config/main/Sub5.txt": {
+   "t": 4,
+   "o": 0,
+   "w": 0,
+   "q": 0.143
+  },
+  "https://raw.githubusercontent.com/nimazolfaghari66-sketch/iran-vpn-radar/main/subscriptions/iran-priority/trojan": {
+   "t": 3,
+   "o": 0,
+   "w": 0,
+   "q": 0.167
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/protocols/ss.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/mini/m1n1-5ub-23.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/6b3478/telegram-configs-collector2/main/countries/jo/mixed": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sakha1370/OpenRay/main/output/country/GB.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/10ium/ScrapeAndCategorize/refs/heads/main/output_configs/ShadowSocks.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/coldwater-10/V2ray-Config/main/Sub10.txt": {
+   "t": 3,
+   "o": 0,
+   "w": 0,
+   "q": 0.167
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-13.txt": {
+   "t": 5,
+   "o": 0,
+   "w": 0,
+   "q": 0.125
+  },
+  "https://raw.githubusercontent.com/nikita29a/FreeProxyList/refs/heads/main/mirror/5.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/Hidashimora/free-vpn-anti-rkn/main/configs/25.1.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/Hidashimora/free-vpn-anti-rkn/main/configs/4.1.txt": {
+   "t": 3,
+   "o": 0,
+   "w": 0,
+   "q": 0.167
+  },
+  "https://raw.githubusercontent.com/10ium/ScrapeAndCategorize/refs/heads/main/output_configs/Montenegro.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/split/countries/IR.txt": {
+   "t": 4,
+   "o": 0,
+   "w": 0,
+   "q": 0.143
+  },
+  "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/refs/heads/main/output_configs/mixed/voken100g/_recent.yaml": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/zjr13808836946/zjr_clash/main/V2_SSR_M": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-7.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/nikita29a/FreeProxyList/refs/heads/main/mirror/2.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/shabane/kamaji/master/hub/SC.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/refs/heads/main/output_configs/ss/10ium_V2Hub3_shadowsocks.yaml": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/subs/sub7.txt": {
+   "t": 5,
+   "o": 0,
+   "w": 0,
+   "q": 0.125
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-74.txt": {
+   "t": 4,
+   "o": 0,
+   "w": 0,
+   "q": 0.143
+  },
+  "https://raw.githubusercontent.com/0xAbolfazl/PyroConfig/HEAD/Configs/vless.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/6b3478/telegram-configs-collector2/main/countries/se/mixed": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/happ-tmn/happ-tmn-subscriptions/main/sub/vless/reality-vision.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/kasesm/Free-Config/main/vless_sub.txt": {
+   "t": 4,
+   "o": 0,
+   "w": 0,
+   "q": 0.143
+  },
+  "https://raw.githubusercontent.com/FLAT447/v2ray-lists/main/BASE64/BLACK_FULL.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/mini/m1n1-5ub-15.txt": {
+   "t": 8,
+   "o": 0,
+   "w": 0,
+   "q": 0.091
+  },
+  "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/subs/sub18.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/subs/sub21.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/mini/m1n1-5ub-5.txt": {
+   "t": 3,
+   "o": 0,
+   "w": 0,
+   "q": 0.167
+  },
+  "https://raw.githubusercontent.com/6b3478/telegram-configs-collector2/main/countries/lt/mixed": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/normal/maimengmeng-mysub-valid_content.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/data/githubmirror/ru-sni-local/vless.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sakha1370/OpenRay/refs/heads/main/output/all_valid_proxies.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/split/countries/SC.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/MahanKenway/Freedom-V2Ray/main/configs/ss_sub.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/Hidashimora/free-vpn-anti-rkn/main/configs/10.2.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/coldwater-10/V2ray-Config/main/Sub4.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/Abobirec/bezdelnicha-vpn0chek/HEAD/firmfox-vless.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/6b3478/telegram-configs-collector2/main/countries/fr/mixed": {
+   "t": 3,
+   "o": 0,
+   "w": 0,
+   "q": 0.167
+  },
+  "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/subs/sub12.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/country/uk.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/refs/heads/main/configs/Germany.txt": {
+   "t": 5,
+   "o": 0,
+   "w": 0,
+   "q": 0.125
+  },
+  "https://raw.githubusercontent.com/shabane/kamaji/master/hub/US.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/base64/subs/sub8.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/Hidashimora/free-vpn-anti-rkn/main/configs/2.2.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/refs/heads/main/configs/Netherlands.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/refs/heads/main/configs/Estonia.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/refs/heads/main/configs/Seychelles.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/6b3478/telegram-configs-collector2/main/countries/au/mixed": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/6b3478/telegram-configs-collector2/main/countries/bg/mixed": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/refs/heads/main/output_configs/v2ray/10ium_V2Hub3_vmess.yaml": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/10ium/ScrapeAndCategorize/refs/heads/main/output_configs/Germany.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/AmirrezaFarnamTaheri/HUNTX/main/outputs_dev/proxies_chunk_0011.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/nikita29a/FreeProxyList/refs/heads/main/mirror/19.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/TheCrowCreature/v2rayExtractor/refs/heads/main/hy2.html": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/bobrinaw/vlessforu/refs/heads/main/working_configs.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://ghafas.github.io/hamyarvpnproxy-sub/trojan.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/base64/subs/sub9.txt": {
+   "t": 3,
+   "o": 0,
+   "w": 0,
+   "q": 0.167
+  },
+  "https://raw.githubusercontent.com/mani-moh/pattn/master/subs/categories/whitelist_base64.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/coldwater-10/V2ray-Config/main/Sub2.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/mini/m1n1-5ub-33.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/coldwater-10/V2ray-Config/main/Splitted-By-Protocol/vless.txt": {
+   "t": 4,
+   "o": 0,
+   "w": 0,
+   "q": 0.143
+  },
+  "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/base64/subs/sub24.txt": {
+   "t": 3,
+   "o": 0,
+   "w": 0,
+   "q": 0.167
+  },
+  "https://raw.githubusercontent.com/6b3478/telegram-configs-collector2/main/countries/gb/mixed": {
+   "t": 3,
+   "o": 0,
+   "w": 0,
+   "q": 0.167
+  },
+  "https://limilco.github.io/v2r/sub/31.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/hysteria2.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/Hidashimora/free-vpn-anti-rkn/main/configs/7.2.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/6b3478/telegram-configs-collector2/main/countries/br/mixed": {
+   "t": 3,
+   "o": 0,
+   "w": 0,
+   "q": 0.167
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/split/countries/NO.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/mini/m1n1-5ub-9.txt": {
+   "t": 3,
+   "o": 0,
+   "w": 0,
+   "q": 0.167
+  },
+  "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/base64/subs/sub30.txt": {
+   "t": 3,
+   "o": 0,
+   "w": 0,
+   "q": 0.167
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-91.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/6b3478/telegram-configs-collector2/main/countries/de/mixed": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/pog7x/vpn-configs/refs/heads/master/githubmirror/21.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/refs/heads/main/configs/Canada.txt": {
+   "t": 3,
+   "o": 0,
+   "w": 0,
+   "q": 0.167
+  },
+  "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/refs/heads/main/output_configs/mixed/10ium/_V2Hub3_trojan.yaml": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/6b3478/telegram-configs-collector2/main/countries/lu/mixed": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/mahdisandughdaran-sys/vless-ws-tls-sub/main/sub/vless-ws-tls-b64.txt": {
+   "t": 3,
+   "o": 0,
+   "w": 0,
+   "q": 0.167
+  },
+  "https://raw.githubusercontent.com/Leon406/SubCrawler/main/sub/share/tr": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/ts-sf/fly/main/v2": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/refs/heads/main/configs/Finland.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/mini/m1n1-5ub-32.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/6b3478/telegram-configs-collector2/main/networks/ws": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/base64/subs/sub25.txt": {
+   "t": 3,
+   "o": 0,
+   "w": 0,
+   "q": 0.167
+  },
+  "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/subs/sub16.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/MrDeveloper1994/v2ray-subscription/main/subscriptions/all-base64.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/refs/heads/main/configs/UK.txt": {
+   "t": 4,
+   "o": 0,
+   "w": 0,
+   "q": 0.143
+  },
+  "https://raw.githubusercontent.com/pog7x/vpn-configs/refs/heads/master/githubmirror/22.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/refs/heads/main/configs/Australia.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/shabane/kamaji/master/hub/CR.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/refs/heads/main/output_configs/v2ray/amirparsaxs_xsfilternet.yaml": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/mani-moh/pattn/master/subs/categories/whitelist.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/subs/sub15.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/6b3478/telegram-configs-collector2/main/countries/ro/mixed": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/EPODONIOSz/ARISTON/data/by-operator/ir-other.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/subs/sub29.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-48.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/r3zarahimi/tg-v2ray-configs-every2h/main/conf-week.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/6b3478/telegram-configs-collector2/main/countries/na/mixed": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/subs/sub19.txt": {
+   "t": 3,
+   "o": 0,
+   "w": 0,
+   "q": 0.167
+  },
+  "https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/1000/010.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/Abobirec/bezdelnicha-vpn0chek/HEAD/ssrsub-v2ray.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/mani-moh/pattn/master/subs/countries/cd.txt": {
+   "t": 3,
+   "o": 0,
+   "w": 0,
+   "q": 0.167
+  },
+  "https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/refs/heads/main/configs/Italy.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/mirrorrepomagic/free-v2ray-public-list/refs/heads/main/V2Ray-Config-By-EbraSha-All-Type.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://vip.baidu365.org/api/raw/0nxNK2": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/AmirrezaFarnamTaheri/HUNTX/main/outputs_dev/proxies_chunk_0009.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/10ium/ScrapeAndCategorize/refs/heads/main/output_configs/France.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-85.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/shabane/kamaji/master/hub/BZ.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/free-nodes/v2rayfree/main/sub": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/normal/10ium-V2Hub3-reality": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/refs/heads/main/output_configs/mixed/10ium/base64-encoder/10ium_trojan_iran.txt.yaml": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/base64/subs/sub11.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/refs/heads/main/configs/Vless.txt": {
+   "t": 3,
+   "o": 0,
+   "w": 0,
+   "q": 0.167
+  },
+  "https://raw.githubusercontent.com/v2raynnodes/v2rayfree/main/nodes/blues.txt": {
+   "t": 3,
+   "o": 0,
+   "w": 0,
+   "q": 0.167
+  },
+  "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/base64/subs/sub14.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/refs/heads/main/configs/France.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://ghafas.github.io/hamyarvpnproxy-sub/hysteria2.txt": {
+   "t": 4,
+   "o": 0,
+   "w": 0,
+   "q": 0.143
+  },
+  "https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/refs/heads/main/configs/Samoa.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/nikita29a/FreeProxyList/refs/heads/main/mirror/20.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-25.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/hamedcode/port-based-v2ray-configs/main/sub/trojan.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/shabane/kamaji/master/hub/CH.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/Proxydaemitelegram/Proxydaemi44/refs/heads/main/Proxydaemi44": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/pog7x/vpn-configs/refs/heads/master/githubmirror/12.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/MRT-project/v2ray-configs/HEAD/Splitted-By-Protocol/vless.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-76.txt": {
+   "t": 4,
+   "o": 0,
+   "w": 0,
+   "q": 0.143
+  },
+  "https://raw.githubusercontent.com/shabane/kamaji/master/hub/FI.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githack.com/qubertuwu/Free_VPN_Aggregator/main/configs/base64/top_fast.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/6b3478/telegram-configs-collector2/main/countries/nl/mixed": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/protocols/ss.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/refs/heads/main/output_configs/mixed/rasool083-sub.yaml": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/mheidari98/.proxy/main/all": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/refs/heads/main/output_configs/v2ray/rasool083-sub.yaml": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sakha1370/OpenRay/main/output/country/AE.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/1000/032.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/DiDiten/multi-proxy-config-fetcher/refs/heads/main/configs/proxy_configs.txt": {
+   "t": 3,
+   "o": 0,
+   "w": 0,
+   "q": 0.167
+  },
+  "https://raw.githubusercontent.com/nimazolfaghari66-sketch/iran-vpn-radar/main/subscriptions/iran-priority/vless": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://ghafas.github.io/hamyarvpnproxy-sub/all-no-ss.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/6b3478/telegram-configs-collector2/main/countries/ae/mixed": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/Abobirec/bezdelnicha-vpn0chek/HEAD/mhdi-taheri-mix.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/hamedcode/port-based-v2ray-configs/main/sub/port_2096.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/Hidashimora/free-vpn-anti-rkn/main/configs/19.1.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-11.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/FLAT447/v2ray-lists/main/sources/output/BASE64/BLACK_LTE.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/EPODONIOSz/ARISTON/data/nodes.b64": {
+   "t": 5,
+   "o": 0,
+   "w": 0,
+   "q": 0.125
+  },
+  "https://raw.githubusercontent.com/hamedcode/port-based-v2ray-configs/main/detailed/vmess/80.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/happ-tmn/happ-tmn-subscriptions/main/sub/none.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/Surfboardv2ray/v2ray-worker-sub/refs/heads/master/providers/providers": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/hamedcode/port-based-v2ray-configs/main/detailed/vmess/443.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/refs/heads/main/output_configs/mixed/moneyfly1_merged_proxies_new.yaml": {
+   "t": 4,
+   "o": 0,
+   "w": 0,
+   "q": 0.143
+  },
+  "https://raw.githubusercontent.com/longlon/v2ray-config/HEAD/Sub22.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://limilco.github.io/v2r/sub/15.txt#V2R-15": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githack.com/indelingDanil/MyAppVPN-subs/output/all.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-51.txt": {
+   "t": 4,
+   "o": 0,
+   "w": 0,
+   "q": 0.143
+  },
+  "https://raw.githubusercontent.com/liketolivefree/kobabi/main/sub_all.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-40.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/Hidashimora/free-vpn-anti-rkn/main/configs/15.1.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/longlon/v2ray-config/HEAD/Sub13.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-72.txt": {
+   "t": 5,
+   "o": 0,
+   "w": 0,
+   "q": 0.125
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-71.txt": {
+   "t": 6,
+   "o": 0,
+   "w": 0,
+   "q": 0.111
+  },
+  "https://raw.githubusercontent.com/Hidashimora/free-vpn-anti-rkn/main/configs/26.1.txt": {
+   "t": 3,
+   "o": 0,
+   "w": 0,
+   "q": 0.167
+  },
+  "https://raw.githubusercontent.com/6b3478/telegram-configs-collector2/main/countries/sg/mixed": {
+   "t": 4,
+   "o": 0,
+   "w": 0,
+   "q": 0.143
+  },
+  "https://raw.githubusercontent.com/balochscript/free-vpn-configs/gh-pages/subscription-tcping.txt": {
+   "t": 3,
+   "o": 0,
+   "w": 0,
+   "q": 0.167
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-66.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/Bllare/V2ray-Configs/main/Mobinet": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/mini/m1n1-5ub-26.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-32.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-38.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/base64/subs/sub17.txt": {
+   "t": 3,
+   "o": 0,
+   "w": 0,
+   "q": 0.167
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-75.txt": {
+   "t": 6,
+   "o": 0,
+   "w": 0,
+   "q": 0.111
+  },
+  "https://free-sub.indevs.in/star": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/mini/m1n1-5ub-28.txt": {
+   "t": 4,
+   "o": 0,
+   "w": 0,
+   "q": 0.143
+  },
+  "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/refs/heads/main/output_configs/v2ray/MatinGhanbari_v2ray-configs-super-sub.yaml": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/hamedcode/port-based-v2ray-configs/main/sub/port_2053.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/happ-tmn/happ-tmn-subscriptions/main/sub/vless/tls/ws.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/ShatakVPN/ConfigForge-V2Ray/main/configs/kr/all.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/MahanKenway/Pusheen-V2Ray/main/snapshots/reachable/20260820T092627Z-6cae1b655c08/all.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/AmazingCoderA/PypsCFG/main/output/BlackFiltredHy2VlessTrojan.txt": {
+   "t": 4,
+   "o": 0,
+   "w": 0,
+   "q": 0.143
+  },
+  "https://raw.githubusercontent.com/pog7x/vpn-configs/refs/heads/master/githubmirror/2.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/refs/heads/main/output_configs/v2ray/MatinGhanbari/v2ray-configs/subscriptions/filtered/subs/vmess.txt.yaml": {
+   "t": 4,
+   "o": 0,
+   "w": 0,
+   "q": 0.143
+  },
+  "https://raw.githubusercontent.com/Abobirec/bezdelnicha-vpn0chek/HEAD/BLACK_VLESS_RUS.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/hamedcode/port-based-v2ray-configs/main/sub/port_8880.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-31.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/6b3478/telegram-configs-collector2/main/countries/fi/mixed": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-56.txt": {
+   "t": 4,
+   "o": 0,
+   "w": 0,
+   "q": 0.143
+  },
+  "https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/refs/heads/main/configs/Hungary.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/shabane/kamaji/master/hub/CA.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/split/countries/BG.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://limilco.github.io/v2r/sub/33.txt#V2R-33": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/nimazolfaghari66-sketch/iran-vpn-radar/main/subscriptions/candidates/vless": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/AmirrezaFarnamTaheri/HUNTX/main/outputs/all_sources_base64.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/tahmaseb73/configs-collector-v2ray/refs/heads/main/data/sub/networks/reality.txt": {
+   "t": 5,
+   "o": 0,
+   "w": 0,
+   "q": 0.125
+  },
+  "https://raw.githubusercontent.com/Hidashimora/free-vpn-anti-rkn/main/configs/4.2.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/coldwater-10/V2ray-Config/main/Splitted-By-Protocol/hysteria2.txt": {
+   "t": 6,
+   "o": 0,
+   "w": 0,
+   "q": 0.111
+  },
+  "https://raw.githubusercontent.com/ssnn20012001-bot/v2ray-sub/main/nodes_base64.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/tuic.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/longlon/v2ray-config/HEAD/Sub14.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/EPODONIOSz/ARISTON/data/nodes.txt": {
+   "t": 4,
+   "o": 0,
+   "w": 0,
+   "q": 0.143
+  },
+  "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/filtered/subs/hysteria2.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/6b3478/telegram-configs-collector2/main/protocols/hysteria": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/youfoundamin/V2rayCollector/main/ss_iran.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/TakTyc/vpn-xray-all-country/main/united_states_xray_vpn.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/penij/v2ray/main/PenVPNAll.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/liMilCo/v2r/main/best.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/mani-moh/pattn/master/subs/protocols/vless.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/EEvanescence/4Diana/refs/heads/main/By-country/BE.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-39.txt": {
+   "t": 3,
+   "o": 0,
+   "w": 0,
+   "q": 0.167
+  },
+  "https://raw.githubusercontent.com/shabane/kamaji/master/hub/TW.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/Abobirec/bezdelnicha-vpn0chek/HEAD/mheidari98-proxy-all.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/subs/sub26.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-87.txt": {
+   "t": 3,
+   "o": 0,
+   "w": 0,
+   "q": 0.167
+  },
+  "https://raw.githubusercontent.com/ShatakVPN/ConfigForge-V2Ray/main/configs/ir/shadowsocks.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-101.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/refs/heads/main/output_configs/mixed/10ium/_trojan_iran.yaml": {
+   "t": 9,
+   "o": 0,
+   "w": 0,
+   "q": 0.083
+  },
+  "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/refs/heads/main/output_configs/v2ray/anaer.yaml": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/Z-ikko/ZikkO-Vpn-configs/main/sub/4.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/6b3478/telegram-configs-collector2/main/networks/tcp": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/AmirrezaFarnamTaheri/HUNTX/main/outputs_dev/proxies_chunk_0005.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/tahmaseb73/configs-collector-v2ray/refs/heads/main/data/sub/protocols/trojan.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-3.txt": {
+   "t": 3,
+   "o": 0,
+   "w": 0,
+   "q": 0.167
+  },
+  "https://raw.githubusercontent.com/zhlx2835/freefq/main/v2": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/ndsphonemy/proxy-sub/refs/heads/main/speed.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/heliataromi/ConfigHub/subscription/ss_base64.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/6b3478/telegram-configs-collector2/main/countries/jp/mixed": {
+   "t": 4,
+   "o": 0,
+   "w": 0,
+   "q": 0.143
+  },
+  "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/refs/heads/main/output_configs/ss/10ium_ss_iran.yaml": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/6b3478/telegram-configs-collector2/main/countries/at/mixed": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/coldwater-10/V2ray-Config/main/Splitted-By-Protocol/ss.txt": {
+   "t": 8,
+   "o": 0,
+   "w": 0,
+   "q": 0.091
+  },
+  "https://raw.githubusercontent.com/youfoundamin/V2rayCollector/main/vless_iran.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-4.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/refs/heads/main/output_configs/mixed/10ium/base64-encoder/FreedomGuard/_Finder_configs.yaml": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/shabane/kamaji/master/hub/RU.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/subs/sub33.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/ziaistan-official/v2ray-configs/main/all_configs.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/subs/sub2.txt": {
+   "t": 3,
+   "o": 0,
+   "w": 0,
+   "q": 0.167
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/protocols/vl.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/normal/rb360full-V2Ray-Configs-Reza-2": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/Ali-F-Harandi/v2ray-configs/HEAD/configs": {
+   "t": 6,
+   "o": 0,
+   "w": 0,
+   "q": 0.111
+  },
+  "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/refs/heads/main/output_configs/v2ray/vpnclashfa-backup/MirrorMan/v2nodes.b64.yaml": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/refs/heads/main/configs/SouthAfrica.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/refs/heads/main/output_configs/mixed/10ium/base64-encoder/ndsphonemy/_my.yaml": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/mani-moh/pattn/master/subs/countries/sg.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/myominn062-svg/mk-studio-vpn-service/main/countries/HK.sub.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-88.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-36.txt": {
+   "t": 3,
+   "o": 0,
+   "w": 0,
+   "q": 0.167
+  },
+  "https://raw.githubusercontent.com/mermeroo/Loon/refs/heads/main/all.nodes.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/refs/heads/main/output_configs/v2ray/vpnclashfa-backup/SubConfigShuffler/maimengmeng.txt.yaml": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/protocols/ShadowSocks.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/tahmaseb73/configs-collector-v2ray/refs/heads/main/data/sub/mix_protocol/mix_vless_3.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-44.txt": {
+   "t": 4,
+   "o": 0,
+   "w": 0,
+   "q": 0.143
+  },
+  "https://limilco.github.io/v2r/sub/27.txt#V2R-27": {
+   "t": 3,
+   "o": 0,
+   "w": 0,
+   "q": 0.167
+  },
+  "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/refs/heads/main/output_configs/mixed/vpnclashfa-backup/MirrorMan/hamedp-71_Trojan_hp.b64.yaml": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/kasesm/Free-Config/main/trojan_sub.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/tahmaseb73/configs-collector-v2ray/refs/heads/main/data/sub/networks/ws.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/Jia-Pingwa/free-v2ray-merge/main/output.txt": {
+   "t": 3,
+   "o": 0,
+   "w": 0,
+   "q": 0.167
+  },
+  "https://raw.githubusercontent.com/AmazingCoderA/PypsCFG/main/output/LiteBlackList.b64": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-98.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/6b3478/telegram-configs-collector2/main/countries/ru/mixed": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/geek-spot/Free-Config/main/all": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://limilco.github.io/v2r/sub/14.txt#V2R-14": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-93.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-33.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/drmikecrypto/PulseConfigs/HEAD/protocols/shadowsocks.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/refs/heads/main/output_configs/v2ray/maimengmeng_500.yaml": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/longlon/v2ray-config/HEAD/Sub26.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/refs/heads/main/configs/Russia.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-61.txt": {
+   "t": 3,
+   "o": 0,
+   "w": 0,
+   "q": 0.167
+  },
+  "https://raw.githubusercontent.com/Hidashimora/free-vpn-anti-rkn/main/configs/24.2.txt": {
+   "t": 3,
+   "o": 0,
+   "w": 0,
+   "q": 0.167
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-77.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/mini/m1n1-5ub-34.txt": {
+   "t": 3,
+   "o": 0,
+   "w": 0,
+   "q": 0.167
+  },
+  "https://raw.githubusercontent.com/Hidashimora/free-vpn-anti-rkn/main/configs/14.2.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-67.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/refs/heads/main/output_configs/mixed/rb360full_Reza-2.yaml": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-46.txt": {
+   "t": 5,
+   "o": 0,
+   "w": 0,
+   "q": 0.125
+  },
+  "https://raw.githubusercontent.com/Abobirec/bezdelnicha-vpn0chek/HEAD/wuqb2i4f-mix-uri.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/filtered/subs/trojan.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-37.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/DiDiten/HiN-VPN/refs/heads/main/subscription/hiddify/mix": {
+   "t": 3,
+   "o": 0,
+   "w": 0,
+   "q": 0.167
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-29.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://gitverse.ru/api/repos/MishaLan/MishaLan/raw/branch/master/MishaLan.txt": {
+   "t": 3,
+   "o": 0,
+   "w": 0,
+   "q": 0.167
+  },
+  "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/refs/heads/main/output_configs/mixed/10ium/base64-encoder/ebrasha/_lite.yaml": {
+   "t": 5,
+   "o": 0,
+   "w": 0,
+   "q": 0.125
+  },
+  "https://raw.githubusercontent.com/FNET00bot/FNET00/Config/Shadowrocket/Normal": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/refs/heads/main/configs/Turkey.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/subs/sub23.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/mini/m1n1-5ub-16.txt": {
+   "t": 4,
+   "o": 0,
+   "w": 0,
+   "q": 0.143
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-79.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/Config7x/Config7x/refs/heads/main/v2ray%20Config7x.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/MustafaBaqer/VestraNet-Nodes/main/protocols/trojan.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/refs/heads/main/output_configs/mixed/10ium/V2RayAggregator/Eternity.yml.yaml": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/6b3478/telegram-configs-collector2/main/countries/ir/mixed": {
+   "t": 3,
+   "o": 0,
+   "w": 0,
+   "q": 0.167
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-99.txt": {
+   "t": 7,
+   "o": 0,
+   "w": 0,
+   "q": 0.1
+  },
+  "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/refs/heads/main/output_configs/ss/10ium/base64-encoder/rb360full_Reza-Collection.yaml": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-57.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sakha1370/OpenRay/main/.state/site_access_blocked.json": {
+   "t": 4,
+   "o": 0,
+   "w": 0,
+   "q": 0.143
+  },
+  "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/refs/heads/main/output_configs/v2ray/10ium/base64-encoder/rb360full_Reza-Collection.yaml": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://limilco.github.io/v2r/sub/4.txt#V2R-4": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/longlon/v2ray-config/HEAD/Sub25.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/Robot-x-git/v2ray-configs-robotx-updated/HEAD/all_configs.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/subs/sub35.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/filtered/subs/ss.txt": {
+   "t": 5,
+   "o": 0,
+   "w": 0,
+   "q": 0.125
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-45.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-10.txt": {
+   "t": 3,
+   "o": 0,
+   "w": 0,
+   "q": 0.167
+  },
+  "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/subs/sub32.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/nimazolfaghari66-sketch/iran-vpn-radar/main/subscriptions/candidates/shadowsocks": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/Abobirec/bezdelnicha-vpn0chek/HEAD/shabane-kamaji-merged.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/mini/m1n1-5ub-25.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/refs/heads/main/output_configs/mixed/vpnclashfa-backup/MirrorMan/v2nodes.b64.yaml": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/Hidashimora/free-vpn-anti-rkn/main/configs/17.1.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/tahmaseb73/configs-collector-v2ray/refs/heads/main/data/sub/protocols/vless.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-89.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/6b3478/telegram-configs-collector2/main/protocols/shadowsocks": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/mini/m1n1-5ub-30.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-59.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-41.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/Firmfox/proxify/main/v2ray_configs/subscriptions/subscription-10.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/refs/heads/main/output_configs/ss/Danialsamadi_v2go_custom.yaml": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/kaoxindalao/v2raycheshi/main/v2raycheshi": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/subs/sub6.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-55.txt": {
+   "t": 3,
+   "o": 0,
+   "w": 0,
+   "q": 0.167
+  },
+  "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/refs/heads/main/output_configs/ss/maimengmeng_custom.yaml": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/6b3478/telegram-configs-collector2/main/networks/grpc": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sakha1370/OpenRay/main/output/kind/vless.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/shabane/kamaji/master/hub/DE.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-52.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/refs/heads/main/configs/Vietnam.txt": {
+   "t": 6,
+   "o": 0,
+   "w": 0,
+   "q": 0.111
+  },
+  "https://raw.githubusercontent.com/AmirrezaFarnamTaheri/HUNTX/main/outputs_dev/proxies_chunk_0010.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/subs/sub38.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/jiquanxiang/abc/main/v7": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/Hidashimora/free-vpn-anti-rkn/main/configs/21.1.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/shabane/kamaji/master/hub/CY.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/6b3478/telegram-configs-collector2/main/countries/pe/mixed": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/refs/heads/main/configs/Denmark.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://limilco.github.io/v2r/sub/23.txt#V2R-23": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/refs/heads/main/output_configs/mixed/ndsphonemy/_default.yaml": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/drmikecrypto/PulseConfigs/HEAD/protocols/trojan.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-100.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/A512-dev/config-collector/HEAD/good_configs.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/refs/heads/main/output_configs/mixed/vpnclashfa-backup/SubConfigShuffler/maimengmeng.txt.yaml": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/Base64/Sub24_base64.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/6b3478/telegram-configs-collector2/main/countries/es/mixed": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/normal/10ium-V2rayCollector-mixed_iran.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/Strongmiao168/v2ray/main/1203": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/AmirrezaFarnamTaheri/HUNTX/main/outputs_dev/proxies_chunk_0007.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/refs/heads/main/output_configs/ss/MatinGhanbari/v2ray-configs/ss.txt.yaml": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/zhangdunlong/free-v2ray-nodes/main/unique_nodes.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/EPODONIOSz/ARISTON/data/by-operator/pishgaman.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sami-soft/v2rayN_proxy/main/new1.txt": {
+   "t": 3,
+   "o": 0,
+   "w": 0,
+   "q": 0.167
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-16.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/6b3478/telegram-configs-collector2/main/countries/hk/mixed": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/normal/flaafix-AetrisVPN-AetrisVPN.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/nikita29a/FreeProxyList/refs/heads/main/mirror/23.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/refs/heads/main/output_configs/mixed/10ium/_vmess_iran.yaml": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://limilco.github.io/v2r/sub/37.txt#V2R-37": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/Hidashimora/free-vpn-anti-rkn/main/configs/12.1.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/Sub10.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/amirarj/v2ray-sub/main/sub.txt": {
+   "t": 3,
+   "o": 0,
+   "w": 0,
+   "q": 0.167
+  },
+  "https://raw.githubusercontent.com/tahmaseb73/configs-collector-v2ray/refs/heads/main/data/sub/protocols/shadowsocks.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/longlon/v2ray-config/HEAD/Sub4.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/xiyaowong/freeFQ/main/v2ray": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/liMilCo/v2r/main/pro/vless.txt#V2R-Vless": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/Stinsonysm/GO_V2rayCollector/refs/heads/main/trojan_iran.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/refs/heads/main/output_configs/mixed/v2ray_hidify.yaml": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-60.txt": {
+   "t": 3,
+   "o": 0,
+   "w": 0,
+   "q": 0.167
+  },
+  "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/refs/heads/main/output_configs/mixed/rb360full_Reza-Collection.yaml": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-58.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/pie-with-jam/PulseProxy/main/githubmirror/14.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://limilco.github.io/v2r/sub/16.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/10ium-VpnClashFaCollector-vless.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/Base64/Sub7_base64.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/adminaliang/v2ray/main/v2ray": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/drmikecrypto/PulseConfigs/HEAD/protocols/trojan_base64.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/Firmfox/proxify/main/v2ray_configs/subscriptions/subscription-20.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/nimazolfaghari66-sketch/iran-vpn-radar/main/subscriptions/candidates/trojan": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/6b3478/telegram-configs-collector2/main/countries/us/mixed": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/Reza-AST-2000/v2ray-subscription/HEAD/config.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/nikita29a/FreeProxyList/refs/heads/main/mirror/3.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/AmirrezaFarnamTaheri/HUNTX/main/outputs_dev/proxies_chunk_0004.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/alixdehghani/vmess-free-sub/HEAD/sub.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/shabane/kamaji/master/hub/HK.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-73.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/nikita29a/FreeProxyList/refs/heads/main/mirror/8.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/MatinGhanbari-v2ray-configs-super-sub.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/chfchf0306/jeidian4.18/main/4.18": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/6b3478/telegram-configs-collector2/main/countries/kr/mixed": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-81.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/subs/sub28.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/nikita29a/FreeProxyList/refs/heads/main/mirror/9.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/mini/m1n1-5ub-27.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/normal/10ium-V2rayCollector-vless_iran.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://limilco.github.io/v2r/sub/25.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/MahanKenway/Pusheen-V2Ray/main/configs/trojan_sub.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-6.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-50.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-53.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-95.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://limilco.github.io/v2r/sub/30.txt#V2R-30": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/ziaistan-official/v2ray-configs/main/Protocols/ss.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/DarknessShade/Sub/main/Ss": {
+   "t": 4,
+   "o": 0,
+   "w": 0,
+   "q": 0.143
+  },
+  "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/subs/sub39.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/6b3478/telegram-configs-collector2/main/countries/in/mixed": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/refs/heads/main/configs/Singapore.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/tahmaseb73/configs-collector-v2ray/refs/heads/main/data/sub/splitted/mixed_16.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-30.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://gitverse.ru/api/repos/flaafix/AetrisVPN_Black_list/raw/branch/master/configs.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/refs/heads/main/output_configs/v2ray/lagzian_meta.yaml": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/refs/heads/main/output_configs/mixed/moeinkey_ssh.yaml": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/10ium-V2rayCollectorLite-ss_iran.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/pog7x/vpn-configs/refs/heads/master/githubmirror/5.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/Farid-Karimi/Config-Collector/refs/heads/main/trojan_iran.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/mini/m1n1-5ub-29.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/shabane/kamaji/master/hub/IN.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/mani-moh/pattn/master/subs/countries/ca_base64.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/6b3478/telegram-configs-collector2/main/countries/ch/mixed": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-18.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-8.txt": {
+   "t": 3,
+   "o": 0,
+   "w": 0,
+   "q": 0.167
+  },
+  "https://raw.githubusercontent.com/shabane/kamaji/master/hub/CZ.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://limilco.github.io/v2r/sub/18.txt#V2R-18": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-90.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://topv2raynode.github.io/uploads/2026/12/3-20261211.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/Farid-Karimi/Config-Collector/refs/heads/main/mixed_iran.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/therealaleph/Iran-configs/refs/heads/main/ir_configs.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-84.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/6b3478/telegram-configs-collector2/main/protocols/trojan": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/normal/10ium-V2rayCollector-vmess_iran.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/Alirewa/V2ray-Configs/main/config.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/Hidashimora/free-vpn-anti-rkn/main/configs/14.1.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://limilco.github.io/v2r/sub/38.txt#V2R-38": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/Abobirec/bezdelnicha-vpn0chek/HEAD/mhdi-taheri-mix-py.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/refs/heads/main/output_configs/ss/NiREvil_SSTime.yaml": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-24.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/shabane/kamaji/master/hub/EC.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/luckylukam/tel-fetch1/HEAD/output/configs.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/refs/heads/main/output_configs/v2ray/10ium_vmess_iran.yaml": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/mani-moh/pattn/master/subs/protocols/trojan_base64.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/Maxsool/V2rayConfig/HEAD/all.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/mahdisandughdaran-sys/vless-reality-sub/main/sub/lite-b64.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-12.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-5.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-15.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/coldwater-10/V2ray-Config/main/Sub8.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/ByeWhiteLists/ByeWhiteLists2/refs/heads/main/ByeWhiteLists2.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/EPODONIOSz/ARISTON/data/by-operator/asiatech.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/longlon/v2ray-config/HEAD/Sub9.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/Base64/Sub28_base64.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/shabane/kamaji/master/hub/IR.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/protocols/tr.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/shabane/kamaji/master/hub/LT.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/Hidashimora/free-vpn-anti-rkn/main/configs/3.2.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/refs/heads/main/output_configs/v2ray/mahdibland/SSAggregator/sub/sub_merge_base64.txt.yaml": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/heydarlaptop-sys/v2ray.subscription/HEAD/configs.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/refs/heads/main/configs/Austria.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/normal/10ium-V2rayCollector-trojan_iran.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/Hidashimora/free-vpn-anti-rkn/main/configs/26.2.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/base64/subs/sub22.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/refs/heads/main/output_configs/mixed/shabane/_merged.yaml": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/10ium-telegram-configs-collector-shadowsocks": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/all_sub.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-9.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/refs/heads/main/output_configs/mixed/Danialsamadi_v2go_custom.yaml": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/Realmec21/Xer0x-vless-hub/main/subscriptions/blacklist.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/MrBihal/Channel-Hddify/refs/heads/main/cooking": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/Hidashimora/free-vpn-anti-rkn/main/configs/20.1.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/Hidashimora/free-vpn-anti-rkn/main/configs/3.1.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/longlon/v2ray-config/HEAD/Sub12.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/shabane/kamaji/master/hub/b64/trojan.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/AmirrezaFarnamTaheri/HUNTX/main/outputs_dev/proxies_chunk_0006.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-49.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/protocols/vl.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/0x4d61686469/telegram-v2ray-collector/HEAD/extracted_configs.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/6b3478/telegram-configs-collector2/main/channels/protocols/vless": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/refs/heads/main/output_configs/v2ray/itsyebekhe_mix.yaml": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/refs/heads/main/output_configs/mixed/FreedomGuard/_Finder_configs.yaml": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/AmazingCoderA/PypsCFG/main/output/WhiteFiltredHy2VlessTrojan.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sakha1370/OpenRay/main/output/country/HK.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/youfoundamin/V2rayCollector/main/trojan_iran.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/Abobirec/bezdelnicha-vpn0chek/HEAD/mehran1404-v2ray-sub.txt": {
+   "t": 2,
+   "o": 0,
+   "w": 0,
+   "q": 0.2
+  },
+  "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/subs/sub1.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/R3ZARAHIMI/tg-v2ray-configs-every2h/main/Config_jo.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/Aleksei-Demin/V2ray_only_VLESS_Sub/HEAD/VLESS": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/Firmfox/proxify/main/v2ray_configs/subscriptions/subscription-2.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/MohsenReyhani/vless-subscriptions/HEAD/subs.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/heliataromi/ConfigHub/subscription/vless.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-96.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/subs/sub36.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/refs/heads/main/configs/Trojan.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/tahmaseb73/configs-collector-v2ray/refs/heads/main/data/sub/mix_protocol/mix_shadowsocks_3.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/refs/heads/main/output_configs/mixed/v2nodes.yaml": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-92.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/Aimoshish/v2ray-configs/HEAD/Subs.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/subs/sub3.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://limilco.github.io/v2r/sub/53.txt#V2R-53": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/nikita29a/FreeProxyList/refs/heads/main/mirror/7.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/6b3478/telegram-configs-collector2/main/subscribe/protocols/trojan": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/shabane/kamaji/master/hub/QA.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/6b3478/telegram-configs-collector2/main/subscribe/protocols/vmess": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/Sub13.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-2.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/A512-dev/config-collector/HEAD/good_configs2.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  },
+  "https://raw.githubusercontent.com/tahmaseb73/configs-collector-v2ray/refs/heads/main/data/sub/protocols/vmess.txt": {
+   "t": 1,
+   "o": 0,
+   "w": 0,
+   "q": 0.25
+  }
+ },
+ "updatedAt": "2026-12-24T20:42:39Z"
 }
