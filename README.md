@@ -73,21 +73,21 @@ https://cdn.jsdelivr.net/gh/morpheusadam/v2ray-config@main/subs/bundles/verified
 ## 🏆 Top 10 configs: copy one and connect
 
 <!-- BEST:START -->
-🕒 Tested on real sites at 2026-12-24T17:01:34Z; only fast ones (ping < 2.5 s, > 40 kB/s). Press the copy icon on a block, then import from clipboard.
+🕒 Tested on real sites at 2026-12-24T18:25:08Z; only fast ones (ping < 2.5 s, > 40 kB/s). Press the copy icon on a block, then import from clipboard.
 
 #### 🥇 1 · VLESS
-```text
-vless://0aa4c943-cb18-4c8c-80be-34424b93ee29@47.251.163.147:443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.microsoft.com&fp=chrome&pbk=MMrWC_Whh5pSNr4KM9D7X8FqLHsvdIt7qBk44mP2OVA&sid=d981ca1f40d41290&type=tcp&headerType=none#🇺🇸
-```
-
-#### 🥈 2 · VLESS
 ```text
 vless://a3d18bab-1760-4002-8d81-41cb3b9fa77a@199.195.254.136:27393?&security=reality&pbk=QNCSQOamj8nmYHLUNfsQ9ZhwexU5eGUW3TiNGzCxl3w&sid=a827c5c49e9bcf48&fp=chrome&sni=www.apple.com&type=tcp&headerType=none&host=www.apple.com&path=%2F#%E7%BE%8E%E5%9B%BD_1223194987%20t.me%2Frjsxrd
 ```
 
-#### 🥉 3 · VLESS
+#### 🥈 2 · VLESS
 ```text
 vless://48b0e993-c3a4-4f7e-a771-36c64095fb0e@154.40.137.87:443?flow=xtls-rprx-vision&fp=chrome&pbk=6f45-R8BVMbqU6BUjTTw-edUuD-Ec3IFVu9jlL-f-ng&security=reality&sid=93923204863bd5bd&sni=www.apple.com&type=tcp#🇺🇸%20@CAA_V2ray%20|%20TS
+```
+
+#### 🥉 3 · VLESS
+```text
+vless://0aa4c943-cb18-4c8c-80be-34424b93ee29@47.251.163.147:443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.microsoft.com&fp=chrome&pbk=MMrWC_Whh5pSNr4KM9D7X8FqLHsvdIt7qBk44mP2OVA&sid=d981ca1f40d41290&type=tcp&headerType=none#🇺🇸
 ```
 
 #### 🏅 4 · VLESS
@@ -115,14 +115,14 @@ vless://59ded0dc-106a-4c00-aef8-1d7a6ffb931c@23.106.155.178:802?encryption=none&
 vless://43875cea-4940-4e9c-8362-b3858171968f@143.246.202.102:8010?security=tls&sni=ch2.skskks.top&type=xhttp&host=ch2.skskks.top&path=%2Fxh&fp=firefox&alpn=h2&allowInsecure=0#🔒
 ```
 
-#### 🏅 9 · VMESS
+#### 🏅 9 · VLESS
 ```text
-vmess://eyJ2IjoiMiIsInBzIjoi8J+HuvCfh7gg0KHQqNCQIHwgW0tQXSIsImFkZCI6IjE3My4yMzIuMTgyLjcxIiwicG9ydCI6IjEyNzAiLCJpZCI6IjVjMDQwZjFkLTQ1ZGItNDNiZC04ZDQ2LWU0OTUwZTQzMzczNSIsImFpZCI6IjAiLCJzY3kiOiJhdXRvIiwibmV0IjoidGNwIiwidHlwZSI6Im5vbmUiLCJob3N0IjoieG1maGxweS5jb20iLCJ0bHMiOiJ0bHMiLCJzbmkiOiJ4bWZobHB5LmNvbSIsInBhdGgiOiIiLCJhbHBuIjoiIiwiZnAiOiIifQ==
+vless://b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b@138.124.86.230:48115?security=tls&sni=138-124-86-230.sslip.io&fp=&type=grpc&serviceName=138-124-86-230-sslip-io&packetEncoding=xudp&encryption=none#Notorgames_0
 ```
 
 #### 🏅 10 · VMESS
 ```text
-vmess://eyJhZGQiOiI2Ny4yMjAuOTUuNDkiLCJhaWQiOiIwIiwiYWxwbiI6bnVsbCwiZnAiOm51bGwsImhvc3QiOiJ4bWZobHB5LmNvbSIsImlkIjoiNWMwNDBmMWQtNDVkYi00M2JkLThkNDYtZTQ5NTBlNDMzNzM1IiwibmFtZSI6InYyZ28gfCDwn4e68J+HuCBVUyB8IFZNRVNTIHwgMTMxMyIsIm5ldCI6InRjcCIsInBhdGgiOiIvIiwicG9ydCI6MTI3MCwicHMiOiIyNSB8IPCfh7rwn4e4IHwgNjcuMjIwLjk1LjQ5OjEyNzAgfCAzbXMgfCA3MjkuOE1icHMiLCJzY3kiOiJhdXRvIiwic25pIjoieG1maGxweS5jb20iLCJ0bHMiOiJ0bHMiLCJ0eXBlIjpudWxsLCJ2IjpudWxsfQ==
+vmess://eyJ2IjogbnVsbCwgInBzIjogIvCfh7/wn4emIDI3NiAtIFpBIC0gVk1lc3MvVExTL1VUTFMgLSAxMTM3MSIsICJhZGQiOiAiMTg1LjIzMC4yMzAuMTUiLCAicG9ydCI6IDExMzcxLCAiaWQiOiAiNWMwNDBmMWQtNDVkYi00M2JkLThkNDYtZTQ5NTBlNDMzNzM1IiwgImFpZCI6ICIwIiwgInNjeSI6ICJhdXRvIiwgIm5ldCI6ICJ0Y3AiLCAidHlwZSI6IG51bGwsICJob3N0IjogbnVsbCwgImFscG4iOiBudWxsLCAicGF0aCI6ICIvIiwgInRscyI6ICJ0bHMiLCAic25pIjogInhtZmhscHkuY29tIiwgImZwIjogImNocm9tZSIsICJuYW1lIjogIvCfh7/wn4emIFpBIDEifQ==
 ```
 
 <!-- BEST:END -->
@@ -156,15 +156,15 @@ vmess://eyJhZGQiOiI2Ny4yMjAuOTUuNDkiLCJhaWQiOiIwIiwiYWxwbiI6bnVsbCwiZnAiOm51bGws
 <summary><b>📊 All bundles and the latest test numbers</b></summary>
 
 <!-- VERIFIED:START -->
-Last check 2026-12-24T17:01:34Z: 5000 servers tested through real sites (YouTube, Wikipedia, BBC), not just a ping.
+Last check 2026-12-24T18:25:08Z: 5000 servers tested through real sites (YouTube, Wikipedia, BBC), not just a ping.
 
 | Result | Servers |
 |---|---|
-| ✅ opened real sites | 1908 |
+| ✅ opened real sites | 2054 |
 | 🚫 whitelist-only (ping works, sites don't) | 3 |
 | 🧊 froze under load | 0 |
-| ⚠️ partial | 75 |
-| ❌ dead | 3014 |
+| ⚠️ partial | 77 |
+| ❌ dead | 2866 |
 
 **verified** (500): `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/verified.txt` · **verified-lite**: `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/verified-lite.txt` · **verified-iran**: `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/verified-iran.txt` · **top 30, fastest** (30): `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/top.txt`
 <!-- VERIFIED:END -->

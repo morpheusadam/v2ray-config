@@ -1,17 +1,17 @@
 {
- "ranAt": "2026-12-24T17:01:34Z",
+ "ranAt": "2026-12-24T18:25:08Z",
  "tested": 5000,
  "verdicts": {
-  "o": 1908,
+  "o": 2054,
   "w": 3,
   "f": 0,
-  "p": 75,
-  "d": 3014
+  "p": 77,
+  "d": 2866
  },
  "verified": 500,
- "blockedHosts": 21,
+ "blockedHosts": 22,
  "blockedNets": 1,
- "removedFromBundles": 78,
- "history": 23330,
+ "removedFromBundles": 12,
+ "history": 24784,
  "topSources": []
 }

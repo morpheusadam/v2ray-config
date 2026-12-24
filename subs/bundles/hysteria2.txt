@@ -1,6 +1,6 @@
 # format: v1
-# hysteria2 — 2023 configs, generated 2026-12-24T17:01:34Z by harvest.py
-# hysteria2 only, best source first. Verified first, dead/whitelist-only removed (2026-12-24T17:01:34Z).
+# hysteria2 — 2023 configs, generated 2026-12-24T18:25:09Z by harvest.py
+# hysteria2 only, best source first. Verified first, dead/whitelist-only removed (2026-12-24T18:25:08Z).
 # Built from sources this project fetched, decoded and scored itself.
 # https://github.com/morpheusadam/v2ray-config
 
