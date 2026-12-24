@@ -1,10 +1,9 @@
 # format: v1
-# hysteria2 — 2054 configs, generated 2026-12-24T00:27:06Z by harvest.py
-# hysteria2 only, best source first. Verified first, dead/whitelist-only removed (2026-12-24T00:27:05Z).
+# hysteria2 — 2054 configs, generated 2026-12-24T00:46:24Z by harvest.py
+# hysteria2 only, best source first. Verified first, dead/whitelist-only removed (2026-12-24T00:46:23Z).
 # Built from sources this project fetched, decoded and scored itself.
 # https://github.com/morpheusadam/v2ray-config
 
-hysteria2://3736a333-65ab-4d59-a7c8-6f2023b4c930@dad711b3142c029c8dafed1a.excloud.fun:25002?insecure=1&security=tls&sni=dad711b3142c029c8dafed1a.excloud.fun#%E7%BE%8E%E5%9B%BD+%E7%BA%BD%E7%BA%A6%28Prudential%29
 hysteria2://gf1%3Agfhysteria2024@66.94.121.46:443?security=tls&insecure=1&sni=66.94.121.46#%F0%94%92%B0%E2%80%8E%20%EF%BC%B3%EF%BC%A5%EF%BC%A7%EF%BC%A1%EF%BC%B2%EF%BC%AF
 hysteria2://9acefc01-f649-42f8-a09e-9d62414f140b@146.103.102.187:443?sni=docs.blog-forme.ru#%F0%94%92%B0%E2%80%8E%20%EF%BC%B3%EF%BC%A5%EF%BC%A7%EF%BC%A1%EF%BC%B2%EF%BC%AF
 hysteria2://dongtaiwang.com@62.210.124.146:22000/?insecure=1&sni=www.microsoft.com#%F0%94%92%B0%E2%80%8E%20%EF%BC%B3%EF%BC%A5%EF%BC%A7%EF%BC%A1%EF%BC%B2%EF%BC%AF
@@ -13,13 +12,14 @@ hysteria2://gf1%3Agfhysteria2024@5.129.235.85:443/?insecure=1&sni=vk.com#%F0%94%
 hysteria2://HowdyHysteria2023w0W@hysteria.udpgw.com:8443?sni=hysteria.udpgw.com&obfs=salamander&obfs-password=HysteriaHowdy&insecure=1#%F0%94%92%B0%E2%80%8E%20%EF%BC%B3%EF%BC%A5%EF%BC%A7%EF%BC%A1%EF%BC%B2%EF%BC%AF
 hysteria2://a1af96a453698e684a4837a5112cb1b2@129.153.220.80:443?sni=129.153.220.80&insecure=1#%F0%9F%87%BA%F0%9F%87%B8%20%5B321.2ms%20%2B%2F-6ms%5D%20hysteria2-2209555992
 hy2://d4ca9415f0eac7897472e1e5b86d2e96@promo.betust.net:443?sni=promo.betust.net#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23582%20t.me%2Frjsxrd
-hy2://fuONZkOyTqFgecj0pfrlpP12@130.78.30.86:8445?sni=app.cdninkerov.ru#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23665%20t.me%2Frjsxrd
 hysteria2://04920673-035c-410d-94e4-5b1469d3fb6f@91.211.27.231:42848?insecure=0&sni=171.22.183.158#ProxyRift%20038
 hysteria2://0eb8aa8e7d845ff385fb1f6307c8a95a@62.60.239.64:8443/?sni=vienna.allgoodvpn.su#ProxyRift%20148
 hysteria2://ff7af332-575f-4078-b4cc-0c6945a90fa6@66.90.116.144:443?alpn=h3&security=tls&sni=app.streamru30.net
 hysteria2://1798449136%3A4d35323b-a292-4fc3-b61d-2d9dc5b51cfe%3AeegxCTkvj8Go8eBjADsyWdKtLR37V7rjCujzjESokc0@84.38.185.57:36117?alpn=h3&obfs=salamander&obfs-password=fbc3a41c559ee748addc954c9528734684c2235f486fed5d&sni=us3.lumacache.com#🇺🇸
 hy2://H7mP2xY9kJ4nQ8wR5tF6vB3z@160.187.100.109:443?insecure=1&sni=127.0.0.1#Notorgames_0
 hy2://84a506ca5aca505696a454d828420b3f@140.238.213.114:50160?insecure=1&sni=www.bing.com#@Ariston_ch-571ms
+hysteria2://3736a333-65ab-4d59-a7c8-6f2023b4c930@dad711b3142c029c8dafed1a.excloud.fun:25002?insecure=1&security=tls&sni=dad711b3142c029c8dafed1a.excloud.fun#%E7%BE%8E%E5%9B%BD+%E7%BA%BD%E7%BA%A6%28Prudential%29
+hy2://fuONZkOyTqFgecj0pfrlpP12@130.78.30.86:8445?sni=app.cdninkerov.ru#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23665%20t.me%2Frjsxrd
 hysteria2://lcukeQcjj91y5esgo4RzHjczY4Dv4UJy@66.42.62.253:443?insecure=1&sni=www.cloudflare.com&obfs=salamander&obfs-password=DjFbPdJgVUbY3WtH3TgAn6T5Mkxqw6OY
 hysteria2://0c89122e-8757-4e76-bae2-c3b47d581b53@217.60.149.150:443?insecure=1&alpn=h3&sni=in-hy2.static-s3.org#%F0%9F%87%BA%F0%9F%87%B8%20%E7%BE%8E%E5%9B%BD%20%7C%20USA%2014
 hysteria2://Vpndanger@45.38.19.76:443?insecure=1&sni=dl.google.com&obfs=salamander&obfs-password=4c4140ccb4e89dafc64f531869838f1c#%F0%9F%87%BA%F0%9F%87%B8US-%F0%9F%9A%80%40VPNine1

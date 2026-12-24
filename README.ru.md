@@ -53,56 +53,56 @@ https://cdn.jsdelivr.net/gh/morpheusadam/v2ray-config@main/subs/bundles/verified
 ## 🏆 Топ-10 конфигов: скопируйте один
 
 <!-- BEST:START -->
-🕒 Tested on real sites at 2026-12-24T00:27:05Z. Press the copy icon on a block, then import from clipboard.
+🕒 Tested on real sites at 2026-12-24T00:46:23Z. Press the copy icon on a block, then import from clipboard.
 
 #### 🥇 1 · VLESS
 ```text
-vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@173.232.182.25:52014?&security=reality&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&sid=d4b7e8c1a9f2b3e5&fp=chrome&sni=cloudflare.com&type=tcp&headerType=none&path=%2F#4Sarina-8d11b3827c
+vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@45.43.206.142:52014?security=reality&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&sid=d4b7e8c1a9f2b3e5&fp=chrome&sni=cloudflare.com&flow=xtls-rprx-vision&type=tcp#%F0%9F%87%BA%F0%9F%87%B8%20%5B428.9ms%20%2B%2F-3ms%5D%20vless-2188809041
 ```
 
-#### 🥈 2 · VLESS
+#### 🥈 2 · WIREGUARD
 ```text
-vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@173.232.182.160:52014?security=reality&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&sid=d4b7e8c1a9f2b3e5&fp=random&sni=cloudflare.com&flow=xtls-rprx-vision&type=tcp#%F0%9F%87%BA%F0%9F%87%B8%20%5B241.0ms%20%2B%2F-1ms%5D%20vless-2177314675
+wireguard://QMJJn%2FA3mV6E%2BxtGgbnQdWcd0Mvow%2FZzGVlGGtI8Nl8%3D@162.159.195.213:5279?address=172.16.0.2/32,2606:4700:110:807f:c424:45f:ea99:4cc8/128&reserved=25,164,185&publickey=bmXOC%2BF1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=&dns=1.1.1.1,1.0.0.1,8.8.8.8,8.8.4.4,2606:4700:4700::1111&mtu=1280#NiREvil-42
 ```
 
-#### 🥉 3 · WIREGUARD
-```text
-wireguard://%2BHV83BM2P8siuUsJUUcPeEIlg36dGqYiZ1zefPoJcFk%3D@188.114.96.60:939?address=172.16.0.2/32,2606:4700:110:8a91:ca66:c74:41cb:e5f5/128&reserved=11,161,200&publickey=bmXOC%2BF1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=&dns=1.1.1.1,1.0.0.1,8.8.8.8,8.8.4.4,2606:4700:4700::1111&mtu=1280#NiREvil-47
-```
-
-#### 🏅 4 · WIREGUARD
-```text
-wireguard://%2BNRk3W2ROPo7bcYWVyrlOUfs0OCshw9pco9gyyNBNGg%3D@188.114.97.220:880?address=172.16.0.2/32,2606:4700:110:845a:b189:5a19:9caf:ba57/128&reserved=245,134,47&publickey=bmXOC%2BF1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=&dns=1.1.1.1,1.0.0.1,8.8.8.8,8.8.4.4,2606:4700:4700::1111&mtu=1280#NiREvil-39
-```
-
-#### 🏅 5 · WIREGUARD
-```text
-wireguard://kHeYJ5CakzTU3F%2FhfcOcC6l5zw1ZRNl2WCzo0fZr5ng%3D@8.34.70.230:864?address=172.16.0.2/32,2606:4700:110:87dc:43e1:d06a:5b6c:a601/128&reserved=96,30,41&publickey=bmXOC%2BF1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=&dns=1.1.1.1,1.0.0.1,8.8.8.8,8.8.4.4,2606:4700:4700::1111&mtu=1280#NiREvil-22
-```
-
-#### 🏅 6 · VLESS
-```text
-vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@176.126.194.43:52014?security=reality&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&sid=d4b7e8c1a9f2b3e5&fp=chrome&sni=cloudflare.com&flow=xtls-rprx-vision&type=tcp#%F0%9F%87%AC%F0%9F%87%A7%20%5B235.5ms%20%2B%2F-1ms%5D%20vless-2183401083
-```
-
-#### 🏅 7 · VLESS
-```text
-vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@45.43.192.61:52014?security=reality&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&sid=d4b7e8c1a9f2b3e5&fp=chrome&sni=cloudflare.com&flow=xtls-rprx-vision&type=tcp#%F0%9F%87%BA%F0%9F%87%B8%20%5B236.1ms%20%2B%2F-2ms%5D%20vless-2183557975
-```
-
-#### 🏅 8 · HYSTERIA2
-```text
-hysteria2://a1af96a453698e684a4837a5112cb1b2@129.153.220.80:443?sni=129.153.220.80&insecure=1#%F0%9F%87%BA%F0%9F%87%B8%20%5B321.2ms%20%2B%2F-6ms%5D%20hysteria2-2209555992
-```
-
-#### 🏅 9 · VLESS
+#### 🥉 3 · VLESS
 ```text
 vless://052ff513-0ecd-42cd-b724-190fb42c67b4@23.238.110.6:443?security=reality&pbk=1_CSS7nA3U8kSSv58ByLZ00QiWviEabgHdH6KpjwBTs&sid=b53f8b8c&fp=chrome&sni=apple.com&flow=xtls-rprx-vision&type=tcp#%F0%9F%87%BA%F0%9F%87%B8%20%5B315.2ms%20%2B%2F-7ms%5D%20vless-2175829197
 ```
 
+#### 🏅 4 · VLESS
+```text
+vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@45.43.206.7:52014?encryption=none&flow=xtls-rprx-vision&security=reality&sni=cloudflare.com&fp=chrome&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&sid=d4b7e8c1a9f2b3e5&type=tcp&headerType=none#%E7%BE%8E%E5%9B%BD_1223193900%20t.me%2Frjsxrd
+```
+
+#### 🏅 5 · WIREGUARD
+```text
+wireguard://oANVI6A%2FmuwLMA0LNDm+GYD%2FdT8f8X3+lVVG6aamRF4=@8.6.112.80:1014?address=172.16.0.2%2F32%2C2606%3A4700%3A110%3A899f%3A1e79%3Ac497%3A52d5%3A2192%2F128&dns=1.1.1.1%2C1.0.0.1%2C8.8.8.8%2C8.8.4.4%2C2606%3A4700%3A4700%3A%3A1111&mtu=1280&publickey=bmXOC%2BF1FxEMF9dyiK2H5%2F1SUtzH0JuVo51h2wPfgyo%3D&reserved=244%2C155%2C131#Rose%20%7C%20WIREGUARD%20%7C%2010863
+```
+
+#### 🏅 6 · VLESS
+```text
+vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@185.122.130.7:52014?security=reality&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&sid=d4b7e8c1a9f2b3e5&fp=random&sni=cloudflare.com&flow=xtls-rprx-vision&type=tcp#%F0%9F%87%AC%F0%9F%87%A7%20%5B371.5ms%20%2B%2F-57ms%5D%20vless-2210614906
+```
+
+#### 🏅 7 · WIREGUARD
+```text
+wireguard://%2BNRk3W2ROPo7bcYWVyrlOUfs0OCshw9pco9gyyNBNGg%3D@188.114.97.220:880?address=172.16.0.2/32,2606:4700:110:845a:b189:5a19:9caf:ba57/128&reserved=245,134,47&publickey=bmXOC%2BF1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=&dns=1.1.1.1,1.0.0.1,8.8.8.8,8.8.4.4,2606:4700:4700::1111&mtu=1280#NiREvil-39
+```
+
+#### 🏅 8 · TROJAN
+```text
+trojan://dHv013vydkcElOjBP24jhj@107.174.218.92:8443?sni=107.174.218.92&allowInsecure=1#🔒
+```
+
+#### 🏅 9 · WIREGUARD
+```text
+wireguard://SPcBRwG4aiMKh8yKlFe0FaE8GHZWhve%2FKEt+k3FZ+GA=@8.6.112.54:1701?address=172.16.0.2%2F32%2C2606%3A4700%3A110%3A8c23%3A94fe%3A7bc0%3Ac867%3Aaeab%2F128&dns=1.1.1.1%2C8.8.8.8%2C208.67.222.222%2C2606%3A4700%3A4700%3A%3A1111&mtu=1300&publickey=bmXOC%2BF1FxEMF9dyiK2H5%2F1SUtzH0JuVo51h2wPfgyo%3D&reserved=0%2C0%2C0#Rose%20%7C%20WIREGUARD%20%7C%2010989
+```
+
 #### 🏅 10 · VLESS
 ```text
-vless://0aa4c943-cb18-4c8c-80be-34424b93ee29@47.251.163.147:443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.microsoft.com&fp=chrome&pbk=MMrWC_Whh5pSNr4KM9D7X8FqLHsvdIt7qBk44mP2OVA&sid=d981ca1f40d41290&type=tcp&headerType=none#🇺🇸
+vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@185.122.130.25:52014?security=reality&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&sid=d4b7e8c1a9f2b3e5&fp=random&sni=cloudflare.com&flow=xtls-rprx-vision&type=tcp#%F0%9F%87%AC%F0%9F%87%A7%20%5B286.5ms%20%2B%2F-1ms%5D%20vless-2191158520
 ```
 
 <!-- BEST:END -->
