@@ -66,6 +66,17 @@ ol.steps li:before{content:counter(s);flex:none;width:32px;height:32px;border-ra
 .cfg .pr{font:700 .78rem ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase;background:var(--acc2);color:#fff;border-radius:6px;padding:2px 8px}
 .cfg .h{flex:1 1 130px;direction:ltr;text-align:left;font:.88rem ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
 .cfg button{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:9px;padding:6px 12px;font-size:.88rem}
+.tc{display:flex;flex-direction:column;gap:10px}
+.tc[hidden]{display:none}
+.tc .hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tc .md{font-size:1.6rem;line-height:1}
+.tc .pr{font:700 .78rem ui-monospace,Menlo,Consolas,monospace;background:var(--acc2);color:#fff;border-radius:6px;padding:2px 8px}
+.tc .fl{margin-inline-start:auto;font-size:.95rem;direction:ltr}
+.tc .st{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:.88rem;color:var(--muted)}
+.tc .st b{color:var(--fg);font-weight:700}
+.tc .cp{padding:11px 14px;font-size:1.05rem}
+.tc .qb{padding:10px 16px}
+#topacts .qb{padding:7px 14px;font-size:.92rem}
 .apps{display:grid;gap:12px;grid-template-columns:1fr}
 @media(min-width:640px){.apps{grid-template-columns:repeat(3,1fr)}}
 .apps ul{margin:.4em 0 0;padding-inline-start:1.1em}
@@ -113,6 +124,14 @@ footer{margin-top:36px;color:var(--muted);font-size:.88rem;text-align:center}
 </header>
 
 <main>
+<section aria-labelledby="t-best">
+  <h2 id="t-best" data-i="bestT">بهترین کانفیگ‌ها همین حالا</h2>
+  <p class="sub"><span id="bd" data-i="bestD">۱۰ کانفیگ اول از verified-lite.txt، زنده خوانده می‌شود.</span> <span id="upd"></span></p>
+  <div class="cfgs" id="cfgs" style="margin-top:10px" aria-live="polite"><div class="card sub" data-i="loading">در حال بارگذاری…</div></div>
+  <div class="row" id="topacts" style="margin-top:10px"></div>
+  <p class="note" id="cfgnote" data-i="cfgnote" style="margin-top:8px">هر کارت یک کانفیگ تکی است: کپی کن یا QR را در برنامه اسکن کن. نشانی سرور برای حریم خصوصی نیمه‌پنهان است.</p>
+</section>
+
 <section aria-labelledby="t-hero">
   <h2 id="t-hero" data-i="heroT">پیشنهاد اول: کانفیگ‌های تأییدشده</h2>
   <p class="sub" data-i="heroD">این کانفیگ‌ها واقعاً از داخل یک تونل واقعی سایت باز کرده‌اند و هر ۳ ساعت دوباره آزمایش می‌شوند.</p>
@@ -127,13 +146,6 @@ footer{margin-top:36px;color:var(--muted);font-size:.88rem;text-align:center}
     <li data-i="s2">روی «افزودن به برنامه» برنامه‌ات بزن. اگر دکمه‌اش را نداشت، «کپی لینک» را بزن و در برنامه، از بخش اشتراک (Subscription) جای‌گذاری کن.</li>
     <li data-i="s3">در برنامه یک بار «به‌روزرسانی اشتراک» را بزن و بعد دکمهٔ اتصال را بزن. اگر وصل نشد، یک کانفیگ دیگر را امتحان کن.</li>
   </ol></div>
-</section>
-
-<section aria-labelledby="t-best">
-  <h2 id="t-best" data-i="bestT">بهترین کانفیگ‌ها همین حالا</h2>
-  <p class="sub"><span data-i="bestD">۱۰ کانفیگ اول از verified-lite.txt، زنده خوانده می‌شود.</span> <span id="upd"></span></p>
-  <div class="cfgs" id="cfgs" style="margin-top:10px" aria-live="polite"><div class="card sub" data-i="loading">در حال بارگذاری…</div></div>
-  <p class="note" data-i="cfgnote" style="margin-top:8px">هر کارت یک کانفیگ تکی است: کپی کن یا QR را در برنامه اسکن کن. نشانی سرور برای حریم خصوصی نیمه‌پنهان است.</p>
 </section>
 
 <section aria-labelledby="t-more">
@@ -238,8 +250,8 @@ var MORE=[
  {f:"hysteria2.txt",fa:"Hysteria2",en:"Hysteria2",dfa:"فقط Hysteria2",den:"Hysteria2 only"}
 ];
 var T={
-fa:{ourT:"برنامه‌های ما",oa1:"کلاینت اندروید با «حالت خودکار»: با یک لمس وارد می‌کند، آزمایش می‌کند و وصل می‌شود.",oa2:"کلاینت دسکتاپ با «حالت خودکار»: سریع‌ترین سرورها را خودش پیدا و نگه می‌دارد.",oadl:"دانلود",h1:"اتصال با یک لمس",lead:"یک دکمه بزن، لینک وارد برنامه‌ات می‌شود. بدون ثبت‌نام، بدون ردیابی.",star:"ستاره در GitHub",mirror:"اگر باز نشد، آدرس را عوض کن:",heroT:"پیشنهاد اول: کانفیگ‌های تأییدشده",heroD:"این کانفیگ‌ها از داخل یک تونل واقعی سایت‌های واقعی را باز کرده‌اند و هر ۳ ساعت دوباره آزمایش می‌شوند.",dlnote:"دکمه‌های «افزودن به برنامه» فقط وقتی کار می‌کنند که آن برنامه روی دستگاهت نصب باشد.",howT:"سه قدم برای مبتدی‌ها",s1:"یک برنامه نصب کن (پایین همین صفحه، بخش «کدام برنامه؟»).",s2:"روی «افزودن به برنامه» برنامه‌ات بزن. اگر دکمه‌اش را نداشت، «کپی لینک» را بزن و در برنامه، در بخش اشتراک (Subscription) جای‌گذاری کن.",s3:"در برنامه یک بار اشتراک را به‌روزرسانی کن و بعد دکمهٔ اتصال را بزن. اگر وصل نشد، یک کانفیگ دیگر را امتحان کن.",bestT:"بهترین کانفیگ‌ها همین حالا",bestD:"۱۰ کانفیگ اول از verified-lite.txt، زنده خوانده می‌شود.",loading:"در حال بارگذاری…",cfgnote:"هر کارت یک کانفیگ تکی است: کپی کن یا QR را در برنامه اسکن کن. نشانی سرور برای حریم خصوصی نیمه‌پنهان است.",moreT:"لینک‌های بیشتر",moreS:"همهٔ بسته‌ها (کوچک، بزرگ، بر اساس پروتکل)",appT:"کدام برنامه؟",v2v:"(ساخته‌شده برای همین لیست، با حالت خودکار)",newT:"چه چیزی تازه است",n1:"آزمایش با تونل واقعی هر ۳ ساعت در GitHub Actions: «تأییدشده» یعنی سایت واقعی را باز کرده است.",n2:"فهرست سیاه سرور: سروری که آدرس‌های آزمایشی را رد می‌کند ولی سایت‌های واقعی را قطع می‌کند، حذف می‌شود.",n3:"پنجرهٔ تازگی ۴۲ ساعته برای کانفیگ‌ها.",n4:"برنامهٔ اندروید v2rayV با «حالت خودکار» (Auto Mode): وارد می‌کند، آزمایش می‌کند و وصل می‌شود.",histT:"تاریخچهٔ ستاره‌ها",foot:"رایگان و متن‌باز. این صفحه هیچ ردیاب یا آمارگیری ندارد. مسئولیت استفاده با خودتان و مطابق قوانین کشورتان است.",close:"بستن",copy:"کپی لینک",copied:"کپی شد ✓",qr:"QR",addto:"افزودن به برنامه:",fail:"خواندن لیست ممکن نشد. آدرس دیگری را از بالا انتخاب کن.",notyet:"فهرست تأییدشده هنوز منتشر نشده؛ این‌ها از بستهٔ سبک هستند.",upd:"آخرین به‌روزرسانی:",forks:"فورک",qrbig:"این متن برای QR خیلی بلند است؛ کپی کنید.",scan:"با برنامه اسکن کن"},
-en:{ourT:"Our apps",oa1:"Android client with Auto Mode: one tap imports, tests and connects by itself.",oa2:"Desktop client with Auto Mode: it finds and keeps the fastest servers for you.",oadl:"Download",h1:"Connect in one tap",lead:"Tap a button and the link goes straight into your app. No signup, no tracking.",star:"Star on GitHub",mirror:"If it won't load, switch host:",heroT:"Start here: verified configs",heroD:"These configs opened real sites through a real tunnel, and are re-tested every 3 hours.",dlnote:"\"Add to app\" buttons only work if that app is installed on your device.",howT:"Three steps for beginners",s1:"Install an app (see \"Which app?\" further down).",s2:"Tap \"Add to app\" for your app. No button for it? Tap \"Copy link\" and paste it in the app's Subscription section.",s3:"Update the subscription once in the app, then tap Connect. If it fails, try another config.",bestT:"Best configs right now",bestD:"Top 10 from verified-lite.txt, read live.",loading:"Loading…",cfgnote:"Each card is a single config: copy it or scan the QR in your app. Server addresses are partly masked for privacy.",moreT:"More links",moreS:"All bundles (small, large, by protocol)",appT:"Which app?",v2v:"(built for this list, with Auto Mode)",newT:"What's new",n1:"Real-tunnel verification every 3 hours in GitHub Actions: \"verified\" means it opened real sites.",n2:"Server blocklist: servers that pass test URLs but reset real sites are banned.",n3:"42-hour freshness window for configs.",n4:"v2rayV Android app with Auto Mode: it imports, tests and connects on its own.",histT:"Star history",foot:"Free and open source. This page has no trackers or analytics. Use it responsibly and under your local laws.",close:"Close",copy:"Copy link",copied:"Copied ✓",qr:"QR",addto:"Add to app:",fail:"Could not load the list. Pick another host above.",notyet:"The verified list is not published yet; these come from the lite bundle.",upd:"Last updated:",forks:"forks",qrbig:"Too long for a QR code; use Copy.",scan:"Scan with your app"}
+fa:{ourT:"برنامه‌های ما",oa1:"کلاینت اندروید با «حالت خودکار»: با یک لمس وارد می‌کند، آزمایش می‌کند و وصل می‌شود.",oa2:"کلاینت دسکتاپ با «حالت خودکار»: سریع‌ترین سرورها را خودش پیدا و نگه می‌دارد.",oadl:"دانلود",h1:"اتصال با یک لمس",lead:"یک دکمه بزن، لینک وارد برنامه‌ات می‌شود. بدون ثبت‌نام، بدون ردیابی.",star:"ستاره در GitHub",mirror:"اگر باز نشد، آدرس را عوض کن:",heroT:"پیشنهاد اول: کانفیگ‌های تأییدشده",heroD:"این کانفیگ‌ها از داخل یک تونل واقعی سایت‌های واقعی را باز کرده‌اند و هر ۳ ساعت دوباره آزمایش می‌شوند.",dlnote:"دکمه‌های «افزودن به برنامه» فقط وقتی کار می‌کنند که آن برنامه روی دستگاهت نصب باشد.",howT:"سه قدم برای مبتدی‌ها",s1:"یک برنامه نصب کن (پایین همین صفحه، بخش «کدام برنامه؟»).",s2:"روی «افزودن به برنامه» برنامه‌ات بزن. اگر دکمه‌اش را نداشت، «کپی لینک» را بزن و در برنامه، در بخش اشتراک (Subscription) جای‌گذاری کن.",s3:"در برنامه یک بار اشتراک را به‌روزرسانی کن و بعد دکمهٔ اتصال را بزن. اگر وصل نشد، یک کانفیگ دیگر را امتحان کن.",bestT:"کانفیگ‌های برتر همین حالا",topD:"همه با سایت واقعی تست شده‌اند، کندها حذف شده‌اند.",tested:"آخرین تست:",ping:"پینگ",speed:"سرعت",of:" از ",tests:" تست",copyall:"کپی ۱۰ تای برتر",more20:"نمایش ۲۰ تای بعدی",less20:"نمایش کمتر",topsub:"لینک ساب ۳۰ تای برتر",cfgnote2:"روی «کپی» بزن و در برنامه‌ات جای‌گذاری کن، یا QR را اسکن کن. اگر یکی وصل نشد، بعدی را امتحان کن.",bestD:"۱۰ کانفیگ اول از verified-lite.txt، زنده خوانده می‌شود.",loading:"در حال بارگذاری…",cfgnote:"هر کارت یک کانفیگ تکی است: کپی کن یا QR را در برنامه اسکن کن. نشانی سرور برای حریم خصوصی نیمه‌پنهان است.",moreT:"لینک‌های بیشتر",moreS:"همهٔ بسته‌ها (کوچک، بزرگ، بر اساس پروتکل)",appT:"کدام برنامه؟",v2v:"(ساخته‌شده برای همین لیست، با حالت خودکار)",newT:"چه چیزی تازه است",n1:"آزمایش با تونل واقعی هر ۳ ساعت در GitHub Actions: «تأییدشده» یعنی سایت واقعی را باز کرده است.",n2:"فهرست سیاه سرور: سروری که آدرس‌های آزمایشی را رد می‌کند ولی سایت‌های واقعی را قطع می‌کند، حذف می‌شود.",n3:"پنجرهٔ تازگی ۴۲ ساعته برای کانفیگ‌ها.",n4:"برنامهٔ اندروید v2rayV با «حالت خودکار» (Auto Mode): وارد می‌کند، آزمایش می‌کند و وصل می‌شود.",histT:"تاریخچهٔ ستاره‌ها",foot:"رایگان و متن‌باز. این صفحه هیچ ردیاب یا آمارگیری ندارد. مسئولیت استفاده با خودتان و مطابق قوانین کشورتان است.",close:"بستن",copy:"کپی لینک",copied:"کپی شد ✓",qr:"QR",addto:"افزودن به برنامه:",fail:"خواندن لیست ممکن نشد. آدرس دیگری را از بالا انتخاب کن.",notyet:"فهرست تأییدشده هنوز منتشر نشده؛ این‌ها از بستهٔ سبک هستند.",upd:"آخرین به‌روزرسانی:",forks:"فورک",qrbig:"این متن برای QR خیلی بلند است؛ کپی کنید.",scan:"با برنامه اسکن کن"},
+en:{ourT:"Our apps",oa1:"Android client with Auto Mode: one tap imports, tests and connects by itself.",oa2:"Desktop client with Auto Mode: it finds and keeps the fastest servers for you.",oadl:"Download",h1:"Connect in one tap",lead:"Tap a button and the link goes straight into your app. No signup, no tracking.",star:"Star on GitHub",mirror:"If it won't load, switch host:",heroT:"Start here: verified configs",heroD:"These configs opened real sites through a real tunnel, and are re-tested every 3 hours.",dlnote:"\"Add to app\" buttons only work if that app is installed on your device.",howT:"Three steps for beginners",s1:"Install an app (see \"Which app?\" further down).",s2:"Tap \"Add to app\" for your app. No button for it? Tap \"Copy link\" and paste it in the app's Subscription section.",s3:"Update the subscription once in the app, then tap Connect. If it fails, try another config.",bestT:"Top configs right now",topD:"All tested against real websites; slow ones are removed.",tested:"Last tested:",ping:"Ping",speed:"Speed",of:" of ",tests:" tests",copyall:"Copy top 10",more20:"Show 20 more",less20:"Show less",topsub:"Top 30 subscription link",cfgnote2:"Tap Copy and paste it in your app, or scan the QR. If one won't connect, try the next.",bestD:"Top 10 from verified-lite.txt, read live.",loading:"Loading…",cfgnote:"Each card is a single config: copy it or scan the QR in your app. Server addresses are partly masked for privacy.",moreT:"More links",moreS:"All bundles (small, large, by protocol)",appT:"Which app?",v2v:"(built for this list, with Auto Mode)",newT:"What's new",n1:"Real-tunnel verification every 3 hours in GitHub Actions: \"verified\" means it opened real sites.",n2:"Server blocklist: servers that pass test URLs but reset real sites are banned.",n3:"42-hour freshness window for configs.",n4:"v2rayV Android app with Auto Mode: it imports, tests and connects on its own.",histT:"Star history",foot:"Free and open source. This page has no trackers or analytics. Use it responsibly and under your local laws.",close:"Close",copy:"Copy link",copied:"Copied ✓",qr:"QR",addto:"Add to app:",fail:"Could not load the list. Pick another host above.",notyet:"The verified list is not published yet; these come from the lite bundle.",upd:"Last updated:",forks:"forks",qrbig:"Too long for a QR code; use Copy.",scan:"Scan with your app"}
 };
 var lang="fa",mir=0,$=function(s,r){return (r||document).querySelector(s)};
 try{lang=localStorage.getItem("lang")||"fa";mir=+localStorage.getItem("mir")||0;if(mir>=MIRRORS.length)mir=0}catch(e){}
@@ -295,7 +307,7 @@ function renderBundles(){
 /* ---------- mirror switcher ---------- */
 function renderMirrors(){
  var s=$("#mirseg");s.textContent="";
- MIRRORS.forEach(function(m,i){var b=el("button",null,m.n);b.type="button";b.setAttribute("aria-pressed",i===mir);b.onclick=function(){mir=i;try{localStorage.setItem("mir",i)}catch(e){}renderMirrors();renderBundles();loadConfigs()};s.appendChild(b)});
+ MIRRORS.forEach(function(m,i){var b=el("button",null,m.n);b.type="button";b.setAttribute("aria-pressed",i===mir);b.onclick=function(){mir=i;try{localStorage.setItem("mir",i)}catch(e){}FEED=null;renderMirrors();renderBundles();loadConfigs()};s.appendChild(b)});
 }
 
 /* ---------- fetch with timeout ---------- */
@@ -303,10 +315,10 @@ function ftxt(url,ms){
  var c=window.AbortController?new AbortController():null,tm=setTimeout(function(){c&&c.abort()},ms||6000);
  return fetch(url,{signal:c?c.signal:undefined,cache:"no-cache"}).then(function(r){clearTimeout(tm);if(!r.ok)throw new Error(r.status);return r.text()},function(e){clearTimeout(tm);throw e});
 }
-function fromMirrors(file){
+function fromMirrors(file,dir,ms){
  var order=[];for(var i=0;i<MIRRORS.length;i++)order.push(MIRRORS[(mir+i)%MIRRORS.length]);
  var p=Promise.reject();
- order.forEach(function(m){p=p.catch(function(){return ftxt(m.b+file,6000)})});
+ order.forEach(function(m){p=p.catch(function(){return ftxt((dir?m.b.replace("subs/bundles/",dir):m.b)+file,ms||6000)})});
  return p;
 }
 
@@ -330,8 +342,58 @@ function parseCfg(line){
  }catch(e){}
  return {proto:proto,host:host,port:port,sec:sec,raw:line};
 }
+/* ---------- top configs (app/feed.json) ---------- */
+var FEED=null,MEDAL=["🥇","🥈","🥉"];
+function nf(n,o){return Number(n).toLocaleString(lang==="fa"?"fa-IR":"en-US",o||{})}
+function fmtSpeed(sp){return sp>=1024?nf(sp/1024,{maximumFractionDigits:1})+" MB/s":nf(Math.round(sp))+" KB/s"}
+function flag(c){if(!c||!/^[A-Za-z]{2}$/.test(c))return"";c=c.toUpperCase();return String.fromCodePoint(127397+c.charCodeAt(0),127397+c.charCodeAt(1))}
+function relTime(dt){var mins=Math.max(0,Math.round((Date.now()-dt)/6e4));
+ try{var rf=new Intl.RelativeTimeFormat(lang,{numeric:"auto"});return mins<90?rf.format(-mins,"minute"):mins<2880?rf.format(-Math.round(mins/60),"hour"):rf.format(-Math.round(mins/1440),"day")}catch(e){return dt.toLocaleString(lang)}}
+function feedList(j){
+ if(!j||j.v!==1||!Array.isArray(j.top))return null;
+ var ua=Date.parse(j.updatedAt),ttl=(+j.ttlHours||12)*36e5;
+ if(!isNaN(ua)&&Date.now()-ua>2*ttl)return null;
+ var a=j.top.filter(function(x){return x&&typeof x.u==="string"&&PROTO.test(x.u)}).slice(0,30);
+ return a.length>=3?a:null;
+}
+function statSpan(label,val){var s=el("span",null,label+" ");s.appendChild(el("b",null,val));return s}
+function renderTop(list,j){
+ var box=$("#cfgs"),acts=$("#topacts"),extra=[];box.textContent="";acts.textContent="";
+ var bd=$("#bd"),nt=$("#cfgnote");bd.setAttribute("data-i","topD");bd.textContent=t("topD");nt.setAttribute("data-i","cfgnote2");nt.textContent=t("cfgnote2");
+ var u=$("#upd"),ud=new Date(j.updatedAt);u.textContent=isNaN(ud)?"":t("tested")+" "+relTime(ud);
+ list.forEach(function(x,i){
+  var card=el("div","card tc"),P=x.p==="hysteria2"?"HY2":String(x.p||x.u.split("://")[0]).toUpperCase(),parts=[P],sec=String(x.sec||"").toLowerCase();
+  if(x.net&&x.net!=="tcp")parts.push(String(x.net).toUpperCase());
+  if(sec==="reality")parts.push("Reality");else if(sec==="tls")parts.push("TLS");
+  var hd=el("div","hd"),md=el("span","md",i<3?MEDAL[i]:"🏅");md.setAttribute("role","img");md.setAttribute("aria-label","#"+nf(i+1));
+  hd.appendChild(md);hd.appendChild(el("span","pr",parts.join(" · ")));
+  var fg=flag(x.loc);if(fg){hd.appendChild(el("span","fl",fg+" "+String(x.loc).toUpperCase()))}
+  card.appendChild(hd);
+  var st=el("div","st");
+  if(typeof x.d==="number")st.appendChild(statSpan(t("ping"),nf(Math.round(x.d))+" ms"));
+  if(typeof x.sp==="number")st.appendChild(statSpan(t("speed"),fmtSpeed(x.sp)));
+  if(x.n>0&&x.ok>=0){var rl=el("span",null,"");rl.appendChild(el("b",null,nf(x.ok)));rl.appendChild(document.createTextNode(t("of")+nf(x.n)+t("tests")));st.appendChild(rl)}
+  card.appendChild(st);
+  var r=el("div","row"),cp=el("button","cp",t("copy"));cp.type="button";cp.onclick=function(){copy(x.u,cp)};
+  var q=el("button","qb",t("qr"));q.type="button";q.setAttribute("aria-label","QR "+P);q.onclick=function(){showQR(x.u,parts.join(" · ")+(x.loc?" · "+String(x.loc).toUpperCase():""))};
+  r.appendChild(cp);r.appendChild(q);card.appendChild(r);
+  if(i>=10){card.hidden=true;extra.push(card)}
+  box.appendChild(card);
+ });
+ var ca=el("button","qb",t("copyall"));ca.type="button";ca.onclick=function(){copy(list.slice(0,10).map(function(x){return x.u}).join("\n"),ca)};acts.appendChild(ca);
+ if(extra.length){var open=false,mb=el("button","qb",t("more20"));mb.type="button";mb.setAttribute("aria-expanded","false");mb.onclick=function(){open=!open;extra.forEach(function(c){c.hidden=!open});mb.textContent=t(open?"less20":"more20");mb.setAttribute("aria-expanded",open)};acts.appendChild(mb)}
+ var su=MIRRORS[mir].b+"top.txt",sa=el("a","chip",t("topsub"));sa.href=su;sa.rel="noopener";acts.appendChild(sa);
+ var sc=el("button","qb",t("copy"));sc.type="button";sc.setAttribute("aria-label",t("topsub"));sc.onclick=function(){copy(su,sc)};acts.appendChild(sc);
+}
 function loadConfigs(){
- var box=$("#cfgs");box.textContent="";box.appendChild(el("div","card sub",t("loading")));
+ var box=$("#cfgs");box.textContent="";$("#topacts").textContent="";box.appendChild(el("div","card sub",t("loading")));
+ var fp=FEED||(FEED=fromMirrors("feed.json","app/",4000).then(function(x){var j=JSON.parse(x),l=feedList(j);if(!l)throw new Error("bad");return {l:l,j:j}}));
+ fp.then(function(f){renderTop(f.l,f.j)},function(){FEED=null;loadLists()});
+}
+function loadLists(){
+ var box=$("#cfgs");box.textContent="";$("#topacts").textContent="";
+ var bd=$("#bd"),nt=$("#cfgnote");bd.setAttribute("data-i","bestD");bd.textContent=t("bestD");nt.setAttribute("data-i","cfgnote");nt.textContent=t("cfgnote");
+ box.appendChild(el("div","card sub",t("loading")));
  var notyet=false;
  fromMirrors("verified-lite.txt").catch(function(){notyet=true;return fromMirrors("lite.txt")}).then(function(txt){
   var lines=txt.split(/\r?\n/).map(function(s){return s.trim()}).filter(function(s){return PROTO.test(s)}).slice(0,10);
@@ -426,7 +488,7 @@ function showQR(text,label){
  $("#qt").textContent=label+" · "+t("scan");
  var d=$("#qd");if(d.showModal)d.showModal();else d.setAttribute("open","")
 }
-window.__QR=QR;
+window.__QR=QR;window.__top={feedList:feedList,renderTop:renderTop};
 
 /* ---------- language ---------- */
 function applyLang(){

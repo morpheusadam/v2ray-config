@@ -43,7 +43,7 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add subs README*.md
+          git add subs app README*.md
           if git diff --cached --quiet; then
             echo "nothing changed"
             exit 0

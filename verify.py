@@ -31,6 +31,7 @@ import argparse
 import base64
 import ipaddress
 import json
+from urllib.parse import parse_qs, urlsplit
 import math
 import random
 import sys
@@ -331,6 +332,136 @@ def ewma(old, new, a=0.4):
 
 # ------------------------------------------------------------------------- apply
 
+# ------------------------------------------------------------------------- feed
+# app/feed.json: a small ranked list the app tries first, so a phone in Iran does not
+# have to scan hundreds of subscriptions. Only servers that opened real sites in THIS
+# run, and only fast ones: people leave a VPN that is slow or does not work.
+FEED_PATH = H.HERE / "app" / "feed.json"
+FEED_MAX = 60
+FEED_TOP_TXT = 30
+FEED_MAX_DELAY = 2500      # ms
+FEED_MIN_SPEED = 40        # kB/s
+FEED_PER_NET = 2
+FEED_PER_SNI = 3
+FEED_DEAD_MAX = 300
+
+
+def proto_of(uri: str) -> tuple[str, str, str]:
+    """(protocol, transport, security) from a share link."""
+    scheme = uri.split("://", 1)[0].lower()
+    p = {"hy2": "hysteria2"}.get(scheme, scheme)
+    net, sec = "tcp", "none"
+    try:
+        if p == "vmess":
+            body = uri.split("://", 1)[1].split("#")[0].strip()
+            body += "=" * (-len(body) % 4)
+            j = json.loads(base64.b64decode(body).decode("utf-8", "ignore"))
+            net = str(j.get("net") or "tcp").lower()
+            tls = str(j.get("tls") or "").lower()
+            sec = tls if tls in ("tls", "reality") else "none"
+        elif p in ("vless", "trojan"):
+            q = parse_qs(urlsplit(uri.split("#")[0]).query)
+            net = (q.get("type", ["tcp"])[0] or "tcp").lower()
+            sec = (q.get("security", ["tls" if p == "trojan" else "none"])[0] or "none").lower()
+        elif p in ("hysteria2", "hysteria", "tuic"):
+            net, sec = "udp", "tls"
+    except Exception:
+        pass
+    if sec not in ("tls", "reality", "none"):
+        sec = "none" if sec in ("", "0", "false") else "tls"
+    return p, net, sec
+
+
+def family_of(p: str, net: str, sec: str) -> str:
+    return p + "/" + ("reality" if sec == "reality" else f"{net}-tls" if sec == "tls" else net)
+
+
+def feed_score(r: dict) -> float:
+    """record_score with extra weight on what a user feels: ping and speed."""
+    d = r.get("d") or FEED_MAX_DELAY
+    sp = r.get("sp") or 0
+    delay_s = max(0.0, min(1.0, (FEED_MAX_DELAY - d) / (FEED_MAX_DELAY - 200)))
+    speed_s = max(0.0, min(1.0, math.log10(1 + sp) / math.log10(5001)))
+    return round(100 * (0.55 * record_score(r) / 100 + 0.25 * delay_s + 0.20 * speed_s), 1)
+
+
+def write_feed(verdicts: dict, history: dict, uri_of: dict, t, stamp: str,
+               prev_keys: set) -> int:
+    old = H.load_json(FEED_PATH, {}) if FEED_PATH.exists() else {}
+    old_top = {e.get("k") for e in old.get("top", []) if isinstance(e, dict)}
+    old_dead = [k for k in old.get("dead", []) if isinstance(k, str)]
+
+    fam: dict[str, list[int]] = {}
+    for key, v in verdicts.items():
+        uri = uri_of.get(key)
+        if not uri:
+            continue
+        f = family_of(*proto_of(uri))
+        c = fam.setdefault(f, [0, 0])
+        c[0] += 1
+        c[1] += 1 if v == "o" else 0
+    families = {f: {"t": c[0], "o": c[1], "rate": round(c[1] / c[0], 3)}
+                for f, c in sorted(fam.items(), key=lambda x: -x[1][0]) if c[0] >= 5}
+
+    pool = []
+    for key, v in verdicts.items():
+        r = history.get(key)
+        if v != "o" or key not in uri_of or not r:
+            continue
+        if (r.get("d") or 99999) > FEED_MAX_DELAY or (r.get("sp") or 0) < FEED_MIN_SPEED:
+            continue
+        pool.append(key)
+    pool.sort(key=lambda k: -feed_score(history[k]))
+
+    top, c_net, c_sni = [], {}, {}
+    for key in pool:
+        host, port = split_key(key)
+        uri = uri_of[key]
+        n = net24(host) or host
+        sni = sni_of(uri)
+        if c_net.get(n, 0) >= FEED_PER_NET or (sni and c_sni.get(sni, 0) >= FEED_PER_SNI):
+            continue
+        c_net[n] = c_net.get(n, 0) + 1
+        if sni:
+            c_sni[sni] = c_sni.get(sni, 0) + 1
+        r = history[key]
+        p, net, sec = proto_of(uri)
+        i = len(top) + 1
+        e = {"u": uri, "k": key, "s": feed_score(r), "d": int(round(r.get("d") or 0)),
+             "sp": int(round(r.get("sp") or 0)), "ok": r.get("ok", 0), "n": r.get("n", 0),
+             "st": r.get("st", 0), "lastOk": r.get("lastOk"), "p": p, "net": net, "sec": sec,
+             "tier": 1 if i <= 10 else 2 if i <= 30 else 3}
+        if r.get("loc"):
+            e["loc"] = r["loc"]
+        if old_top and key not in old_top:
+            e["new"] = True
+        top.append(e)
+        if len(top) >= FEED_MAX:
+            break
+
+    failing = ("d", "f", "w")
+    dead = [k for k in sorted((old_top | prev_keys) - {e["k"] for e in top})
+            if verdicts.get(k) in failing]
+    dead += [k for k in old_dead if verdicts.get(k) in failing and k not in dead]
+    if not top:
+        H.log("verify feed: no server passed the fast filter, feed.json left as it was")
+        return 0
+    n_o = sum(1 for v in verdicts.values() if v == "o")
+    FEED_PATH.parent.mkdir(parents=True, exist_ok=True)
+    H.save_json(FEED_PATH, {
+        "v": 1, "updatedAt": stamp, "nextAt": iso(t + timedelta(hours=3)), "ttlHours": 12,
+        "note": "Ranked servers that opened real sites (YouTube, Wikipedia, BBC) from GitHub "
+                "Actions in this run; slow ones (ping > 2.5 s or < 40 kB/s) left out.",
+        "run": {"tested": len(verdicts), "ok": n_o,
+                "okRate": round(n_o / max(len(verdicts), 1), 3)},
+        "top": top, "families": families, "dead": dead[:FEED_DEAD_MAX]})
+    write_bundle("top", [e["u"] for e in top[:FEED_TOP_TXT]],
+                 f"The {FEED_TOP_TXT} fastest servers that opened real sites at {stamp}, "
+                 "best first. Refreshed every 3 hours.")
+    H.log(f"verify feed: {len(pool)} fast of {n_o} ok, top {len(top)}, dead {len(dead)}")
+    return len(top)
+
+
 def cmd_apply(args) -> int:
     t = now()
     stamp = iso(t)
@@ -484,10 +615,12 @@ def cmd_apply(args) -> int:
 
     H.BUNDLE_DIR.mkdir(parents=True, exist_ok=True)
     note = f"Opened real sites through GitHub Actions at {stamp}, best first."
+    prev_verified = {k for k in map(key_of, read_bundle("verified")) if k}
     write_bundle("verified", [uri_of[k] for k in verified], note)
     write_bundle("verified-lite", [uri_of[k] for k in verified[:VERIFIED_LITE]], note)
     write_bundle("verified-iran", [uri_of[k] for k in verified
                                    if any(m in uri_of[k].lower() for m in H.IRAN_MARKERS)], note)
+    n_feed = write_feed(verdicts, history, uri_of, t, stamp, prev_verified)
 
     # ---- rewrite harvest's bundles: bad out, verified first
     hosts_set, nets_set = set(bl_hosts), set(bl_nets)
@@ -498,7 +631,7 @@ def cmd_apply(args) -> int:
         # all.txt is the catalogue select() draws from: pruning it would shrink the
         # test pool every run until nothing is left, so it stays the full harvest.
         if (name.endswith("-base64") or name in ("index", "all")
-                or name.startswith("verified")):
+                or name.startswith(("verified", "top"))):
             continue
         uris = read_bundle(name)
         if not uris:
@@ -566,7 +699,8 @@ def cmd_apply(args) -> int:
         "",
         f"**verified** ({len(verified)}): `{base}/verified.txt` · "
         f"**verified-lite**: `{base}/verified-lite.txt` · "
-        f"**verified-iran**: `{base}/verified-iran.txt`"]))
+        f"**verified-iran**: `{base}/verified-iran.txt` · "
+        f"**top 30, fastest** ({min(n_feed, 30)}): `{base}/top.txt`"]))
 
     # Top picks for people who paste one config by hand: one copyable block each.
     top = verified[:BEST_N]
