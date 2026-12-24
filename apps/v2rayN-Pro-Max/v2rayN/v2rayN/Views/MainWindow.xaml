@@ -27,6 +27,83 @@
                 <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.Popupbox.xaml" />
             </ResourceDictionary.MergedDictionaries>
             <BooleanToVisibilityConverter x:Key="BoolToVisConverter" />
+            <SolidColorBrush x:Key="Shell.Accent" Color="#F15A2B" />
+            <SolidColorBrush x:Key="Shell.AccentSoft" Color="#26F15A2B" />
+            <SolidColorBrush x:Key="Shell.Hover" Color="#14808080" />
+            <LinearGradientBrush x:Key="Shell.AccentGradient" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Offset="0" Color="#F15A2B" />
+                <GradientStop Offset="1" Color="#FF7A45" />
+            </LinearGradientBrush>
+
+            <Style x:Key="NavItem" TargetType="RadioButton">
+                <Setter Property="Foreground" Value="{DynamicResource MaterialDesignBody}" />
+                <Setter Property="FontSize" Value="{DynamicResource StdFontSize}" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Margin" Value="10,2" />
+                <Setter Property="GroupName" Value="MainNav" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="RadioButton">
+                            <Border
+                                x:Name="bd"
+                                Padding="12,10"
+                                Background="Transparent"
+                                CornerRadius="8">
+                                <StackPanel Orientation="Horizontal">
+                                    <materialDesign:PackIcon
+                                        Width="20"
+                                        Height="20"
+                                        VerticalAlignment="Center"
+                                        Kind="{TemplateBinding Tag}" />
+                                    <ContentPresenter Margin="12,0,0,0" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="bd" Property="Background" Value="{StaticResource Shell.Hover}" />
+                                </Trigger>
+                                <Trigger Property="IsChecked" Value="True">
+                                    <Setter TargetName="bd" Property="Background" Value="{StaticResource Shell.AccentSoft}" />
+                                    <Setter Property="Foreground" Value="{StaticResource Shell.Accent}" />
+                                    <Setter Property="FontWeight" Value="SemiBold" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="PageCard" TargetType="Border">
+                <Setter Property="Background" Value="{DynamicResource MaterialDesignCardBackground}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource MaterialDesignDivider}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="CornerRadius" Value="12" />
+                <Setter Property="Padding" Value="20" />
+                <Setter Property="Margin" Value="0,0,0,16" />
+            </Style>
+            <Style x:Key="PageTitle" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="22" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Margin" Value="0,0,0,16" />
+                <Setter Property="Foreground" Value="{DynamicResource MaterialDesignBody}" />
+            </Style>
+            <Style x:Key="CardTitle" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Margin" Value="0,0,0,4" />
+                <Setter Property="Foreground" Value="{DynamicResource MaterialDesignBody}" />
+            </Style>
+            <Style x:Key="CardHint" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="Margin" Value="0,0,0,12" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+                <Setter Property="Foreground" Value="{DynamicResource MaterialDesignBodyLight}" />
+            </Style>
+            <Style x:Key="PageButton" BasedOn="{StaticResource MaterialDesignOutlinedButton}" TargetType="Button">
+                <Setter Property="Margin" Value="0,0,8,8" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="FontSize" Value="{DynamicResource StdFontSize}" />
+            </Style>
         </ResourceDictionary>
     </Window.Resources>
 
@@ -37,14 +114,9 @@
         SnackbarMessageQueue="{Binding ElementName=MainSnackbar, Path=MessageQueue}"
         Style="{StaticResource MaterialDesignEmbeddedDialogHost}">
         <Grid>
-            <DockPanel>
-                <ToolBarTray DockPanel.Dock="Top">
-                    <ToolBar
-                        HorizontalAlignment="Center"
-                        VerticalAlignment="Center"
-                        ClipToBounds="True"
-                        KeyboardNavigation.TabNavigation="Continue"
-                        Style="{StaticResource MaterialDesignToolBar}">
+            <DockPanel x:Name="shellRoot">
+<ToolBarTray DockPanel.Dock="Top">
+<ToolBar HorizontalAlignment="Center" VerticalAlignment="Center" ClipToBounds="True" KeyboardNavigation.TabNavigation="Continue" Style="{StaticResource MaterialDesignToolBar}">
                         <Menu Margin="0,1" Style="{StaticResource ToolbarMenu}">
                             <MenuItem Padding="{StaticResource MarginLeftRight8}" AutomationProperties.Name="{x:Static resx:ResUI.menuServers}">
                                 <MenuItem.Header>
@@ -130,112 +202,7 @@
                                     Header="{x:Static resx:ResUI.menuAddNaiveServer}" />
                             </MenuItem>
                         </Menu>
-                        <Separator />
-                        <Menu Margin="0,1" Style="{StaticResource ToolbarMenu}">
-                            <MenuItem Padding="{StaticResource MarginLeftRight8}" AutomationProperties.Name="{x:Static resx:ResUI.menuSubscription}">
-                                <MenuItem.Header>
-                                    <StackPanel Orientation="Horizontal">
-                                        <materialDesign:PackIcon
-                                            Margin="{StaticResource MarginRight8}"
-                                            VerticalAlignment="Center"
-                                            Kind="BookClockOutline" />
-                                        <TextBlock Text="{x:Static resx:ResUI.menuSubscription}" />
-                                    </StackPanel>
-                                </MenuItem.Header>
-                                <MenuItem
-                                    x:Name="menuSubSetting"
-                                    Height="{StaticResource MenuItemHeight}"
-                                    Header="{x:Static resx:ResUI.menuSubSetting}" />
-                                <Separator Margin="-40,5" />
-                                <MenuItem
-                                    x:Name="menuSubUpdate"
-                                    Height="{StaticResource MenuItemHeight}"
-                                    Header="{x:Static resx:ResUI.menuSubUpdate}" />
-                                <MenuItem
-                                    x:Name="menuSubUpdateViaProxy"
-                                    Height="{StaticResource MenuItemHeight}"
-                                    Header="{x:Static resx:ResUI.menuSubUpdateViaProxy}" />
-                                <MenuItem
-                                    x:Name="menuSubGroupUpdate"
-                                    Height="{StaticResource MenuItemHeight}"
-                                    Header="{x:Static resx:ResUI.menuSubGroupUpdate}" />
-                                <MenuItem
-                                    x:Name="menuSubGroupUpdateViaProxy"
-                                    Height="{StaticResource MenuItemHeight}"
-                                    Header="{x:Static resx:ResUI.menuSubGroupUpdateViaProxy}" />
-                            </MenuItem>
-                        </Menu>
-                        <Separator />
-                        <Menu Margin="0,1" Style="{StaticResource ToolbarMenu}">
-                            <MenuItem Padding="{StaticResource MarginLeftRight8}" AutomationProperties.Name="{x:Static resx:ResUI.menuSetting}">
-                                <MenuItem.Header>
-                                    <StackPanel Orientation="Horizontal">
-                                        <materialDesign:PackIcon
-                                            Margin="{StaticResource MarginRight8}"
-                                            VerticalAlignment="Center"
-                                            Kind="SettingsOutline" />
-                                        <TextBlock Text="{x:Static resx:ResUI.menuSetting}" />
-                                    </StackPanel>
-                                </MenuItem.Header>
-                                <MenuItem
-                                    x:Name="menuOptionSetting"
-                                    Height="{StaticResource MenuItemHeight}"
-                                    Header="{x:Static resx:ResUI.menuOptionSetting}" />
-                                <MenuItem
-                                    x:Name="menuRoutingSetting"
-                                    Height="{StaticResource MenuItemHeight}"
-                                    Header="{x:Static resx:ResUI.menuRoutingSetting}" />
-                                <MenuItem
-                                    x:Name="menuDNSSetting"
-                                    Height="{StaticResource MenuItemHeight}"
-                                    Header="{x:Static resx:ResUI.menuDNSSetting}" />
-                                <MenuItem
-                                    x:Name="menuFullConfigTemplate"
-                                    Height="{StaticResource MenuItemHeight}"
-                                    Header="{x:Static resx:ResUI.menuFullConfigTemplate}" />
-                                <MenuItem
-                                    x:Name="menuGlobalHotkeySetting"
-                                    Height="{StaticResource MenuItemHeight}"
-                                    Header="{x:Static resx:ResUI.menuGlobalHotkeySetting}" />
-                                <Separator Margin="-40,5" />
-                                <MenuItem
-                                    x:Name="menuRebootAsAdmin"
-                                    Height="{StaticResource MenuItemHeight}"
-                                    Header="{x:Static resx:ResUI.menuRebootAsAdmin}" />
-                                <MenuItem
-                                    x:Name="menuSettingsSetUWP"
-                                    Height="{StaticResource MenuItemHeight}"
-                                    Header="{x:Static resx:ResUI.TbSettingsSetUWP}" />
-                                <MenuItem
-                                    x:Name="menuClearServerStatistics"
-                                    Height="{StaticResource MenuItemHeight}"
-                                    Header="{x:Static resx:ResUI.menuClearServerStatistics}" />
-                                <Separator Margin="-40,5" />
-                                <MenuItem Height="{StaticResource MenuItemHeight}" Header="{x:Static resx:ResUI.menuRegionalPresets}">
-                                    <MenuItem
-                                        x:Name="menuRegionalPresetsDefault"
-                                        Height="{StaticResource MenuItemHeight}"
-                                        Header="{x:Static resx:ResUI.menuRegionalPresetsDefault}" />
-                                    <MenuItem
-                                        x:Name="menuRegionalPresetsRussia"
-                                        Height="{StaticResource MenuItemHeight}"
-                                        Header="{x:Static resx:ResUI.menuRegionalPresetsRussia}" />
-                                    <MenuItem
-                                        x:Name="menuRegionalPresetsIran"
-                                        Height="{StaticResource MenuItemHeight}"
-                                        Header="{x:Static resx:ResUI.menuRegionalPresetsIran}" />
-                                </MenuItem>
-                                <MenuItem
-                                    x:Name="menuBackupAndRestore"
-                                    Height="{StaticResource MenuItemHeight}"
-                                    Header="{x:Static resx:ResUI.menuBackupAndRestore}" />
-                                <MenuItem
-                                    x:Name="menuOpenTheFileLocation"
-                                    Height="{StaticResource MenuItemHeight}"
-                                    Header="{x:Static resx:ResUI.menuOpenTheFileLocation}" />
-                            </MenuItem>
-                        </Menu>
-                        <Separator />
+<Separator />
                         <Menu Margin="0,1" Style="{StaticResource ToolbarMenu}">
                             <MenuItem
                                 x:Name="menuHelp"
@@ -254,7 +221,7 @@
                                 <Separator Margin="-40,5" />
                             </MenuItem>
                         </Menu>
-                        <Separator />
+<Separator />
                         <Menu Margin="0,1" Style="{StaticResource ToolbarMenu}">
                             <MenuItem
                                 x:Name="menuReload"
@@ -271,7 +238,7 @@
                                 </MenuItem.Header>
                             </MenuItem>
                         </Menu>
-                        <Separator />
+<Separator />
                         <Menu Margin="0,1" Style="{StaticResource ToolbarMenu}">
                             <MenuItem
                                 x:Name="menuPromotion"
@@ -288,7 +255,7 @@
                                 </MenuItem.Header>
                             </MenuItem>
                         </Menu>
-                        <Separator />
+<Separator />
                         <Menu Margin="0,1" Style="{StaticResource ToolbarMenu}">
                             <MenuItem
                                 x:Name="menuClose"
@@ -305,169 +272,107 @@
                                 </MenuItem.Header>
                             </MenuItem>
                         </Menu>
+</ToolBar></ToolBarTray>
+<ContentControl x:Name="contentStatusBarView" DockPanel.Dock="Bottom" />
+<Border DockPanel.Dock="Left" Width="210" Background="{DynamicResource MaterialDesignCardBackground}" BorderBrush="{DynamicResource MaterialDesignDivider}" BorderThickness="0,0,1,0">
+<StackPanel Margin="0,16">
+<TextBlock Margin="22,4,0,18" FontSize="20" FontWeight="Bold" Foreground="{StaticResource Shell.Accent}" Text="v2rayN" />
+<RadioButton x:Name="navHome" Style="{StaticResource NavItem}" Tag="Home" Content="Home" IsChecked="True" />
+<RadioButton x:Name="navServers" Style="{StaticResource NavItem}" Tag="Server" Content="{x:Static resx:ResUI.menuServers}" />
+<RadioButton x:Name="navSubs" Style="{StaticResource NavItem}" Tag="Rss" Content="Subscriptions" />
+<RadioButton x:Name="navRouting" Style="{StaticResource NavItem}" Tag="SourceBranch" Content="Routing" />
+<RadioButton x:Name="navLogs" Style="{StaticResource NavItem}" Tag="MessageTextOutline" Content="{x:Static resx:ResUI.MsgInformationTitle}" />
+<RadioButton x:Name="navSettings" Style="{StaticResource NavItem}" Tag="SettingsOutline" Content="{x:Static resx:ResUI.menuSetting}" />
+</StackPanel></Border>
+<Grid>
+<ScrollViewer x:Name="pageHome" VerticalScrollBarVisibility="Auto" Visibility="Visible"><StackPanel Margin="32,24" MaxWidth="780" HorizontalAlignment="Stretch">
+<TextBlock Style="{StaticResource PageTitle}" Text="Home" />
 
-                        <Button
-                            x:Name="btnAutoMode"
-                            Margin="{StaticResource MarginLeftRight8}"
-                            Background="Orange"
-                            BorderBrush="Orange"
-                            MinWidth="150"
-                            Height="38"
-                            Content="Auto Connect"
-                            FontSize="14"
-                            FontWeight="SemiBold"
-                            Foreground="Black"
-                            Style="{StaticResource DefButton}"
-                            ToolTip="One click: find servers that really work here, keep the best pool, connect. Press again to stop." />
-
-                        <Button
-                            x:Name="btnAutoModeSources"
-                            Padding="4"
-                            Style="{StaticResource MaterialDesignToolButton}"
-                            ToolTip="Edit the subscription source list">
-                            <materialDesign:PackIcon VerticalAlignment="Center" Kind="NoteEditOutline" />
-                        </Button>
-
-                        <materialDesign:PopupBox
-                            Padding="-2"
-                            HorizontalAlignment="Right"
-                            StaysOpen="True"
-                            Style="{StaticResource MaterialDesignToolForegroundPopupBox}">
-                            <ContentControl x:Name="pbTheme" />
-                        </materialDesign:PopupBox>
-
-                        <Button
-                            x:Name="btnNewUpdate"
-                            Margin="{StaticResource MarginLeftRight8}"
-                            Content="{x:Static resx:ResUI.menuNewUpdate}"
-                            Style="{StaticResource DefButton}"
-                            Visibility="Hidden" />
-                    </ToolBar>
-                </ToolBarTray>
-
-                <ContentControl x:Name="contentStatusBarView" DockPanel.Dock="Bottom" />
-
-                <Grid>
-                    <Grid x:Name="gridMain" Visibility="Collapsed">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="1*" />
-                            <ColumnDefinition Width="10" />
-                            <ColumnDefinition Width="1*" />
-                        </Grid.ColumnDefinitions>
-                        <ContentControl x:Name="tabProfiles" Grid.Column="0" />
-                        <GridSplitter Grid.Column="1" HorizontalAlignment="Stretch" />
-                        <TabControl
-                            x:Name="tabMain"
-                            Grid.Column="2"
-                            HorizontalContentAlignment="Left">
-                            <TabItem x:Name="tabMsgView" Header="{x:Static resx:ResUI.MsgInformationTitle}" />
-                            <TabItem x:Name="tabClashProxies" Header="{x:Static resx:ResUI.TbProxies}" />
-                            <TabItem x:Name="tabClashConnections" Header="{x:Static resx:ResUI.TbConnections}" />
-                        </TabControl>
-                    </Grid>
-                    <Grid x:Name="gridMain1" Visibility="Collapsed">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="1*" />
-                            <RowDefinition Height="10" />
-                            <RowDefinition Height="1*" />
-                        </Grid.RowDefinitions>
-                        <ContentControl x:Name="tabProfiles1" Grid.Row="0" />
-                        <GridSplitter Grid.Row="1" HorizontalAlignment="Stretch" />
-                        <TabControl
-                            x:Name="tabMain1"
-                            Grid.Row="2"
-                            materialDesign:NavigationRailAssist.ShowSelectionBackground="True"
-                            Style="{StaticResource MaterialDesignNavigationRailTabControl}"
-                            TabStripPlacement="Left">
-                            <TabItem x:Name="tabMsgView1">
-                                <TabItem.Header>
-                                    <StackPanel>
-                                        <materialDesign:PackIcon HorizontalAlignment="Center" Kind="MessageTextOutline" />
-                                        <TextBlock
-                                            HorizontalAlignment="Center"
-                                            Style="{StaticResource ToolbarTextBlock}"
-                                            Text="{x:Static resx:ResUI.MsgInformationTitle}" />
-                                    </StackPanel>
-                                </TabItem.Header>
-                            </TabItem>
-                            <TabItem x:Name="tabClashProxies1">
-                                <TabItem.Header>
-                                    <StackPanel>
-                                        <materialDesign:PackIcon HorizontalAlignment="Center" Kind="ArrowDecisionOutline" />
-                                        <TextBlock
-                                            HorizontalAlignment="Center"
-                                            Style="{StaticResource ToolbarTextBlock}"
-                                            Text="{x:Static resx:ResUI.TbProxies}" />
-                                    </StackPanel>
-                                </TabItem.Header>
-                            </TabItem>
-                            <TabItem x:Name="tabClashConnections1">
-                                <TabItem.Header>
-                                    <StackPanel>
-                                        <materialDesign:PackIcon HorizontalAlignment="Center" Kind="LanConnect" />
-                                        <TextBlock
-                                            HorizontalAlignment="Center"
-                                            Style="{StaticResource ToolbarTextBlock}"
-                                            Text="{x:Static resx:ResUI.TbConnections}" />
-                                    </StackPanel>
-                                </TabItem.Header>
-                            </TabItem>
-                        </TabControl>
-                    </Grid>
-                    <Grid x:Name="gridMain2" Visibility="Collapsed">
-                        <TabControl
-                            x:Name="tabMain2"
-                            materialDesign:NavigationRailAssist.ShowSelectionBackground="True"
-                            Style="{StaticResource MaterialDesignNavigationRailTabControl}"
-                            TabStripPlacement="Left">
-                            <TabItem x:Name="tabProfiles2">
-                                <TabItem.Header>
-                                    <StackPanel>
-                                        <materialDesign:PackIcon HorizontalAlignment="Center" Kind="Server" />
-                                        <TextBlock
-                                            HorizontalAlignment="Center"
-                                            Style="{StaticResource ToolbarTextBlock}"
-                                            Text="{x:Static resx:ResUI.menuServers}" />
-                                    </StackPanel>
-                                </TabItem.Header>
-                            </TabItem>
-                            <TabItem x:Name="tabMsgView2">
-                                <TabItem.Header>
-                                    <StackPanel>
-                                        <materialDesign:PackIcon HorizontalAlignment="Center" Kind="MessageTextOutline" />
-                                        <TextBlock
-                                            HorizontalAlignment="Center"
-                                            Style="{StaticResource ToolbarTextBlock}"
-                                            Text="{x:Static resx:ResUI.MsgInformationTitle}" />
-                                    </StackPanel>
-                                </TabItem.Header>
-                            </TabItem>
-                            <TabItem x:Name="tabClashProxies2">
-                                <TabItem.Header>
-                                    <StackPanel>
-                                        <materialDesign:PackIcon HorizontalAlignment="Center" Kind="ArrowDecisionOutline" />
-                                        <TextBlock
-                                            HorizontalAlignment="Center"
-                                            Style="{StaticResource ToolbarTextBlock}"
-                                            Text="{x:Static resx:ResUI.TbProxies}" />
-                                    </StackPanel>
-                                </TabItem.Header>
-                            </TabItem>
-                            <TabItem x:Name="tabClashConnections2">
-                                <TabItem.Header>
-                                    <StackPanel>
-                                        <materialDesign:PackIcon HorizontalAlignment="Center" Kind="LanConnect" />
-                                        <TextBlock
-                                            HorizontalAlignment="Center"
-                                            Style="{StaticResource ToolbarTextBlock}"
-                                            Text="{x:Static resx:ResUI.TbConnections}" />
-                                    </StackPanel>
-                                </TabItem.Header>
-                            </TabItem>
-                        </TabControl>
-                    </Grid>
-                    <materialDesign:Snackbar x:Name="MainSnackbar" MessageQueue="{materialDesign:MessageQueue}" />
-                </Grid>
+<Border Style="{StaticResource PageCard}"><Grid>
+<Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+<StackPanel Grid.Column="0" Margin="0,0,32,0" VerticalAlignment="Center">
+<Button x:Name="btnAutoMode" Width="230" Height="72" Padding="16,0"
+    materialDesign:ButtonAssist.CornerRadius="36"
+    Background="{StaticResource Shell.AccentGradient}" BorderBrush="Transparent" Foreground="White"
+    FontSize="18" FontWeight="SemiBold" Content="Auto Connect"
+    Style="{StaticResource MaterialDesignRaisedButton}"
+    ToolTip="One click: find servers that really work here, keep the best pool, connect. Press again to stop." />
+<TextBlock x:Name="txtAutoModeCountdown" Margin="0,10,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource MaterialDesignBodyLight}" Visibility="Collapsed" />
+</StackPanel>
+<StackPanel Grid.Column="1" VerticalAlignment="Center">
+<StackPanel Orientation="Horizontal">
+<Ellipse x:Name="dotHomeStatus" Width="10" Height="10" Margin="0,0,8,0" VerticalAlignment="Center" Fill="Gray" />
+<TextBlock x:Name="txtHomeStatus" FontSize="18" FontWeight="SemiBold" Text="Not connected" />
+</StackPanel>
+<TextBlock Margin="0,12,0,0" FontSize="11" Foreground="{DynamicResource MaterialDesignBodyLight}" Text="CURRENT SERVER" />
+<TextBlock x:Name="txtHomeServer" TextWrapping="Wrap" FontSize="{DynamicResource StdFontSize}" />
+<TextBlock x:Name="txtHomeInfo" Margin="0,4,0,0" TextWrapping="Wrap" Foreground="{DynamicResource MaterialDesignBodyLight}" />
+<TextBlock Margin="0,12,0,0" FontSize="11" Foreground="{DynamicResource MaterialDesignBodyLight}" Text="LIVE SPEED" />
+<TextBlock x:Name="txtHomeSpeed" FontSize="{DynamicResource StdFontSize}" />
+<TextBlock x:Name="txtHomeGuard" Margin="0,8,0,0" FontSize="12" Opacity="0.7" TextWrapping="Wrap" Visibility="Collapsed" />
+</StackPanel></Grid></Border>
+<Border Style="{StaticResource PageCard}"><Grid>
+<Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+<StackPanel><TextBlock Style="{StaticResource CardTitle}" Text="Auto Mode pool" />
+<TextBlock x:Name="txtHomePool" Foreground="{DynamicResource MaterialDesignBodyLight}" Text="Pool is empty: it fills after the first Auto Mode run." TextWrapping="Wrap" /></StackPanel>
+<Button x:Name="btnAutoModeSources" Grid.Column="1" VerticalAlignment="Center" Style="{StaticResource MaterialDesignOutlinedButton}" Content="Sources and options" ToolTip="Edit the subscription source list" />
+</Grid></Border>
+<Border x:Name="cardUpdate" Style="{StaticResource PageCard}" Visibility="Collapsed"><Grid>
+<Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+<TextBlock VerticalAlignment="Center" Text="A new version is available." />
+<Button x:Name="btnNewUpdate" Grid.Column="1" Style="{StaticResource DefButton}" Content="{x:Static resx:ResUI.menuNewUpdate}" />
+</Grid></Border></StackPanel></ScrollViewer>
+<Grid x:Name="pageServers" Visibility="Collapsed"><ContentControl x:Name="tabProfiles" Margin="12,8" /></Grid>
+<ScrollViewer x:Name="pageSubs" VerticalScrollBarVisibility="Auto" Visibility="Visible"><StackPanel Margin="32,24" MaxWidth="780" HorizontalAlignment="Stretch">
+<TextBlock Style="{StaticResource PageTitle}" Text="Subscriptions" />
+<Border Style="{StaticResource PageCard}"><StackPanel>
+<TextBlock Style="{StaticResource CardTitle}" Text="Subscriptions" />
+<TextBlock Style="{StaticResource CardHint}" Text="Manage your subscription groups and refresh the servers they provide." />
+<WrapPanel><Button x:Name="btnPgSubSetting" Style="{StaticResource PageButton}" Content="{x:Static resx:ResUI.menuSubSetting}" />
+<Button x:Name="btnPgSubUpdate" Style="{StaticResource PageButton}" Content="{x:Static resx:ResUI.menuSubUpdate}" />
+<Button x:Name="btnPgSubUpdateViaProxy" Style="{StaticResource PageButton}" Content="{x:Static resx:ResUI.menuSubUpdateViaProxy}" /></WrapPanel></StackPanel></Border><Expander Header="Advanced" Margin="0,0,0,16"><Border Style="{StaticResource PageCard}"><StackPanel>
+<TextBlock Style="{StaticResource CardTitle}" Text="Group update" />
+<TextBlock Style="{StaticResource CardHint}" Text="Update only the current group." />
+<WrapPanel><Button x:Name="btnPgSubGroupUpdate" Style="{StaticResource PageButton}" Content="{x:Static resx:ResUI.menuSubGroupUpdate}" />
+<Button x:Name="btnPgSubGroupUpdateViaProxy" Style="{StaticResource PageButton}" Content="{x:Static resx:ResUI.menuSubGroupUpdateViaProxy}" /></WrapPanel></StackPanel></Border></Expander></StackPanel></ScrollViewer>
+<ScrollViewer x:Name="pageRouting" VerticalScrollBarVisibility="Auto" Visibility="Visible"><StackPanel Margin="32,24" MaxWidth="780" HorizontalAlignment="Stretch">
+<TextBlock Style="{StaticResource PageTitle}" Text="Routing" />
+<Border Style="{StaticResource PageCard}"><StackPanel>
+<TextBlock Style="{StaticResource CardTitle}" Text="Routing and DNS" />
+<TextBlock Style="{StaticResource CardHint}" Text="Decide which traffic goes through the proxy and how names are resolved." />
+<WrapPanel><Button x:Name="btnPgRouting" Style="{StaticResource PageButton}" Content="{x:Static resx:ResUI.menuRoutingSetting}" />
+<Button x:Name="btnPgDns" Style="{StaticResource PageButton}" Content="{x:Static resx:ResUI.menuDNSSetting}" /></WrapPanel></StackPanel></Border><Expander Header="Advanced" Margin="0,0,0,16"><Border Style="{StaticResource PageCard}"><StackPanel>
+<TextBlock Style="{StaticResource CardTitle}" Text="Full config template and regional presets" />
+<TextBlock Style="{StaticResource CardHint}" Text="Replace the generated config template, or load a preset for your region." />
+<WrapPanel><Button x:Name="btnPgFullTemplate" Style="{StaticResource PageButton}" Content="{x:Static resx:ResUI.menuFullConfigTemplate}" />
+<Button x:Name="btnPgPresetDefault" Style="{StaticResource PageButton}" Content="{x:Static resx:ResUI.menuRegionalPresetsDefault}" />
+<Button x:Name="btnPgPresetRussia" Style="{StaticResource PageButton}" Content="{x:Static resx:ResUI.menuRegionalPresetsRussia}" />
+<Button x:Name="btnPgPresetIran" Style="{StaticResource PageButton}" Content="{x:Static resx:ResUI.menuRegionalPresetsIran}" /></WrapPanel></StackPanel></Border></Expander></StackPanel></ScrollViewer>
+<Grid x:Name="pageLogs" Visibility="Collapsed"><TabControl x:Name="tabMain" Margin="12,8" HorizontalContentAlignment="Left">
+<TabItem x:Name="tabMsgView" Header="{x:Static resx:ResUI.MsgInformationTitle}" />
+<TabItem x:Name="tabClashProxies" Header="{x:Static resx:ResUI.TbProxies}" />
+<TabItem x:Name="tabClashConnections" Header="{x:Static resx:ResUI.TbConnections}" />
+</TabControl></Grid>
+<ScrollViewer x:Name="pageSettings" VerticalScrollBarVisibility="Auto" Visibility="Visible"><StackPanel Margin="32,24" MaxWidth="780" HorizontalAlignment="Stretch">
+<TextBlock Style="{StaticResource PageTitle}" Text="Settings" />
+<Border Style="{StaticResource PageCard}"><StackPanel>
+<TextBlock Style="{StaticResource CardTitle}" Text="General" />
+<TextBlock Style="{StaticResource CardHint}" Text="Core, proxy ports, startup and the other everyday options." />
+<WrapPanel><Button x:Name="btnPgOption" Style="{StaticResource PageButton}" Content="{x:Static resx:ResUI.menuOptionSetting}" />
+<Button x:Name="btnPgHotkey" Style="{StaticResource PageButton}" Content="{x:Static resx:ResUI.menuGlobalHotkeySetting}" />
+<Button x:Name="btnPgCheckUpdate" Style="{StaticResource PageButton}" Content="{x:Static resx:ResUI.menuCheckUpdate}" /></WrapPanel></StackPanel></Border><Border Style="{StaticResource PageCard}"><StackPanel>
+<TextBlock Style="{StaticResource CardTitle}" Text="Appearance" />
+<TextBlock Style="{StaticResource CardHint}" Text="Theme, accent colour, font size and language." />
+<ContentControl x:Name="pbTheme" HorizontalAlignment="Left" /></StackPanel></Border><Expander Header="Advanced" Margin="0,0,0,16"><Border Style="{StaticResource PageCard}"><StackPanel>
+<TextBlock Style="{StaticResource CardTitle}" Text="Maintenance" />
+<TextBlock Style="{StaticResource CardHint}" Text="Backup, statistics and system tools." />
+<WrapPanel><Button x:Name="btnPgBackup" Style="{StaticResource PageButton}" Content="{x:Static resx:ResUI.menuBackupAndRestore}" />
+<Button x:Name="btnPgOpenFolder" Style="{StaticResource PageButton}" Content="{x:Static resx:ResUI.menuOpenTheFileLocation}" />
+<Button x:Name="btnPgClearStats" Style="{StaticResource PageButton}" Content="{x:Static resx:ResUI.menuClearServerStatistics}" />
+<Button x:Name="btnPgRebootAdmin" Style="{StaticResource PageButton}" Content="{x:Static resx:ResUI.menuRebootAsAdmin}" />
+<Button x:Name="btnPgUwp" Style="{StaticResource PageButton}" Content="{x:Static resx:ResUI.TbSettingsSetUWP}" /></WrapPanel></StackPanel></Border></Expander></StackPanel></ScrollViewer>
+<materialDesign:Snackbar x:Name="MainSnackbar" MessageQueue="{materialDesign:MessageQueue}" />
+</Grid>
             </DockPanel>
         </Grid>
     </materialDesign:DialogHost>

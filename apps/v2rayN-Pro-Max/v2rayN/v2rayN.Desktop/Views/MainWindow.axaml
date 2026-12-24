@@ -18,11 +18,18 @@
     ShowInTaskbar="True"
     WindowStartupLocation="CenterScreen"
     mc:Ignorable="d">
+<Window.Styles>
+<Style Selector="Border.PageCard"><Setter Property="Background" Value="{DynamicResource RayPulse.Card}" /><Setter Property="BorderBrush" Value="{DynamicResource RayPulse.Hairline}" /><Setter Property="BorderThickness" Value="1" /><Setter Property="CornerRadius" Value="12" /><Setter Property="Padding" Value="20" /><Setter Property="Margin" Value="0,0,0,16" /></Style>
+<Style Selector="TextBlock.PageTitle"><Setter Property="FontSize" Value="22" /><Setter Property="FontWeight" Value="SemiBold" /><Setter Property="Margin" Value="0,0,0,16" /></Style>
+<Style Selector="TextBlock.CardTitle"><Setter Property="FontSize" Value="15" /><Setter Property="FontWeight" Value="SemiBold" /><Setter Property="Margin" Value="0,0,0,4" /></Style>
+<Style Selector="TextBlock.CardHint"><Setter Property="FontSize" Value="12" /><Setter Property="Margin" Value="0,0,0,12" /><Setter Property="TextWrapping" Value="Wrap" /><Setter Property="Foreground" Value="{DynamicResource RayPulse.TextSecondary}" /></Style>
+<Style Selector="Button.PageButton"><Setter Property="Margin" Value="0,0,8,8" /></Style>
+<Style Selector="ListBox.Nav ListBoxItem"><Setter Property="Padding" Value="14,10" /><Setter Property="Margin" Value="0,2" /><Setter Property="CornerRadius" Value="8" /></Style>
+<Style Selector="ListBox.Nav ListBoxItem:selected /template/ ContentPresenter"><Setter Property="Background" Value="{DynamicResource RayPulse.AccentSoft}" /><Setter Property="Foreground" Value="{DynamicResource RayPulse.Accent}" /></Style>
+</Window.Styles>
     <dialogHost:DialogHost CloseOnClickAway="True" DisableOpeningAnimation="True">
-        <DockPanel>
-            <DockPanel Margin="{StaticResource Margin8}" DockPanel.Dock="Top">
-                <ContentControl x:Name="conTheme" DockPanel.Dock="Right" />
-                <Menu Margin="{StaticResource Margin4}">
+        <DockPanel x:Name="shellRoot">
+<Menu DockPanel.Dock="Top" Margin="{StaticResource Margin4}">
                     <MenuItem Header="{x:Static resx:ResUI.menuServers}">
                         <MenuItem
                             x:Name="menuAddServerViaClipboard"
@@ -50,45 +57,6 @@
                         <MenuItem x:Name="menuAddAnytlsServer" Header="{x:Static resx:ResUI.menuAddAnytlsServer}" />
                         <MenuItem x:Name="menuAddNaiveServer" Header="{x:Static resx:ResUI.menuAddNaiveServer}" />
                     </MenuItem>
-
-                    <MenuItem Header="{x:Static resx:ResUI.menuSubscription}">
-                        <MenuItem x:Name="menuSubSetting" Header="{x:Static resx:ResUI.menuSubSetting}" />
-                        <Separator />
-                        <MenuItem x:Name="menuSubUpdate" Header="{x:Static resx:ResUI.menuSubUpdate}" />
-                        <MenuItem x:Name="menuSubUpdateViaProxy" Header="{x:Static resx:ResUI.menuSubUpdateViaProxy}" />
-                        <MenuItem x:Name="menuSubGroupUpdate" Header="{x:Static resx:ResUI.menuSubGroupUpdate}" />
-                        <MenuItem x:Name="menuSubGroupUpdateViaProxy" Header="{x:Static resx:ResUI.menuSubGroupUpdateViaProxy}" />
-                    </MenuItem>
-
-                    <MenuItem Header="{x:Static resx:ResUI.menuSetting}">
-                        <MenuItem x:Name="menuOptionSetting" Header="{x:Static resx:ResUI.menuOptionSetting}" />
-                        <MenuItem x:Name="menuRoutingSetting" Header="{x:Static resx:ResUI.menuRoutingSetting}" />
-                        <MenuItem x:Name="menuDNSSetting" Header="{x:Static resx:ResUI.menuDNSSetting}" />
-                        <MenuItem x:Name="menuFullConfigTemplate" Header="{x:Static resx:ResUI.menuFullConfigTemplate}" />
-                        <MenuItem
-                            x:Name="menuGlobalHotkeySetting"
-                            Header="{x:Static resx:ResUI.menuGlobalHotkeySetting}"
-                            IsVisible="{Binding BlIsWindows}" />
-                        <Separator />
-                        <MenuItem
-                            x:Name="menuRebootAsAdmin"
-                            Header="{x:Static resx:ResUI.menuRebootAsAdmin}"
-                            IsVisible="{Binding BlIsWindows}" />
-                        <MenuItem
-                            x:Name="menuSettingsSetUWP"
-                            Header="{x:Static resx:ResUI.TbSettingsSetUWP}"
-                            IsVisible="{Binding BlIsWindows}" />
-                        <MenuItem x:Name="menuClearServerStatistics" Header="{x:Static resx:ResUI.menuClearServerStatistics}" />
-                        <Separator />
-                        <MenuItem Header="{x:Static resx:ResUI.menuRegionalPresets}">
-                            <MenuItem x:Name="menuRegionalPresetsDefault" Header="{x:Static resx:ResUI.menuRegionalPresetsDefault}" />
-                            <MenuItem x:Name="menuRegionalPresetsRussia" Header="{x:Static resx:ResUI.menuRegionalPresetsRussia}" />
-                            <MenuItem x:Name="menuRegionalPresetsIran" Header="{x:Static resx:ResUI.menuRegionalPresetsIran}" />
-                        </MenuItem>
-                        <MenuItem x:Name="menuBackupAndRestore" Header="{x:Static resx:ResUI.menuBackupAndRestore}" />
-                        <MenuItem x:Name="menuOpenTheFileLocation" Header="{x:Static resx:ResUI.menuOpenTheFileLocation}" />
-                    </MenuItem>
-
                     <MenuItem x:Name="menuHelp" Header="{x:Static resx:ResUI.menuHelp}">
                         <MenuItem x:Name="menuCheckUpdate" Header="{x:Static resx:ResUI.menuCheckUpdate}" />
                         <Separator />
@@ -99,87 +67,100 @@
                     <MenuItem x:Name="menuPromotion" Header="{x:Static resx:ResUI.menuPromotion}" />
 
                     <MenuItem x:Name="menuClose" Header="{x:Static resx:ResUI.menuExit}" />
-                </Menu>
+</Menu>
+<ContentControl x:Name="contentStatusBarView" DockPanel.Dock="Bottom" />
+<Border DockPanel.Dock="Left" Width="210" Background="{DynamicResource RayPulse.Card}" BorderBrush="{DynamicResource RayPulse.Hairline}" BorderThickness="0,0,1,0">
+<DockPanel><TextBlock DockPanel.Dock="Top" Margin="22,18,0,14" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource RayPulse.Accent}" Text="v2rayN" />
+<ListBox x:Name="navList" Classes="Nav" SelectedIndex="0" Background="Transparent" Margin="8,0">
+<ListBoxItem Content="Home" />
+<ListBoxItem Content="{x:Static resx:ResUI.menuServers}" />
+<ListBoxItem Content="Subscriptions" />
+<ListBoxItem Content="Routing" />
+<ListBoxItem Content="{x:Static resx:ResUI.MsgInformationTitle}" />
+<ListBoxItem Content="{x:Static resx:ResUI.menuSetting}" />
+</ListBox></DockPanel></Border>
+<Grid>
+<ScrollViewer x:Name="pageHome" IsVisible="True"><StackPanel Margin="32,24" MaxWidth="780" HorizontalAlignment="Stretch">
+<TextBlock Classes="PageTitle" Text="Home" />
 
-                <Button
-                    x:Name="btnAutoModeSources"
-                    Classes="RayPulseIcon"
-                    DockPanel.Dock="Right"
-                    ToolTip.Tip="Auto Mode settings — sources, how many to keep, protocol and country">
-                    <PathIcon Data="{StaticResource automode_settings}" />
-                </Button>
-
-                <Button
-                    x:Name="btnAutoMode"
-                    MinWidth="150"
-                    Height="38"
-                    Margin="8,0"
-                    Classes="RayPulseAccent"
-                    Content="Auto Connect"
-                    DockPanel.Dock="Right"
-                    FontSize="14"
-                    FontWeight="SemiBold"
-                    ToolTip.Tip="One click: find servers that really work here, keep the best pool, connect. Press again to stop." />
-
-                <!--  Docked after the button, so it sits to its left and vanishes when idle.  -->
-                <TextBlock
-                    x:Name="txtAutoModeCountdown"
-                    Margin="0,0,4,0"
-                    VerticalAlignment="Center"
-                    Classes="RayPulseCountdown"
-                    DockPanel.Dock="Right"
-                    IsVisible="False" />
-
-                <Button
-                    x:Name="btnNewUpdate"
-                    Margin="{StaticResource MarginLr8}"
-                    HorizontalAlignment="Left"
-                    Content="{x:Static resx:ResUI.menuNewUpdate}"
-                    IsVisible="False" />
-            </DockPanel>
-
-            <ContentControl x:Name="contentStatusBarView" DockPanel.Dock="Bottom" />
-
-            <Grid>
-                <Grid
-                    x:Name="gridMain"
-                    ColumnDefinitions="1*,10,1*"
-                    IsVisible="False">
-                    <ContentControl x:Name="tabProfiles" Grid.Column="0" />
-                    <GridSplitter Grid.Column="1" HorizontalAlignment="Stretch" />
-                    <TabControl
-                        x:Name="tabMain"
-                        Grid.Column="2"
-                        HorizontalContentAlignment="Left">
-                        <TabItem x:Name="tabMsgView" Header="{x:Static resx:ResUI.MsgInformationTitle}" />
-                        <TabItem x:Name="tabClashProxies" Header="{x:Static resx:ResUI.TbProxies}" />
-                        <TabItem x:Name="tabClashConnections" Header="{x:Static resx:ResUI.TbConnections}" />
-                    </TabControl>
-                </Grid>
-                <Grid
-                    x:Name="gridMain1"
-                    IsVisible="False"
-                    RowDefinitions="1*,10,1*">
-                    <ContentControl x:Name="tabProfiles1" Grid.Row="0" />
-                    <GridSplitter Grid.Row="1" HorizontalAlignment="Stretch" />
-                    <TabControl
-                        x:Name="tabMain1"
-                        Grid.Row="2"
-                        TabStripPlacement="Left">
-                        <TabItem x:Name="tabMsgView1" Header="{x:Static resx:ResUI.MsgInformationTitle}" />
-                        <TabItem x:Name="tabClashProxies1" Header="{x:Static resx:ResUI.TbProxies}" />
-                        <TabItem x:Name="tabClashConnections1" Header="{x:Static resx:ResUI.TbConnections}" />
-                    </TabControl>
-                </Grid>
-                <Grid x:Name="gridMain2" IsVisible="False">
-                    <TabControl x:Name="tabMain2" TabStripPlacement="Left">
-                        <TabItem x:Name="tabProfiles2" Header="{x:Static resx:ResUI.menuServers}" />
-                        <TabItem x:Name="tabMsgView2" Header="{x:Static resx:ResUI.MsgInformationTitle}" />
-                        <TabItem x:Name="tabClashProxies2" Header="{x:Static resx:ResUI.TbProxies}" />
-                        <TabItem x:Name="tabClashConnections2" Header="{x:Static resx:ResUI.TbConnections}" />
-                    </TabControl>
-                </Grid>
-            </Grid>
+<Border Classes="PageCard"><Grid ColumnDefinitions="Auto,*">
+<StackPanel Grid.Column="0" Margin="0,0,32,0" VerticalAlignment="Center">
+<Button x:Name="btnAutoMode" Width="230" Height="72" CornerRadius="36" Classes="RayPulseAccent" FontSize="18" FontWeight="SemiBold" Content="Auto Connect"
+    HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+    ToolTip.Tip="One click: find servers that really work here, keep the best pool, connect. Press again to stop." />
+<TextBlock x:Name="txtAutoModeCountdown" Margin="0,10,0,0" HorizontalAlignment="Center" Classes="RayPulseCountdown" IsVisible="False" />
+</StackPanel>
+<StackPanel Grid.Column="1" VerticalAlignment="Center">
+<StackPanel Orientation="Horizontal" Spacing="8">
+<Ellipse x:Name="dotHomeStatus" Width="10" Height="10" VerticalAlignment="Center" Fill="Gray" />
+<TextBlock x:Name="txtHomeStatus" FontSize="18" FontWeight="SemiBold" Text="Not connected" />
+</StackPanel>
+<TextBlock Margin="0,12,0,0" FontSize="11" Foreground="{DynamicResource RayPulse.TextSecondary}" Text="CURRENT SERVER" />
+<TextBlock x:Name="txtHomeServer" TextWrapping="Wrap" Text="-" />
+<TextBlock x:Name="txtHomeInfo" Margin="0,4,0,0" TextWrapping="Wrap" Foreground="{DynamicResource RayPulse.TextSecondary}" />
+<TextBlock Margin="0,12,0,0" FontSize="11" Foreground="{DynamicResource RayPulse.TextSecondary}" Text="LIVE SPEED" />
+<TextBlock x:Name="txtHomeSpeed" />
+<TextBlock x:Name="txtHomeGuard" Margin="0,8,0,0" FontSize="12" Opacity="0.7" TextWrapping="Wrap" IsVisible="False" />
+</StackPanel></Grid></Border>
+<Border Classes="PageCard"><Grid ColumnDefinitions="*,Auto">
+<StackPanel><TextBlock Classes="CardTitle" Text="Auto Mode pool" />
+<TextBlock x:Name="txtHomePool" Foreground="{DynamicResource RayPulse.TextSecondary}" Text="Pool is empty: it fills after the first Auto Mode run." TextWrapping="Wrap" /></StackPanel>
+<Button x:Name="btnAutoModeSources" Grid.Column="1" VerticalAlignment="Center" Content="Sources and options" ToolTip.Tip="Auto Mode settings: sources, how many to keep, protocol and country" />
+</Grid></Border>
+<Border x:Name="cardUpdate" Classes="PageCard" IsVisible="False"><Grid ColumnDefinitions="*,Auto">
+<TextBlock VerticalAlignment="Center" Text="A new version is available." />
+<Button x:Name="btnNewUpdate" Grid.Column="1" Content="{x:Static resx:ResUI.menuNewUpdate}" />
+</Grid></Border></StackPanel></ScrollViewer>
+<Grid x:Name="pageServers" IsVisible="False"><ContentControl x:Name="tabProfiles" Margin="12,8" /></Grid>
+<ScrollViewer x:Name="pageSubs" IsVisible="False"><StackPanel Margin="32,24" MaxWidth="780" HorizontalAlignment="Stretch">
+<TextBlock Classes="PageTitle" Text="Subscriptions" />
+<Border Classes="PageCard"><StackPanel>
+<TextBlock Classes="CardTitle" Text="Subscriptions" />
+<TextBlock Classes="CardHint" Text="Manage your subscription groups and refresh the servers they provide." />
+<WrapPanel><Button x:Name="btnPgSubSetting" Classes="PageButton" Content="{x:Static resx:ResUI.menuSubSetting}"  />
+<Button x:Name="btnPgSubUpdate" Classes="PageButton" Content="{x:Static resx:ResUI.menuSubUpdate}"  />
+<Button x:Name="btnPgSubUpdateViaProxy" Classes="PageButton" Content="{x:Static resx:ResUI.menuSubUpdateViaProxy}"  /></WrapPanel></StackPanel></Border><Expander Header="Advanced" Margin="0,0,0,16" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"><Border Classes="PageCard"><StackPanel>
+<TextBlock Classes="CardTitle" Text="Group update" />
+<TextBlock Classes="CardHint" Text="Update only the current group." />
+<WrapPanel><Button x:Name="btnPgSubGroupUpdate" Classes="PageButton" Content="{x:Static resx:ResUI.menuSubGroupUpdate}"  />
+<Button x:Name="btnPgSubGroupUpdateViaProxy" Classes="PageButton" Content="{x:Static resx:ResUI.menuSubGroupUpdateViaProxy}"  /></WrapPanel></StackPanel></Border></Expander></StackPanel></ScrollViewer>
+<ScrollViewer x:Name="pageRouting" IsVisible="False"><StackPanel Margin="32,24" MaxWidth="780" HorizontalAlignment="Stretch">
+<TextBlock Classes="PageTitle" Text="Routing" />
+<Border Classes="PageCard"><StackPanel>
+<TextBlock Classes="CardTitle" Text="Routing and DNS" />
+<TextBlock Classes="CardHint" Text="Decide which traffic goes through the proxy and how names are resolved." />
+<WrapPanel><Button x:Name="btnPgRouting" Classes="PageButton" Content="{x:Static resx:ResUI.menuRoutingSetting}"  />
+<Button x:Name="btnPgDns" Classes="PageButton" Content="{x:Static resx:ResUI.menuDNSSetting}"  /></WrapPanel></StackPanel></Border><Expander Header="Advanced" Margin="0,0,0,16" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"><Border Classes="PageCard"><StackPanel>
+<TextBlock Classes="CardTitle" Text="Full config template and regional presets" />
+<TextBlock Classes="CardHint" Text="Replace the generated config template, or load a preset for your region." />
+<WrapPanel><Button x:Name="btnPgFullTemplate" Classes="PageButton" Content="{x:Static resx:ResUI.menuFullConfigTemplate}"  />
+<Button x:Name="btnPgPresetDefault" Classes="PageButton" Content="{x:Static resx:ResUI.menuRegionalPresetsDefault}"  />
+<Button x:Name="btnPgPresetRussia" Classes="PageButton" Content="{x:Static resx:ResUI.menuRegionalPresetsRussia}"  />
+<Button x:Name="btnPgPresetIran" Classes="PageButton" Content="{x:Static resx:ResUI.menuRegionalPresetsIran}"  /></WrapPanel></StackPanel></Border></Expander></StackPanel></ScrollViewer>
+<Grid x:Name="pageLogs" IsVisible="False"><TabControl x:Name="tabMain" Margin="12,8" HorizontalContentAlignment="Left">
+<TabItem x:Name="tabMsgView" Header="{x:Static resx:ResUI.MsgInformationTitle}" />
+<TabItem x:Name="tabClashProxies" Header="{x:Static resx:ResUI.TbProxies}" />
+<TabItem x:Name="tabClashConnections" Header="{x:Static resx:ResUI.TbConnections}" />
+</TabControl></Grid>
+<ScrollViewer x:Name="pageSettings" IsVisible="False"><StackPanel Margin="32,24" MaxWidth="780" HorizontalAlignment="Stretch">
+<TextBlock Classes="PageTitle" Text="Settings" />
+<Border Classes="PageCard"><StackPanel>
+<TextBlock Classes="CardTitle" Text="General" />
+<TextBlock Classes="CardHint" Text="Core, proxy ports, startup and the other everyday options." />
+<WrapPanel><Button x:Name="btnPgOption" Classes="PageButton" Content="{x:Static resx:ResUI.menuOptionSetting}"  />
+<Button x:Name="btnPgHotkey" Classes="PageButton" Content="{x:Static resx:ResUI.menuGlobalHotkeySetting}" IsVisible="{Binding BlIsWindows}" />
+<Button x:Name="btnPgCheckUpdate" Classes="PageButton" Content="{x:Static resx:ResUI.menuCheckUpdate}"  /></WrapPanel></StackPanel></Border><Border Classes="PageCard"><StackPanel>
+<TextBlock Classes="CardTitle" Text="Appearance" />
+<TextBlock Classes="CardHint" Text="Theme, accent colour, font size and language." />
+<ContentControl x:Name="conTheme" HorizontalAlignment="Left" /></StackPanel></Border><Expander Header="Advanced" Margin="0,0,0,16" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"><Border Classes="PageCard"><StackPanel>
+<TextBlock Classes="CardTitle" Text="Maintenance" />
+<TextBlock Classes="CardHint" Text="Backup, statistics and system tools." />
+<WrapPanel><Button x:Name="btnPgBackup" Classes="PageButton" Content="{x:Static resx:ResUI.menuBackupAndRestore}"  />
+<Button x:Name="btnPgOpenFolder" Classes="PageButton" Content="{x:Static resx:ResUI.menuOpenTheFileLocation}"  />
+<Button x:Name="btnPgClearStats" Classes="PageButton" Content="{x:Static resx:ResUI.menuClearServerStatistics}"  />
+<Button x:Name="btnPgRebootAdmin" Classes="PageButton" Content="{x:Static resx:ResUI.menuRebootAsAdmin}" IsVisible="{Binding BlIsWindows}" />
+<Button x:Name="btnPgUwp" Classes="PageButton" Content="{x:Static resx:ResUI.TbSettingsSetUWP}" IsVisible="{Binding BlIsWindows}" /></WrapPanel></StackPanel></Border></Expander></StackPanel></ScrollViewer>
+</Grid>
         </DockPanel>
     </dialogHost:DialogHost>
 </Window>
