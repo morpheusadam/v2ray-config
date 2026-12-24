@@ -15,6 +15,9 @@ public class CoreManager
     private ProcessService? _processService;
     private ProcessService? _processPreService;
     private bool _linuxSudo = false;
+
+    /// <summary>True while the main core process is up (used by the Auto Mode live guard).</summary>
+    public bool IsCoreRunning => _processService != null;
     private Func<bool, string, Task>? _updateFunc;
     private const string _tag = "CoreHandler";
 

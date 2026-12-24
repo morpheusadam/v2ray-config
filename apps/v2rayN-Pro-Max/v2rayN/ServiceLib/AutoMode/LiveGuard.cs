@@ -61,6 +61,17 @@ public sealed class LiveGuardLoop(HealthHysteresis hyst, SwitchGovernor governor
 
     public enum Action { None, SwitchDead, SwitchSlow, Deferred }
 
+    /// <summary>Pull the next health probe forward (network change, failing-host burst); never before <paramref name="holdUntil"/>.</summary>
+    public void Nudge(long holdUntil = 0) => _nextHealth = LiveTiming.NudgedHealthAt(_nextHealth, clock(), holdUntil);
+
+    /// <summary>Restart the schedule after a switch or reconnect (first probe after one health period).</summary>
+    public void Rearm()
+    {
+        var now = clock();
+        _nextHealth = now + LiveTiming.HealthMs;
+        _nextSpeed = now + SpeedMs;
+    }
+
     public Action Tick(Func<bool> healthProbe, Func<double?> speedSampleKBps, double gateKBps)
     {
         var now = clock();

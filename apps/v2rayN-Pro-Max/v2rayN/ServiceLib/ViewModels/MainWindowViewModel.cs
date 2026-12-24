@@ -1,3 +1,4 @@
+using ServiceLib.AutoMode;
 using System.Reactive.Concurrency;
 
 namespace ServiceLib.ViewModels;
@@ -76,6 +77,12 @@ public class MainWindowViewModel : MyReactiveObject
 
     [Reactive]
     public bool BlReloadEnabled { get; set; }
+
+    /// <summary>Latest live-guard note (e.g. "dead: switched", "network changed: retesting"). Empty when idle.</summary>
+    [Reactive]
+    public string LiveGuardStatus { get; set; } = string.Empty;
+
+    private LiveGuardHost? _liveGuard;
 
     /// <summary>False while an Auto Mode run is in flight, so the button cannot re-enter.</summary>
     [Reactive]
@@ -366,6 +373,7 @@ public class MainWindowViewModel : MyReactiveObject
 
     private async Task UpdateHandler(bool notify, string msg)
     {
+        _liveGuard?.OnCoreLog(msg);
         NoticeManager.Instance.SendMessage(msg);
         if (notify)
         {
@@ -815,6 +823,7 @@ public class MainWindowViewModel : MyReactiveObject
             }
 
             ReloadResult(showClashUI);
+            _ = StartLiveGuardAsync();
         }
         finally
         {
@@ -826,6 +835,20 @@ public class MainWindowViewModel : MyReactiveObject
                 _hasNextReloadJob = false;
                 await Reload();
             }
+        }
+    }
+
+    private async Task StartLiveGuardAsync()
+    {
+        try
+        {
+            _liveGuard ??= new LiveGuardHost(_config, Reload,
+                m => RxSchedulers.MainThreadScheduler.Schedule(() => LiveGuardStatus = m));
+            await _liveGuard.OnCoreStarted();
+        }
+        catch (Exception ex)
+        {
+            Logging.SaveLog("LiveGuard", ex);
         }
     }
 
