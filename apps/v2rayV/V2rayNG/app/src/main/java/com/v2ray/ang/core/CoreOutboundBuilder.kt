@@ -573,7 +573,15 @@ object CoreOutboundBuilder {
         }
 
         if (profileItem.finalMask.isNullOrEmpty()) {
-            updateOutboundFragment(streamSettings)
+            val forced = try {
+                com.v2ray.ang.automode.brain.FragmentTuner.forcedFor(
+                    profileItem.server, profileItem.serverPort,
+                    com.v2ray.ang.automode.AutoModeHistory.networkKey
+                )
+            } catch (_: Throwable) {
+                null
+            }
+            updateOutboundFragment(streamSettings, forced)
         }
     }
 
@@ -585,9 +593,12 @@ object CoreOutboundBuilder {
      * @param streamSettings The streamSettings object to be modified
      * @return true if fragment configuration was successful, false otherwise
      */
-    private fun updateOutboundFragment(streamSettings: OutboundBean.StreamSettingsBean): Boolean {
+    private fun updateOutboundFragment(
+        streamSettings: OutboundBean.StreamSettingsBean,
+        forced: com.v2ray.ang.automode.brain.FragmentTuner.Variant? = null
+    ): Boolean {
         try {
-            if (MmkvManager.decodeSettingsBool(AppConfig.PREF_FRAGMENT_ENABLED, false) == false) {
+            if (forced == null && MmkvManager.decodeSettingsBool(AppConfig.PREF_FRAGMENT_ENABLED, false) == false) {
                 return true
             }
             if (streamSettings.security != AppConfig.TLS
@@ -599,8 +610,8 @@ object CoreOutboundBuilder {
                 return true
             }
 
-            var packets =
-                MmkvManager.decodeSettingsString(AppConfig.PREF_FRAGMENT_PACKETS) ?: "tlshello"
+            var packets = forced?.packets
+                ?: MmkvManager.decodeSettingsString(AppConfig.PREF_FRAGMENT_PACKETS) ?: "tlshello"
             if (streamSettings.security == AppConfig.REALITY
                 && packets == "tlshello"
             ) {
@@ -611,11 +622,14 @@ object CoreOutboundBuilder {
                 type = "fragment",
                 settings = OutboundBean.StreamSettingsBean.FinalMaskBean.MaskBean.MaskSettingsBean(
                     packets = packets,
-                    length = MmkvManager.decodeSettingsString(AppConfig.PREF_FRAGMENT_LENGTH)
+                    length = forced?.length
+                        ?: MmkvManager.decodeSettingsString(AppConfig.PREF_FRAGMENT_LENGTH)
                         ?: "50-100",
-                    delay = MmkvManager.decodeSettingsString(AppConfig.PREF_FRAGMENT_INTERVAL)
+                    delay = forced?.delay
+                        ?: MmkvManager.decodeSettingsString(AppConfig.PREF_FRAGMENT_INTERVAL)
                         ?: "10-20",
-                    maxSplit = MmkvManager.decodeSettingsString(AppConfig.PREF_FRAGMENT_MAXSPLIT)
+                    maxSplit = forced?.maxSplit
+                        ?: MmkvManager.decodeSettingsString(AppConfig.PREF_FRAGMENT_MAXSPLIT)
                         ?: "10"
                 )
             )
@@ -652,7 +666,7 @@ object CoreOutboundBuilder {
             }
 
             prependMask("tcp", fragmentMask)
-            prependMask("udp", noiseMask)
+            if (forced == null || forced.noise) prependMask("udp", noiseMask)
             streamSettings.finalmask = finalMaskObj
         } catch (e: Exception) {
             LogUtil.e(AppConfig.TAG, "Failed to update outbound fragment", e)

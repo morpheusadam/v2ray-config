@@ -50,5 +50,6 @@ class AngApplication : Application() {
 
         // One-time duplicate cleanup after upgrade (same canonical key = same config).
         runCatching { com.v2ray.ang.automode.store.ServerDedupe.cleanupOnce() }
+        runCatching { com.v2ray.ang.automode.brain.PreWarm.install(this) }
     }
 }

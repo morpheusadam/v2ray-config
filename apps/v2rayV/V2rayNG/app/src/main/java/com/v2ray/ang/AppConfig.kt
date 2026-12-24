@@ -99,6 +99,12 @@ object AppConfig {
     const val PREF_AUTO_V3_HEALTH = "pref_auto_v3_health"
     const val PREF_AUTO_V3_SUPERVISOR = "pref_auto_v3_supervisor"
     const val PREF_AUTO_V3_STANDBY = "pref_auto_v3_standby"
+    // Brain 2.7 kill switches (default ON; false = exact pre-brain behaviour)
+    const val PREF_AUTO_BRAIN_TIMEOUTS = "pref_auto_brain_timeouts"
+    const val PREF_AUTO_BRAIN_SWITCH = "pref_auto_brain_switch"
+    const val PREF_AUTO_BRAIN_CONTEXT = "pref_auto_brain_context"
+    const val PREF_AUTO_BRAIN_FRAGMENT = "pref_auto_brain_fragment"
+    const val PREF_AUTO_BRAIN_PREWARM = "pref_auto_brain_prewarm"
     const val PREF_REAL_PING_CONCURRENCY = "pref_real_ping_concurrency"
 
     /** Cache keys. */

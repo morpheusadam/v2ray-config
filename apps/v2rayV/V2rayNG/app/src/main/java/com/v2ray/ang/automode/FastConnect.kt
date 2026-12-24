@@ -6,6 +6,10 @@ import com.v2ray.ang.automode.gate.GateFail
 import com.v2ray.ang.automode.gate.GateLogic
 import com.v2ray.ang.automode.gate.GateVerdict
 import com.v2ray.ang.automode.gate.GoLiveGate
+import com.v2ray.ang.automode.brain.Brain
+import com.v2ray.ang.automode.brain.FragmentTuner
+import com.v2ray.ang.automode.brain.PreWarm
+import com.v2ray.ang.automode.brain.Timeouts
 import com.v2ray.ang.automode.gate.VerifyQueue
 import com.v2ray.ang.automode.health.Health
 import com.v2ray.ang.automode.health.HealthGuard
@@ -89,7 +93,22 @@ class FastConnect(
         val delays: Map<String, Long>,
     )
 
-    private class Probe(val ref: AutoModeEngine.ServerRef, val d1: Long, val content: String)
+    private class Probe(
+        val ref: AutoModeEngine.ServerRef,
+        val d1: Long,
+        val content: String,
+        /** 2.7: anti-DPI variant this probe won with (NONE = plain, the normal case). */
+        val variant: FragmentTuner.Variant = FragmentTuner.Variant.NONE,
+    )
+
+    /** 2.7: a real connect always wins over a background pre-warm. */
+    @Suppress("unused")
+    private val preWarmStopped = try { PreWarm.cancel() } catch (_: Throwable) {}
+
+    /** 2.7 adaptive budgets: learned per network inside [0.6x, 1.5x] of the constants; no data = the constants. */
+    private val tcpMs: Int by lazy { Timeouts.tcpMs(AutoModeHistory.networkKey, TCP_MS) }
+    private val probeMs: Long by lazy { Timeouts.probeMs(AutoModeHistory.networkKey, PROBE_MS) }
+    private val rescues = java.util.concurrent.atomic.AtomicInteger(0)
 
     private val allDelays = ConcurrentLinkedQueue<Long>()
 
@@ -140,7 +159,23 @@ class FastConnect(
         }
     }
 
-    private suspend fun verifyAny(p: Probe): Verified? = if (v3) gateVerify(p) else verify(p)
+    private suspend fun verifyAny(p: Probe): Verified? {
+        if (p.variant == FragmentTuner.Variant.NONE) return if (v3) gateVerify(p) else verify(p)
+        // 2.7: the probe only passed with an anti-DPI variant. The gate / real connect rebuild the config from the
+        // profile, so announce the variant for them, and remember it for this network when the config is accepted.
+        val pk = FragmentTuner.profileKey(p.ref.profile.server, p.ref.profile.serverPort)
+        FragmentTuner.beginTrial(pk, p.variant)
+        try {
+            val v = if (v3) gateVerify(p) else verify(p)
+            if (v != null || soft.any { it.ref.guid == p.ref.guid }) {
+                FragmentTuner.remember(AutoModeHistory.networkKey, pk, p.variant)
+                LogUtil.i(SpeedTargets.TAG, "variant ${p.variant} kept for ${p.ref.guid.take(6)}")
+            }
+            return v
+        } finally {
+            FragmentTuner.endTrial(pk)
+        }
+    }
     private val probes = java.util.concurrent.atomic.AtomicInteger(0)
 
     private fun floorFor(p: ProfileItem): Long {
@@ -151,52 +186,95 @@ class FastConnect(
     private suspend fun probeOne(r: AutoModeEngine.ServerRef): Probe? {
         val p = r.profile
         probes.incrementAndGet()
+        val net = AutoModeHistory.networkKey
+        var tcpOk = false
         if (!isUdpTransport(p) && !p.configType.isComplexType()) {
             val port = p.serverPort?.toIntOrNull() ?: return null
             val host = p.server ?: return null
             val t0 = System.currentTimeMillis()
-            var tcp = withContext(Dispatchers.IO) { SpeedtestManager.socketConnectTime(host, port, TCP_MS) }
+            var tcp = withContext(Dispatchers.IO) { SpeedtestManager.socketConnectTime(host, port, tcpMs) }
             if (tcp <= -1L) {
-                val fast = System.currentTimeMillis() - t0 < TCP_MS - 300
+                val fast = System.currentTimeMillis() - t0 < tcpMs - 300
                 if (fast) { ZombieGuard.markZombie(p, ZombieReason.CONN_REFUSED); return null }
                 // soft: one retry
-                tcp = withContext(Dispatchers.IO) { SpeedtestManager.socketConnectTime(host, port, TCP_MS) }
+                tcp = withContext(Dispatchers.IO) { SpeedtestManager.socketConnectTime(host, port, tcpMs) }
                 if (tcp <= -1L) { ZombieGuard.markZombie(p, ZombieReason.TIMEOUT); return null }
             }
+            if (tcp >= 0) Timeouts.recordTcp(net, tcp)
+            tcpOk = true
         }
         val cfg = CoreConfigManager.getV2rayConfig4Speedtest(context, r.guid)
         if (!cfg.status) { ZombieGuard.markZombie(p, ZombieReason.NOT_TLS); return null }
         val u1 = VerifyTargets.list(iranMode)[0]
         var t0 = System.currentTimeMillis()
-        var d1 = NativeProbe.measure(cfg.content, u1, PROBE_MS)
+        var d1 = NativeProbe.measure(cfg.content, u1, probeMs)
         if (d1 <= 0) {
             val took = System.currentTimeMillis() - t0
-            if (took < PROBE_MS - 1500) { ZombieGuard.markZombie(p, NativeProbe.takeReason(cfg.content) ?: ZombieReason.CONN_REFUSED); return null } // hard, no retry
-            d1 = NativeProbe.measure(cfg.content, u1, PROBE_MS) // soft: one retry
-            if (d1 <= 0) { ZombieGuard.markZombie(p, NativeProbe.takeReason(cfg.content) ?: ZombieReason.TIMEOUT); return null }
+            if (took < probeMs - 1500) return failedProbe(r, cfg.content, u1, tcpOk, NativeProbe.takeReason(cfg.content) ?: ZombieReason.CONN_REFUSED) // hard, no retry
+            d1 = NativeProbe.measure(cfg.content, u1, probeMs) // soft: one retry
+            if (d1 <= 0) return failedProbe(r, cfg.content, u1, tcpOk, NativeProbe.takeReason(cfg.content) ?: ZombieReason.TIMEOUT)
         }
         if (d1 > maxDelayMs) return null
+        Timeouts.recordProbe(net, d1)
         allDelays.add(d1)
         return Probe(r, d1, cfg.content)
+    }
+
+    /**
+     * The plain probe failed. When the server answered TCP but the TLS handshake died, try the same config with
+     * up to [FragmentTuner.MAX_EXTRA] anti-DPI variants in parallel (short budget, own coroutine: other
+     * candidates are not held back). Winner = lowest delay; otherwise the config is marked as before.
+     */
+    private suspend fun failedProbe(
+        r: AutoModeEngine.ServerRef, content: String, url: String, tcpOk: Boolean, reason: ZombieReason,
+    ): Probe? {
+        val p = r.profile
+        if (FragmentTuner.rescuable(reason.name) && !isStopped() &&
+            FragmentTuner.mayRescue(Brain.fragmentOn(), tcpOk, rescues.get())
+        ) {
+            rescues.incrementAndGet()
+            val net = AutoModeHistory.networkKey
+            val pk = FragmentTuner.profileKey(p.server, p.serverPort)
+            if (FragmentTuner.winner(net, pk) != null) FragmentTuner.forget(net, pk) // cached variant no longer works
+            val limit = minOf(probeMs, FragmentTuner.RESCUE_PROBE_MS)
+            val won = try {
+                coroutineScope {
+                    FragmentTuner.EXTRA.take(FragmentTuner.MAX_EXTRA).map { v ->
+                        async {
+                            val c = FragmentTuner.applyVariant(content, v) ?: return@async null
+                            val d = NativeProbe.measure(c, url, limit)
+                            if (d in 1..maxDelayMs) Triple(v, d, c) else null
+                        }
+                    }.awaitAll().filterNotNull().minByOrNull { it.second }
+                }
+            } catch (_: Throwable) { null }
+            if (won != null) {
+                LogUtil.i(SpeedTargets.TAG, "variant ${won.first} rescued ${r.guid.take(6)} ${won.second} ms")
+                allDelays.add(won.second)
+                return Probe(r, won.second, won.third, won.first)
+            }
+        }
+        ZombieGuard.markZombie(p, reason)
+        return null
     }
 
     /** 2 of 3 URLs, delays within 4x of each other, none implausibly fast or identical. */
     private suspend fun verify(p: Probe): Verified? {
         val urls = VerifyTargets.list(iranMode)
         val extra = coroutineScope {
-            listOf(urls[1], urls[2]).map { u -> async { NativeProbe.measure(p.content, u, PROBE_MS) } }.awaitAll()
+            listOf(urls[1], urls[2]).map { u -> async { NativeProbe.measure(p.content, u, probeMs) } }.awaitAll()
         }
         var ds = (listOf(p.d1) + extra).filter { it > 0 }
         var webOk = iranMode || extra[1] > 0
         if (ds.size < 2 || !webOk) {
             val again = coroutineScope {
-                listOf(urls[1], urls[2]).map { u -> async { NativeProbe.measure(p.content, u, PROBE_MS) } }.awaitAll()
+                listOf(urls[1], urls[2]).map { u -> async { NativeProbe.measure(p.content, u, probeMs) } }.awaitAll()
             }
             if (ds.size < 2) ds = (listOf(p.d1) + again).filter { it > 0 }
             webOk = webOk || again[1] > 0
         }
         // Check URLs answer but YouTube does not: one more real site before calling it whitelist-only.
-        if (ds.size >= 2 && !webOk) webOk = NativeProbe.measure(p.content, VerifyTargets.OPEN_WEB[1], PROBE_MS) > 0
+        if (ds.size >= 2 && !webOk) webOk = NativeProbe.measure(p.content, VerifyTargets.OPEN_WEB[1], probeMs) > 0
         if (ds.size < 2 || !webOk) {
             ZombieGuard.markZombie(p.ref.profile, if (ds.size >= 2) ZombieReason.WHITELIST else ZombieReason.HTTP_FAIL)
             return null

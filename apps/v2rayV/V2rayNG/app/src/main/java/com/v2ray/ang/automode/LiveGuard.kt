@@ -153,6 +153,7 @@ object LiveGuard {
                     } else nextHealthAt = now + LiveTiming.HARD_RECHECK_MS
                 } else {
                     SpeedStore.put(guid, s.kbps)
+                    com.v2ray.ang.automode.brain.LearnedSwitch.record(AutoModeHistory.networkKey, s.kbps)
                     if (hysteresis.onSpeed(s.kbps, gate)) {
                         if (fail(ctx, guid, LiveVerdict.SLOW, "${s.kbps.toInt()} KB/s < $gate", SwitchReason.HEALTH)) return
                         nextHealthAt = maxOf(nextHealthAt, holdUntil)
@@ -175,8 +176,12 @@ object LiveGuard {
         }
     }
 
-    private fun gate(): Long =
-        FastSettings.thresholdKBps(try { LineBaseline.get(AutoModeHistory.networkKey) } catch (_: Throwable) { 0L })
+    /** The speed gate: today's formula, then moved at most +-30% by what this network's own speeds looked like (2.7). */
+    private fun gate(): Long {
+        val net = AutoModeHistory.networkKey
+        val base = FastSettings.thresholdKBps(try { LineBaseline.get(net) } catch (_: Throwable) { 0L })
+        return com.v2ray.ang.automode.brain.LearnedSwitch.gateKBps(base, net)
+    }
 
     private fun judge(s: Sample): LiveVerdict = LiveCheck.judge(s.targetsOk, s.bytes, s.kbps, gate())
 
@@ -249,7 +254,7 @@ object LiveGuard {
         val kbps = try { if (!warm.usable) 0.0 else SpeedProbe.foreign(warm.proxy)?.kbps ?: 0.0 } finally { warm.stop() }
         if (kbps > 0) SpeedStore.put(g, kbps)
         val now = System.currentTimeMillis()
-        if (!hysteresis.mayPrefer(liveKBps, kbps, now)) return false
+        if (!hysteresis.mayPrefer(liveKBps, kbps, now, com.v2ray.ang.automode.brain.LearnedSwitch.preferRatio(AutoModeHistory.networkKey))) return false
         LogUtil.i(AppConfig.TAG, "$TAG: own config ${kbps.toInt()} KB/s beats live ${liveKBps.toInt()} KB/s")
         val res = Supervisor.request(ctx, SwitchReason.PREFER, "your own config is faster", live, null, forced = g)
         if (res.kind != Supervisor.Kind.SWITCHED) return false

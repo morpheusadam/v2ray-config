@@ -85,8 +85,8 @@ class HealthHysteresis(
      * Voluntary switch to a faster (manual) config: only when clearly faster, after the hold
      * time, and under the hourly cap. Failure-driven switches ignore all three.
      */
-    fun mayPrefer(liveKBps: Double, otherKBps: Double, now: Long): Boolean {
-        if (otherKBps < liveKBps * preferRatio || otherKBps <= 0.0) return false
+    fun mayPrefer(liveKBps: Double, otherKBps: Double, now: Long, ratio: Double = preferRatio): Boolean {
+        if (otherKBps < liveKBps * ratio || otherKBps <= 0.0) return false
         val last = switches.lastOrNull()
         if (last != null && now - last < holdMs) return false
         prune(now)
