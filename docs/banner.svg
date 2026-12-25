@@ -1,57 +1,59 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" role="img"
-     aria-label="v2ray-config — free V2Ray subscription links, rebuilt from measurement every day">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="v2ray-config: free V2Ray subscription links, tested on real websites every 3 hours">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#07120e"/>
-      <stop offset="0.55" stop-color="#0b1a16"/>
-      <stop offset="1" stop-color="#05100d"/>
-    </linearGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#00e08a"/>
-      <stop offset="1" stop-color="#6c4ef5"/>
-    </linearGradient>
-    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="18" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#2a2827"/></pattern>
+    <radialGradient id="glow" cx="76%" cy="50%" r="45%"><stop offset="0" stop-color="#00d992" stop-opacity=".16"/><stop offset="1" stop-color="#00d992" stop-opacity="0"/></radialGradient>
+    <linearGradient id="beam" x1="0" x2="1"><stop offset="0" stop-color="#00d992" stop-opacity="0"/><stop offset=".5" stop-color="#00d992"/><stop offset="1" stop-color="#00d992" stop-opacity="0"/></linearGradient>
+    <clipPath id="frame"><rect width="1280" height="320" rx="12"/></clipPath>
+    <style>
+      .sans{font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+      .mono{font-family:SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace}
+      .fade{opacity:0;animation:in .7s ease-out forwards}
+      .d1{animation-delay:.1s}.d2{animation-delay:.35s}.d3{animation-delay:.6s}.d4{animation-delay:.85s}
+      .t1{animation-delay:1.1s}.t2{animation-delay:1.7s}.t3{animation-delay:2.3s}.t4{animation-delay:2.9s}.t5{animation-delay:3.5s}.t6{animation-delay:4.1s}
+      @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+      .cur{animation:blink 1s steps(1) infinite}
+      @keyframes blink{50%{opacity:0}}
+      .beam{animation:sweep 4s linear infinite}
+      @keyframes sweep{from{transform:translateX(-400px)}to{transform:translateX(1280px)}}
+      .pulse{animation:pulse 2s ease-in-out infinite}
+      @keyframes pulse{50%{opacity:.25}}
+    </style>
   </defs>
-
-  <rect width="1280" height="320" fill="url(#bg)"/>
-
-  <!-- signal bars: the ranking, drawn as what it is -->
-  <g opacity="0.85">
-    <rect x="72"  y="196" width="14" height="34"  rx="4" fill="#00e08a" opacity="0.30"/>
-    <rect x="94"  y="180" width="14" height="50"  rx="4" fill="#00e08a" opacity="0.40"/>
-    <rect x="116" y="158" width="14" height="72"  rx="4" fill="#00e08a" opacity="0.52"/>
-    <rect x="138" y="132" width="14" height="98"  rx="4" fill="#00e08a" opacity="0.66"/>
-    <rect x="160" y="104" width="14" height="126" rx="4" fill="#00e08a" opacity="0.82"/>
-    <rect x="182" y="74"  width="14" height="156" rx="4" fill="#00e08a" filter="url(#glow)"/>
-  </g>
-
-  <text x="248" y="126" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif"
-        font-size="60" font-weight="700" fill="#f2fbf7" letter-spacing="-1">v2ray-config</text>
-
-  <text x="250" y="172" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif"
-        font-size="25" fill="#8fb8ab">Free subscription links — VLESS · VMess · Trojan · Shadowsocks · Hysteria2</text>
-
-  <text x="250" y="212" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif"
-        font-size="21" fill="#5f8478">Rebuilt from measurement every day. Nothing here is in the list on trust.</text>
-
-  <rect x="250" y="240" width="470" height="3" rx="1.5" fill="url(#accent)"/>
-
-  <g font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="17" fill="#00e08a" opacity="0.9">
-    <text x="250" y="284">fetched → decoded → dialled → ranked → published</text>
-  </g>
-
-  <g opacity="0.10" stroke="#00e08a" stroke-width="1.5" fill="none">
-    <circle cx="1120" cy="160" r="52"/>
-    <circle cx="1120" cy="160" r="86"/>
-    <circle cx="1120" cy="160" r="120"/>
-  </g>
-  <circle cx="1120" cy="160" r="13" fill="#00e08a" filter="url(#glow)"/>
-  <g fill="#6c4ef5" opacity="0.85">
-    <circle cx="1206" cy="160" r="6"/>
-    <circle cx="1075" cy="86"  r="6"/>
-    <circle cx="1058" cy="230" r="6"/>
+  <g clip-path="url(#frame)">
+    <rect width="1280" height="320" fill="#101010"/>
+    <rect width="1280" height="320" fill="url(#dots)"/>
+    <rect width="1280" height="320" fill="url(#glow)"/>
+    <rect class="beam" x="0" y="0" width="400" height="2" fill="url(#beam)"/>
+    <rect x=".5" y=".5" width="1279" height="319" rx="12" fill="none" stroke="#3d3a39"/>
+    <g class="fade d1">
+      <circle class="pulse" cx="64" cy="74" r="4" fill="#00d992"/>
+      <text x="78" y="79" class="mono" font-size="13" font-weight="600" letter-spacing="2.5" fill="#00d992">V2RAY-CONFIG · OPEN SOURCE</text>
+    </g>
+    <text x="60" y="146" class="sans fade d2" font-size="54" letter-spacing="-1.3" fill="#f2f2f2">Free V2Ray configs,</text>
+    <text x="60" y="202" class="sans fade d2" font-size="54" letter-spacing="-1.3" fill="#00d992">tested every 3 hours.</text>
+    <text x="62" y="238" class="sans fade d3" font-size="17" fill="#bdbdbd">One subscription link. Real-site checks, not just ping.</text>
+    <g class="fade d4 mono" font-size="12" fill="#f2f2f2">
+      <rect x="60" y="260" width="62" height="24" rx="12" fill="#101010" stroke="#3d3a39"/><text x="91" y="276" text-anchor="middle">VLESS</text>
+      <rect x="130" y="260" width="64" height="24" rx="12" fill="#101010" stroke="#3d3a39"/><text x="162" y="276" text-anchor="middle">VMess</text>
+      <rect x="202" y="260" width="66" height="24" rx="12" fill="#101010" stroke="#3d3a39"/><text x="235" y="276" text-anchor="middle">Trojan</text>
+      <rect x="276" y="260" width="98" height="24" rx="12" fill="#101010" stroke="#3d3a39"/><text x="325" y="276" text-anchor="middle">Shadowsocks</text>
+      <rect x="382" y="260" width="86" height="24" rx="12" fill="#101010" stroke="#3d3a39"/><text x="425" y="276" text-anchor="middle">Hysteria2</text>
+      <rect x="476" y="260" width="72" height="24" rx="12" fill="#101010" stroke="#3d3a39"/><text x="512" y="276" text-anchor="middle">Reality</text>
+    </g>
+    <g class="fade d3">
+      <rect x="700" y="46" width="530" height="228" rx="8" fill="#1a1a1a" stroke="#3d3a39"/>
+      <line x1="700" y1="78" x2="1230" y2="78" stroke="#3d3a39"/>
+      <circle cx="722" cy="62" r="5" fill="#3d3a39"/><circle cx="740" cy="62" r="5" fill="#3d3a39"/><circle cx="758" cy="62" r="5" fill="#00d992"/>
+      <text x="965" y="66" text-anchor="middle" class="mono" font-size="12" fill="#8b949e">verify.yml · every 3h</text>
+    </g>
+    <g class="mono" font-size="14">
+      <text x="724" y="110" class="fade t1" fill="#f2f2f2"><tspan fill="#00d992">$</tspan> python verify.py</text>
+      <text x="724" y="138" class="fade t2" fill="#bdbdbd"><tspan fill="#00d992">✓</tspan> fetched   <tspan fill="#8b949e">public sources · deduped</tspan></text>
+      <text x="724" y="162" class="fade t3" fill="#bdbdbd"><tspan fill="#00d992">✓</tspan> dialled   <tspan fill="#8b949e">YouTube · Wikipedia · BBC</tspan></text>
+      <text x="724" y="186" class="fade t4" fill="#bdbdbd"><tspan fill="#00d992">✓</tspan> ranked    <tspan fill="#8b949e">speed · Iran score · crowd</tspan></text>
+      <text x="724" y="210" class="fade t5" fill="#bdbdbd"><tspan fill="#00d992">✓</tspan> published <tspan fill="#8b949e">subs/bundles/verified.txt</tspan></text>
+      <text x="724" y="246" class="fade t6" fill="#f2f2f2"><tspan fill="#00d992">●</tspan> done <tspan fill="#8b949e">· next run in 3h</tspan></text>
+      <rect x="900" y="234" width="9" height="16" fill="#00d992" class="cur"/>
+    </g>
   </g>
 </svg>
