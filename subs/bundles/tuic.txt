@@ -1,6 +1,6 @@
 # format: v1
-# tuic — 276 configs, generated 2026-12-25T19:55:28Z by harvest.py
-# tuic only, best source first. Verified first, dead/whitelist-only removed (2026-12-25T19:55:25Z).
+# tuic — 273 configs, generated 2026-12-25T19:59:14Z by harvest.py
+# tuic only, best source first. Verified first, dead/whitelist-only removed (2026-12-25T19:59:12Z).
 # Built from sources this project fetched, decoded and scored itself.
 # https://github.com/morpheusadam/v2ray-config
 
