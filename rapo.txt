@@ -945,6 +945,7 @@ https://github.com/Lepsic111/vless-private
 https://github.com/Lepsic111/vless-public
 https://github.com/lerjtl/Testfree
 https://github.com/levpr1c/vpn-sub-get-hwid-script
+https://github.com/levvs-one/bolt
 https://github.com/LexterS999/secure-subscription-collector
 https://github.com/lianlian-ding/vps-xray-vpn-manager
 https://github.com/liketolivefree/kobabi
@@ -1875,6 +1876,7 @@ https://github.com/Yuiffy/v2raya-failover
 https://github.com/yun8811/natwebui
 https://github.com/YuriiKP/jkh
 https://github.com/YuriiKP/jkh_app
+https://github.com/yusefsensei/SenXify
 https://github.com/yxhpy/v2ray-subscription-manager
 https://github.com/yys9253462-gif/cfedge
 https://github.com/Z-ikko/ZikkO-Vpn-configs
