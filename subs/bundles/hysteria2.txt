@@ -1,6 +1,6 @@
 # format: v1
-# hysteria2 — 1997 configs, generated 2026-12-26T21:34:14Z by harvest.py
-# hysteria2 only, best source first. Verified first, dead/whitelist-only removed (2026-12-26T21:34:12Z).
+# hysteria2 — 1995 configs, generated 2026-12-26T21:53:18Z by harvest.py
+# hysteria2 only, best source first. Verified first, dead/whitelist-only removed (2026-12-26T21:53:17Z).
 # Built from sources this project fetched, decoded and scored itself.
 # https://github.com/morpheusadam/v2ray-config
 
@@ -245,7 +245,6 @@ hysteria2://dongtaiwang.com@[2001:bc8:32d7:17b::6]:22000/?insecure=1&sni=www.mic
 hysteria2://dongtaiwang.com@[2001:bc8:32d7:17b::10]:22000/?insecure=1&sni=www.microsoft.com#%F0%9F%94%B715@oneclickvpnkeys
 hy2://qQe1z5kU8kN6SlKnDt9Ru3Qp@vpn-sg-001.fastervpn.world:443?insecure=1#hysteria2-1874689802
 hy2://1beb216e3f60aea9555dae60d219a5ca@152.69.231.175:50160?insecure=1&sni=152-69-231-175.liao.kdns.fr#hysteria2-1875814472
-hy2://1beb216e3f60aea9555dae60d219a5ca@152-69-231-175.liao.kdns.fr:50160?insecure=1#hysteria2-1875980783
 hy2://0768f4c8-8aaa-4f69-aff7-dcc462b93320@bgp3.abyssvpn.com:31158?insecure=1#hysteria2-1883392098
 hy2://0768f4c8-8aaa-4f69-aff7-dcc462b93320@bgp2.abyssvpn.com:31159?insecure=1#hysteria2-1883392233
 hysteria2://7914b0c4-dbef-437c-8034-13f45ea204ea@46.8.210.180:44445?sni=althys.superbuba.top&security=tls&fp=chrome#%F0%9F%87%B7%F0%9F%87%BA%20%40happ_tmn
@@ -1716,7 +1715,6 @@ hy2://537d7098-fdbe-11ef-8ebc-f23c93141fad@14ff4864-t4x400-tcjtj6-d70y.la.shifen
 hy2://537d7098-fdbe-11ef-8ebc-f23c93141fad@eca509d2-t56dc0-tcjtj6-d70y.la.shifen.uk:443?mport=20000-50000&sni=eca509d2-t56dc0-tcjtj6-d70y.la.shifen.uk
 hy2://571ec94e-613c-430a-93de-397d3d237475@103.136.150.23:22153?insecure=1&sni=hsxg.huasuan666.top
 hy2://571ec94e-613c-430a-93de-397d3d237475@213.108.198.123:22155?insecure=1&sni=hsdg.huasuan666.top
-hy2://571ec94e-613c-430a-93de-397d3d237475@45.130.146.158:22160?insecure=1&sni=hsels.huasuan666.top
 hy2://59f5893e-b85a-44f7-911f-bd0b3f92069b@us11.588878.xyz:443
 hy2://605d52db-3d29-406f-bf6d-daeb1cd84f09@dg.jgpyjc.top:443?mport=40000-40050&obfs=salamander&obfs-password=ZDQxZDhjZDk4ZjAwYjIwNA%3D%3D&sni=dg.jgpyjc.top
 hy2://607d365e-7ea1-11ee-95e9-f23c913c8d2b@69ad0675-sw5og0-sx7hbg-1mmbp.hy2.gotochinatown.net:8443
