@@ -94,33 +94,33 @@ https://cdn.jsdelivr.net/gh/morpheusadam/v2ray-config@main/subs/bundles/verified
 ## 🏆 Топ-10 конфигов: скопируйте все сразу
 
 <!-- BEST:START -->
-<sub>🕒 Last test <b>2026-12-26T10:01:50Z</b> · only fast servers (ping &lt; 2.5 s, &gt; 40 kB/s)</sub>
+<sub>🕒 Last test <b>2026-12-26T17:44:27Z</b> · only fast servers (ping &lt; 2.5 s, &gt; 40 kB/s)</sub>
 
 | Rank | Protocol | Security | Transport | Server | Ping | Speed |
 |:-:|:--|:--|:--|:-:|--:|--:|
-| 🥇 1 | **VLESS** | 🛡️ Reality | TCP | 🇺🇸 US | 253 ms | 1.4 MB/s |
-| 🥈 2 | **VLESS** | 🛡️ Reality | TCP | 🇺🇸 US | 139 ms | 2.3 MB/s |
-| 🥉 3 | **VLESS** | 🛡️ Reality | TCP | 🇺🇸 US | 189 ms | 2.2 MB/s |
-| 🏅 4 | **VLESS** | 🔒 TLS | WebSocket | 🇨🇦 CA | 187 ms | 1.9 MB/s |
-| 🏅 5 | **VLESS** | 🔒 TLS | WebSocket | 🇺🇸 US | 98 ms | 4.1 MB/s |
-| 🏅 6 | **VLESS** | 🔒 TLS | WebSocket | 🇺🇸 US | 95 ms | 3.4 MB/s |
-| 🏅 7 | **VLESS** | 🔒 TLS | XHTTP | 🇩🇪 DE | 746 ms | 901 kB/s |
-| 🏅 8 | **VLESS** | 🔒 TLS | XHTTP | 🇺🇸 US | 725 ms | 1.3 MB/s |
-| 🏅 9 | **VLESS** | 🔒 TLS | XHTTP | 🇨🇭 CH | 680 ms | 522 kB/s |
-| 🏅 10 | **VLESS** | 🔒 TLS | gRPC | 🇸🇪 SE | 617 ms | 378 kB/s |
+| 🥇 1 | **VLESS** | 🛡️ Reality | TCP | 🇺🇸 US | 206 ms | 1.5 MB/s |
+| 🥈 2 | **VLESS** | 🛡️ Reality | TCP | 🇺🇸 US | 150 ms | 2.1 MB/s |
+| 🥉 3 | **VLESS** | 🛡️ Reality | TCP | 🇺🇸 US | 131 ms | 2.1 MB/s |
+| 🏅 4 | **VLESS** | 🔒 TLS | WebSocket | 🇺🇸 US | 124 ms | 3.1 MB/s |
+| 🏅 5 | **VLESS** | 🔒 TLS | WebSocket | 🇺🇸 US | 135 ms | 2.7 MB/s |
+| 🏅 6 | **VLESS** | 🔒 TLS | WebSocket | 🇺🇸 US | 188 ms | 1.6 MB/s |
+| 🏅 7 | **VLESS** | 🔒 TLS | XHTTP | 🇩🇪 DE | 807 ms | 850 kB/s |
+| 🏅 8 | **VLESS** | 🔒 TLS | XHTTP | 🇺🇸 US | 672 ms | 1.4 MB/s |
+| 🏅 9 | **VLESS** | 🔒 TLS | XHTTP | 🇨🇭 CH | 758 ms | 444 kB/s |
+| 🏅 10 | **VLESS** | 🔒 TLS | gRPC | 🇸🇪 SE | 658 ms | 362 kB/s |
 
 **📋 All 10 in one box.** Press the copy icon at the top right of the box, then in your app choose **Import from clipboard**: every line becomes one server.
 
 ```text
 vless://48b0e993-c3a4-4f7e-a771-36c64095fb0e@154.40.137.87:443?&security=reality&flow=xtls-rprx-vision&pbk=6f45-R8BVMbqU6BUjTTw-edUuD-Ec3IFVu9jlL-f-ng&sid=93923204863bd5bd&fp=chrome&sni=www.apple.com&type=tcp&headerType=none&path=%2F#🇺🇸
-vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@23.154.136.22:52014?flow=xtls-rprx-vision&fp=chrome&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&security=reality&sid=d4b7e8c1a9f2b3e5&sni=cloudflare.com&type=tcp#@Ariston_ch-178ms
-vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@142.202.49.103:52014?flow=xtls-rprx-vision&fp=random&headerType=none&host=cloudflare.com&path=/&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&security=reality&sid=d4b7e8c1a9f2b3e5&sni=cloudflare.com&type=tcp#@Ariston_ch-182ms
-vless://75689fde-9424-4005-aece-5718bb202b8a@lfk45ky1.zibayeman.com:8443?path=/&security=tls&encryption=none&insecure=0&host=lfk45ky1.zibayeman.com&fp=chrome&type=ws&allowInsecure=0&sni=lfk45ky1.zibayeman.com#🇨🇦
+vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@216.152.155.194:52014?flow=xtls-rprx-vision&fp=chrome&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&security=reality&sid=d4b7e8c1a9f2b3e5&sni=cloudflare.com#@Ariston_ch-118ms
+vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@173.232.182.133:52014?security=reality&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&sid=d4b7e8c1a9f2b3e5&fp=random&sni=cloudflare.com&flow=xtls-rprx-vision&type=tcp#%F0%9F%87%BA%F0%9F%87%B8%20%5B329.7ms%20%2B%2F-1ms%5D%20vless-2182187905
 vless://2785c8cb-a8c9-4233-a59f-ce43cf9b3a91@aws17-c3e7.ir-learn.com:443?path=/Cpanel/Api/Logs/key=t2pbubf3irftgbja1x7eh2o9i52nh6mi8z19uoz5p4jo5423x8550yywrdf3yove&security=tls&alpn=http/1.1&encryption=none&insecure=0&fp=chrome&type=ws&allowInsecure=0&sni=aws17-c3e7.ir-learn.com#🇺🇸
 vless://61d7b154-0477-475c-9a3c-bb5947ffad55@aws26-31bb.ir-learn.com:443?alpn=http/1.1&fp=chrome&path=/Cpanel/Api/Logs/key=liodfjh5z6sct8q5vtfstmyphcbpugn4luykgiyf4c9sah378e4egolt19xu3o5g&security=tls&sni=aws26-31bb.ir-learn.com&type=ws#🇺🇸
+vless://fd609c20-40c8-4ac8-a294-28f8a40bc6ad@aws16-beee.ir-learn.com:443?host=aws16-beee.ir-learn.com&path=%2FCpanel%2FApi%2FLogs%2Fkey%3Dj5y3isv065cz6h8lyfhtqk5dsfianl9dilnlatetn8bx1mre0tahl7gc6z3zszve&security=tls&sni=aws16-beee.ir-learn.com&type=ws
 vless://e09c2ee4-ccec-47b9-fe5c-9d3a3de10a8a@kala.fortresshost.ir:443?type=xhttp&encryption=mlkem768x25519plus.native.0rtt.0Vh97j6xS7KWSt0KJUlPGDqvOnB6YEWo0xWQ3HQgYm4&path=%2FMeh%3Fdi%3D443&host=kala.fortresshost.ir&mode=auto&extra=%7B%22scMaxBufferedPosts%22%3A30%2C%22scMaxEachPostBytes%22%3A%221000000%22%2C%22scStreamUpServerSecs%22%3A%2220-80%22%2C%22xPaddingBytes%22%3A%22100-1000%22%2C%22scMinPostsIntervalMs%22%3A%2230%22%2C%22xmux%22%3A%7B%22maxConcurrency%22%3A%2216-32%22%2C%22hMaxRequestTimes%22%3A%22600-900%22%2C%22hMaxReusableSecs%22%3A%221800-3000%22%7D%7D&security=tls&fp=chrome&alpn=h2&sni=kala.fortresshost.ir#%F0%9F%87%A9%F0%9F%87%AA%20DE%20tls-0130
 vless://b9e92e24-c983-4e6d-9b9f-f36fc8d29ee7@usir.vgs.net.tr:443?security=tls&type=xhttp&path=%2Frequestdatasources&host=usir.vgs.net.tr&packetEncoding=none&alpn=h2%2Chttp%2F1.1&sni=digikala.vgs.net.tr&fp=firefox&mode=auto&extra=%7B%22xPaddingBytes%22%3A%22100-1000%22%7D&encryption=mlkem768x25519plus.native.0rtt.LwKhz4TCnv9sz8Rwkf8MP7dn9SQVb7MYNIWF9QcCsAc#%F0%9F%87%BA%F0%9F%87%B8%20USA-Vless-%5B%40BS1388%5D%20%23183
-vless://43875cea-4940-4e9c-8362-b3858171968f@ch3.skskks.top:8010?security=tls&type=xhttp&path=%2Fxh&host=ch3.skskks.top&packetEncoding=xudp&alpn=h2&sni=ch3.skskks.top&fp=chrome&encryption=none#4Mohsen-c357bdd73e
+vless://43875cea-4940-4e9c-8362-b3858171968f@ch2.skskks.top:8010?alpn=h2&encryption=none&fp=chrome&host=ch2.skskks.top&path=%2Fxh&security=tls&sni=ch2.skskks.top&type=xhttp#4Nika-fbd9ac03ae
 vless://b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b@138.124.86.230:48115?mode=gun&security=tls&encryption=none&insecure=0&fp=chrome&type=grpc&serviceName=138-124-86-230-sslip-io&allowInsecure=0&sni=138-124-86-230.sslip.io#🇸🇪
 ```
 <!-- BEST:END -->
