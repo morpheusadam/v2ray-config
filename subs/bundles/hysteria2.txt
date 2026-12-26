@@ -1,6 +1,6 @@
 # format: v1
-# hysteria2 — 2001 configs, generated 2026-12-25T23:38:38Z by harvest.py
-# hysteria2 only, best source first. Verified first, dead/whitelist-only removed (2026-12-25T23:38:36Z).
+# hysteria2 — 1999 configs, generated 2026-12-26T01:14:20Z by harvest.py
+# hysteria2 only, best source first. Verified first, dead/whitelist-only removed (2026-12-26T01:14:18Z).
 # Built from sources this project fetched, decoded and scored itself.
 # https://github.com/morpheusadam/v2ray-config
 
@@ -87,7 +87,6 @@ hysteria2://EkF2Yw0Lc7@72.56.16.243:443/?insecure=1&sni=hys34.wba-pn.ru#%F0%9F%8
 hysteria2://Yet-Another-Public-Config-1@206.71.158.37:35000?security=tls&obfs=salamander&obfs-password=Yet-Another-Public-Config-1&insecure=1&sni=YAPC-1.afshin.ir#172-tls%20%E2%9C%82%EF%B8%8F@GheychiAmoozesh
 hysteria2://Yet-Another-Public-Config-1@206.71.158.37:35200?security=tls&obfs=salamander&obfs-password=Yet-Another-Public-Config-1&insecure=1&sni=YAPC-1.afshin.ir#178-tls%20%E2%9C%82%EF%B8%8F@GheychiAmoozesh
 hysteria2://b4bd0613-ff7c-4f2f-954d-185915e6ddad@206.71.158.41:35000?security=tls&obfs=salamander&obfs-password=%2540JavidnamanIran-Javid-SHAH-KingRezaPahlavi&insecure=0&sni=api.kermanshahi.org#180-tls%20%E2%9C%82%EF%B8%8F@GheychiAmoozesh
-hysteria2://Yet-Another-Public-Config-1@206.71.158.37:36600?security=tls&obfs=salamander&obfs-password=Yet-Another-Public-Config-1&insecure=1&sni=YAPC-1.afshin.ir#181-tls%20%E2%9C%82%EF%B8%8F@GheychiAmoozesh
 hysteria2://Yet-Another-Public-Config-1@206.71.158.37:36400?security=tls&obfs=salamander&obfs-password=Yet-Another-Public-Config-1&insecure=1&sni=YAPC-1.afshin.ir#186-tls%20%E2%9C%82%EF%B8%8F@GheychiAmoozesh
 hysteria2://b4bd0613-ff7c-4f2f-954d-185915e6ddad@206.71.158.40:35000?security=tls&obfs=salamander&obfs-password=%2540JavidnamanIran-Javid-SHAH-KingRezaPahlavi&insecure=0&sni=api.kermanshahi.org#188-tls%20%E2%9C%82%EF%B8%8F@GheychiAmoozesh
 hysteria2://Yet-Another-Public-Config-1@206.71.158.37:36300?security=tls&obfs=salamander&obfs-password=Yet-Another-Public-Config-1&insecure=1&sni=YAPC-1.afshin.ir#205-tls%20%E2%9C%82%EF%B8%8F@GheychiAmoozesh
@@ -1849,7 +1848,6 @@ hy2://dongtaiwang.com@46.17.41.217:37481?insecure=1&sni=vkvd127.mycdn.me#🔒
 hy2://924abf1e-375d-4918-8b20-1047ef3dbb57@144.24.64.99:10119?insecure=1&sni=kor.pddwdf.store#🔒
 hy2://KYPSpQi9oC@77.239.112.132:14055?obfs=salamander&obfs-password=v2raybluecrystal2&insecure=1#🔒
 hy2://14bdcd31-8a9f-4cf1-8fcc-60045900357d@107.175.34.118:3001?sni=us.10101251.xyz#🔒
-hy2://ADA91529-7BC1-4A5B-8AE7-30ED6D8959C0@185.126.255.78:58944?insecure=1&sni=dxobg4azmk.gafnode.sbs#🔒
 hy2://ab78be87@45.192.243.159:2022?insecure=1&sni=www.bing.com#🔒
 hy2://02229d25@192.109.228.123:66?insecure=1&sni=www.bing.com#🔒
 hy2://2429bee3-e0c1-47dd-b420-75e6512b184b@40.233.121.211:30300?insecure=1&sni=www.bing.com#🔒
