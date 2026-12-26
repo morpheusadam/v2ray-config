@@ -153,34 +153,34 @@ https://cdn.jsdelivr.net/gh/morpheusadam/v2ray-config@main/subs/bundles/verified
 ## 🏆 03 · Top 10: copy all of them in one go
 
 <!-- BEST:START -->
-<sub>🕒 Last test <b>2026-12-26T17:44:27Z</b> · only fast servers (ping &lt; 2.5 s, &gt; 40 kB/s)</sub>
+<sub>🕒 Last test <b>2026-12-26T18:31:17Z</b> · only fast servers (ping &lt; 2.5 s, &gt; 40 kB/s)</sub>
 
 | Rank | Protocol | Security | Transport | Server | Ping | Speed |
 |:-:|:--|:--|:--|:-:|--:|--:|
-| 🥇 1 | **VLESS** | 🛡️ Reality | TCP | 🇺🇸 US | 206 ms | 1.5 MB/s |
-| 🥈 2 | **VLESS** | 🛡️ Reality | TCP | 🇺🇸 US | 150 ms | 2.1 MB/s |
-| 🥉 3 | **VLESS** | 🛡️ Reality | TCP | 🇺🇸 US | 131 ms | 2.1 MB/s |
-| 🏅 4 | **VLESS** | 🔒 TLS | WebSocket | 🇺🇸 US | 124 ms | 3.1 MB/s |
-| 🏅 5 | **VLESS** | 🔒 TLS | WebSocket | 🇺🇸 US | 135 ms | 2.7 MB/s |
-| 🏅 6 | **VLESS** | 🔒 TLS | WebSocket | 🇺🇸 US | 188 ms | 1.6 MB/s |
-| 🏅 7 | **VLESS** | 🔒 TLS | XHTTP | 🇩🇪 DE | 807 ms | 850 kB/s |
-| 🏅 8 | **VLESS** | 🔒 TLS | XHTTP | 🇺🇸 US | 672 ms | 1.4 MB/s |
-| 🏅 9 | **VLESS** | 🔒 TLS | XHTTP | 🇨🇭 CH | 758 ms | 444 kB/s |
-| 🏅 10 | **VLESS** | 🔒 TLS | gRPC | 🇸🇪 SE | 658 ms | 362 kB/s |
+| 🥇 1 | **VLESS** | 🛡️ Reality | TCP | 🇺🇸 US | 258 ms | 1.2 MB/s |
+| 🥈 2 | **VLESS** | 🛡️ Reality | TCP | 🇺🇸 US | 206 ms | 1.5 MB/s |
+| 🥉 3 | **VLESS** | 🛡️ Reality | TCP | 🇺🇸 US | 173 ms | 2.4 MB/s |
+| 🏅 4 | **VLESS** | 🔒 TLS | WebSocket | 🇺🇸 US | 243 ms | 3.2 MB/s |
+| 🏅 5 | **VLESS** | 🔒 TLS | WebSocket | 🇺🇸 US | 200 ms | 1.9 MB/s |
+| 🏅 6 | **VLESS** | 🔒 TLS | WebSocket | 🇺🇸 US | 229 ms | 1.4 MB/s |
+| 🏅 7 | **VLESS** | 🔒 TLS | XHTTP | 🇩🇪 DE | 855 ms | 728 kB/s |
+| 🏅 8 | **VLESS** | 🔒 TLS | gRPC | 🇸🇪 SE | 772 ms | 308 kB/s |
+| 🏅 9 | **VLESS** | 🔒 TLS | XHTTP | 🇨🇭 CH | 795 ms | 561 kB/s |
+| 🏅 10 | **VMess** | 🔒 TLS | RAW | 🇺🇸 US | 182 ms | 1.9 MB/s |
 
 **📋 All 10 in one box.** Press the copy icon at the top right of the box, then in your app choose **Import from clipboard**: every line becomes one server.
 
 ```text
-vless://48b0e993-c3a4-4f7e-a771-36c64095fb0e@154.40.137.87:443?&security=reality&flow=xtls-rprx-vision&pbk=6f45-R8BVMbqU6BUjTTw-edUuD-Ec3IFVu9jlL-f-ng&sid=93923204863bd5bd&fp=chrome&sni=www.apple.com&type=tcp&headerType=none&path=%2F#🇺🇸
-vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@216.152.155.194:52014?flow=xtls-rprx-vision&fp=chrome&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&security=reality&sid=d4b7e8c1a9f2b3e5&sni=cloudflare.com#@Ariston_ch-118ms
-vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@173.232.182.133:52014?security=reality&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&sid=d4b7e8c1a9f2b3e5&fp=random&sni=cloudflare.com&flow=xtls-rprx-vision&type=tcp#%F0%9F%87%BA%F0%9F%87%B8%20%5B329.7ms%20%2B%2F-1ms%5D%20vless-2182187905
-vless://2785c8cb-a8c9-4233-a59f-ce43cf9b3a91@aws17-c3e7.ir-learn.com:443?path=/Cpanel/Api/Logs/key=t2pbubf3irftgbja1x7eh2o9i52nh6mi8z19uoz5p4jo5423x8550yywrdf3yove&security=tls&alpn=http/1.1&encryption=none&insecure=0&fp=chrome&type=ws&allowInsecure=0&sni=aws17-c3e7.ir-learn.com#🇺🇸
-vless://61d7b154-0477-475c-9a3c-bb5947ffad55@aws26-31bb.ir-learn.com:443?alpn=http/1.1&fp=chrome&path=/Cpanel/Api/Logs/key=liodfjh5z6sct8q5vtfstmyphcbpugn4luykgiyf4c9sah378e4egolt19xu3o5g&security=tls&sni=aws26-31bb.ir-learn.com&type=ws#🇺🇸
-vless://fd609c20-40c8-4ac8-a294-28f8a40bc6ad@aws16-beee.ir-learn.com:443?host=aws16-beee.ir-learn.com&path=%2FCpanel%2FApi%2FLogs%2Fkey%3Dj5y3isv065cz6h8lyfhtqk5dsfianl9dilnlatetn8bx1mre0tahl7gc6z3zszve&security=tls&sni=aws16-beee.ir-learn.com&type=ws
+vless://48b0e993-c3a4-4f7e-a771-36c64095fb0e@154.40.137.87:443?flow=xtls-rprx-vision&fp=chrome&pbk=6f45-R8BVMbqU6BUjTTw-edUuD-Ec3IFVu9jlL-f-ng&security=reality&sid=93923204863bd5bd&sni=www.apple.com#@Ariston_ch-212ms
+vless://0aa4c943-cb18-4c8c-80be-34424b93ee29@47.251.163.147:443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.microsoft.com&fp=chrome&pbk=MMrWC_Whh5pSNr4KM9D7X8FqLHsvdIt7qBk44mP2OVA&sid=d981ca1f40d41290&type=tcp&headerType=none#ProxyRift%20002
+vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@173.232.201.61:52014?flow=xtls-rprx-vision&fp=random&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&security=reality&sid=d4b7e8c1a9f2b3e5&sni=cloudflare.com#@Ariston_ch-255ms
+vless://1966b41c-2b1d-4377-96b4-be1fcf9d7adf@aws18-b40e.ir-learn.com:443?path=%2FCpanel%2FApi%2FLogs%2Fkey%3D0i1g2k5967pft1o6e2822fmv7edbdlr5y41ikxu3f0abqebej5xweuvlntkf1g22&security=tls&alpn=http%2F1.1&encryption=none&insecure=0&fp=chrome&type=ws&allowInsecure=0&sni=aws18-b40e.ir-learn.com#🇺🇸
+vless://61d7b154-0477-475c-9a3c-bb5947ffad55@aws26-31bb.ir-learn.com:443?path=/Cpanel/Api/Logs/key=liodfjh5z6sct8q5vtfstmyphcbpugn4luykgiyf4c9sah378e4egolt19xu3o5g&security=tls&alpn=http/1.1&encryption=none&insecure=0&fp=chrome&type=ws&allowInsecure=0&sni=aws26-31bb.ir-learn.com#🇺🇸
+vless://fd609c20-40c8-4ac8-a294-28f8a40bc6ad@aws16-beee.ir-learn.com:443/?type=ws&encryption=none&flow=&host=aws16-beee.ir-learn.com&path=/Cpanel/Api/Logs/key=j5y3isv065cz6h8lyfhtqk5dsfianl9dilnlatetn8bx1mre0tahl7gc6z3zszve&security=tls&sni=aws16-beee.ir-learn.com&alpn=http/1.1&fp=chrome#🇺🇸
 vless://e09c2ee4-ccec-47b9-fe5c-9d3a3de10a8a@kala.fortresshost.ir:443?type=xhttp&encryption=mlkem768x25519plus.native.0rtt.0Vh97j6xS7KWSt0KJUlPGDqvOnB6YEWo0xWQ3HQgYm4&path=%2FMeh%3Fdi%3D443&host=kala.fortresshost.ir&mode=auto&extra=%7B%22scMaxBufferedPosts%22%3A30%2C%22scMaxEachPostBytes%22%3A%221000000%22%2C%22scStreamUpServerSecs%22%3A%2220-80%22%2C%22xPaddingBytes%22%3A%22100-1000%22%2C%22scMinPostsIntervalMs%22%3A%2230%22%2C%22xmux%22%3A%7B%22maxConcurrency%22%3A%2216-32%22%2C%22hMaxRequestTimes%22%3A%22600-900%22%2C%22hMaxReusableSecs%22%3A%221800-3000%22%7D%7D&security=tls&fp=chrome&alpn=h2&sni=kala.fortresshost.ir#%F0%9F%87%A9%F0%9F%87%AA%20DE%20tls-0130
-vless://b9e92e24-c983-4e6d-9b9f-f36fc8d29ee7@usir.vgs.net.tr:443?security=tls&type=xhttp&path=%2Frequestdatasources&host=usir.vgs.net.tr&packetEncoding=none&alpn=h2%2Chttp%2F1.1&sni=digikala.vgs.net.tr&fp=firefox&mode=auto&extra=%7B%22xPaddingBytes%22%3A%22100-1000%22%7D&encryption=mlkem768x25519plus.native.0rtt.LwKhz4TCnv9sz8Rwkf8MP7dn9SQVb7MYNIWF9QcCsAc#%F0%9F%87%BA%F0%9F%87%B8%20USA-Vless-%5B%40BS1388%5D%20%23183
-vless://43875cea-4940-4e9c-8362-b3858171968f@ch2.skskks.top:8010?alpn=h2&encryption=none&fp=chrome&host=ch2.skskks.top&path=%2Fxh&security=tls&sni=ch2.skskks.top&type=xhttp#4Nika-fbd9ac03ae
 vless://b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b@138.124.86.230:48115?mode=gun&security=tls&encryption=none&insecure=0&fp=chrome&type=grpc&serviceName=138-124-86-230-sslip-io&allowInsecure=0&sni=138-124-86-230.sslip.io#🇸🇪
+vless://43875cea-4940-4e9c-8362-b3858171968f@143.246.202.102:8010?mode=auto&path=/xh&security=tls&alpn=h2,http/1.1&encryption=none&insecure=0&host=ch2.skskks.top&fp=chrome&type=xhttp&allowInsecure=0&sni=ch2.skskks.top#🇨🇭%20@CAA_V2ray%20|%20TS
+vmess://eyJ2IjoiMiIsInBzIjoiVVMg8J+HuvCfh7ggfCBAam9qb19jb25maWcgfCA5RTJFNDgiLCJhZGQiOiI3Ni45LjEwOS43MSIsInBvcnQiOiIxMjcwIiwiaWQiOiI1YzA0MGYxZC00NWRiLTQzYmQtOGQ0Ni1lNDk1MGU0MzM3MzUiLCJhaWQiOiIwIiwic2N5IjoiYXV0byIsIm5ldCI6InJhdyIsInR5cGUiOiIiLCJ0bHMiOiJ0bHMiLCJzbmkiOiJ4bWZobHB5LmNvbSJ9
 ```
 <!-- BEST:END -->
 
@@ -271,15 +271,15 @@ Fork of v2rayN for Windows, Linux and macOS. The same Auto Mode brain as v2rayV,
 <summary><b>📊 All bundles and the latest test numbers</b></summary>
 
 <!-- VERIFIED:START -->
-Last check 2026-12-26T17:44:27Z: 5000 servers tested through real sites (YouTube, Wikipedia, BBC), not just a ping.
+Last check 2026-12-26T18:31:17Z: 5000 servers tested through real sites (YouTube, Wikipedia, BBC), not just a ping.
 
 | Result | Servers |
 |---|---|
-| ✅ opened real sites | 2537 |
-| 🚫 whitelist-only (ping works, sites don't) | 7 |
+| ✅ opened real sites | 2605 |
+| 🚫 whitelist-only (ping works, sites don't) | 2 |
 | 🧊 froze under load | 0 |
-| ⚠️ partial | 80 |
-| ❌ dead | 2376 |
+| ⚠️ partial | 89 |
+| ❌ dead | 2304 |
 
 **verified** (500): `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/verified.txt` · **verified-lite**: `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/verified-lite.txt` · **verified-iran**: `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/verified-iran.txt` · **top 30, fastest** (30): `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/top.txt`
 <!-- VERIFIED:END -->
@@ -287,19 +287,19 @@ Last check 2026-12-26T17:44:27Z: 5000 servers tested through real sites (YouTube
 <!-- BUNDLES:START -->
 | Bundle | Configs | Link |
 |---|---|---|
-| **all** | 75230 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/all.txt` |
+| **all** | 75267 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/all.txt` |
 | **mini** | 100 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/mini.txt` |
 | **lite** | 300 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/lite.txt` |
 | **medium** | 1000 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/medium.txt` |
-| **vless** | 35918 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/vless.txt` |
-| **vmess** | 10935 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/vmess.txt` |
-| **trojan** | 9889 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/trojan.txt` |
-| **shadowsocks** | 15168 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/shadowsocks.txt` |
-| **hysteria2** | 2046 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/hysteria2.txt` |
+| **vless** | 36088 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/vless.txt` |
+| **vmess** | 10472 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/vmess.txt` |
+| **trojan** | 10028 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/trojan.txt` |
+| **shadowsocks** | 15396 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/shadowsocks.txt` |
+| **hysteria2** | 2060 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/hysteria2.txt` |
 | **tuic** | 265 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/tuic.txt` |
-| **wireguard** | 782 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/wireguard.txt` |
-| **reality** | 13223 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/reality.txt` |
-| **tls** | 29662 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/tls.txt` |
+| **wireguard** | 728 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/wireguard.txt` |
+| **reality** | 13470 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/reality.txt` |
+| **tls** | 30012 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/tls.txt` |
 | **best** | 2000 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/best.txt` |
 | **iran** | 3000 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/iran.txt` |
 <!-- BUNDLES:END -->

@@ -239,6 +239,7 @@ https://github.com/Ashrafty/RAE-VPN
 https://github.com/AshVPN/SmartIP-Lookup
 https://github.com/asiblak4-beep/Mysub
 https://github.com/askarniroomand/XRayMOD-archive
+https://github.com/assadushka/vless-auto-subscriptions
 https://github.com/Ati054/sb-gateway-openwrt
 https://github.com/Ati054/xroute-openwrt
 https://github.com/AtlanticTeam/V2rayClient
@@ -250,6 +251,7 @@ https://github.com/AvenCores/goida-vpn-site
 https://github.com/aviamastersgh/vpn-free-russia
 https://github.com/awen77/v2ray-config
 https://github.com/Awhiteowl/config-forge
+https://github.com/awsl1414/sing-box-aio
 https://github.com/awyndar/v2ray-configs
 https://github.com/axenvpn/Axen-vpn
 https://github.com/aydinverse/my-sub
@@ -499,6 +501,7 @@ https://github.com/elvisl8/sub-collector
 https://github.com/EmirenRU/v2rayn-routes-configs
 https://github.com/EMUEM/EMUNEL
 https://github.com/Enigma-god44/SwiftLink
+https://github.com/enkeym/vpn
 https://github.com/Enot-P/vpn-subscriptions-api
 https://github.com/envywook/Lust
 https://github.com/envywook/MaxSpeedVPN
@@ -535,6 +538,7 @@ https://github.com/farshid78/Free-v2ray-Configs
 https://github.com/faryadu59-arch/miniature-giggle
 https://github.com/farzadqavidel/v2ray_config
 https://github.com/fdisks/mianfei-jiedian-jianshi
+https://github.com/feadxus/free-vpn-sing-box-subscriptions
 https://github.com/feast107/up-sub
 https://github.com/FeirShnair/HARM
 https://github.com/fele77/cf-vmess-trojan-sub
@@ -582,6 +586,9 @@ https://github.com/flyingiq/clash-verge-guide-2026
 https://github.com/FNET00bot/FNET00BOT
 https://github.com/FobiaLabs/vless-subscription
 https://github.com/Forgot-0/vpn_tg_bot
+https://github.com/foxynetapp/android
+https://github.com/foxynetapp/core
+https://github.com/foxynetapp/usub
 https://github.com/frank-vpl/IRBox
 https://github.com/frank-vpl/servers
 https://github.com/frank0live/aurora-subscription
@@ -975,11 +982,13 @@ https://github.com/lotus8777/multi-sub-group-manager
 https://github.com/LoveNations-org/V2RayConfigs
 https://github.com/lsc470001233/Shcong-V2ray_node_subscription
 https://github.com/lucasforster1108-boop/subflip
+https://github.com/lucius160/altare-node
 https://github.com/luckylukam/tel-fetch1
 https://github.com/ludas114343/render-vless-proxy
 https://github.com/ludas114343/singbox-railway
 https://github.com/lululoid/vmess_sub_to_clash_meta
 https://github.com/lumexvpn/Free-Telegram-Proxies
+https://github.com/lumia-1270/proxy-subscription
 https://github.com/lumsub-tech/lumsub-guides
 https://github.com/lusonmales-pixel/OdemaVPN
 https://github.com/lvkuiyong/four-in-one-proxy-template
@@ -992,8 +1001,8 @@ https://github.com/m43126053-cmd/subscription-v2ray-
 https://github.com/m4574608-cyber/Vanta-VPN
 https://github.com/mablue/MariaRay
 https://github.com/mablue/v2ray-filtered-subs
-https://github.com/Maestix/Bliss
 https://github.com/Maestix/bliss
+https://github.com/Maestix/Bliss
 https://github.com/magicdawn/clash-config-manager
 https://github.com/Mahan-Imanian/tunray
 https://github.com/mahan403/v2ray
@@ -1223,6 +1232,7 @@ https://github.com/nihadchampion-lab/v2ray-configs
 https://github.com/nikita29a/FreeProxyList
 https://github.com/NikiTea/vpn-builder
 https://github.com/NIKJOO/Config_Over_SMS
+https://github.com/nilvox/node-subscription
 https://github.com/Nim4a/link-relay
 https://github.com/Nima-Monajjemy/v2ray-configs
 https://github.com/Nima-Monajjemy/v2ray-configs-nofolter
@@ -1375,6 +1385,7 @@ https://github.com/qubertuwu/Free_VPN_Aggregator
 https://github.com/qubertuwu/whitelist
 https://github.com/quonaro/Volok
 https://github.com/qzh200/ipscan
+https://github.com/r3stless222/RestVPN
 https://github.com/R3ZARAHIMI/tg-v2ray-configs-every2h
 https://github.com/radinshahdaei/v2run
 https://github.com/rahimkor344-hue/v2ray-iran-config
