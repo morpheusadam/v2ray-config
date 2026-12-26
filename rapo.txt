@@ -151,6 +151,7 @@ https://github.com/AmirDVL/telegram-configs-collector
 https://github.com/amirhab0/v2ray_scan
 https://github.com/amirhazbavi/v2ray-config
 https://github.com/amirhossein-ahm/Telegram-Subscription-Manager
+https://github.com/amirhosseinawaw/v2ray-sub-scanner
 https://github.com/amirhosseinesmaeilnejadtanha-cloud/vpn-
 https://github.com/AmirHosseinJPL/Jpl-sub-processor
 https://github.com/AmirhosseinMahboobi/freedom-vpn-sub
@@ -1001,8 +1002,8 @@ https://github.com/m43126053-cmd/subscription-v2ray-
 https://github.com/m4574608-cyber/Vanta-VPN
 https://github.com/mablue/MariaRay
 https://github.com/mablue/v2ray-filtered-subs
-https://github.com/Maestix/bliss
 https://github.com/Maestix/Bliss
+https://github.com/Maestix/bliss
 https://github.com/magicdawn/clash-config-manager
 https://github.com/Mahan-Imanian/tunray
 https://github.com/mahan403/v2ray
