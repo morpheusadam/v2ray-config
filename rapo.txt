@@ -59,6 +59,7 @@ https://github.com/afighter-ops/FEYZLAP
 https://github.com/afshinshakibaa-tech/V2ray-Configs
 https://github.com/AgentY0/CVE-2023-34965
 https://github.com/AghaBanafshi-2/v2ray-tested-config
+https://github.com/aghasizade/ws-tls-sub
 https://github.com/aghayesaeedi/AS-scanner
 https://github.com/aghorbani84/ray-finder
 https://github.com/Agumuzi/crhopper
@@ -285,6 +286,7 @@ https://github.com/Billow001/free-nodes-sub
 https://github.com/BIN-Network/Free-VPN-Configs
 https://github.com/biohedge/proxychecker
 https://github.com/BlackKillrt/config_for_V2Ray
+https://github.com/BlackRiseIndustries/BlackRiseClient
 https://github.com/blankym/tri-proxy-kit
 https://github.com/BlastVPN/FreeVPN
 https://github.com/Blaze757/routeflux
@@ -362,6 +364,7 @@ https://github.com/coldwater-10/V2ray-Config
 https://github.com/ColorfulChen/v2rayStartupScript
 https://github.com/conanfs/-Clash-Shadowrocket-V2Ray-Subscription-Setup-Guide
 https://github.com/Config7x/Config7x
+https://github.com/ConfigPlus2026/v2Plus
 https://github.com/cool-cucumber-in-the-town/v2ray-test-config
 https://github.com/cool-cucumber-in-the-town/v2ray-test-config-v2
 https://github.com/corey11256/v2ray-config_v5
@@ -371,6 +374,7 @@ https://github.com/CrackKO/ElyProxy
 https://github.com/crb912/vless_to_clash
 https://github.com/creasydude/cf-sub-manager
 https://github.com/crossxx-labs/free-proxy
+https://github.com/CShark-root/multiprotocol
 https://github.com/CTPavel/CTFlow
 https://github.com/currycan/sb-xray
 https://github.com/curzydj8/v2ray-confighub
@@ -484,6 +488,7 @@ https://github.com/echohorizon614/gucci-3x-ui
 https://github.com/Edsel-Rahimi/Ariston
 https://github.com/eevaal/rustbox
 https://github.com/Efration/ZerondOne
+https://github.com/eg5or/northwake
 https://github.com/egor-muindor/submix
 https://github.com/Egor09390/all-vpn-sub
 https://github.com/Egor09390/v2ray-all-authors-sub
@@ -675,6 +680,7 @@ https://github.com/gulfpearltorism/2
 https://github.com/Guo-Li-Cheng/clash-subscription
 https://github.com/GuoBing1989100/v2ray_configs
 https://github.com/GurovNA/Veil
+https://github.com/guru431/subshelf
 https://github.com/gvcgo/nekos
 https://github.com/GZJ/v2sub
 https://github.com/h-asadkhanipour/stable-v2ray
@@ -1002,8 +1008,8 @@ https://github.com/m43126053-cmd/subscription-v2ray-
 https://github.com/m4574608-cyber/Vanta-VPN
 https://github.com/mablue/MariaRay
 https://github.com/mablue/v2ray-filtered-subs
-https://github.com/Maestix/Bliss
 https://github.com/Maestix/bliss
+https://github.com/Maestix/Bliss
 https://github.com/magicdawn/clash-config-manager
 https://github.com/Mahan-Imanian/tunray
 https://github.com/mahan403/v2ray
@@ -1131,6 +1137,7 @@ https://github.com/mohammadaz2/v2rayConfigsForYou
 https://github.com/MohammadBahemmat/npvt-collector
 https://github.com/MohammadBahemmat/V2ray-Collector
 https://github.com/mohammadghaffary/abc-configs-free-vpn-proxy-list
+https://github.com/mohammadham/xray-pool-panel
 https://github.com/MOHAMMADREZAABEDINPOOR/PIMX_PASS_BOT
 https://github.com/mohammadrezasmz2/Pol
 https://github.com/mohammadsdg/v2ray-config-backup
@@ -1340,6 +1347,7 @@ https://github.com/phpvortex/php-v2ray-manager
 https://github.com/Phrolova66/v2ray-configs
 https://github.com/pinusmassoniana/v2pi
 https://github.com/piquetcn/v2ray_config
+https://github.com/pirlokhaled/fast-vpn-sub
 https://github.com/PlanAslii/vira-v2ray-configs
 https://github.com/PlanSK/vless-link-parser
 https://github.com/playwjj/gate
@@ -1394,6 +1402,7 @@ https://github.com/RaitonRed/AzadiHub
 https://github.com/ramberlee/FreeNodeSeeker
 https://github.com/ramby066-pixel/v2ray-configs
 https://github.com/Ramin-Setoodehnia/Config-V2ray
+https://github.com/ramin00542/v2ray-configs
 https://github.com/RaMiNZer0/free-v2ray-configs-iran
 https://github.com/ramram33/Ram-v2ray-configs
 https://github.com/Rarity64/autoinstall-v2rayN
@@ -1842,8 +1851,8 @@ https://github.com/xLyouLx/Filter-duplicates-key
 https://github.com/xLyouLx/SNI-sub-filter
 https://github.com/xmeng-cx/ipv6-socks-panelv3
 https://github.com/xmwengxing/CFPilot
-https://github.com/xno1n/nexora
 https://github.com/xno1n/NEXORA
+https://github.com/xno1n/nexora
 https://github.com/xpersian/zarib-config
 https://github.com/Xpos587/vless-sub-server
 https://github.com/xsmac/ClashX-V2Ray-TopFreeProxy
