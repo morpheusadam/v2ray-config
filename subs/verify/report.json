@@ -1,93 +1,93 @@
 {
- "ranAt": "2026-12-27T05:48:21Z",
+ "ranAt": "2026-12-27T13:19:55Z",
  "tested": 5000,
  "verdicts": {
-  "o": 2759,
-  "w": 3,
+  "o": 2836,
+  "w": 6,
   "f": 0,
-  "p": 106,
-  "d": 2132
+  "p": 123,
+  "d": 2035
  },
  "verified": 500,
- "blockedHosts": 43,
+ "blockedHosts": 36,
  "blockedNets": 1,
- "removedFromBundles": 1405,
- "history": 47320,
+ "removedFromBundles": 1685,
+ "history": 47674,
  "topSources": [
   [
    "https://raw.githubusercontent.com/LeilaoMi/AutoMergePublicNodes-Optimized/main/output/global.txt",
-   0.997,
-   941.4
+   0.998,
+   959.2
   ],
   [
    "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/shadowsocks.txt",
-   0.993,
-   836.8
-  ],
-  [
-   "https://raw.githubusercontent.com/EPODONIOSz/ARISTON/data/validated.txt",
-   0.99,
-   385.4
+   0.994,
+   855.4
   ],
   [
    "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/best.txt",
+   0.99,
+   318.9
+  ],
+  [
+   "https://raw.githubusercontent.com/EPODONIOSz/ARISTON/data/validated.txt",
    0.989,
-   303.6
+   415.4
   ],
   [
    "https://tuftytech.github.io/ShellShift/sub_all.txt",
-   0.989,
-   279.1
-  ],
-  [
-   "https://raw.githubusercontent.com/drmikecrypto/PulseConfigs/HEAD/protocols/shadowsocks_base64.txt",
-   0.983,
-   1582.7
-  ],
-  [
-   "https://raw.githubusercontent.com/miraali1372/mirsub/main/subscription.txt",
-   0.981,
-   841.9
+   0.986,
+   328.3
   ],
   [
    "https://limeihui110.github.io/v2ray-speed-sub/sub.txt",
-   0.981,
-   410.0
+   0.983,
+   447.0
+  ],
+  [
+   "https://raw.githubusercontent.com/drmikecrypto/PulseConfigs/HEAD/protocols/shadowsocks_base64.txt",
+   0.982,
+   1589.2
+  ],
+  [
+   "https://raw.githubusercontent.com/miraali1372/mirsub/main/subscription.txt",
+   0.979,
+   869.5
   ],
   [
    "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/by-country/v2ray-base64-US.txt",
    0.972,
-   427.8
-  ],
-  [
-   "https://raw.githubusercontent.com/whoahaow/rjsxrd/main/githubmirror/bypass/bypass-all.txt",
-   0.968,
-   404.7
+   429.2
   ],
   [
    "https://raw.githubusercontent.com/cheshi888/freesub-v2/main/output/v2ray.txt",
-   0.967,
-   120.3
-  ],
-  [
-   "https://raw.githubusercontent.com/CAA-Family/CAA_V2ray/main/splitted/by-country/GB.txt",
-   0.965,
-   54.0
+   0.969,
+   113.2
   ],
   [
    "https://raw.githubusercontent.com/svinakraft-maker/FlareFeed/main/public/vless.txt",
-   0.965,
-   53.4
+   0.968,
+   58.7
+  ],
+  [
+   "https://raw.githubusercontent.com/CAA-Family/CAA_V2ray/main/splitted/by-country/GB.txt",
+   0.967,
+   58.2
   ],
   [
    "https://ghafas.github.io/hamyarvpnproxy-sub/warp/wireguard.txt",
-   0.96,
-   103.1
+   0.965,
+   103.5
+  ],
+  [
+   "https://raw.githubusercontent.com/whoahaow/rjsxrd/main/githubmirror/bypass/bypass-all.txt",
+   0.962,
+   460.8
   ],
   [
    "https://raw.githubusercontent.com/pie-with-jam/PulseProxy/main/githubmirror/13.txt",
-   0.956,
-   61.1
+   0.959,
+   61.9
   ]
  ]
 }
