@@ -1,6 +1,6 @@
 # format: v1
-# hysteria2 — 1861 configs, generated 2026-12-27T22:05:03Z by harvest.py
-# hysteria2 only, best source first. Verified first, dead/whitelist-only removed (2026-12-27T22:05:02Z).
+# hysteria2 — 1859 configs, generated 2026-12-27T23:22:40Z by harvest.py
+# hysteria2 only, best source first. Verified first, dead/whitelist-only removed (2026-12-27T23:22:38Z).
 # Built from sources this project fetched, decoded and scored itself.
 # https://github.com/morpheusadam/v2ray-config
 
@@ -113,7 +113,6 @@ hysteria2://GSPOBvG-ZwYcBFMr0ekFGO_Zga3wK6v_@85.159.228.22:443/?sni=hy2-latvia2.
 hysteria2://21a94b87-449a-4542-8537-af5f97599d5b@hy2.kipfel.dev:33000?mport=33000-39000&security=tls&sni=hy2.kipfel.dev#@v2FreeHub
 hysteria2://21a94b87-449a-4542-8537-af5f97599d5b@134.65.224.86:33000?sni=hy1.kipfel.dev#HYSTERIA2%20%7C%20%40PulseConfigs%20%7C%20d48ac0
 hysteria2://vpnjEY@179.61.138.145:36264?insecure=1&sni=de2.jey.cc.cd&obfs=salamander&obfs-password=Telegram@vpnjey#HYSTERIA2%20%7C%20%40PulseConfigs%20%7C%206ac541
-hysteria2://H7mP2xY9kJ4nQ8wR5tF6vB3z@13.36.234.11:443?insecure=1&security=tls&sni=vpn-fr-001.fastervpn.world#%5BOpenRay%5D%20%F0%9F%87%AB%F0%9F%87%B7FR-38
 hysteria2://7151e6b8-0d8e-4548-a9f2-af52ccc2cdfe@89.23.107.251:4433?insecure=1#%F0%9F%87%B3%F0%9F%87%B1%20The%20Netherlands%2C%20Amsterdam%20%7C%20%5BBL%5D
 hy2://d042d150716709bb778cc73889cddb02@138.2.89.249:443?obfs=salamander&obfs-password=309502c4a8df10b46fb976d4a8c43f42&insecure=1&sni=www.bing.com#Notorgames_0
 hy2://H7mP2xY9kJ4nQ8wR5tF6vB3z@192.253.229.199:443?insecure=1&sni=vpn-hk-004.fastervpn.world#Notorgames_0
@@ -696,7 +695,6 @@ hysteria2://we_9m92rJZ93_m9Cj3KXB_mC9AS7Nx@139.28.168.126:8080?sni=hopp-honkong-
 hysteria2://03e52f08-11c4-421b-930b-2899fd5ead32@hyfnjp03.352343.cc:8080?sni=hyfnjp03.352343.cc#%5B%F0%9F%87%AF%F0%9F%87%B5%20JP%5D%20Hysteria2%20%7C%20src%3Avestranet-mix-b64
 hysteria2://e2f5ef3d-acf7-40ab-95d4-9ecf1c7f84c3@network-ie-01.ppldata.xyz:30000?sni=network-lite.oss-cn-hongkong.aliyuncs.com&insecure=0#IE
 hysteria2://85d3ef5ea053c9d65c32e535d38ad6c3@turk-gorg.com.studentcp.ir:37243?sni=turk-gorg.com.studentcp.ir&insecure=0&obfs=salamander#TR
-hysteria2://e2f5ef3d-acf7-40ab-95d4-9ecf1c7f84c3@network-ca-02.ppldata.xyz:30000?sni=network-lite.oss-cn-hongkong.aliyuncs.com&insecure=0#CA
 hysteria2://f2812c88-f678-4c64-98c9-ac42d8dab6ca@45.147.200.61:29015?sni=anten.ir&insecure=1#RU
 hysteria2://H7mP2xY9kJ4nQ8wR5tF6vB3z@35.183.18.164:443?insecure=1&sni=t.me#%F0%9F%8F%B3%EF%B8%8F%20ShatakVPN%20116705
 hysteria2://H7mP2xY9kJ4nQ8wR5tF6vB3z@3.35.207.250:443/?insecure=1&sni=vpn-kr-003.fastervpn.world#%F0%9F%8F%B3%EF%B8%8F%20ShatakVPN%20582902
