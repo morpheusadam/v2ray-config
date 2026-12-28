@@ -1,6 +1,6 @@
 # format: v1
-# wireguard — 670 configs, generated 2026-12-28T23:48:28Z by harvest.py
-# wireguard only, best source first. Verified first, dead/whitelist-only removed (2026-12-28T23:48:23Z).
+# wireguard — 720 configs, generated 2026-12-28T23:51:50Z by harvest.py
+# wireguard only, best source first. Verified first, dead/whitelist-only removed (2026-12-28T23:51:45Z).
 # Built from sources this project fetched, decoded and scored itself.
 # https://github.com/morpheusadam/v2ray-config
 
