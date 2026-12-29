@@ -44,7 +44,7 @@ object FastSettings {
 
     fun thresholdKBps(lineKBps: Long): Long = maxOf((ratio() * lineKBps).toLong(), floorKBps().toLong())
 
-    val levelLabels = listOf("کم (Low)", "نرمال (Normal)", "زیاد (High)", "سفارشی (Custom)")
+    val levelLabels = listOf("Low", "Normal", "High", "Custom")
 }
 
 /** Measures the phone's own line speed WITHOUT the tunnel (direct, Proxy.NO_PROXY). */

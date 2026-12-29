@@ -142,13 +142,13 @@ class MainActivity : HelperBaseComponentActivity() {
             if (!com.v2ray.ang.automode.ai.SharePrompt.due(prefs.decodeLong("firstUse", 0), prefs.decodeLong("lastAsk", 0), prefs.decodeBool("never", false), busy, now)) return
             prefs.encode("lastAsk", now)
             android.app.AlertDialog.Builder(this)
-                .setMessage("با زدن این دکمه اطلاعات کانفیگ‌های پایدار رو با ما به اشتراک می‌ذارید تا برنامه رو سریع‌تر کنیم")
-                .setPositiveButton("اشتراک‌گذاری") { _, _ ->
+                .setMessage("Share details of the configs that stay stable for you, to help make the app faster.")
+                .setPositiveButton("Share") { _, _ ->
                     startActivity(Intent(this, com.v2ray.ang.ui.automode.FastToolsActivity::class.java)
                         .putExtra(com.v2ray.ang.ui.automode.FastToolsActivity.EXTRA_PREVIEW_SHARE, true))
                 }
-                .setNeutralButton("بعداً", null)
-                .setNegativeButton("دیگه نپرس") { _, _ -> prefs.encode("never", true) }.show()
+                .setNeutralButton("Later", null)
+                .setNegativeButton("Don't ask again") { _, _ -> prefs.encode("never", true) }.show()
         } catch (_: Throwable) {}
     }
 

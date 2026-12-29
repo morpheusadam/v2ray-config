@@ -55,8 +55,6 @@ object AppConfig {
     const val PREF_CONFIRM_REMOVE = "pref_confirm_remove"
     const val PREF_DOUBLE_COLUMN_DISPLAY = "pref_double_column_display"
     const val PREF_GROUP_ALL_DISPLAY = "pref_group_all_display"
-    const val PREF_LANGUAGE = "pref_language"
-    const val PREF_APP_LOCALE_MIGRATED = "pref_app_locale_migrated"
     const val PREF_UI_MODE_NIGHT = "pref_ui_mode_night"
     const val PREF_IPV6_ENABLED = "pref_ipv6_enabled"
     const val PREF_PREFER_IPV6 = "pref_prefer_ipv6"
@@ -149,6 +147,7 @@ object AppConfig {
     // install as a second app rather than an update — the worst of both.
     const val APP_REPO = "morpheusadam/v2rayV"
     const val APP_URL = "$GITHUB_URL/$APP_REPO"
+    const val PROJECT_URL = "$GITHUB_URL/morpheusadam/v2ray-config"
     const val APP_API_URL = "https://api.github.com/repos/$APP_REPO/releases"
     const val APP_ISSUES_URL = "$APP_URL/issues"
 

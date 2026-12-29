@@ -151,10 +151,10 @@ class FastToolsActivity : AppCompatActivity() {
         if (!com.v2ray.ang.automode.ai.SharePrompt.due(prefs.decodeLong("firstUse", 0), prefs.decodeLong("lastAsk", 0), prefs.decodeBool("never", false), false, now)) return
         prefs.encode("lastAsk", now)
         AlertDialog.Builder(this)
-            .setMessage("با زدن این دکمه اطلاعات کانفیگ‌های پایدار رو با ما به اشتراک می‌ذارید تا برنامه رو سریع‌تر کنیم")
-            .setPositiveButton("اشتراک‌گذاری") { _, _ -> preview() }
-            .setNeutralButton("بعداً", null)
-            .setNegativeButton("دیگه نپرس") { _, _ -> prefs.encode("never", true) }.show()
+            .setMessage("Share details of the configs that stay stable for you, to help make the app faster.")
+            .setPositiveButton("Share") { _, _ -> preview() }
+            .setNeutralButton("Later", null)
+            .setNegativeButton("Don't ask again") { _, _ -> prefs.encode("never", true) }.show()
     }
     companion object { const val EXTRA_PREVIEW_SHARE = "preview_share" }
 }

@@ -202,18 +202,8 @@ android {
     }
 
     androidResources {
-        generateLocaleConfig = true
-        localeFilters += listOf(
-            "en",
-            "zh-rCN",
-            "zh-rTW",
-            "vi",
-            "ru",
-            "fa",
-            "ar",
-            "bn",
-            "bqi-rIR"
-        )
+        // The app is English only; translations stay in the source tree but are not packaged.
+        localeFilters += "en"
     }
 
     packaging {

@@ -296,7 +296,6 @@
     <string name="title_outbound_domain_resolve_method">Outbound domain resolution</string>
     <string name="title_mode">Mode</string>
     <string name="title_mode_help">Click me for more help</string>
-    <string name="title_language">Language</string>
     <string name="title_ui_settings">UI settings</string>
     <string name="title_pref_ui_mode_night">UI mode settings</string>
     <string name="title_pref_use_hev_tunnel">Use Hev TUN</string>
@@ -682,4 +681,5 @@ A mirror serves the same files from somewhere else — but whoever runs it then 
     <string name="stage_rechecking">Testing your last server again</string>
     <string name="dashboard_tap_to_connect">Tap to connect</string>
     <string name="dashboard_more">More details</string>
+    <string name="dashboard_footer" translatable="false">For The Victory</string>
 </resources>

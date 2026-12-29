@@ -33,13 +33,16 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.v2ray.ang.AppConfig
 import com.v2ray.ang.R
 import com.v2ray.ang.automode.AutoModeStage
+import com.v2ray.ang.util.Utils
 import java.util.Locale
 
 /**
@@ -73,7 +76,7 @@ fun DashboardScreen(
         else -> PowerPhase.IDLE
     }
 
-    Box(
+    Column(
         modifier = Modifier
             .fillMaxSize()
             .background(Securo.Background)
@@ -81,10 +84,10 @@ fun DashboardScreen(
     ) {
         Column(
             modifier = Modifier
-                .fillMaxSize()
+                .fillMaxWidth()
+                .weight(1f)
                 .verticalScroll(rememberScrollState())
                 .statusBarsPadding()
-                .navigationBarsPadding()
                 .padding(horizontal = Securo.ScreenPadding)
                 .padding(top = 8.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(Securo.CardGap),
@@ -131,6 +134,23 @@ fun DashboardScreen(
 
             More(state, golden, onGoldenTap, onAutoModeSettings)
         }
+        GithubLink(Modifier.align(Alignment.CenterHorizontally).navigationBarsPadding())
+    }
+}
+
+@Composable
+private fun GithubLink(modifier: Modifier) {
+    val context = LocalContext.current
+    Row(
+        modifier = modifier
+            .clickable(role = Role.Button, onClick = { Utils.openUri(context, AppConfig.PROJECT_URL) })
+            .heightIn(min = 48.dp)
+            .padding(horizontal = 16.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(painterResource(R.drawable.ic_source_code_24dp), "GitHub", tint = Securo.Green, modifier = Modifier.size(18.dp))
+        Text(stringResource(R.string.dashboard_footer), style = Securo.Label, color = Securo.TextPrimary)
     }
 }
 

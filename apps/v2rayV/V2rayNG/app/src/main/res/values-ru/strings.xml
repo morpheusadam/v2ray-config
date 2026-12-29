@@ -295,7 +295,6 @@
     <string name="title_outbound_domain_resolve_method">Разрешение доменов исходящих подключений (outbound)</string>
     <string name="title_mode">Режим</string>
     <string name="title_mode_help">Нажмите для получения дополнительной информации</string>
-    <string name="title_language">Язык</string>
     <string name="title_ui_settings">Настройки интерфейса</string>
     <string name="title_pref_ui_mode_night">Тема интерфейса</string>
     <string name="title_pref_use_hev_tunnel">Использовать Hev TUN</string>

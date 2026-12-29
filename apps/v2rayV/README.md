@@ -72,6 +72,7 @@ Three projects that work together. GitHub tests the configs and ranks them. Each
 - **A clock that counts up.** It starts at 0:00 the moment you press power, under the button, and runs until a server is found. The old countdown was a guess and is gone.
 - **A calmer home screen.** One large button, your status, and only what you need while connected. Measured speeds, Auto Mode settings and the server pool are folded under "More details".
 - **APKs for older phones and x86 connect again.** The `armeabi-v7a`, `x86` and `x86_64` files of 2.7.0 lacked the tunnel library and closed while connecting.
+- **English only.** The whole app is in English, whatever language the phone is set to.
 
 ## What is new in 2.7.0
 

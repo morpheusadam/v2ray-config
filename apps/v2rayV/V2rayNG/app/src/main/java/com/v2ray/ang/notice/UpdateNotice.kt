@@ -32,10 +32,10 @@ object UpdateNotice {
         if (UpdateCheckerManager.compareVersions(v, installed) <= 0) return null
         return Notice(
             id = "update-$v",
-            title = "نسخه جدید $v آماده است",
-            body = "برای پایداری و سرعت بهتر، برنامه را به‌روز کنید.",
+            title = "Version $v is ready",
+            body = "Update for better stability and speed.",
             accent = "red",
-            action = NoticeAction(label = "به‌روزرسانی", type = "install", url = url),
+            action = NoticeAction(label = "Update", type = "install", url = url),
             dismissible = false,
         )
     }
