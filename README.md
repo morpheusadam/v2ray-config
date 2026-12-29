@@ -38,7 +38,7 @@
 
 Download **v2rayV**, install, press the power button. It loads the feed, tests it and connects.
 
-<a href="https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.7.0"><img alt="v2rayV 2.7.0" src="https://img.shields.io/badge/v2rayV-2.7.0-00d992?style=for-the-badge&logo=android&logoColor=101010&labelColor=1a1a1a"></a>
+<a href="https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.8.0"><img alt="v2rayV 2.8.0" src="https://img.shields.io/badge/v2rayV-2.8.0-00d992?style=for-the-badge&logo=android&logoColor=101010&labelColor=1a1a1a"></a>
 
 </td>
 <td width="33%" valign="top">
@@ -206,11 +206,11 @@ A GitHub Action opens real sites through every config every 3 hours, ranks the r
 <td width="33%" valign="top">
 
 <sub><code>ANDROID</code></sub><br>
-**[v2rayV](apps/v2rayV)** <sub>2.7.0</sub>
+**[v2rayV](apps/v2rayV)** <sub>2.8.0</sub>
 
 Fork of v2rayNG. A connect-first race aims for a working connection in under 20 seconds, then a pool of 6 servers and a live guard keep it up. Learns your network.
 
-<a href="https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.7.0"><img alt="Download v2rayV 2.7.0" src="https://img.shields.io/badge/Download-2.7.0-00d992?style=flat-square&logo=android&logoColor=101010&labelColor=101010"></a>
+<a href="https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.8.0"><img alt="Download v2rayV 2.8.0" src="https://img.shields.io/badge/Download-2.8.0-00d992?style=flat-square&logo=android&logoColor=101010&labelColor=101010"></a>
 
 </td>
 <td width="33%" valign="top">
@@ -242,7 +242,7 @@ Fork of v2rayN for Windows, Linux and macOS. The same Auto Mode brain as v2rayV,
 
 | Client | Platform | How |
 |---|---|---|
-| [v2rayV](https://github.com/morpheusadam/v2ray-config/tree/main/apps/v2rayV) | Android | Built for this list. Press power once: it imports, tests and connects on its own. Latest: [2.7.0](https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.7.0). |
+| [v2rayV](https://github.com/morpheusadam/v2ray-config/tree/main/apps/v2rayV) | Android | Built for this list. Press power once: it imports, tests and connects on its own. Latest: [2.8.0](https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.8.0). |
 | [v2rayN-Pro-Max](https://github.com/morpheusadam/v2ray-config/tree/main/apps/v2rayN-Pro-Max) | Windows, Linux, macOS | The desktop sibling, with the same Auto Mode brain. Latest: [7.26.0](https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayN-Pro-Max-7.26.0). |
 | [v2rayNG](https://github.com/2dust/v2rayNG) | Android | Subscription settings → **+** → paste a link |
 | [v2rayN](https://github.com/2dust/v2rayN) | Windows, macOS, Linux | Subscriptions → Add → paste |
