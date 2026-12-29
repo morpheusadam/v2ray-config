@@ -1,6 +1,6 @@
 # format: v1
-# hysteria2 — 2028 configs, generated 2026-12-29T01:47:02Z by harvest.py
-# hysteria2 only, best source first. Verified first, dead/whitelist-only removed (2026-12-29T01:47:01Z).
+# hysteria2 — 2024 configs, generated 2026-12-29T07:11:31Z by harvest.py
+# hysteria2 only, best source first. Verified first, dead/whitelist-only removed (2026-12-29T07:11:30Z).
 # Built from sources this project fetched, decoded and scored itself.
 # https://github.com/morpheusadam/v2ray-config
 
@@ -19,8 +19,8 @@ hysteria2://dongtaiwang.com@62.210.124.146:22000/?insecure=1&sni=www.microsoft.c
 hysteria://204.202.24.21:35678?alpn=h3&auth=dongtaiwang.com&downmbps=20&password=dongtaiwang.com&servername=www.bing.com&insecure=1&peer=www.bing.com&upmbps=20&x_toolall-mihomo=true&udp=true#062-%F0%9F%87%BA%F0%9F%87%B8%20US%20tls%20%E2%9C%82%EF%B8%8F@GheychiAmoozesh
 hysteria://dongtaiwang.com@62.210.28.175:24667?upmbps=11&downmbps=55&security=tls&sni=bing.com&insecure=1&alpn=h3#0015
 hysteria://163.172.117.163:36699?alpn=h3&auth=dongtaiwang.com&downmbps=55&password=dongtaiwang.com&servername=bing.com&insecure=1&peer=bing.com&upmbps=11&x_toolall-mihomo=true#0021
-hy2://0b396097d052915ef304b40d2bda6a2d@179.254.94.184:8443?insecure=1#hysteria2-2073302088
 hy2://2EeD-bWmZtzgHNfxBnUGWwwBOhPym0NjGkYVqOn8dvEIuTy6@16.216.65.131:8443?insecure=1&sni=off#hysteria2-2214606802
+hy2://0b396097d052915ef304b40d2bda6a2d@179.254.94.184:8443?insecure=1#hysteria2-2073302088
 hy2://github.com%2FAlvin9999-newpac%2Ffanqiang@62.210.7.139:60111?insecure=1&sni=www.bing.com#hysteria2-1853487453
 hy2://b652305a-0c63-4527-8cb3-0ea582076124@209.50.228.248:2443?insecure=1&sni=ma2.freeguard.org#hysteria2-2222389291
 hysteria2://7afc60e328294e377a62701d4678e4d0@129.153.202.120:443?insecure=1&security=tls&sni=www.bing.com#@Ariston_ch-546ms
@@ -34,7 +34,6 @@ hy2://b0917015b656b3dd2286b5633af0c5c1@31.57.248.176:50160?insecure=1&sni=31.57.
 hy2://1798449136:4d35323b-a292-4fc3-b61d-2d9dc5b51cfe:eegxCTkvj8Go8eBjADsyWdKtLR37V7rjCujzjESokc0@84.38.185.57:36117?obfs=salamander&obfs-password=fbc3a41c559ee748addc954c9528734684c2235f486fed5d&insecure=1&sni=us3.lumacache.com#Notorgames_0
 hy2://eBTe6Ax2pUts8oMEWoYVDfnSlHfkLffQ@152.32.254.68:5010?obfs=salamander&obfs-password=7M4RXPFcQyQEGbkxBPfXo4bilMhCW2U9&insecure=1&sni=127.0.0.1#Notorgames_0
 hy2://Qgzr9bt3Mk1I7JBPePZa1Q==@8.209.253.145:16888?insecure=1&sni=8.209.253.145#Notorgames_0
-hy2://b42d90fa667942aebc734d60@159.13.55.48:20000?obfs=salamander&obfs-password=b42d90fa667942aebc734d60&sni=hy2-au2.whuiy.xyz#Notorgames_0
 hy2://HowdyHysteria2023w0W@hysteria.udpgw.com:8443?obfs=salamander&obfs-password=HysteriaHowdy&insecure=1&sni=sni-here.com%2523#Notorgames_0
 hy2://4afd4e1b1b0edd429b10d800a1cf64a7@47.89.232.46:8443?insecure=1&sni=47.89.232.46%252525252cus#Notorgames_0
 hy2://kZcIGgZ56NMs0lhYOyHoBdhTmTZoibQU@172.235.182.106:47751?obfs=salamander&obfs-password=wyoOcudctAvHXATWFq6_2dNYgOD3htWY&insecure=1&sni=api.push.apple.com#Notorgames_0
@@ -1185,7 +1184,6 @@ hysteria2://sharecentrepro@ushy2.sharecentre.online:4434?peer=ushy2.sharecentre.
 hysteria2://tYVaOArhcupVmnYggzlDZOuxVceGOSUgpjNhrVkFXJpxmJWFoodlWDwYuFSLgbcoREqRoxEajKiNzRHLIUxWlMtmNvalzYHNKyHS@duckduckv.online:443?sni=duckduckv.online&alpn=h3&obfs=salamander&obfs-password=GaQVRAuv3XIrFqKLqgwmIzTZA2UHX9cHvlicw1aScd9s8qEiRZlAq3UEQCGgkKJXBnIP3fCWHDIMi6CugM5x6ztRPYoqNlSWKVeZ&fastopen=1#@CHANGE_IP1
 hysteria2://your-password@server3.example.com:8443?sni=server3.example.com&obfs=salamander&obfs-password=YOUR_OBFS_PASSWORD#Server3
 hysteria2://UnYCJJ9AQy@146.19.56.21:28165?insecure=1&obfs=salamander#US
-hysteria2://e2f5ef3d-acf7-40ab-95d4-9ecf1c7f84c3@network-jp-01.ppldata.xyz:30000?sni=network-lite.oss-cn-hongkong.aliyuncs.com&insecure=0#JP
 hysteria2://7a812743-3e4f-4a5d-8d2d-e5d50b54279f@jnd.dport.top:33651?sni=jnd.dport.top&insecure=1&obfs=salamander#CA
 hysteria2://e2f5ef3d-acf7-40ab-95d4-9ecf1c7f84c3@network-ca-01.ppldata.xyz:30000?sni=network-lite.oss-cn-hongkong.aliyuncs.com&insecure=0#CA
 hysteria2://SeilceBolshoyPenis@37.18.14.235:143/?insecure=1&sni=max.ru#49.%20%F0%9F%87%B7%F0%9F%87%BA%20HYSTERIA2%20%7C%20CIDR%3A%20%3F%20%7C%20TG%3A%20%40wlrustg
@@ -1559,7 +1557,6 @@ hy2://924abf1e-375d-4918-8b20-1047ef3dbb57@144.24.64.99:10119?insecure=1&sni=kor
 hy2://KYPSpQi9oC@77.239.112.132:14055?obfs=salamander&obfs-password=v2raybluecrystal2&insecure=1#🔒
 hy2://14bdcd31-8a9f-4cf1-8fcc-60045900357d@107.175.77.38:3001?sni=us.10101251.xyz#🔒
 hy2://14bdcd31-8a9f-4cf1-8fcc-60045900357d@107.175.34.118:3001?sni=us.10101251.xyz#🔒
-hy2://ADA91529-7BC1-4A5B-8AE7-30ED6D8959C0@185.126.255.78:58944?insecure=1&sni=dxobg4azmk.gafnode.sbs#🔒
 hy2://0c4c1a89-5645-4fc2-9e3b-ab09aa44e933@62.72.163.159:13563?sni=h2.gzcloud.shop&obfs=salamander&obfs-password=rPvCrCom7ETCNOvA#🔒
 hy2://569dda85-bc76-4f8b-ae03-609d97f9e76c@143.198.48.33:5750?insecure=1&sni=www.bing.com#🔒
 hy2://ab78be87@45.192.243.159:2022?insecure=1&sni=www.bing.com#🔒
@@ -1781,7 +1778,6 @@ hy2://3141739e-cf0e-4606-ae62-a6546ccce427@alipay-api-us-a-2.testred.xyz:443?ins
 hy2://336501b6-51d2-11ee-a993-f23c9164ca5d@9f03f237-t6ngg0-t8kd6j-1c9em.us.hyhuawei.com:443
 hy2://338ce171-d764-4610-8fd5-6688b0d321f0@91.149.238.71:30102?insecure=1
 hy2://35295012-e8a6-4f7a-b372-9bb21b6cbc2b@us-ak1.smt001.top:30000?sni=us-ak1.smt001.top
-hy2://37d19f09-5fa4-4ad0-8484-55050b582a29@fr3.eyucdn.xyz:2056
 hy2://395b3e3c-5713-4852-99b8-3d4702e5a5e6@wqels.wqtd.mom:443?insecure=1&obfs=salamander&obfs-password=ZDQxZDhjZDk4ZjAwYjIwNA%3D%3D&sni=wqels.wqtd.mom
 hy2://395b3e3c-5713-4852-99b8-3d4702e5a5e6@wqxg.wqtd.mom:443?insecure=1&obfs=salamander&obfs-password=ZDQxZDhjZDk4ZjAwYjIwNA%3D%3D&sni=wqxg.wqtd.mom
 hy2://3e3201b3-8d9a-4007-a7db-fcf00833e947@107.173.37.104:55518?insecure=1&sni=ovo.1234567890spcloud.com
