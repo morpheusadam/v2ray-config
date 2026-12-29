@@ -426,6 +426,7 @@ https://github.com/dead-man1/CF-Worker-Sub-Manager
 https://github.com/decemberpei/V2rayRunner
 https://github.com/Dedroff/SimpleXray
 https://github.com/deeeeeeeeap/cf-youxuan-ws-xhttp
+https://github.com/deizzenmacklein-del/deizzen-stack-android
 https://github.com/DekomoriDES/vless-subscription
 https://github.com/Del-Iternenko/pingless
 https://github.com/Delta-Kronecker/ProtonVPN-WireGuard-configuration
@@ -786,6 +787,7 @@ https://github.com/ILiaBehravesh794/v2ray-starred-configs
 https://github.com/Iliasoli/V2ray-Configs
 https://github.com/ILIV007/MeridianFeed
 https://github.com/iloveandyegg/subscription-cert-converter
+https://github.com/iloverasolalah/http-corazon
 https://github.com/imaex/free-sub
 https://github.com/Iman/caspian
 https://github.com/imanbarati/cfnew
@@ -1018,8 +1020,8 @@ https://github.com/m43126053-cmd/subscription-v2ray-
 https://github.com/m4574608-cyber/Vanta-VPN
 https://github.com/mablue/MariaRay
 https://github.com/mablue/v2ray-filtered-subs
-https://github.com/Maestix/bliss
 https://github.com/Maestix/Bliss
+https://github.com/Maestix/bliss
 https://github.com/magicdawn/clash-config-manager
 https://github.com/Mahan-Imanian/tunray
 https://github.com/mahan403/v2ray
