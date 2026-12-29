@@ -267,6 +267,7 @@ https://github.com/AzadNetCH/Clash
 https://github.com/azizirasam06-boop/my-v2ray-subscription
 https://github.com/azk470/azk47-sub
 https://github.com/AzozzALFiras/AXProxy
+https://github.com/badhope/nodepulse
 https://github.com/baiqigo/baiqi-cf-worker-mihomo
 https://github.com/balochscript/free-vpn-configs
 https://github.com/barry-far/V2ray-Config
@@ -363,6 +364,7 @@ https://github.com/cmakaronovic3-boop/Barang
 https://github.com/cmeptbcev01-web/my-vpn-configs
 https://github.com/CNT-Cafe/Public-Configs
 https://github.com/codecube01/porthole
+https://github.com/Codingmasterr/v2rayx
 https://github.com/coldhell7/Chrome-extention-Vpnforall
 https://github.com/coldwater-10/V2Hub2
 https://github.com/coldwater-10/V2ray-Config
@@ -961,6 +963,7 @@ https://github.com/Lego1997/mac-proxy-sync
 https://github.com/LeilaoMi/AutoMergePublicNodes-Optimized
 https://github.com/LeilaoMi/preferred-sub-generator
 https://github.com/LeistDev/VPN-Utils
+https://github.com/lenskern/CrabsVPN
 https://github.com/lepex1/free-vpn-checker
 https://github.com/Lepsic111/vless-private
 https://github.com/Lepsic111/vless-public
@@ -1015,8 +1018,8 @@ https://github.com/m43126053-cmd/subscription-v2ray-
 https://github.com/m4574608-cyber/Vanta-VPN
 https://github.com/mablue/MariaRay
 https://github.com/mablue/v2ray-filtered-subs
-https://github.com/Maestix/Bliss
 https://github.com/Maestix/bliss
+https://github.com/Maestix/Bliss
 https://github.com/magicdawn/clash-config-manager
 https://github.com/Mahan-Imanian/tunray
 https://github.com/mahan403/v2ray
@@ -1132,6 +1135,7 @@ https://github.com/mjt28934/AllVPN
 https://github.com/mmkeshavarzz/v2ray-configs
 https://github.com/mnmohammad1389-cmd/mohammad1389
 https://github.com/mnmohammad1389-cmd/mohammad13890
+https://github.com/moad-lab/jetpac-live
 https://github.com/moadmidou2/jetpac-live
 https://github.com/mobin139111kffkkffffffff/sanac
 https://github.com/modszf/v2ray-config-checker
@@ -1215,6 +1219,7 @@ https://github.com/NAJICI/config-V2ray-_Npv
 https://github.com/NakuTenshi/v2forge
 https://github.com/NakuTenshi/v2ray-nim-tester
 https://github.com/NamiraNet/V2Configs
+https://github.com/Namiz4n/pasarguard-subscription-templates
 https://github.com/nari7ay-dj/SulgX-Panel
 https://github.com/narvinIR/shtil-vpn
 https://github.com/narvinIR/shtil-vpn-desktop
@@ -1406,6 +1411,7 @@ https://github.com/r3stless222/RestVPN
 https://github.com/R3ZARAHIMI/tg-v2ray-configs-every2h
 https://github.com/radinshahdaei/v2run
 https://github.com/rahimkor344-hue/v2ray-iran-config
+https://github.com/rahimsharifikya-byte/V2ray-Config
 https://github.com/RaitonRed/AzadiHub
 https://github.com/ramberlee/FreeNodeSeeker
 https://github.com/ramby066-pixel/v2ray-configs
@@ -1563,6 +1569,7 @@ https://github.com/shipap/vless-vpn-shop-telegram-bot
 https://github.com/shirfeort/v2ray-mianfei-jiedian
 https://github.com/Shjpr9/Subs
 https://github.com/shuimudaoliang/vps-resilient-deploy
+https://github.com/shuitablip/node-subscription-guide
 https://github.com/shuxuexiaoli/airport-subscriptions
 https://github.com/Sign-Function/V2ray-Config
 https://github.com/siinsiw/mirage
@@ -1604,6 +1611,7 @@ https://github.com/SnishaperTeam/FlowWeaver
 https://github.com/SnishaperTeam/snishaper-core
 https://github.com/snoups/remnashop
 https://github.com/sntroop/TeleOpen-VPN-Client
+https://github.com/soheil819/avaroute
 https://github.com/soheilsaleh/V2RayFullTunnel
 https://github.com/Solevaral/TryToCatchMe-client
 https://github.com/Soli1212/Subscription-Next-Generation
@@ -1654,6 +1662,7 @@ https://github.com/Surfboardv2ray/v2ray-worker-sub
 https://github.com/svinakraft-maker/FlareFeed
 https://github.com/SwagMeli/SwagMeli-Sub
 https://github.com/Syavar/V2ray-Configs
+https://github.com/syj819/Cabin
 https://github.com/SzeChiaHao/FreeNodesDaily
 https://github.com/t0chk/v2rayu-updater
 https://github.com/T4cceptor/VRCragsman
