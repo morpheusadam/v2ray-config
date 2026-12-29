@@ -1,6 +1,6 @@
 # format: v1
-# hysteria2 — 2031 configs, generated 2026-12-29T23:19:02Z by harvest.py
-# hysteria2 only, best source first. Verified first, dead/whitelist-only removed (2026-12-29T23:19:01Z).
+# hysteria2 — 2030 configs, generated 2026-12-29T23:41:45Z by harvest.py
+# hysteria2 only, best source first. Verified first, dead/whitelist-only removed (2026-12-29T23:41:44Z).
 # Built from sources this project fetched, decoded and scored itself.
 # https://github.com/morpheusadam/v2ray-config
 
@@ -1765,7 +1765,6 @@ hy2://7008iSe44g5ddtr4a5621r32o@88.99.86.235:443?insecure=1&obfs=salamander&obfs
 hy2://7008iSe44g5ddtr4a5621r32o@[2a01:4f8:c012:1ec6::1]:443?insecure=1&obfs=salamander&obfs-password=i35Se47g78ar98o
 hy2://71504eaf-29ac-4190-89d1-dd9ce2c9ee14@[2001:bc8:1640:50eb:dc00:ff:fe57:dd6f]:443?insecure=1&mport=50000-60000&obfs=salamander&obfs-password=FnFgQIckcMRtKq7i&sni=Ab.ac
 hy2://751c1e55ead7439a@free.netmh3.pro:443?insecure=1&obfs=salamander&obfs-password=159836e3
-hy2://75c2b164-42c9-4a19-bdc3-fdaea1aa8429@141.147.156.213:52773?insecure=1&sni=h05.trojan.tel
 hy2://75c2b164-42c9-4a19-bdc3-fdaea1aa8429@152.69.195.193:52773?insecure=1&sni=h06.trojan.tel
 hy2://75c2b164-42c9-4a19-bdc3-fdaea1aa8429@158.180.73.10:52773?insecure=1&sni=h01.trojan.tel
 hy2://77238c49bd20e407f05e0c073ad08fdb@dd.openaccessnode.com:989?obfs=salamander&obfs-password=@JavidnamanIran-Javid-SHAH-King-Reza-Pahlavi&sni=dd.ircybersec.org
