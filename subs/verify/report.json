@@ -1,93 +1,93 @@
 {
- "ranAt": "2026-12-28T23:51:45Z",
+ "ranAt": "2026-12-29T01:47:01Z",
  "tested": 5000,
  "verdicts": {
-  "o": 2878,
-  "w": 1,
+  "o": 3098,
+  "w": 2,
   "f": 0,
-  "p": 36,
-  "d": 2085
+  "p": 23,
+  "d": 1877
  },
  "verified": 500,
- "blockedHosts": 34,
+ "blockedHosts": 37,
  "blockedNets": 1,
- "removedFromBundles": 237,
- "history": 53057,
+ "removedFromBundles": 18747,
+ "history": 54492,
  "topSources": [
   [
    "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/shadowsocks.txt",
    0.998,
-   1409.9
+   1423.9
   ],
   [
    "https://raw.githubusercontent.com/LeilaoMi/AutoMergePublicNodes-Optimized/main/output/global.txt",
-   0.997,
-   1031.5
+   0.995,
+   1014.2
   ],
   [
    "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/refs/heads/main/output_configs/ss/10ium/base64-encoder/NiREvil_SSTime.yaml",
-   0.991,
-   347.7
-  ],
-  [
-   "https://raw.githubusercontent.com/CAA-Family/CAA_V2ray/main/splitted/by-country/GB.txt",
-   0.986,
-   606.5
+   0.99,
+   290.1
   ],
   [
    "https://raw.githubusercontent.com/cheshi888/freesub-v2/main/output/v2ray.txt",
-   0.984,
-   449.4
+   0.987,
+   468.5
+  ],
+  [
+   "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/best.txt",
+   0.983,
+   319.8
   ],
   [
    "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/split/countries/US.txt",
-   0.983,
-   356.0
-  ],
-  [
-   "https://raw.githubusercontent.com/BS1388/SUB-USA/main/USA-Vless-%5B%40BS1388%5D.txt",
-   0.98,
-   333.9
+   0.981,
+   100.1
   ],
   [
    "https://raw.githubusercontent.com/zueston/proxy-hub/main/out/plain.txt",
-   0.979,
-   261.9
+   0.98,
+   446.5
   ],
   [
-   "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/split/countries/US.txt",
-   0.978,
-   86.4
+   "https://raw.githubusercontent.com/BS1388/SUB-USA/main/USA-Vless-%5B%40BS1388%5D.txt",
+   0.979,
+   407.1
   ],
   [
    "https://raw.githubusercontent.com/CAA-Family/CAA_V2ray/main/splitted/by-country/FR.txt",
    0.978,
-   343.1
+   384.5
   ],
   [
-   "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/by-country/v2ray-base64-US.txt",
-   0.973,
-   789.8
-  ],
-  [
-   "https://raw.githubusercontent.com/svinakraft-maker/FlareFeed/main/public/vless.txt",
-   0.969,
-   620.5
-  ],
-  [
-   "https://raw.githubusercontent.com/pie-with-jam/PulseProxy/main/githubmirror/13.txt",
-   0.965,
-   117.3
+   "https://raw.githubusercontent.com/CAA-Family/CAA_V2ray/main/splitted/by-country/GB.txt",
+   0.976,
+   673.2
   ],
   [
    "https://raw.githubusercontent.com/mani-moh/pattn/master/subs/countries/us.txt",
-   0.965,
-   133.4
+   0.972,
+   183.7
   ],
   [
-   "https://raw.githubusercontent.com/EPODONIOSz/ARISTON/data/validated.txt",
-   0.964,
-   708.2
+   "https://raw.githubusercontent.com/EEvanescence/4Diana/refs/heads/main/By-country/GB.txt",
+   0.971,
+   102.1
+  ],
+  [
+   "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/by-country/v2ray-base64-US.txt",
+   0.968,
+   748.8
+  ],
+  [
+   "https://raw.githubusercontent.com/pie-with-jam/PulseProxy/main/githubmirror/13.txt",
+   0.968,
+   113.9
+  ],
+  [
+   "https://raw.githubusercontent.com/svinakraft-maker/FlareFeed/main/public/vless.txt",
+   0.968,
+   579.4
   ]
  ]
 }

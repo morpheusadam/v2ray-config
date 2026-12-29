@@ -301,6 +301,7 @@ https://github.com/Boringahhh/surge-to-vless
 https://github.com/boypt/vmess2json
 https://github.com/Bpazy/comfysub
 https://github.com/Bpazy/xraysub
+https://github.com/bri20202/proxy-forge
 https://github.com/bridgerzan/v2ray-config
 https://github.com/briqt/xray-panel
 https://github.com/BROadmin/BROray
