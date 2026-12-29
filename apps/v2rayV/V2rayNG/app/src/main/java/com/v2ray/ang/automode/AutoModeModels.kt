@@ -299,6 +299,9 @@ enum class AutoModeStage(
     /** Short name used in the timing line at the end of a run. */
     val label: String,
 ) {
+    /** Testing the last server again before anything new is looked for. */
+    RECHECKING("recheck"),
+
     /** Establishing what this connection does on its own. */
     MEASURING("line"),
 

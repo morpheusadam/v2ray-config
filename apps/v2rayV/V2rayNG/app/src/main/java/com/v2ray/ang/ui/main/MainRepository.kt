@@ -278,8 +278,8 @@ class MainRepository(
         sendMsg2Service(AppConfig.MSG_MEASURE_DELAY, "")
     }
 
-    override fun startAutoMode() {
-        MessageHelper.sendMsg2AutoModeService(app, AutoModeMessage(AppConfig.MSG_AUTOMODE_START))
+    override fun startAutoMode(recheckFirst: Boolean) {
+        MessageHelper.sendMsg2AutoModeService(app, AutoModeMessage(AppConfig.MSG_AUTOMODE_START, recheckFirst))
     }
 
     override fun cancelAutoMode() {
@@ -290,22 +290,11 @@ class MainRepository(
         MessageHelper.sendMsg2AutoModeService(app, AutoModeMessage(AppConfig.MSG_AUTOMODE_STATUS))
     }
 
-    /**
-     * A selected server whose config still decodes. The config check matters because the
-     * previous run deletes the entries that lost their slot, so a selection can outlive
-     * the profile it points at.
-     */
-    override fun hasReadyServer(): Boolean {
+    /** Whether the selected server is one the user added by hand, and still exists. */
+    override fun isHandAddedSelected(): Boolean {
         val guid = MmkvManager.getSelectServer()?.takeIf { it.isNotEmpty() } ?: return false
-        val profile = MmkvManager.decodeServerConfig(guid) ?: return false
-        // A server the user added by hand is theirs to connect to, dead or not.
-        if (MmkvManager.decodeServerList(AppConfig.DEFAULT_SUBSCRIPTION_ID).contains(guid)) return true
-        if (!runCatching { com.v2ray.ang.automode.ZombieGuard.isBlocked(profile) }.getOrDefault(false)) return true
-        // The selected one was found dead: move to the best live one the reserve still holds,
-        // or report none so the press goes and finds a server instead of reconnecting a corpse.
-        val alt = AutoModeReserve.servers().firstOrNull { it != guid } ?: return false
-        MmkvManager.setSelectServer(alt)
-        return true
+        return MmkvManager.decodeServerConfig(guid) != null &&
+            MmkvManager.decodeServerList(AppConfig.DEFAULT_SUBSCRIPTION_ID).contains(guid)
     }
 
     override fun startTunnel(guid: String) {

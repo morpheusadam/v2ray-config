@@ -106,7 +106,7 @@ class AutoModeRunService : Service() {
         }
 
         when (message.key) {
-            AppConfig.MSG_AUTOMODE_START -> handleStart()
+            AppConfig.MSG_AUTOMODE_START -> handleStart(message.recheckFirst)
             AppConfig.MSG_AUTOMODE_REFRESH -> handleScheduledRefresh(startId)
             AppConfig.MSG_AUTOMODE_PULSE -> handlePulse(startId)
             AppConfig.MSG_AUTOMODE_CANCEL -> handleCancel(startId)
@@ -211,7 +211,7 @@ class AutoModeRunService : Service() {
         }
     }
 
-    private fun handleStart() {
+    private fun handleStart(recheckFirst: Boolean = false) {
         NotificationHelper.startForeground(
             this,
             NotificationChannelType.AUTO_MODE,
@@ -230,6 +230,7 @@ class AutoModeRunService : Service() {
 
         val runEngine = AutoModeEngine(
             context = this,
+            recheckFirst = recheckFirst,
             onProgress = { text ->
                 lastMessage = text
                 publishProgress(true, text, lastRemainingMillis)

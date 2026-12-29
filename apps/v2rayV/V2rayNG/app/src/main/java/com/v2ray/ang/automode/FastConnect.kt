@@ -293,11 +293,15 @@ class FastConnect(
         return Verified(p.ref, typical, score)
     }
 
-    /** Phase A. First verified reserve config wins; null when none does. */
+    /**
+     * Phase A. First verified reserve config wins; null when none does. The first in order runs
+     * alone for [headStartMs], or until it fails.
+     */
     suspend fun reserveRace(
         reserve: List<AutoModeEngine.ServerRef>,
         manual: Set<String> = emptySet(),
         gate: (suspend (Verified) -> Boolean)? = null,
+        headStartMs: Long = 0,
     ): Verified? {
         if (reserve.isEmpty()) return null
         val byGuid = reserve.associateBy { it.guid }
@@ -308,10 +312,12 @@ class FastConnect(
             emptyList(),
         ) { it.guid }.take(RESERVE_TOP)
         val winner = CompletableDeferred<Verified?>()
+        val leaderDone = CompletableDeferred<Unit>()
         val v = coroutineScope {
             val sem = Semaphore(RESERVE_INFLIGHT)
             val jobs = ordered.mapIndexed { i, r ->
                 launch {
+                    if (i > 0) withTimeoutOrNull(headStartMs) { leaderDone.await() }
                     delay(i * STAGGER_MS)
                     sem.withPermit {
                         if (winner.isCompleted || isStopped()) return@launch
@@ -324,7 +330,9 @@ class FastConnect(
                     }
                 }
             }
+            jobs.first().invokeOnCompletion { leaderDone.complete(Unit) }
             launch { jobs.joinAll(); winner.complete(null) }
+            launch { while (!isStopped()) delay(100); winner.complete(null) }
             val res = withTimeoutOrNull(RESERVE_MS) { winner.await() }
             this.coroutineContext.job.cancelChildren()
             res

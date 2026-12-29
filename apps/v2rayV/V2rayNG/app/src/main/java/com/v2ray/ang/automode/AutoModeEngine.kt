@@ -100,6 +100,8 @@ class AutoModeEngine(
      * moving instead of a card that sits at zero for the length of the run.
      */
     private val onSpeedSample: (Double, Boolean) -> Unit = { _, _ -> },
+    /** Power-button runs: test the last server again first, and stop there when it still passes. */
+    private val recheckFirst: Boolean = false,
 ) {
 
     companion object {
@@ -206,6 +208,9 @@ class AutoModeEngine(
 
         /** Rough seconds one speed test costs, for the countdown. */
         private const val SPEED_TEST_SECONDS = 8.0
+
+        /** How long the last server is tested alone; the others join earlier when it fails sooner. */
+        private const val RECHECK_HEAD_START_MS = 4_000L
 
         private const val FETCH_CONCURRENCY = 6
         private const val FETCH_TIMEOUT_MS = 4_000L
@@ -372,6 +377,16 @@ class AutoModeEngine(
         runInFlight.set(true)
         try {
             val store = AutoModeSourceManager.getStore()
+            // Ahead of the run bookkeeping: a recheck refreshes no source, so it must not make the reserve look current.
+            if (recheckFirst) {
+                if (recheck(store.iranMode)) {
+                    result.success = true
+                    result.topCount = 1
+                    result.message = "Connected on a server that was just re-tested."
+                    return@withContext result
+                }
+                if (isStopped()) return@withContext cancelled(result)
+            }
             store.runCount++
             store.lastRunMillis = System.currentTimeMillis()
 
@@ -716,6 +731,36 @@ class AutoModeEngine(
             }
         }
     }
+
+    /**
+     * The last server gets a head start through the go-live gate (real sites, DNS, speed against
+     * this line), then golden, last-good and reserve servers join. True when one went live.
+     */
+    private suspend fun recheck(iranMode: Boolean): Boolean {
+        val selected = MmkvManager.getSelectServer().orEmpty()
+        val held = AutoModeReserve.servers()
+        val golden = runCatching { com.v2ray.ang.automode.golden.GoldenBook.stageCandidates() }.getOrDefault(emptyList())
+        val pinned = runCatching { LastGoodPool.refs() }.getOrDefault(emptyList())
+        val refs = (
+            listOf(selected).toRefs() + golden + pinned + held.toRefs()
+        ).distinctBy { it.guid }.filter { !iranMode || IranMode.isIranianAddress(it.profile.server) }
+        if (refs.isEmpty()) return false
+        beginStage(AutoModeStage.RECHECKING)
+
+        val win = FastConnect(context, iranMode, maxDelay(iranMode), ::report, ::isStopped)
+            .reserveRace(refs, setOf(selected), headStartMs = RECHECK_HEAD_START_MS)
+        if (win == null || isStopped()) return false
+
+        val guid = win.ref.guid
+        LastGoodPool.record(guid, win.ref.profile)
+        // Already listed: connect to it as it is instead of publishing a copy.
+        if (guid == selected || guid in held) onFirstUsable(guid)
+        else publishProvisional(listOf(win.ref), mapOf(guid to win.delayMs), iranMode)
+        return true
+    }
+
+    private fun List<String>.toRefs(): List<ServerRef> =
+        mapNotNull { g -> MmkvManager.decodeServerConfig(g)?.takeIf { !ZombieGuard.isBlocked(it) }?.let { ServerRef(g, it) } }
 
     private fun cancelled(result: AutoModeRunResult): AutoModeRunResult {
         result.message = "Auto Mode stopped."

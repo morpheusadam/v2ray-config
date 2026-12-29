@@ -35,6 +35,8 @@ import com.v2ray.ang.ui.compose.AppDivider
 import com.v2ray.ang.ui.compose.colorFabActive
 import com.v2ray.ang.ui.compose.colorFabInactiveDark
 import com.v2ray.ang.ui.compose.colorFabInactiveLight
+import com.v2ray.ang.ui.dashboard.formatDuration
+import com.v2ray.ang.ui.dashboard.rememberElapsedSince
 
 @Composable
 fun MainBottomBar(
@@ -42,6 +44,7 @@ fun MainBottomBar(
     isRunning: Boolean,
     isDarkTheme: Boolean,
     autoMode: AutoModeProgress,
+    searchStartedAt: Long,
     onAutoModeSettings: () -> Unit,
     onAction: (MainAction) -> Unit
 ) {
@@ -50,6 +53,7 @@ fun MainBottomBar(
             AppDivider()
             AutoModeRow(
                 autoMode = autoMode,
+                searchStartedAt = searchStartedAt,
                 onToggle = { onAction(MainAction.ToggleAutoMode) },
                 onSettings = onAutoModeSettings,
             )
@@ -105,13 +109,14 @@ fun MainBottomBar(
 
 /**
  * One press runs the whole pipeline, and the same press stops it. While a run is in
- * flight the button carries the stage it is on and roughly how much longer it has, so the
+ * flight the button carries the stage it is on and how long it has been going, so the
  * user knows whether to wait or walk away — the alternative is a spinner that says
  * nothing for four minutes.
  */
 @Composable
 private fun AutoModeRow(
     autoMode: AutoModeProgress,
+    searchStartedAt: Long,
     onToggle: () -> Unit,
     onSettings: () -> Unit,
 ) {
@@ -138,7 +143,7 @@ private fun AutoModeRow(
             ) {
                 Text(
                     text = if (autoMode.running) {
-                        stringResource(R.string.automode_stop_button, formatRemaining(autoMode.remainingMillis))
+                        stringResource(R.string.automode_stop_button, formatDuration(rememberElapsedSince(searchStartedAt)))
                     } else {
                         stringResource(R.string.automode_button)
                     },
@@ -164,11 +169,4 @@ private fun AutoModeRow(
             }
         }
     }
-}
-
-/** Blank rather than "0:00" before the first stage has produced a figure to project. */
-private fun formatRemaining(remainingMillis: Long): String {
-    if (remainingMillis <= 0) return ""
-    val totalSeconds = remainingMillis / 1000
-    return "%d:%02d".format(totalSeconds / 60, totalSeconds % 60)
 }

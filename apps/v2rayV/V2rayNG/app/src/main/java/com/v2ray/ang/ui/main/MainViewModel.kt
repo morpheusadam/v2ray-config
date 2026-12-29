@@ -26,7 +26,6 @@ import com.v2ray.ang.extension.matchesPattern
 import com.v2ray.ang.extension.moveItem
 import com.v2ray.ang.ui.base.BaseViewModel
 import com.v2ray.ang.ui.dashboard.DashboardState
-import com.v2ray.ang.ui.dashboard.SAMPLE_WINDOW
 import com.v2ray.ang.util.LogUtil
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
@@ -187,6 +186,7 @@ class MainViewModel(
             }
 
             is MainServiceEvent.StateStartFailure -> {
+                endTunnelStart()
                 val error = event.errorMessage
                 if (error.isNotBlank()) {
                     toastError(error)
@@ -200,6 +200,7 @@ class MainViewModel(
                 // The tunnel this run put up is gone, so there is nothing left for a
                 // measured server to replace.
                 provisionalGuid = null
+                endTunnelStart()
                 updateRunningState(false)
             }
             is MainServiceEvent.MeasureDelaySuccess -> {
@@ -230,6 +231,8 @@ class MainViewModel(
             }
 
             is MainServiceEvent.AutoModeProgress -> {
+                // The run is winding down after the user stopped it; the screen already says so.
+                if (cancelling) return
                 _uiState.update {
                     it.copy(
                         autoMode = AutoModeProgress(
@@ -251,26 +254,15 @@ class MainViewModel(
                         // from `running` alone, and saying "Connecting" for the second is a
                         // plain false statement to someone who only wanted a refresh.
                         dashboard = it.dashboard.copy(
-                            testing = event.running,
-                            connecting = event.running && pendingAutoConnect,
+                            connecting = tunnelStarting || (event.running && pendingAutoConnect),
+                            searchStartedAt = startedAtOrNow(it.dashboard),
                         ),
                     )
                 }
                 if (event.running) watchAutoModeRun()
             }
 
-            is MainServiceEvent.AutoModeSpeed -> {
-                _uiState.update { state ->
-                    val dash = state.dashboard
-                    state.copy(
-                        // Live samples drive the needle only. The two figures on the cards
-                        // are averages over a whole measurement, which a stream of
-                        // instantaneous rates cannot be reduced to here — they are read
-                        // back from the store once the measurement has finished.
-                        dashboard = dash.copy(testing = true, testingMbps = event.mbps)
-                    )
-                }
-            }
+            is MainServiceEvent.AutoModeSpeed -> Unit
 
             is MainServiceEvent.SmartSwitched -> {
                 // The service has already changed servers and restarted onto the new one;
@@ -284,16 +276,13 @@ class MainViewModel(
 
             is MainServiceEvent.TrafficStats -> {
                 _uiState.update { state ->
-                    val dash = state.dashboard
                     state.copy(
-                        dashboard = dash.copy(
+                        dashboard = state.dashboard.copy(
                             downSpeed = event.downSpeed,
                             upSpeed = event.upSpeed,
                             downTotal = event.downTotal,
                             upTotal = event.upTotal,
                             elapsedMillis = event.elapsedMillis,
-                            downSamples = (dash.downSamples + event.downSpeed).takeLast(SAMPLE_WINDOW),
-                            upSamples = (dash.upSamples + event.upSpeed).takeLast(SAMPLE_WINDOW),
                         )
                     )
                 }
@@ -302,8 +291,9 @@ class MainViewModel(
             is MainServiceEvent.AutoModeReady -> {
                 // Only when this run was started by the power button. A run the user
                 // started deliberately must not connect the tunnel behind their back.
-                if (pendingAutoConnect && !uiState.value.isRunning) {
+                if (pendingAutoConnect && !cancelling && !uiState.value.isRunning) {
                     pendingAutoConnect = false
+                    beginTunnelStart()
                     provisionalGuid = event.guid
                     dataSource.startTunnel(event.guid)
                     startPostConnectWatch(event.guid)
@@ -332,6 +322,14 @@ class MainViewModel(
             }
 
             is MainServiceEvent.AutoModeFinish -> {
+                if (cancelling) {
+                    cancelling = false
+                    if (restartAfterCancel) {
+                        restartAfterCancel = false
+                        launchRun(recheckFirst = pendingAutoConnect)
+                        return
+                    }
+                }
                 pendingAutoConnect = false
                 // Scoped to the run that made the provisional connection. Left set, it would
                 // let some later refresh restart a tunnel it had nothing to do with.
@@ -339,11 +337,15 @@ class MainViewModel(
                 _uiState.update {
                     it.copy(
                         autoMode = AutoModeProgress(),
-                        dashboard = it.dashboard.copy(testing = false, testingMbps = 0.0),
+                        dashboard = it.dashboard.copy(
+                            connecting = tunnelStarting,
+                            searchStartedAt = if (tunnelStarting) it.dashboard.searchStartedAt else 0,
+                        ),
                     )
                 }
                 refreshMeasuredSpeeds()
-                if (event.message.isNotBlank()) {
+                // On the way to a connection the screen itself says it better.
+                if (event.message.isNotBlank() && !tunnelStarting) {
                     toast(event.message)
                 }
                 // A run rewrites the Auto Mode group wholesale, and the group itself may
@@ -999,14 +1001,66 @@ class MainViewModel(
     private fun toggleAutoMode() {
         if (uiState.value.autoMode.running) {
             pendingAutoConnect = false
+            cancelling = true
+            restartAfterCancel = false
             dataSource.cancelAutoMode()
+            // The run needs a few seconds to unwind; the press itself is answered now.
+            _uiState.update {
+                it.copy(
+                    autoMode = AutoModeProgress(),
+                    dashboard = it.dashboard.copy(connecting = false, searchStartedAt = 0),
+                )
+            }
             return
         }
         startAutoModeRun()
     }
 
-    /** True when the power button can connect right now rather than having to find a server. */
-    fun hasReadyServer(): Boolean = dataSource.hasReadyServer()
+    fun isHandAddedSelected(): Boolean = dataSource.isHandAddedSelected()
+
+    /** A stopped run is still unwinding in the service, which would refuse a new one until it is done. */
+    @Volatile
+    private var cancelling = false
+
+    @Volatile
+    private var restartAfterCancel = false
+
+    /** A server is chosen and its tunnel is on the way up: still "connecting", though no run is. */
+    @Volatile
+    private var tunnelStarting = false
+    private var tunnelStartGuard: Job? = null
+
+    private fun startedAtOrNow(d: DashboardState): Long =
+        if (d.searchStartedAt > 0) d.searchStartedAt else android.os.SystemClock.elapsedRealtime()
+
+    fun beginTunnelStart() {
+        tunnelStarting = true
+        _uiState.update {
+            it.copy(dashboard = it.dashboard.copy(connecting = true, searchStartedAt = startedAtOrNow(it.dashboard)))
+        }
+        // The service can die without a word; the screen must not say "connecting" for ever.
+        tunnelStartGuard?.cancel()
+        tunnelStartGuard = viewModelScope.launch {
+            delay(TUNNEL_START_LIMIT_MS)
+            endTunnelStart()
+        }
+    }
+
+    /** True when a start was in fact under way. */
+    fun endTunnelStart(): Boolean {
+        if (!tunnelStarting) return false
+        tunnelStarting = false
+        tunnelStartGuard?.cancel()
+        _uiState.update {
+            it.copy(
+                dashboard = it.dashboard.copy(
+                    connecting = false,
+                    searchStartedAt = if (it.autoMode.running) it.dashboard.searchStartedAt else 0,
+                )
+            )
+        }
+        return true
+    }
 
     /**
      * Move to the next server Auto Mode kept, or go and find more when they are used up.
@@ -1161,7 +1215,7 @@ class MainViewModel(
             return
         }
         pendingAutoConnect = true
-        startAutoModeRun()
+        startAutoModeRun(recheckFirst = true)
     }
 
     private var runWatch: Job? = null
@@ -1182,19 +1236,34 @@ class MainViewModel(
         }
     }
 
-    private fun startAutoModeRun() {
+    private fun startAutoModeRun(recheckFirst: Boolean = false) {
+        // From the press itself, so the clock counts the whole wait from 0:00.
+        _uiState.update {
+            it.copy(
+                autoMode = AutoModeProgress(
+                    running = true,
+                    message = dataSource.getString(R.string.automode_running),
+                    stage = if (recheckFirst && !it.selectedGuid.isNullOrEmpty()) AutoModeStage.RECHECKING else AutoModeStage.MEASURING,
+                ),
+                dashboard = it.dashboard.copy(
+                    connecting = pendingAutoConnect,
+                    searchStartedAt = android.os.SystemClock.elapsedRealtime(),
+                ),
+            )
+        }
+        if (cancelling) {
+            restartAfterCancel = true
+            watchAutoModeRun()
+            return
+        }
+        launchRun(recheckFirst)
+    }
+
+    private fun launchRun(recheckFirst: Boolean) {
         viewModelScope.launch(ioDispatcher) {
             // Ping tests and a run would fight over the same cores and the same radio.
             dataSource.cancelAllPing()
-            dataSource.startAutoMode()
-            _uiState.update {
-                it.copy(
-                    autoMode = AutoModeProgress(
-                        running = true,
-                        message = dataSource.getString(R.string.automode_running),
-                    )
-                )
-            }
+            dataSource.startAutoMode(recheckFirst)
             watchAutoModeRun()
         }
     }
@@ -1277,6 +1346,7 @@ class MainViewModel(
 
     // ---------- Running state ----------
     private fun updateRunningState(running: Boolean, clearTestingText: Boolean = true) {
+        if (running) endTunnelStart()
         _uiState.update { state ->
             state.copy(
                 isRunning = running,
@@ -1294,6 +1364,8 @@ class MainViewModel(
                     // test, and they stay: "this server does 0.7 of your 3.9" is equally
                     // true whether or not the tunnel happens to be up right now.
                     DashboardState(
+                        connecting = state.dashboard.connecting,
+                        searchStartedAt = state.dashboard.searchStartedAt,
                         lineMbps = state.dashboard.lineMbps,
                         vpnMbps = state.dashboard.vpnMbps,
                         shareEnabled = state.dashboard.shareEnabled,
@@ -1365,3 +1437,6 @@ class MainViewModel(
 
 /** How often a screen showing a run checks that the run is still alive. */
 private const val AUTO_MODE_WATCH_MS = 10_000L
+
+/** Longest a tunnel may take to come up before the screen stops waiting for it. */
+private const val TUNNEL_START_LIMIT_MS = 20_000L

@@ -10,6 +10,8 @@ v2rayV — бесплатный V2Ray / Xray клиент с открытым и
 
 <img src="design/logo/png/mark/logo-mark-256.png" alt="v2rayV" width="110">
 
+<h3>The first AI-based VPN</h3>
+
 <p><b>Остальные клиенты выдают вам триста серверов и желают удачи.<br>
 Этот измеряет ваш канал, проверяет серверы против него и подключается на первом, который
 действительно достаточно быстр именно для вас.</b></p>
@@ -44,10 +46,17 @@ v2rayV — бесплатный V2Ray / Xray клиент с открытым и
 | Проект | Что делает | Получить |
 |---|---|---|
 | **[v2ray-config](https://github.com/morpheusadam/v2ray-config)** | Бесплатная проверенная лента подписок. GitHub Action каждые 3 часа открывает реальные сайты через каждый конфиг, ранжирует результат и добавляет оценку доступности из Ирана и оценку по отчётам пользователей. Без регистрации. | <a href="https://morpheusadam.github.io/v2ray-config/"><img alt="Subscription links" src="https://img.shields.io/badge/Subscription%20links-00A868?style=for-the-badge"></a> |
-| **v2rayV** | Приложение для Android (форк v2rayNG). Гонка «сначала подключиться» стремится дать рабочее соединение меньше чем за 20 секунд, затем его поддерживают пул из 6 серверов и живой контроль. Версия 2.7.0 запоминает вашу сеть. | <a href="https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.7.0"><img alt="Download v2rayV 2.7.0" src="https://img.shields.io/badge/Download-2.7.0-3DDC84?style=for-the-badge&logo=android&logoColor=white"></a> |
+| **v2rayV** | Приложение для Android (форк v2rayNG). Гонка «сначала подключиться» стремится дать рабочее соединение меньше чем за 20 секунд, затем его поддерживают пул из 6 серверов и живой контроль. Версия 2.7.0 запоминает вашу сеть. | <a href="https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.8.0"><img alt="Download v2rayV 2.7.0" src="https://img.shields.io/badge/Download-2.8.0-3DDC84?style=for-the-badge&logo=android&logoColor=white"></a> |
 | **[v2rayN-Pro-Max](https://github.com/morpheusadam/v2ray-config/tree/main/apps/v2rayN-Pro-Max)** | Приложение для Windows, Linux и macOS (форк v2rayN). Тот же мозг Auto Mode, что и в v2rayV, и переработанный интерфейс. Версия 7.26.0. | <a href="https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayN-Pro-Max-7.26.0"><img alt="Download v2rayN-Pro-Max 7.26.0" src="https://img.shields.io/badge/Download-7.26.0-F15A2B?style=for-the-badge&logo=windows&logoColor=white"></a> |
 
 ---
+
+## Что нового в 2.8.0
+
+- **Последний сервер проверяется заново перед подключением.** Кнопка питания больше не подключает вслепую ко вчерашнему серверу: сначала проверяются реальные сайты и скорость. Если проверка не пройдена, пробуются другие проверенные серверы, затем начинается новый поиск.
+- **Таймер идёт вверх.** Он стартует с 0:00 в момент нажатия, прямо под кнопкой, и идёт, пока сервер не найден. Прежний обратный отсчёт был лишь догадкой и убран.
+- **Спокойный главный экран.** Одна большая кнопка, статус и только нужное во время подключения. Измеренные скорости, настройки Auto Mode и пул серверов убраны в раздел «More details».
+- **APK для старых телефонов и x86 снова подключаются.** В файлах `armeabi-v7a`, `x86` и `x86_64` версии 2.7.0 не было библиотеки туннеля, и приложение закрывалось при подключении.
 
 ## Что нового в 2.7.0
 
@@ -63,7 +72,7 @@ v2rayV — бесплатный V2Ray / Xray клиент с открытым и
 > [!NOTE]
 > **Ранний этап.** Auto Mode проверен на реальном устройстве от начала до конца — от нажатия
 > Подписанные APK лежат на
-> странице [Releases](https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.7.0). Обходной путь для заблокированных сетей (необязательное зеркало →
+> странице [Releases](https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.8.0). Обходной путь для заблокированных сетей (необязательное зеркало →
 > найденные прокси) компилируется и покрыт юнит-тестами, но ещё не проверялся в сети, где
 > GitHub действительно закрыт.
 
@@ -210,7 +219,7 @@ flowchart LR
 
 ## Установка
 
-Подписанные APK лежат на странице [Releases](https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.7.0) — по одному на каждый ABI плюс
+Подписанные APK лежат на странице [Releases](https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.8.0) — по одному на каждый ABI плюс
 сборка `universal`, если вы не знаете, какой у вас. Почти всем телефонам с 2018 года нужен
 `arm64-v8a`. Рядом с каждым APK лежит отделённая GPG-подпись и открытый ключ, так что файл,
 пришедший через зеркало или мессенджер, можно проверить до установки.

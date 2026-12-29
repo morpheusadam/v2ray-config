@@ -11,6 +11,8 @@ v2rayV یک کلاینت رایگان و متن‌باز V2Ray / Xray برای �
 
 <img src="design/logo/png/mark/logo-mark-256.png" alt="v2rayV" width="110">
 
+<h3>The first AI-based VPN</h3>
+
 <p><b>بقیهٔ کلاینت‌ها سیصد سرور جلویت می‌گذارند و برایت آرزوی موفقیت می‌کنند.<br>
 این یکی سرعت خط خودت را می‌سنجد، سرورها را در برابر همان می‌آزماید، و روی اولین سروری که
 واقعاً برای تو به‌اندازهٔ کافی سریع است وصل می‌شود.</b></p>
@@ -47,7 +49,7 @@ v2rayV یک کلاینت رایگان و متن‌باز V2Ray / Xray برای �
 | پروژه | چه کار می‌کند | دریافت |
 |---|---|---|
 | **[v2ray-config](https://github.com/morpheusadam/v2ray-config)** | ساب رایگان و تست‌شده. یک Action در گیت‌هاب هر ۳ ساعت با هر کانفیگ سایت‌های واقعی را باز می‌کند، نتیجه را رتبه‌بندی می‌کند و امتیاز دسترسی از ایران و امتیاز جمعی کاربران را اضافه می‌کند. بدون ثبت‌نام. | <a href="https://morpheusadam.github.io/v2ray-config/"><img alt="Subscription links" src="https://img.shields.io/badge/Subscription%20links-00A868?style=for-the-badge"></a> |
-| **v2rayV** | برنامهٔ اندروید (فورک v2rayNG). مسابقهٔ «اول وصل شو» هدفش اتصال کارکرد در کمتر از ۲۰ ثانیه است؛ بعد یک استخر ۶ سروری و نگهبان زنده اتصال را نگه می‌دارند. نسخهٔ 2.7.0 شبکهٔ تو را یاد می‌گیرد. | <a href="https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.7.0"><img alt="Download v2rayV 2.7.0" src="https://img.shields.io/badge/Download-2.7.0-3DDC84?style=for-the-badge&logo=android&logoColor=white"></a> |
+| **v2rayV** | برنامهٔ اندروید (فورک v2rayNG). مسابقهٔ «اول وصل شو» هدفش اتصال کارکرد در کمتر از ۲۰ ثانیه است؛ بعد یک استخر ۶ سروری و نگهبان زنده اتصال را نگه می‌دارند. نسخهٔ 2.7.0 شبکهٔ تو را یاد می‌گیرد. | <a href="https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.8.0"><img alt="Download v2rayV 2.7.0" src="https://img.shields.io/badge/Download-2.8.0-3DDC84?style=for-the-badge&logo=android&logoColor=white"></a> |
 | **[v2rayN-Pro-Max](https://github.com/morpheusadam/v2ray-config/tree/main/apps/v2rayN-Pro-Max)** | برنامهٔ ویندوز، لینوکس و مک (فورک v2rayN). همان مغز Auto Mode برنامهٔ v2rayV، با رابط دسکتاپ بازطراحی‌شده. نسخهٔ 7.26.0. | <a href="https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayN-Pro-Max-7.26.0"><img alt="Download v2rayN-Pro-Max 7.26.0" src="https://img.shields.io/badge/Download-7.26.0-F15A2B?style=for-the-badge&logo=windows&logoColor=white"></a> |
 
 </div>
@@ -55,6 +57,13 @@ v2rayV یک کلاینت رایگان و متن‌باز V2Ray / Xray برای �
 ---
 
 <div dir="rtl">
+
+## تازه‌ها در 2.8.0
+
+- **سرور قبلی قبل از اتصال دوباره تست می‌شود.** با زدن دکمهٔ پاور دیگر چشم‌بسته به سرور دیروز وصل نمی‌شود؛ اول باز شدن سایت‌های واقعی و سرعتش بررسی می‌شود. اگر رد شد، سراغ بقیهٔ سرورهای سالم قبلی می‌رود و بعد جستجوی تازه شروع می‌شود.
+- **تایمر رو به بالا.** از لحظهٔ زدن دکمه از 0:00 شروع می‌شود، زیر همان دکمه، و تا پیدا شدن سرور جلو می‌رود. شمارش معکوس قبلی فقط یک حدس بود و حذف شد.
+- **صفحهٔ اصلی خلوت‌تر.** یک دکمهٔ بزرگ، وضعیت اتصال و فقط چیزهایی که هنگام اتصال لازم است. سرعت‌های سنجیده‌شده، تنظیمات حالت خودکار و فهرست سرورها زیر «جزئیات بیشتر» رفته‌اند.
+- **نسخه‌های گوشی‌های قدیمی و x86 دوباره وصل می‌شوند.** در 2.7.0 فایل‌های `armeabi-v7a`، `x86` و `x86_64` کتابخانهٔ تونل را نداشتند و موقع اتصال بسته می‌شدند.
 
 ## تازه‌ها در 2.7.0
 
@@ -73,7 +82,7 @@ v2rayV یک کلاینت رایگان و متن‌باز V2Ray / Xray برای �
 
 > [!NOTE]
 > **روزهای اول.** Auto Mode روی دستگاه واقعی سرتاسر تست شده — از فشار دکمهٔ پاور تا وصل‌شدن
-> APK های امضاشده در صفحهٔ [Releases](https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.7.0) هستند.
+> APK های امضاشده در صفحهٔ [Releases](https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.8.0) هستند.
 > مسیر جایگزین برای شبکهٔ فیلترشده (میرور اختیاری ← پروکسی‌های کشف‌شده) کامپایل و unit-test
 > شده، ولی هنوز روی شبکه‌ای که واقعاً GitHub را بسته امتحان نشده.
 
@@ -286,7 +295,7 @@ GitHub لازم داری، روی خود GitHub است.
 
 ## نصب
 
-APK های امضاشده در صفحهٔ [Releases](https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.7.0) هستند — یکی برای هر ABI، به‌علاوهٔ یک
+APK های امضاشده در صفحهٔ [Releases](https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.8.0) هستند — یکی برای هر ABI، به‌علاوهٔ یک
 build با نام `universal` اگر مطمئن نیستی گوشی‌ات کدام است. تقریباً هر گوشی‌ای از حدود ۲۰۱۸
 به بعد `arm64-v8a` می‌خواهد. کنار هر APK یک امضای GPG جدا و کلید عمومی هم هست، پس فایلی که
 از mirror یا تلگرام رسیده را می‌شود قبل از نصب بررسی کرد.

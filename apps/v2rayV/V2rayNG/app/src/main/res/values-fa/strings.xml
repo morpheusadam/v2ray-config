@@ -638,4 +638,22 @@
     <string name="widget_status_on">متصل</string>
     <string name="widget_status_off">قطع</string>
     <string name="title_import_url">درون‌ریزی قوانین از لینک (لینک داخل کلیپ‌بورد)</string>
+    <string name="stage_rechecking">تست دوبارهٔ سرور قبلی</string>
+    <string name="stage_measuring">سنجش سرعت اینترنت شما</string>
+    <string name="stage_routing">پیدا کردن مسیر</string>
+    <string name="stage_fetching">دریافت فهرست سرورها</string>
+    <string name="stage_importing">خواندن سرورها</string>
+    <string name="stage_probing">بررسی سرورهای پاسخ‌گو</string>
+    <string name="stage_tunneling">تست اتصال سرورها</string>
+    <string name="stage_measuring_servers">سنجش سرعت سرورها</string>
+    <string name="stage_done">آماده</string>
+    <string name="dashboard_scanning">در حال جستجو</string>
+    <string name="dashboard_tap_to_connect">برای اتصال بزنید</string>
+    <string name="dashboard_more">جزئیات بیشتر</string>
+    <string name="dashboard_next_connection">سرور بعدی</string>
+    <string name="dashboard_next_connection_n">سرور بعدی · %1$d از %2$d</string>
+    <string name="dashboard_line_speed">اینترنت شما</string>
+    <string name="dashboard_vpn_speed">از طریق VPN</string>
+    <string name="dashboard_reserve_exhausted">سرورهای ذخیره تمام شد؛ در حال جستجوی سرور تازه</string>
+    <string name="acc_stop_scan">توقف جستجو</string>
 </resources>

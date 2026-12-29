@@ -37,22 +37,17 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
-/** A compact switch tile. [enabled] false draws it present but inert, for the placeholder. */
 @Composable
-fun SwitchTile(
+private fun SwitchRow(
     title: String,
     subtitle: String,
     checked: Boolean,
-    enabled: Boolean,
     onCheckedChange: (Boolean) -> Unit,
-    modifier: Modifier = Modifier,
 ) {
-    SecuroCard(modifier = modifier) {
         // The whole row flips the switch: people tap the title, not the small thumb.
         Row(
             modifier = Modifier.fillMaxWidth().toggleable(
                 value = checked,
-                enabled = enabled,
                 role = Role.Switch,
                 onValueChange = onCheckedChange,
             ),
@@ -61,7 +56,7 @@ fun SwitchTile(
             Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
                 SecuroLabel(
                     text = title,
-                    color = if (enabled) Securo.Green else Securo.TextSecondary,
+                    color = Securo.TextPrimary,
                 )
                 Spacer(Modifier.height(6.dp))
                 Text(
@@ -75,20 +70,15 @@ fun SwitchTile(
             Switch(
                 checked = checked,
                 onCheckedChange = null,
-                enabled = enabled,
                 colors = SwitchDefaults.colors(
                     checkedTrackColor = Securo.Green,
                     checkedThumbColor = Securo.Background,
                     uncheckedTrackColor = Securo.Track,
                     uncheckedThumbColor = Securo.TextSecondary,
                     uncheckedBorderColor = Securo.CardBorder,
-                    disabledUncheckedTrackColor = Securo.Track,
-                    disabledUncheckedThumbColor = Securo.TextSecondary.copy(alpha = 0.5f),
-                    disabledUncheckedBorderColor = Securo.CardBorder,
                 ),
             )
         }
-    }
 }
 
 /**
@@ -114,39 +104,34 @@ fun nationalSubtitleRes(
 }
 
 /**
- * Two tiles side by side: sharing, and the national-internet switch. The second persists
+ * Two switches in one card: sharing, and national internet. The second persists
  * the national pref and shows the state the detector saw on the real line.
  */
 @Composable
-fun ShareRow(
+fun TogglesCard(
     shareEnabled: Boolean,
     onShareToggle: (Boolean) -> Unit,
     nationalEnabled: Boolean = false,
     nationalState: com.v2ray.ang.automode.national.NetworkState? = null,
     onNationalToggle: (Boolean) -> Unit = {},
 ) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(Securo.CardGap),
-    ) {
-        SwitchTile(
+    SecuroCard(Modifier.fillMaxWidth()) {
+      Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
+        SwitchRow(
             title = stringResource(R.string.dashboard_share_title),
             subtitle = stringResource(
                 if (shareEnabled) R.string.dashboard_share_on else R.string.dashboard_share_off
             ),
             checked = shareEnabled,
-            enabled = true,
             onCheckedChange = onShareToggle,
-            modifier = Modifier.weight(1f),
         )
-        SwitchTile(
+        SwitchRow(
             title = stringResource(R.string.dashboard_national_title),
             subtitle = stringResource(nationalSubtitleRes(nationalEnabled, nationalState)),
             checked = nationalEnabled,
-            enabled = true,
             onCheckedChange = onNationalToggle,
-            modifier = Modifier.weight(1f),
         )
+      }
     }
 }
 

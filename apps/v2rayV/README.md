@@ -10,6 +10,8 @@ list of dead ones. It speaks VLESS, Reality, VMess, Trojan, Shadowsocks, Hysteri
 
 <img src="design/logo/png/mark/logo-mark-256.png" alt="v2rayV logo" width="110">
 
+<h3>The first AI-based VPN</h3>
+
 <p><b>Every other client hands you three hundred servers and wishes you luck.<br>
 This one measures your line, tests servers against it, and connects on the first one that is
 actually fast enough for you.</b></p>
@@ -22,7 +24,7 @@ actually fast enough for you.</b></p>
 </p>
 
 <p>
-<a href="https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.7.0"><img alt="Releases" src="https://img.shields.io/badge/Download-2.7.0-3DDC84?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.8.0"><img alt="Releases" src="https://img.shields.io/badge/Download-2.8.0-3DDC84?style=for-the-badge&logo=android&logoColor=white"></a>
 <a href="#building-from-source"><img alt="Build from source" src="https://img.shields.io/badge/Build%20from%20source-1f1f22?style=for-the-badge&logo=gradle&logoColor=white"></a>
 <a href="https://github.com/morpheusadam/v2ray-config"><img alt="The lists it ships with" src="https://img.shields.io/badge/Subscription%20lists-00A868?style=for-the-badge"></a>
 </p>
@@ -59,10 +61,17 @@ Three projects that work together. GitHub tests the configs and ranks them. Each
 | Project | What it does | Get it |
 |---|---|---|
 | **[v2ray-config](https://github.com/morpheusadam/v2ray-config)** | Free subscription feed. A GitHub Action opens real sites through every config every 3 hours, ranks the results and adds an Iran-reachability score and a crowd score. No signup. | <a href="https://morpheusadam.github.io/v2ray-config/"><img alt="Subscription links" src="https://img.shields.io/badge/Subscription%20links-00A868?style=for-the-badge"></a> |
-| **v2rayV** | Android app (fork of v2rayNG). A connect-first race aims for a working connection in under 20 seconds, then a pool of 6 servers and a live guard keep it up. Version 2.7.0 learns your network. | <a href="https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.7.0"><img alt="Download v2rayV 2.7.0" src="https://img.shields.io/badge/Download-2.7.0-3DDC84?style=for-the-badge&logo=android&logoColor=white"></a> |
+| **v2rayV** | Android app (fork of v2rayNG). A connect-first race aims for a working connection in under 20 seconds, then a pool of 6 servers and a live guard keep it up. Version 2.7.0 learns your network. | <a href="https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.8.0"><img alt="Download v2rayV 2.7.0" src="https://img.shields.io/badge/Download-2.8.0-3DDC84?style=for-the-badge&logo=android&logoColor=white"></a> |
 | **[v2rayN-Pro-Max](https://github.com/morpheusadam/v2ray-config/tree/main/apps/v2rayN-Pro-Max)** | Windows, Linux and macOS app (fork of v2rayN). The same Auto Mode brain as v2rayV, with a redesigned desktop interface. Version 7.26.0. | <a href="https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayN-Pro-Max-7.26.0"><img alt="Download v2rayN-Pro-Max 7.26.0" src="https://img.shields.io/badge/Download-7.26.0-F15A2B?style=for-the-badge&logo=windows&logoColor=white"></a> |
 
 ---
+
+## What is new in 2.8.0
+
+- **The last server is tested again before you connect.** Pressing power no longer jumps back onto yesterday's server blindly. It is checked against real sites and for speed first; if it fails, your other known-good servers are tried, and then a new search starts.
+- **A clock that counts up.** It starts at 0:00 the moment you press power, under the button, and runs until a server is found. The old countdown was a guess and is gone.
+- **A calmer home screen.** One large button, your status, and only what you need while connected. Measured speeds, Auto Mode settings and the server pool are folded under "More details".
+- **APKs for older phones and x86 connect again.** The `armeabi-v7a`, `x86` and `x86_64` files of 2.7.0 lacked the tunnel library and closed while connecting.
 
 ## What is new in 2.7.0
 
@@ -77,7 +86,7 @@ Three projects that work together. GitHub tests the configs and ranks them. Each
 
 > [!NOTE]
 > **Early days.** Auto Mode is verified end to end on a real device. Signed APKs are on the
-> [Releases](https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.7.0) page. The censored-network fallback (an optional mirror →
+> [Releases](https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.8.0) page. The censored-network fallback (an optional mirror →
 > discovered proxies) compiles and is unit-tested, but has not been exercised on a network
 > that actually blocks GitHub.
 
@@ -334,8 +343,8 @@ radio with the source fetches would measure the line as slower than it is and qu
 the bar every server is then judged against. A cached measurement (six hours, per network)
 skips it entirely.
 
-While it runs you get a countdown and a seven-step timeline rather than a spinner, so a slow
-step is visible as a slow step instead of as a hang. Each run ends by naming where its own
+While it runs you get a clock counting up from 0:00 and the name of the current step rather
+than a spinner, so a slow step is visible as a slow step instead of as a hang. Each run ends by naming where its own
 wall clock went — `line 8.1s · fetch 7.6s · probe 19.8s · …` — which is also how you find out
 which rung of the route ladder worked on a network that blocks the first one.
 
@@ -343,13 +352,13 @@ which rung of the route ladder worked on a network that blocks the first one.
 
 ## The dashboard
 
-It opens on an instrument panel, not a server list: connection state, live throughput,
-session traffic, exit IP with its flag, an elapsed timer, and the Auto Mode button on one
-screen. The server list is one swipe to the right.
+It opens on one large power button, not a server list. The clock sits right under it: how
+long the search has been going, then how long you have been connected. While connected you
+also see the exit country and IP, live throughput and connection health. The server list is
+one swipe away, or the button at the top.
 
-Fixed dark, drawn on Canvas — segmented tick rings, bars and sparklines, quantised on
-purpose so a jittering measurement reads as an instrument rather than claiming precision it
-does not have.
+Measured speeds, Auto Mode settings, golden servers and the live pool are folded under "More
+details". The screen is always dark and works right to left.
 
 A remote **notice slot** can carry an announcement or an in-app update prompt. Its normal
 state is drawing nothing at all: no file, no network, malformed JSON, wrong version and
@@ -362,6 +371,7 @@ dismissed all end the same way — an empty slot.
 | | |
 |---|---|
 | **Connects on the first thing that works, then upgrades** | Measuring honestly takes about eighty seconds, and a user who just pressed a button should not spend them offline. The first server proved to carry a real request connects immediately; the run continues and replaces it once something has been measured. The provisional pick is itself in the speed test, so the usual outcome is that it wins its own slot and nothing moves. |
+| **Tests the last server again** | A server that worked yesterday may be blocked or slow today. Pressing power sends it through the same connectivity and speed gate as a new one, with a 4 second head start; the other known-good servers follow, and a full search only starts when none of them pass. |
 | **Notices when the line underneath moves** | Wi-Fi to mobile data, or a new address from the same carrier. It rebuilds the core and then asks the tunnel for a real request, because a core that reports itself running is not the same claim as a connection that works. |
 | **Says when the clock is the problem** | VMess and VLESS authenticate with a timestamp, so a drifted clock fails against every server and looks exactly like several hundred dead ones. The skew is read from the `Date` header of requests already being made. |
 | **Keeps a reserve** | Ten tested servers, refreshed on a schedule and never while the tunnel is up. |
@@ -385,7 +395,7 @@ the entire server list.
 
 ## Install
 
-Signed APKs are on the [Releases](https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.7.0) page — one per ABI, plus a `universal`
+Signed APKs are on the [Releases](https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.8.0) page — one per ABI, plus a `universal`
 build if you are unsure which your phone is. Most phones since about 2018 want `arm64-v8a`.
 Each APK ships with a detached GPG signature and the public key, so a download that came via
 a mirror or a chat app can be checked before it is installed.
@@ -587,4 +597,4 @@ If this project is useful to you, a star helps other people find it.
 
 ---
 
-Prebuilt releases: https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.7.0 (binaries are not stored in this folder).
+Prebuilt releases: https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.8.0 (binaries are not stored in this folder).

@@ -5,6 +5,8 @@ import java.io.Serializable
 /** Command sent to [com.v2ray.ang.service.AutoModeRunService]. */
 data class AutoModeMessage(
     val key: Int,
+    /** Start only: test the last server again first, and stop there when it still passes. */
+    val recheckFirst: Boolean = false,
 ) : Serializable
 
 /**

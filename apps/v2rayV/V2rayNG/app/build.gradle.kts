@@ -61,8 +61,8 @@ android {
         // the reserve pulse, which is why the minor number moves: the app now checks
         // between runs whether the servers it kept still work, instead of counting rows and
         // assuming they do.
-        versionCode = 750
-        versionName = "2.7.0"
+        versionCode = 751
+        versionName = "2.8.0"
 
         val abiFilterList = (properties["ABI_FILTERS"] as? String)?.split(';')
         splits {

@@ -2,16 +2,13 @@ package com.v2ray.ang.ui.dashboard
 
 import java.util.Locale
 
-/**
- * Everything the dashboard draws.
- *
- * [downSamples] and [upSamples] are the rolling window behind the traces; they are held
- * here rather than in the composable so a trip through the server list does not wipe the
- * history the moment the screen comes back.
- */
+/** Everything the dashboard draws. */
 data class DashboardState(
     val connected: Boolean = false,
     val connecting: Boolean = false,
+
+    /** elapsedRealtime of the power press, or of the run the screen found going; 0 when nothing is being looked for. */
+    val searchStartedAt: Long = 0,
     /** ISO country code measured through the tunnel, or null before the lookup lands. */
     val country: String? = null,
     val ipAddress: String? = null,
@@ -20,8 +17,6 @@ data class DashboardState(
     val upSpeed: Long = 0,
     val downTotal: Long = 0,
     val upTotal: Long = 0,
-    val downSamples: List<Long> = emptyList(),
-    val upSamples: List<Long> = emptyList(),
 
     /**
      * The two measured figures the bottom row shows, in MB/s: what this connection does on
@@ -33,15 +28,6 @@ data class DashboardState(
      */
     val lineMbps: Double = 0.0,
     val vpnMbps: Double = 0.0,
-
-    /**
-     * A measurement in flight, in MB/s, shown live in the top row while Auto Mode runs.
-     * The tunnel's own counters read zero throughout a run — the traffic belongs to
-     * throwaway cores, not the tunnel — so without this the meters sit dead for minutes
-     * during the one part of the app that is visibly working hardest.
-     */
-    val testingMbps: Double = 0.0,
-    val testing: Boolean = false,
 
     /**
      * What the slot at the bottom of the screen should say, or null for the normal case of
@@ -70,14 +56,7 @@ data class DashboardState(
     /** Where the selected server sits in the reserve, 1-based, and how many there are. */
     val reservePosition: Int = 0,
     val reserveTotal: Int = 0,
-) {
-    /** Peak seen this session, which is what the meters are scaled against. */
-    val peakDown: Long get() = downSamples.maxOrNull() ?: 0L
-    val peakUp: Long get() = upSamples.maxOrNull() ?: 0L
-}
-
-/** Number of ticks kept for the traces. At one per second this is a two-minute window. */
-const val SAMPLE_WINDOW = 120
+)
 
 private const val MB = 1024.0 * 1024.0
 private const val GB = MB * 1024.0
@@ -108,18 +87,6 @@ fun volumeUnit(bytes: Long): String = if (bytes >= GB) "GB" else "MB"
  */
 fun formatMeasured(mbPerSecond: Double): String =
     if (mbPerSecond <= 0.0) "—" else String.format(Locale.US, "%.1f", mbPerSecond)
-
-/** Elapsed time as hh:mm:ss, which is what the status card shows. */
-fun formatElapsed(millis: Long): String {
-    val totalSeconds = (millis / 1000).coerceAtLeast(0)
-    return String.format(
-        Locale.US,
-        "%02d:%02d:%02d",
-        totalSeconds / 3600,
-        (totalSeconds % 3600) / 60,
-        totalSeconds % 60,
-    )
-}
 
 /**
  * Turns a two-letter country code into its flag emoji by mapping each letter onto its

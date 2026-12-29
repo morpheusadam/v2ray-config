@@ -9,6 +9,8 @@ v2rayV 是一个免费开源的安卓 V2Ray / Xray 客户端，做给那些用�
 
 <img src="design/logo/png/mark/logo-mark-256.png" alt="v2rayV" width="110">
 
+<h3>The first AI-based VPN</h3>
+
 <p><b>别的客户端丢给你三百个节点，然后祝你好运。<br>
 这个先量你自己的线路，再拿节点跟它比，最后连上第一个对你来说真的够快的。</b></p>
 
@@ -42,10 +44,17 @@ v2rayV 是一个免费开源的安卓 V2Ray / Xray 客户端，做给那些用�
 | 项目 | 作用 | 获取 |
 |---|---|---|
 | **[v2ray-config](https://github.com/morpheusadam/v2ray-config)** | 免费的已验证订阅源。GitHub Action 每 3 小时通过每个配置打开真实网站，对结果排序，并加上伊朗可达性评分和用户反馈评分。无需注册。 | <a href="https://morpheusadam.github.io/v2ray-config/"><img alt="Subscription links" src="https://img.shields.io/badge/Subscription%20links-00A868?style=for-the-badge"></a> |
-| **v2rayV** | Android 应用（v2rayNG 的分支）。“先连上再说”的竞速机制力求在 20 秒内建立可用连接，之后由 6 台服务器的连接池和实时守护维持。2.7.0 版会学习你的网络。 | <a href="https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.7.0"><img alt="Download v2rayV 2.7.0" src="https://img.shields.io/badge/Download-2.7.0-3DDC84?style=for-the-badge&logo=android&logoColor=white"></a> |
+| **v2rayV** | Android 应用（v2rayNG 的分支）。“先连上再说”的竞速机制力求在 20 秒内建立可用连接，之后由 6 台服务器的连接池和实时守护维持。2.7.0 版会学习你的网络。 | <a href="https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.8.0"><img alt="Download v2rayV 2.7.0" src="https://img.shields.io/badge/Download-2.8.0-3DDC84?style=for-the-badge&logo=android&logoColor=white"></a> |
 | **[v2rayN-Pro-Max](https://github.com/morpheusadam/v2ray-config/tree/main/apps/v2rayN-Pro-Max)** | Windows、Linux 和 macOS 应用（v2rayN 的分支）。与 v2rayV 相同的 Auto Mode 大脑，界面经过重新设计。版本 7.26.0。 | <a href="https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayN-Pro-Max-7.26.0"><img alt="Download v2rayN-Pro-Max 7.26.0" src="https://img.shields.io/badge/Download-7.26.0-F15A2B?style=for-the-badge&logo=windows&logoColor=white"></a> |
 
 ---
+
+## 2.8.0 的新内容
+
+- **连接前会重新测试上次的服务器。**按下电源键不再盲目连回昨天的服务器，而是先检查真实网站能否打开以及速度是否合格；不合格就尝试其他已知可用的服务器，再开始新的搜索。
+- **正向计时。**按下按钮的瞬间从 0:00 开始，显示在按钮下方，直到找到服务器。旧的倒计时只是估算，已移除。
+- **更简洁的主屏幕。**一个大按钮、连接状态，以及连接时真正需要的信息。测得的速度、自动模式设置和服务器池都收进了“More details”。
+- **旧手机和 x86 的 APK 恢复可用。**2.7.0 的 `armeabi-v7a`、`x86` 和 `x86_64` 安装包缺少隧道库，连接时会闪退。
 
 ## 2.7.0 的新内容
 
@@ -60,7 +69,7 @@ v2rayV 是一个免费开源的安卓 V2Ray / Xray 客户端，做给那些用�
 
 > [!NOTE]
 > **早期阶段。** Auto Mode 已在真机上完整验证。已签名的
-> APK 发在 [Releases](https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.7.0) 页面。被封锁网络下的备用路径（可选镜像 → 发现的代理）能编译、
+> APK 发在 [Releases](https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.8.0) 页面。被封锁网络下的备用路径（可选镜像 → 发现的代理）能编译、
 > 有单元测试，但还没有在真正封锁 GitHub 的网络里跑过。
 
 ## 为什么会有这个东西
@@ -191,7 +200,7 @@ Auto Mode 按钮，全在一屏里。节点列表向右滑一下就是。
 
 ## 安装
 
-已签名的 APK 发在 [Releases](https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.7.0) 页面 —— 每个 ABI 一个，另外还有一个 `universal`
+已签名的 APK 发在 [Releases](https://github.com/morpheusadam/v2ray-config/releases/tag/v2rayV-2.8.0) 页面 —— 每个 ABI 一个，另外还有一个 `universal`
 构建，适合不确定自己手机架构的人。2018 年之后的手机基本都要 `arm64-v8a`。每个 APK 旁边都附有
 分离式 GPG 签名和公钥，所以通过镜像或聊天软件拿到的文件可以在安装前先校验。
 

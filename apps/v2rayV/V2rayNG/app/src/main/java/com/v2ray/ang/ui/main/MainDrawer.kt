@@ -159,7 +159,7 @@ private fun DrawerHeader() {
             .height(168.dp)
             .background(
                 Brush.verticalGradient(
-                    listOf(Securo.GreenDim.copy(alpha = 0.28f), Securo.Background)
+                    listOf(Securo.Green.copy(alpha = 0.14f), Securo.Background)
                 )
             )
     ) {

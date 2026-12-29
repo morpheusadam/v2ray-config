@@ -1,5 +1,6 @@
 package com.v2ray.ang.ui.main
 
+import android.app.Activity
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -27,7 +28,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
+import androidx.core.view.WindowCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.v2ray.ang.dto.entities.ProfileItem
 import com.v2ray.ang.ui.compose.LocalDarkTheme
@@ -61,6 +64,17 @@ fun MainScreen(
     // furniture, reachable by accident. It is now somewhere you go on purpose, from the
     // dashboard or the drawer, and the dashboard is the whole of the main screen.
     var showServers by rememberSaveable { mutableStateOf(false) }
+
+    // The dashboard is dark in either theme, so its system bar icons have to be light in either.
+    val lightBars = !LocalDarkTheme.current && showServers
+    val view = LocalView.current
+    LaunchedEffect(lightBars) {
+        val window = (view.context as? Activity)?.window ?: return@LaunchedEffect
+        WindowCompat.getInsetsController(window, view).apply {
+            isAppearanceLightStatusBars = lightBars
+            isAppearanceLightNavigationBars = lightBars
+        }
+    }
 
     // The drawer wraps the content rather than living inside it. A modal drawer nested in a
     // horizontally scrolling page anchors itself to that page's moving origin, which left
@@ -102,9 +116,6 @@ fun MainScreen(
             DashboardScreen(
                 state = uiState.dashboard,
                 autoModeRunning = uiState.autoMode.running,
-                autoModeMessage = uiState.autoMode.message,
-                autoModeRemaining = formatRemaining(uiState.autoMode.remainingMillis),
-                autoModeRemainingMillis = uiState.autoMode.remainingMillis,
                 autoModeStage = uiState.autoMode.stage,
                 onTogglePower = { onAction(MainAction.ToggleService) },
                 onNextConnection = { mainViewModel.nextConnection() },
@@ -125,13 +136,6 @@ fun MainScreen(
             )
         }
     }
-}
-
-/** Blank rather than "0:00" before a stage has produced a figure to project. */
-private fun formatRemaining(remainingMillis: Long): String {
-    if (remainingMillis <= 0) return ""
-    val totalSeconds = remainingMillis / 1000
-    return "%d:%02d".format(totalSeconds / 60, totalSeconds % 60)
 }
 
 @Composable
@@ -327,6 +331,7 @@ private fun ServerListScreen(
                     isRunning = isRunning,
                     isDarkTheme = isDarkTheme,
                     autoMode = uiState.autoMode,
+                    searchStartedAt = uiState.dashboard.searchStartedAt,
                     onAutoModeSettings = { onNavigate(MainDestination.AutoMode) },
                     onAction = onAction
                 )

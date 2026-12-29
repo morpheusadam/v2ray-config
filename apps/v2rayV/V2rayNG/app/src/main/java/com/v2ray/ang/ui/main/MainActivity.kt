@@ -255,8 +255,10 @@ class MainActivity : HelperBaseComponentActivity() {
             LauncherManager.stopService(this)
             return
         }
-        if (state.autoMode.running) {
-            mainViewModel.onAction(MainAction.ToggleAutoMode)
+        if (state.autoMode.running || state.dashboard.connecting) {
+            // Either half may be under way, or both: the run, and the tunnel it already chose.
+            if (state.autoMode.running) mainViewModel.onAction(MainAction.ToggleAutoMode)
+            if (mainViewModel.endTunnelStart()) LauncherManager.stopService(this)
             return
         }
         if (SettingsManager.isVpnMode()) {
@@ -271,14 +273,12 @@ class MainActivity : HelperBaseComponentActivity() {
     }
 
     /**
-     * One press, two paths: connect to the server that is ready, or go and find one.
-     *
-     * Auto Mode leaves a reserve behind precisely so that the second path is rare — it is
-     * the first run on a new install, or a return after every kept server has died. Every
-     * press after that takes the first branch and connects immediately.
+     * A server the user added by hand is theirs to connect to. Anything else is only known to
+     * have worked at some earlier time, so it is tested again (reachable and fast enough) before
+     * it goes live; the run starts with the last server and searches only when that fails.
      */
     private fun connectOrFindServer() {
-        if (mainViewModel.hasReadyServer()) {
+        if (mainViewModel.isHandAddedSelected()) {
             startV2Ray()
         } else {
             mainViewModel.connectViaAutoMode()
@@ -301,6 +301,7 @@ class MainActivity : HelperBaseComponentActivity() {
         ) {
             checkAndRequestPermission(PermissionType.ACCESS_LOCAL_NETWORK) {}
         }
+        mainViewModel.beginTunnelStart()
         LauncherManager.startService(this)
     }
 

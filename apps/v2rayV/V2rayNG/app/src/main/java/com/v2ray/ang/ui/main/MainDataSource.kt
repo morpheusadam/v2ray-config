@@ -75,7 +75,7 @@ interface MainDataSource : Closeable {
     fun cancelAllPing()
     fun testCurrentServerRealPing()
 
-    fun startAutoMode()
+    fun startAutoMode(recheckFirst: Boolean)
     fun cancelAutoMode()
     fun queryAutoMode()
 
@@ -83,7 +83,7 @@ interface MainDataSource : Closeable {
      * True when a server is selected and usable right now, so pressing power can connect
      * instead of having to go and find one first.
      */
-    fun hasReadyServer(): Boolean
+    fun isHandAddedSelected(): Boolean
 
     /** Starts the tunnel on [guid], selecting it first. Does nothing if one is already up. */
     fun startTunnel(guid: String)

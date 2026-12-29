@@ -679,4 +679,7 @@ A mirror serves the same files from somewhere else — but whoever runs it then 
     <string name="widget_status_on">Connected</string>
     <string name="widget_status_off">Disconnected</string>
     <string name="title_import_url">Import rulesets from URL (clipboard link)</string>
+    <string name="stage_rechecking">Testing your last server again</string>
+    <string name="dashboard_tap_to_connect">Tap to connect</string>
+    <string name="dashboard_more">More details</string>
 </resources>
