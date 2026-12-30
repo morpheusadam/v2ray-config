@@ -1777,6 +1777,8 @@ https://github.com/V2RayRoot/V2Root
 https://github.com/V2RayRoot/V2Root-ConfigPilot
 https://github.com/v2rayshop/v2rayshop
 https://github.com/v2rayssshare/clashnodeshare
+https://github.com/v2RayTun-Windows-VPN-Setup-2026/v2RayTun-Windows-Network-Client-2026
+https://github.com/v2RayTun-Xray-Client-Windows-2026/v2RayTun-Windows-Proxy-Configuration-2026
 https://github.com/V2route/v2ray-installation
 https://github.com/VadimAib/proxy-curator
 https://github.com/VadimOnix/xray-decky
@@ -1878,8 +1880,8 @@ https://github.com/xLyouLx/Filter-duplicates-key
 https://github.com/xLyouLx/SNI-sub-filter
 https://github.com/xmeng-cx/ipv6-socks-panelv3
 https://github.com/xmwengxing/CFPilot
-https://github.com/xno1n/NEXORA
 https://github.com/xno1n/nexora
+https://github.com/xno1n/NEXORA
 https://github.com/xpersian/zarib-config
 https://github.com/Xpos587/vless-sub-server
 https://github.com/xsmac/ClashX-V2Ray-TopFreeProxy
