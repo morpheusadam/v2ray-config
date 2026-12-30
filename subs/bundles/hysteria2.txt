@@ -1,6 +1,6 @@
 # format: v1
-# hysteria2 — 2030 configs, generated 2026-12-29T23:41:45Z by harvest.py
-# hysteria2 only, best source first. Verified first, dead/whitelist-only removed (2026-12-29T23:41:44Z).
+# hysteria2 — 2027 configs, generated 2026-12-30T06:30:48Z by harvest.py
+# hysteria2 only, best source first. Verified first, dead/whitelist-only removed (2026-12-30T06:30:46Z).
 # Built from sources this project fetched, decoded and scored itself.
 # https://github.com/morpheusadam/v2ray-config
 
@@ -32,7 +32,6 @@ hysteria2://7afc60e328294e377a62701d4678e4d0@129.153.202.120:443?insecure=1&secu
 hysteria2://6345ee32-7b62-4584-902d-07cfe588a02e@89.37.192.54:443?sni=ro-87-58-205-146.sslip.io
 hysteria2://HowdyHysteria2023w0W@51.15.19.206:8443?insecure=1&obfs=salamander&obfs-password=HysteriaHowdy&sni=hysteria.udpgw.com
 hysteria2://a1af96a453698e684a4837a5112cb1b2@129.153.220.80:443?sni=www.bing.com&path=%2f&allow_insecure=1
-hysteria2://f02a875a-844b-44ed-9052-fb122ad88473@74.0.60.46:443?sni=nld3.pink-service.ru
 hysteria2://usqmqUKJFIlCmvkCNSY64L3k@8.209.247.109:443/?insecure=1&sni=bing.com
 hysteria2://capadm0121188a%3A7GwCxrA3X6hhmf5ivbcHqNUl@66.70.179.198:8444?insecure=1&obfs=salamander&obfs-password=KCxd7iT2uwrrWvLM&security=tls&sni=vpn.local#@Ariston_ch-72ms
 hysteria2://capadm0121188a%3A7GwCxrA3X6hhmf5ivbcHqNUl@66.70.179.198:8445?insecure=1&obfs=salamander&obfs-password=KCxd7iT2uwrrWvLM&sni=vpn.local#@Ariston_ch-115ms
@@ -800,7 +799,6 @@ hysteria2://8d9ddfb4-7583-45b3-acf1-5343db385a38@sg09.459292.xyz:30003/?insecure
 hysteria2://8d9ddfb4-7583-45b3-acf1-5343db385a38@fdbvafbavab.459921.xyz:8443/?insecure=1&sni=localhost#%E6%96%B0%E5%8A%A0%E5%9D%A110aws
 hysteria2://8d9ddfb4-7583-45b3-acf1-5343db385a38@sg11.459921.xyz:8080/?insecure=1&sni=sg11.459921.xyz#%E6%96%B0%E5%8A%A0%E5%9D%A111aws
 hysteria2://8d9ddfb4-7583-45b3-acf1-5343db385a38@sg19.459921.xyz:8080/?insecure=1&sni=sg19.459921.xyz#%E6%96%B0%E5%8A%A0%E5%9D%A112aws
-hysteria2://8d9ddfb4-7583-45b3-acf1-5343db385a38@sg21.459921.xyz:8080/?insecure=1&sni=sg21.459921.xyz#%E6%96%B0%E5%8A%A0%E5%9D%A113aws
 hysteria2://8d9ddfb4-7583-45b3-acf1-5343db385a38@dfsbqwca.459921.xyz:8080/?insecure=1&sni=sg21.459921.xyz#%E6%96%B0%E5%8A%A0%E5%9D%A114aws
 hysteria2://8d9ddfb4-7583-45b3-acf1-5343db385a38@dfvbiajbacs.459921.xyz:8080/?insecure=1&sni=sg21.459921.xyz#%E6%96%B0%E5%8A%A0%E5%9D%A115aws
 hysteria2://8d9ddfb4-7583-45b3-acf1-5343db385a38@dbb53608.459921.xyz:8443/?insecure=1&sni=localhost#%E7%BE%8E%E5%9B%BD01aws
@@ -1061,7 +1059,6 @@ hy2://b8bd42a9-551f-419d-b70d-4aefdd2cb074@108.181.23.255:443?mport=20000-55000&
 hy2://a914681a-8dda-4c98-8468-c313f5539b14@213.35.99.16:2056?insecure=1&sni=sg3.eyucdn.xyz#🔒
 hy2://c5e6f43c-6f0e-4112-bb97-ed0dba4582d7@1.162.136.28:30001?insecure=1&sni=tw1-vds14.anyhk.co#🔒
 hy2://dec336f6-e5da-40f4-a4de-986c7b34d587@202.61.241.142:2056?insecure=1&sni=de2.eyucdn.xyz#🔒
-hysteria://185.22.155.71:10803?upmbps=1000&downmbps=1000&auth=dongtaiwang.com&insecure=1&peer=www.bing.com&alpn=h3#🔒
 hy2://53bdfd4a-7f38-4cb6-b07e-49974de1a800@160.22.156.7:22106?insecure=1&sni=www.bing.com#🔒
 hy2://c0b2490e-2625-4b9c-b766-50fff8b92a21@193.123.76.84:35000?insecure=1&sni=www.apple.com#🔒
 hy2://4de5bc14-2c4d-4321-8d95-e6ff3bf0f91a@1.170.228.14:16666?insecure=1#🔒
