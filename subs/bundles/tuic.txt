@@ -1,6 +1,6 @@
 # format: v1
-# tuic — 264 configs, generated 2026-12-30T23:23:58Z by harvest.py
-# tuic only, best source first. Verified first, dead/whitelist-only removed (2026-12-30T23:23:56Z).
+# tuic — 263 configs, generated 2026-12-30T23:41:20Z by harvest.py
+# tuic only, best source first. Verified first, dead/whitelist-only removed (2026-12-30T23:41:17Z).
 # Built from sources this project fetched, decoded and scored itself.
 # https://github.com/morpheusadam/v2ray-config
 
@@ -217,7 +217,6 @@ tuic://383737a2-a196-44b6-a9ac-4f8cc23c9637:383737a2-a196-44b6-a9ac-4f8cc23c9637
 tuic://3cf62ed3-f3b4-4c4a-b371-0829d506338f:siEk2SjZFG@31.58.214.130:2087?congestion_control=bbr&udp_relay_mode=native&alpn=%5B%22h3&sni=ghasem.kotlet.org&allowInsecure=1#%5B%F0%9F%87%AC%F0%9F%87%A7%20GB%5D%20TUIC%20%7C%20src%3Asub-88b8ecacfa
 tuic://a0ebeed3-30ab-44bc-a6dc-33039a164694:a0ebeed3-30ab-44bc-a6dc-33039a164694@146.235.218.148:29337?congestion_control=bbr&udp_relay_mode=native&sni=sanjose-live.biny.eu.org&alpn=h3#%5B%F0%9F%8C%90%20XX%5D%20TUIC%20%7C%20src%3Acoldwater-all
 tuic://7ce74b92-c4f3-4b1e-b666-16d91683169f:7ce74b92-c4f3-4b1e-b666-16d91683169f@194.87.198.32:14536?congestion_control=bbr&udp_relay_mode=native&sni=apple.com&alpn=h3&allow_insecure=1&path=%2F#%5B%F0%9F%87%A7%F0%9F%87%B7%20BR%5D%20TUIC%20%7C%20src%3Asub-88b8ecacfa
-tuic://267f1917-69d4-463a-a8f2-4c4ab029483e:tuicircf1@sh.itmhus.xyz:35000?congestion_control=bbr&udp_relay_mode=native&alpn=h3%2Cspdy%2F3.1&allow_insecure=1&path=%2F#%5B%F0%9F%8C%90%20XX%5D%20TUIC%20%7C%20src%3Acoldwater-all
 tuic://544b010e-03d0-496b-8a52-4f82dfeceaa3:JoinTelegram--IP_CF--@192.210.175.44:443?congestion_control=bbr&alpn=h3%2Cspdy%2F3.1&udp_relay_mode=native&allow_insecure=1#%5B%F0%9F%8C%90%20XX%5D%20TUIC%20%7C%20src%3Acoldwater-all
 tuic://e212986c-65d2-4ea2-8489-fc504f71ab1b:e212986c-65d2-4ea2-8489-fc504f71ab1b@107.174.196.235:16367?congestion_control=bbr&udp_relay_mode=native&sni=www.microsoft.com&alpn=h3&allow_insecure=1&path=%2F#%5B%F0%9F%87%BA%F0%9F%87%B8%20US%5D%20TUIC%20%7C%20src%3Asub-88b8ecacfa
 tuic://80747420-96c4-4a2f-83e6-eea4e46beb09:80747420-96c4-4a2f-83e6-eea4e46beb09@188.114.99.137:41053?congestion_control=cubic&udp_relay_mode=native&security=tls&sni=drhystuichdfy.samanidempire.org&alpn=h3#%5B%F0%9F%87%B8%F0%9F%87%AA%20SE%5D%20TUIC%20%7C%20src%3Asub-88b8ecacfa

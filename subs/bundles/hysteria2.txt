@@ -1,6 +1,6 @@
 # format: v1
-# hysteria2 — 2046 configs, generated 2026-12-30T23:23:57Z by harvest.py
-# hysteria2 only, best source first. Verified first, dead/whitelist-only removed (2026-12-30T23:23:56Z).
+# hysteria2 — 2041 configs, generated 2026-12-30T23:41:19Z by harvest.py
+# hysteria2 only, best source first. Verified first, dead/whitelist-only removed (2026-12-30T23:41:17Z).
 # Built from sources this project fetched, decoded and scored itself.
 # https://github.com/morpheusadam/v2ray-config
 
@@ -442,7 +442,6 @@ hy2://H7mP2xY9kJ4nQ9wR5tF6vB3z@vpn-sg-002.fastervpn.world:443?insecure=1&sni=css
 hysteria2://umnDU7jgFYUjpVjVM2sW9HL0rRYLJNgzVwRu2HzWEhyZKkRx@144.31.93.173:443/?insecure=1&sni=germany1.h2corp.local#%F0%9F%8F%B3%EF%B8%8F%20ShatakVPN%20113711
 hysteria2://ae35dcfe-cc95-4f17-bcf6-e402a36fc3af@192.144.78.239:8443?obfs=salamander&obfs-password=7a8263d549b8c5dad3c00054d088653e&sni=vpn-rating.space#%40filembad`
 hysteria2://61c4be90-6235-11ec-a8bf-f23c91cfbbc9@d158cca3-tmm5c0-tr9h64-1f1f1.hk3.hyhuawei.com:443#Rose%20%7C%20%F0%9F%87%AD%F0%9F%87%B0%20HK%20%7C%20HYSTERIA2%20%7C%202300
-hysteria2://b1490307-d693-4392-8f32-a3f7cc139202@193.233.127.209:443?sni=trendslate.nem-osh-rkp.net#Rose%20%7C%20%F0%9F%87%B7%F0%9F%87%BA%20RU%20%7C%20HYSTERIA2%20%7C%202326
 hysteria2://b71c9fb5-fcdd-427e-816a-15dd2e511829@kz1.my-cdn.org:443?sni=kz1.my-cdn.org#Rose%20%7C%20%F0%9F%87%B0%F0%9F%87%BF%20KZ%20%7C%20HYSTERIA2%20%7C%203154
 hysteria2://V2rayyngvpn@45.141.148.212:24081?obfs=salamander&obfs-password=V2RayyNGvpn&pinSHA256=75ea66893ffc308e285d4ab765750a26d0cc91c8493fbf67eac1467d8f3e8717&sni=Play.google.com#Rose%20%7C%20%F0%9F%87%B9%F0%9F%87%B7%20TR%20%7C%20HYSTERIA2%20%7C%203155
 hysteria2://58cdc3b0-6ea8-4995-9329-6b93919b6d7d@edge-ru8.dataload-cdn.ru:8446?sni=edge-ru8.dataload-cdn.ru#Rose%20%7C%20%F0%9F%87%A9%F0%9F%87%AA%20DE%20%7C%20HY2%20%7C%203156
@@ -606,7 +605,6 @@ hysteria2://29ac9b7e-b5ef-42e6-8c11-00441d6af76f@1.162.146.24:51373?insecure=1&s
 hysteria2://b98d8e6b-07a5-443f-913c-7dac6f0393dd@meiyou-sg.jiumaojiu.org:20522?mport=20501-20599&insecure=0#%5B%F0%9F%8C%90%20XX%5D%20Hysteria2%20%7C%20src%3Amorpheus-hysteria2
 hysteria2://Yet-Another-Public-Config-1@yapc-1.adamhayward.co.uk:36300?security=tls&obfs=salamander&obfs-password=Yet-Another-Public-Config-1&insecure=0&sni=YAPC-1.afshin.ir#%5B%F0%9F%8C%90%20XX%5D%20Hysteria2%20%7C%20src%3Aelf2017spring-configshub
 hysteria2://H7mP2xY9kJ4nQ8wR5tF6vB3z@hy2.466688.xyz:443?sni=https%3A%2F%2Ft.me%2Fdaily_free_vpn#%5B%F0%9F%87%AD%F0%9F%87%B0%20HK%5D%20Hysteria2%20%7C%20src%3Amorpheus-hysteria2
-hysteria2://547e05a0-2e59-4712-b9f9-dedb10293d83@91.149.203.106:2056?insecure=1&sni=uk1.xiaoliyu.us#%5B%F0%9F%8C%90%20XX%5D%20Hysteria2%20%7C%20src%3Acoldwater-all
 hysteria2://7e68e32f-8015-4f37-9082-70e8b0b58043@3.35.131.88:443?sni=www.bing.com#%5B%F0%9F%87%B0%F0%9F%87%B7%20KR%5D%20Hysteria2%20%7C%20src%3Amorpheus-hysteria2
 hysteria2://2429bee3-e0c1-47dd-b420-75e6512b184b@155.248.219.28:30300?insecure=1&sni=www.bing.com#%5B%F0%9F%8C%90%20XX%5D%20Hysteria2%20%7C%20src%3Amorpheus-hysteria2
 hysteria2://642dc0b9-6481-4d84-ad60-3586e870f263@xg.xn--mes13n8pi8x2b.shop:21072?mport=21001-21999&insecure=0#%5B%F0%9F%8C%90%20XX%5D%20Hysteria2%20%7C%20src%3Amorpheus-hysteria2
@@ -904,7 +902,6 @@ hy2://5339eeb6-b57e-4236-be2e-43deb3eccfdf@cmcc.abyssvpn.com:31116?insecure=1
 hy2://5339eeb6-b57e-4236-be2e-43deb3eccfdf@cucc.abyssvpn.com:31129?insecure=1
 hy2://537d7098-fdbe-11ef-8ebc-f23c93141fad@14ff4864-t4x400-tcjtj6-d70y.la.shifen.uk:1743?sni=14ff4864-t4x400-tcjtj6-d70y.la.shifen.uk
 hy2://537d7098-fdbe-11ef-8ebc-f23c93141fad@eca509d2-t56dc0-tcjtj6-d70y.la.shifen.uk:443?mport=20000-50000&sni=eca509d2-t56dc0-tcjtj6-d70y.la.shifen.uk
-hy2://547e05a0-2e59-4712-b9f9-dedb10293d83@141.148.200.80:2052?insecure=1&sni=in1.xiaoliyu.us
 hy2://547e05a0-2e59-4712-b9f9-dedb10293d83@166.88.164.181:2056?insecure=1&sni=bra1.xiaoliyu.us
 hy2://547e05a0-2e59-4712-b9f9-dedb10293d83@166.88.164.187:2052?insecure=1&sni=us3.xiaoliyu.us
 hy2://547e05a0-2e59-4712-b9f9-dedb10293d83@166.88.228.144:2052?insecure=1&sni=fr1.xiaoliyu.us
@@ -1714,7 +1711,6 @@ hysteria2://2b195c17-5ff5-4b0d-a809-210b92212394@mumbai-2.nezhasu.com:443?insecu
 hysteria2://df7bed3c-06eb-11f0-8ebc-f23c93141fad@9edb1f6e-t56dc0-t9lxaa-1glq.la.shifen.uk:443?insecure=0&sni=9edb1f6e-t56dc0-t9lxaa-1glq.la.shifen.uk#⚡
 hysteria2://2429bee3-e0c1-47dd-b420-75e6512b184b@129.153.59.26:30300?insecure=1&sni=www.bing.com#⚡
 hysteria2://2b195c17-5ff5-4b0d-a809-210b92212394@sanjose.nezhasu.com:443?insecure=1&sni=SanJose.nezhasu.com#⚡
-hysteria2://2b195c17-5ff5-4b0d-a809-210b92212394@falankefu1.nezhasu.com:443?insecure=1&sni=falankefu1.nezhasu.com#⚡
 hysteria2://907d9a05-3bd2-4b44-b1f9-4f26dba76f88@85.208.9.189:44001?insecure=1&sni=www.bing.com#⚡
 hysteria2://92b2a3d4-f353-11ef-b714-f23c93136cb3@9b91d3c4-t53wg0-t6h87s-63bp.la.shifen.uk:443?insecure=0&sni=9b91d3c4-t53wg0-t6h87s-63bp.la.shifen.uk#⚡
 hysteria2://KYPSpQi9oC@p5.punchline.ir:54075?insecure=1&obfs=salamander&obfs-password=qqodmxm9822E2Q8OC#⚡
@@ -1751,7 +1747,6 @@ hysteria2://KYPSpQi9oC@p5.punchline.ir:14055?insecure=1&obfs=salamander&obfs-pas
 hysteria2://571ec94e-613c-430a-93de-397d3d237475@hshl.huasuan666.top:22157?insecure=1&sni=hshl.huasuan666.top#⚡
 hysteria2://c232f411-96b5-4b07-b2f7-66a434725ffb@193.142.59.41:23899?insecure=1&sni=hl01.mistea.top#⚡
 hysteria2://9d9519a0-7df0-42a4-a765-29512ab65f5c@151.241.130.90:55000?insecure=1&sni=www.bing.com#%F0%9F%87%AF%F0%9F%87%B5%20%E6%97%A5%E6%9C%AC%2005
-hysteria2://qQe1z5kU8kN6SlKnDt9Ru3Qp@vpn-jp-006.fastervpn.world:443?insecure=1&sni=vpn-jp-006.fastervpn.world#%F0%9F%87%AF%F0%9F%87%B5%20%E6%97%A5%E6%9C%AC%2001
 hysteria2://de8e0342-ea12-4f9d-bc2a-e62409e1913f@66yun-link1.66jc.xyz:20001?insecure=1&obfs=salamander&obfs-password=salamander&sni=hkzz.66jc.xyz#%F0%9F%87%B0%F0%9F%87%B7%20%E9%9F%A9%E5%9B%BD%2003
 hysteria://208.87.243.151:17549?insecure=1&peer=www.bing.com&auth=dongtaiwang.com&upmbps=10&downmbps=50&alpn=h3#🔒
 hy2://dongtaiwang.com@51.159.226.1:50066?insecure=1&sni=www.bing.com#🔒
