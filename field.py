@@ -148,7 +148,9 @@ def candidates(limit):
 
 def baseline():
     r = subprocess.run(['curl', '-s', '-o', os.devnull, '-w', '%{speed_download}', '-m', '15',
-                        f'https://speed.cloudflare.com/__down?bytes={BYTES}'], capture_output=True, text=True)
+                        # not speed.cloudflare.com: it is blocked in Iran, so the baseline was always 0
+                        '-r', f'0-{BYTES - 1}', 'https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/all.txt'],
+                       capture_output=True, text=True)
     try:
         return float(r.stdout.strip()) / 1024
     except ValueError:

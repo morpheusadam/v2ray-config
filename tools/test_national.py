@@ -15,7 +15,7 @@ ago = lambda d: V.iso(t - timedelta(days=d))
 old = {"a:1": {"u": "vless://a", "first": ago(90), "n": 5, "ok": 3, "lastOk": ago(30)},
        "b:1": {"u": "vless://b", "first": ago(90), "n": 5, "ok": 1, "lastOk": ago(61)},
        "c:1": {"u": "vless://c", "first": ago(8), "n": 5, "ok": 0}}
-new = N.update_archive(old, {"a:1": "vless://a", "d:1": "vless://d"}, {"a:1": "d", "d:1": "o"}, {"d:1": 5}, {"d:1": 9}, t)
+new = N.update_archive(old, {"a:1": "vless://a", "d:1": "vless://d", "e:1": "vless://e"}, {"a:1": "d", "d:1": "o", "e:1": "d"}, {"d:1": 5}, {"d:1": 9}, t)
 assert set(new) == {"a:1", "d:1"} and new["d:1"]["ok"] == 1 and new["a:1"]["lastOk"] == ago(30)
 # A runner with no network must not age anything out or count a failure.
 dead = N.update_archive(old, {"a:1": "vless://a"}, {"a:1": "d"}, {}, {}, t)
@@ -35,4 +35,8 @@ assert N.tag_of("label", "98.97.1.1", "US", rg) == "starlink" and N.tag_of("labe
 assert N.STAR_LABEL.search(N.label_of("vless://x@h:1#%D8%A7%D8%B3%D8%AA%D8%A7%D8%B1%D9%84%DB%8C%D9%86%DA%A9"))
 mixed = {"s:1": {"u": "s", "lastOk": ago(0), "ok": 9, "tag": "starlink"}, "r:1": {"u": "r", "lastOk": ago(1), "ok": 1, "tag": "relay"}}
 assert [e["tierTag"] for e in N.build_top(mixed, [], t)] == ["relay", "starlink"]
+import socket
+srv = socket.create_server(("127.0.0.1", 0)); p = srv.getsockname()[1]
+assert N.port_open(f"127.0.0.1:{p}", "vless://x"); srv.close()
+assert not N.port_open(f"127.0.0.1:{p}", "vless://x") and N.port_open(f"127.0.0.1:{p}", "hysteria2://x")
 print("PASS national")

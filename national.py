@@ -12,7 +12,7 @@ on the national network after a cut.
 
 app/national.json has the shape of app/feed.json, so the app reads it with the same parser.
 """
-import argparse, ipaddress, json, re, socket, sys
+import argparse, ipaddress, json, random, re, socket, sys
 from urllib.parse import unquote
 from bisect import bisect_right
 from concurrent.futures import ThreadPoolExecutor
@@ -31,8 +31,7 @@ ARCHIVE = V.VERIFY_DIR / "national.json"
 OUT = H.HERE / "app" / "national.json"
 CAND = V.WORK / "national.txt"
 KINDS = V.WORK / "national-kinds.json"
-KEEP_DAYS = 60            # a Starlink server stays archived this long after it last worked
-UNPROVEN_DAYS = 7         # one that never worked is retried this long, then forgotten
+KEEP_DAYS = 60            # a server stays archived this long after it last worked
 SOURCE_BYTES = 2_000_000
 MAX_CAND = 1500
 CAPS = {"relay": 80, "starlink": 80, "cdn": 50, "reality": 30}
@@ -101,6 +100,16 @@ def resolve(host: str) -> list[str]:
         return []
 
 
+def port_open(key: str, uri: str) -> bool:
+    """Most listed servers are long gone: a cheap knock leaves time to really test the rest."""
+    if uri.lower().startswith(("hysteria", "hy2:", "tuic:", "wireguard:", "wg:")):
+        return True                    # UDP, nothing to knock on
+    host, port = V.split_key(key)[:2]
+    try:
+        socket.create_connection((host, int(port)), 4).close()
+        return True
+    except (OSError, ValueError, UnicodeError):
+        return False
 def scan_source(url: str) -> dict[str, str]:
     r = H.http_get(url, max_bytes=SOURCE_BYTES, timeout=15)
     if not r or not r.ok:
@@ -140,9 +149,14 @@ def cmd_select(args) -> int:
         elif STAR_LABEL.search(label_of(u)):
             kinds[k] = "label"
     count = {n: sum(v == n for v in kinds.values()) for n in ("starlink", "iran", "label")}
-    star = {k: pool[k] for k in sorted(kinds, key=lambda k: list(count).index(kinds[k]))}
+    fresh = list(kinds)
+    random.shuffle(fresh)
+    with ThreadPoolExecutor(400) as ex:
+        fresh = [k for k, up in zip(fresh, ex.map(lambda k: port_open(k, pool[k]), fresh)) if up]
+    star = {k: pool[k] for k in sorted(fresh, key=lambda k: list(count).index(kinds[k]))}
     old = H.load_json(ARCHIVE, {}).get("servers", {})
-    # Proven servers first, so the cap can only ever drop new, unproven ones.
+    # Archived servers first, so the cap can only ever drop new ones; those are shuffled
+    # inside their kind so that a full list still gets round to everything over the day.
     known = sorted(old, key=lambda k: old[k].get("lastOk") or "", reverse=True)
     cand = {k: star.get(k) or old[k]["u"] for k in known}
     for k, u in star.items():
@@ -152,7 +166,7 @@ def cmd_select(args) -> int:
     CAND.write_text("".join(cand[k] + "\n" for k in keys), encoding="utf-8")
     H.save_json(KINDS, kinds)
     H.log(f"national select: {len(links)} sources, {len(pool)} servers, {len(names)} names "
-          f"({len(addrs)} resolved), found {count}, {len(keys)} to test")
+          f"({len(addrs)} resolved), found {count}, {len(fresh)} answer, {len(keys)} to test")
     return 0
 
 
@@ -163,6 +177,8 @@ def update_archive(old: dict, tested: dict[str, str], verdicts: dict[str, str],
     healthy = any(v != "d" for v in verdicts.values())
     out = {k: dict(r) for k, r in old.items()}
     for key, uri in tested.items():
+        if key not in out and verdicts.get(key) != "o":
+            continue                   # only what worked at least once is worth keeping
         r = out.setdefault(key, {"u": uri, "first": stamp, "n": 0, "ok": 0})
         r["u"] = uri
         if not healthy:
@@ -178,9 +194,7 @@ def update_archive(old: dict, tested: dict[str, str], verdicts: dict[str, str],
 
     def keep(r: dict) -> bool:
         last = V.parse_iso(r.get("lastOk"))
-        if last:
-            return t - last <= timedelta(days=KEEP_DAYS)
-        return t - (V.parse_iso(r["first"]) or t) <= timedelta(days=UNPROVEN_DAYS)
+        return bool(last) and t - last <= timedelta(days=KEEP_DAYS)
     return {k: r for k, r in out.items() if keep(r)}
 
 
