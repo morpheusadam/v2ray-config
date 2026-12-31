@@ -157,6 +157,12 @@ def baseline():
         return 0.0
 
 
+def country():
+    r = subprocess.run(['curl', '-s', '-m', '15', '--noproxy', '*', 'https://www.cloudflare.com/cdn-cgi/trace'],
+                       capture_output=True, text=True)
+    return next((l[4:] for l in r.stdout.splitlines() if l.startswith('loc=')), '')
+
+
 def git(*a):
     return subprocess.run(["git", "-C", str(HERE), *a], capture_output=True, text=True)
 
@@ -170,7 +176,11 @@ def main():
     a = ap.parse_args()
     if a.push:
         git("pull", "--rebase", "--autostash", "-q")
-    base = baseline()
+    base, loc = baseline(), country()
+    if loc != "IR" or not base:
+        # The laptop is abroad, behind a VPN, or offline: a verdict from here would be wrong.
+        print(f"field: skipped, line is {loc or 'unknown'}, baseline {base:.0f} kB/s")
+        return 0
     cand = candidates(a.max)
     with ThreadPoolExecutor(a.workers) as ex:
         res = list(ex.map(lambda c: test(c[1], a.timeout), cand))
