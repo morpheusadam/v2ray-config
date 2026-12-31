@@ -413,7 +413,8 @@ FEED_QUOTA_TOP10 = 2       # soft quota: cdn and reality entries in the top 10 e
 # GitHub runners sit in the US; a server they reach can still be blocked or crawl in Iran.
 FIELD_PATH = VERIFY_DIR / "field.json"
 FIELD_TTL_HOURS = 12       # older field runs are ignored
-FIELD_BOOST = 1.25         # opened from inside Iran in the last run
+FIELD_BOOST = 2.5          # opened from inside Iran in the last run, at full speed
+FIELD_FAST_MS = 2500
 # 31 Dec 2026: of 386 servers verified from the US only 38 opened from inside Iran, so one the
 # field run did not reach is far more likely dead there than alive.
 FIELD_UNTESTED = 0.4
@@ -487,8 +488,18 @@ def load_field(path=None, t=None) -> dict:
         return {}
 
 
+def field_speed(f: dict) -> float:
+    """(0, 1]: how soon a server that opened from Iran gets a user online there, i.e. its delay plus
+    the 256 KB the app pulls before it goes live. 1 = FIELD_FAST_MS or better."""
+    try:
+        d, sp = float(f.get("d") or 0), float(f.get("sp") or 0)
+    except (TypeError, ValueError):
+        return 0.5
+    return min(1.0, FIELD_FAST_MS / max(d + (256_000 / sp if sp > 0 else 0), 1)) if d > 0 else 0.5
+
+
 def field_factor(key: str, field: dict) -> float:
-    """0 = failed from inside Iran (drop from the feed), FIELD_BOOST = worked,
+    """0 = failed from inside Iran (drop from the feed), up to FIELD_BOOST = worked (faster = more),
     FIELD_UNTESTED = not in a fresh run, 1 = no fresh run at all."""
     f = field.get(key)
     if not isinstance(f, dict):
@@ -498,7 +509,7 @@ def field_factor(key: str, field: dict) -> float:
     except Exception:
         return 1.0
     if ok > 0:
-        return FIELD_BOOST
+        return 1 + (FIELD_BOOST - 1) * field_speed(f)
     return 0.0 if fail > 0 else 1.0
 
 

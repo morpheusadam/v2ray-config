@@ -59,6 +59,9 @@ sub = [k for k in pool if tags[k] == "other"]
 check("no quota candidates ok", len(V.select_top(sub, sc, info, uri_of, tags)) > 0)
 _fl = {"a": {"ok": 1}, "b": {"ok": 0, "fail": 1}}
 check("field: worked > untested > failed", V.field_factor("a", _fl) > V.field_factor("c", _fl) > V.field_factor("b", _fl) == 0)
+_sp = {"fast": {"ok": 1, "d": 900, "sp": 160_000}, "slow": {"ok": 1, "d": 4200, "sp": 40_000}, "bare": {"ok": 1}}
+check("field: fast from Iran > slow from Iran > untested",
+      V.field_factor("fast", _sp) > V.field_factor("slow", _sp) > V.field_factor("new", _sp) == V.FIELD_UNTESTED and V.field_factor("bare", _sp) > 1)
 check("field: no fresh run changes nothing", V.field_factor("c", {}) == 1.0)
 
 # schema: write a feed to temp and compare keys with the v1 field set

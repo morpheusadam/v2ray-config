@@ -10,7 +10,7 @@ puts the ones that worked first (README top 10, app/feed.json, top.txt).
 
 usage: field.py [--push] [--max N] [--workers N] [--timeout S]
 """
-import sys, json, base64, subprocess, tempfile, os, time, socket, argparse, urllib.parse as up
+import sys, json, base64, subprocess, tempfile, os, time, socket, argparse, contextlib, urllib.parse as up
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
@@ -90,11 +90,10 @@ def outbound(link):
 def free_port():
     s = socket.socket(); s.bind(('127.0.0.1', 0)); p = s.getsockname()[1]; s.close(); return p
 
-def test(link, timeout):
-    try:
-        ob = outbound(link); ob['tag'] = 'out'
-    except Exception as e:
-        return ('PARSE', 0, str(e)[:60])
+@contextlib.contextmanager
+def tunnel(link):
+    """`host:port` of a local socks inbound that leaves through [link]; None when xray refuses it."""
+    ob = outbound(link); ob['tag'] = 'out'
     port = free_port()
     cfg = {'log': {'loglevel': 'none'}, 'inbounds': [{'listen': '127.0.0.1', 'port': port, 'protocol': 'socks', 'settings': {'udp': False}}],
            'outbounds': [ob]}
@@ -102,21 +101,30 @@ def test(link, timeout):
     p = subprocess.Popen([XRAY, 'run', '-c', path], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
         time.sleep(0.8)
-        if p.poll() is not None:
+        yield None if p.poll() is not None else f'127.0.0.1:{port}'
+    finally:
+        p.kill(); p.wait(); os.unlink(path)
+
+
+def test(link, timeout):
+    try:
+        outbound(link)
+    except Exception as e:
+        return ('PARSE', 0, str(e)[:60])
+    with tunnel(link) as proxy:
+        if not proxy:
             return ('BADCFG', 0, '')
         t0 = time.time()
         r = subprocess.run(['curl', '-s', '-o', os.devnull, '-w', '%{http_code}', '-m', str(timeout),
-                            '--socks5-hostname', f'127.0.0.1:{port}', 'https://www.gstatic.com/generate_204'],
+                            '--socks5-hostname', proxy, 'https://www.gstatic.com/generate_204'],
                            capture_output=True, text=True)
         ms = int((time.time() - t0) * 1000)
         if r.stdout.strip() != '204':
             return ('FAIL', ms, r.stdout.strip())
         r2 = subprocess.run(['curl', '-s', '-o', os.devnull, '-w', '%{http_code} %{speed_download}', '-m', str(timeout + 5),
-                             '--socks5-hostname', f'127.0.0.1:{port}', f'https://speed.cloudflare.com/__down?bytes={BYTES}'],
+                             '--socks5-hostname', proxy, f'https://speed.cloudflare.com/__down?bytes={BYTES}'],
                             capture_output=True, text=True)
         return ('OK', ms, r2.stdout.strip())
-    finally:
-        p.kill(); p.wait(); os.unlink(path)
 
 
 def key_of(uri):
