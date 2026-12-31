@@ -27,7 +27,7 @@ data class ArchiveEntry(
 )
 
 /** GOLDEN: hook for the GoldenBook branch (empty until it lands). WHITE_SNI: clean-IP / whitelisted-SNI variants of CDN-fronted configs. */
-enum class Stage { ARCHIVE, GOLDEN, STARLINK, WHITE_SNI, NORMAL, DNSTT }
+enum class Stage { ARCHIVE, GOLDEN, STARLINK, FEED, WHITE_SNI, NORMAL, DNSTT }
 
 /** Pure policy for the national archive; storage (MMKV multi-process) is a thin layer on top. */
 object NationalArchive {
@@ -101,7 +101,7 @@ object NationalArchive {
     /** Order in which national mode tries sources. dnstt is always last. */
     fun stageOrder(state: NetworkState): List<Stage> = when (state) {
         NetworkState.NATIONAL_ONLY, NetworkState.TIERED ->
-            listOf(Stage.ARCHIVE, Stage.GOLDEN, Stage.STARLINK, Stage.WHITE_SNI, Stage.NORMAL, Stage.DNSTT)
+            listOf(Stage.ARCHIVE, Stage.GOLDEN, Stage.STARLINK, Stage.FEED, Stage.WHITE_SNI, Stage.NORMAL, Stage.DNSTT)
         NetworkState.TOTAL -> emptyList()
         else -> listOf(Stage.NORMAL)
     }

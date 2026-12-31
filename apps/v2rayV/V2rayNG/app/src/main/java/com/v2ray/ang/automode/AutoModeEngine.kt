@@ -3,6 +3,7 @@ package com.v2ray.ang.automode
 import android.content.Context
 import com.v2ray.ang.AppConfig
 import com.v2ray.ang.automode.national.NationalEnv
+import com.v2ray.ang.automode.national.NationalFeed
 import com.v2ray.ang.automode.national.NationalMode
 import com.v2ray.ang.automode.national.NationalRunner
 import com.v2ray.ang.automode.national.NetworkState
@@ -214,6 +215,8 @@ class AutoModeEngine(
 
         private const val FETCH_CONCURRENCY = 6
         private const val FETCH_TIMEOUT_MS = 4_000L
+        /** The two bundles every run adds itself; more than these means the catalog was merged before. */
+        private const val BUILT_IN_SOURCES = 2
         private const val BLOCKLIST_TIMEOUT_MS = 6_000L
     }
 
@@ -278,7 +281,18 @@ class AutoModeEngine(
      */
     suspend fun run(): AutoModeRunResult {
         runCatching { AutoModeHistory.refreshNetworkKey(context) }
-        if (!NationalMode.isEnabled(context)) return runNormal()
+        NationalFeed.refreshAsync(context)
+        val chosen = NationalMode.isEnabled(context)
+        var tried: AutoModeRunResult? = null
+        if (!chosen) {
+            val normal = runNormal().also { tried = it }
+            if (normal.success || isStopped() || AutoModeSourceManager.getStore().iranMode) return normal
+            // Nothing worked: on a national-only line climb the ladder without waiting for the toggle.
+            NationalEnv.saveState(withContext(Dispatchers.IO) { NetworkStateProbe.detect(context).state })
+            val seen = NationalEnv.freshState()
+            if (seen != NetworkState.NATIONAL_ONLY && seen != NetworkState.TIERED) return normal
+            report("Only the national network answers: trying servers kept for this.")
+        }
         val state = withContext(Dispatchers.IO) {
             NationalEnv.freshState()
                 ?: try { NetworkStateProbe.detect(context).state.also { NationalEnv.saveState(it) } } catch (e: Exception) { null }
@@ -300,7 +314,7 @@ class AutoModeEngine(
         }
         if (climbed != null) return publishNational(climbed)
 
-        val normal = runNormal()
+        val normal = tried ?: runNormal()
         if (normal.success) return normal
 
         val tunnel = try {
@@ -356,6 +370,8 @@ class AutoModeEngine(
          */
         var pendingBaseline: Deferred<Double>? = null
         var producer: Deferred<Unit>? = null
+        var reserveJob: Deferred<FastConnect.Verified?>? = null
+        var catalog: Deferred<String?>? = null
         var sources: List<AutoModeSource> = emptyList()
         var fetched: Map<String, FetchResult> = emptyMap()
         var poolBySource: Map<String, List<ServerRef>> = emptyMap()
@@ -412,19 +428,72 @@ class AutoModeEngine(
 
             if (isStopped()) return@withContext cancelled(result)
 
+            val pinned = try { LastGoodPool.refs() } catch (_: Throwable) { emptyList() }
+            // The user's own configs (no subscription): first verify wave, next to LastGoodPool.
+            val manualRefs = try { manualConfigs() } catch (_: Throwable) { emptyList() }
+            val fc = FastConnect(context, store.iranMode, maxDelay(store.iranMode), ::report, ::isStopped)
+            val connected = AtomicBoolean(false)
+            fun goLive(ref: ServerRef, delays: Map<String, Long>) {
+                if (connected.compareAndSet(false, true)) {
+                    RemoteFeed.noteOk(RemoteFeed.keyOf(ref.profile))
+                    publishProvisional(listOf(ref), delays, store.iranMode)
+                }
+            }
+            var lineKBps = 0L
+            var lineSummary = ""
+            val gateMutex = kotlinx.coroutines.sync.Mutex()
+            val speedGate: suspend (FastConnect.Verified) -> Boolean = gate@{ v -> gateMutex.withLock {
+                if (lineKBps <= 0L) {
+                    lineKBps = withContext(Dispatchers.IO) { LineBaseline.get(AutoModeHistory.networkKey) }
+                }
+                val need = FastSettings.thresholdKBps(lineKBps)
+                val kbps = withContext(Dispatchers.IO) { measureConfigKBps(v.ref) }
+                if (kbps > 0) SpeedStore.put(v.ref.guid, kbps)
+                lineSummary = LineBaseline.summary(lineKBps, kbps.toLong())
+                val good = kbps >= need
+                report("$lineSummary, need $need KB/s: ${if (good) "kept" else "too slow"}.")
+                good
+            } }
+            // Phase A: configs that worked before race from the first second, before any route check or download.
+            // Golden basket first (best history), still through the go-live gate.
+            val goldenRefs = runCatching { com.v2ray.ang.automode.golden.GoldenBook.stageCandidates() }.getOrDefault(emptyList())
+            val reserveRefs = FirstWave.order(
+                manualRefs + goldenRefs, pinned,
+                AutoModeReserve.servers().mapNotNull { g -> MmkvManager.decodeServerConfig(g)?.let { ServerRef(g, it) } },
+            ) { it.guid }
+            val manualGuids = (manualRefs + goldenRefs).map { it.guid }.toSet()
+            reserveJob = async(Dispatchers.IO) {
+                try {
+                    fc.reserveRace(reserveRefs, manualGuids, speedGate)?.also { goLive(it.ref, mapOf(it.ref.guid to it.delayMs)) }
+                } catch (e: CancellationException) { throw e } catch (_: Throwable) { null }
+            }
+
             // ---- find a way out, if the direct one is blocked ----------------------
             beginStage(AutoModeStage.ROUTING)
             proxy = resolveRoute(store)
 
             // ---- top up the source list from the catalog ---------------------------
             beginStage(AutoModeStage.FETCHING)
-            reachedNetwork = refreshCatalog(store, proxy)
+            refreshHints(proxy)
+            if (store.sources.size > BUILT_IN_SOURCES) {
+                // This phone already knows sources: refresh the catalog while the race runs, merge it afterwards.
+                val via = proxy
+                catalog = kotlinx.coroutines.CoroutineScope(Dispatchers.IO + kotlinx.coroutines.SupervisorJob()).async { fetchCatalog(store, via) }
+            } else {
+                reachedNetwork = mergeCatalog(store, fetchCatalog(store, proxy))
+            }
 
             // Asked before the list is checked for anything enabled, because "nothing is
             // enabled" is a state the selector knows how to come back from and an early
             // return here would have made its recovery path unreachable.
             sources = AutoModeSourceManager.selectSources()
             if (sources.isEmpty()) {
+                if (reserveJob?.await() != null) {
+                    result.success = true
+                    result.topCount = 1
+                    result.message = "Connected on a server that worked before."
+                    return@withContext result
+                }
                 result.message = "No usable subscription sources could be reached."
                 report(result.message)
                 return@withContext result
@@ -433,9 +502,6 @@ class AutoModeEngine(
             report("Auto Mode: run #${store.runCount}, trying ${sources.size} of ${store.sources.size} sources.")
 
             // ---- fetch -------------------------------------------------------------
-            val pinned = try { LastGoodPool.refs() } catch (_: Throwable) { emptyList() }
-            // The user's own configs (no subscription): first verify wave, next to LastGoodPool.
-            val manualRefs = try { manualConfigs() } catch (_: Throwable) { emptyList() }
             var candidates: List<ServerRef> = emptyList()
             val feed = CandidateFeed<ServerRef>()
             val fastPlan = FastPlan(emptyMap(), sources)
@@ -530,42 +596,6 @@ class AutoModeEngine(
             val working: List<ServerRef>
             if (USE_FAST_RACE) {
                 beginStage(AutoModeStage.TUNNELING)
-                val fc = FastConnect(context, store.iranMode, maxDelay(store.iranMode), ::report, ::isStopped)
-                val connected = AtomicBoolean(false)
-                fun goLive(ref: ServerRef, delays: Map<String, Long>) {
-                    if (connected.compareAndSet(false, true)) {
-                        RemoteFeed.noteOk(RemoteFeed.keyOf(ref.profile))
-                        publishProvisional(listOf(ref), delays, store.iranMode)
-                    }
-                }
-                var lineKBps = 0L
-                var lineSummary = ""
-                val gateMutex = kotlinx.coroutines.sync.Mutex()
-                val speedGate: suspend (FastConnect.Verified) -> Boolean = gate@{ v -> gateMutex.withLock {
-                    if (lineKBps <= 0L) {
-                        lineKBps = withContext(Dispatchers.IO) { LineBaseline.get(AutoModeHistory.networkKey) }
-                    }
-                    val need = FastSettings.thresholdKBps(lineKBps)
-                    val kbps = withContext(Dispatchers.IO) { measureConfigKBps(v.ref) }
-                    if (kbps > 0) SpeedStore.put(v.ref.guid, kbps)
-                    lineSummary = LineBaseline.summary(lineKBps, kbps.toLong())
-                    val good = kbps >= need
-                    report("$lineSummary, need $need KB/s: ${if (good) "kept" else "too slow"}.")
-                    good
-                } }
-                // Phase A: configs that worked before race while the subscriptions download.
-                // Golden basket first (best history), still through the go-live gate.
-                val goldenRefs = runCatching { com.v2ray.ang.automode.golden.GoldenBook.stageCandidates() }.getOrDefault(emptyList())
-                val reserveRefs = FirstWave.order(
-                    manualRefs + goldenRefs, pinned,
-                    AutoModeReserve.servers().mapNotNull { g -> MmkvManager.decodeServerConfig(g)?.let { ServerRef(g, it) } },
-                ) { it.guid }
-                val manualGuids = (manualRefs + goldenRefs).map { it.guid }.toSet()
-                val reserveJob = async(Dispatchers.IO) {
-                    try {
-                        fc.reserveRace(reserveRefs, manualGuids, speedGate)?.also { goLive(it.ref, mapOf(it.ref.guid to it.delayMs)) }
-                    } catch (e: CancellationException) { throw e } catch (_: Throwable) { null }
-                }
                 val rr = fc.race(
                     emptyList(), fastPlan::priority, fastPlan::sourceOf,
                     { r, ok -> fastPlan.learn(r, ok) },
@@ -577,7 +607,7 @@ class AutoModeEngine(
                     fallback = pinned,
                     strict = { v -> withContext(Dispatchers.IO) { measureConfigKBps(v.ref) } > 0.0 },
                 )
-                reserveJob.cancel()
+                reserveJob?.cancel()
                 producer?.cancel()
                 fastPlan.finish()
                 if (rr.working.isNotEmpty()) com.v2ray.ang.automode.golden.GoldenBook.piggyback(context, store.iranMode)
@@ -708,6 +738,8 @@ class AutoModeEngine(
             // be measured for, and it holds a socket for six seconds if left alone.
             pendingBaseline?.cancel()
             producer?.cancel()
+            reserveJob?.cancel()
+            catalog?.cancel()
             // Carries whatever was known — the cached figure, or nothing — into a result
             // that bailed out before the stage that would otherwise have set it.
             result.baselineMbps = baselineMbps
@@ -724,6 +756,7 @@ class AutoModeEngine(
                     sources, fetched, poolBySource, realPingTested,
                     workingIds, winnerIds, bestSpeedBySource, reachedNetwork,
                 )
+                catalog?.takeIf { it.isCompleted && !it.isCancelled }?.let { mergeCatalog(store = AutoModeSourceManager.getStore(), live = it.await()) }
                 AutoModeSourceManager.save()
                 cleanupPools()
             } catch (e: Exception) {
@@ -816,7 +849,7 @@ class AutoModeEngine(
      *         connection reach anything", which is what decides later whether a failed
      *         source fetch says anything about the source.
      */
-    private suspend fun refreshCatalog(store: AutoModeStore, proxy: AutoModeProxy?): Boolean =
+    private suspend fun refreshHints(proxy: AutoModeProxy?): Unit =
         withContext(Dispatchers.IO) {
             // The bundle first, and unconditionally: it is one fetch to a host with a mirror
             // ladder, carrying a selection this device could not compute for itself. The
@@ -828,14 +861,14 @@ class AutoModeEngine(
             // Configs that passed a real-site check in the last few hours lead the candidates.
             AutoModeSourceManager.ensureSource(AutoModeNetwork.VERIFIED_SOURCE_URL)
 
-            // Smart feed: fetched in parallel with its own 4 s cap (cached copy when not yet due);
-            // the scope waits for it, so it never adds more than that to the run.
-            async {
-                try { RemoteFeed.refresh(context, proxy) } catch (e: CancellationException) { throw e } catch (_: Exception) { null }
-            }
+            // Smart feed: a fresh copy on the phone leads at once and is renewed behind it; without one
+            // the run waits for the download, 4 s at most.
+            val background = kotlinx.coroutines.CoroutineScope(Dispatchers.IO + kotlinx.coroutines.SupervisorJob())
+            val cached = RemoteFeed.useCached(context)
+            val feedJob = background.launch { try { RemoteFeed.refresh(context, proxy) } catch (_: Exception) { } }
 
             // Best-effort, small timeout: servers the Actions check saw refusing real sites.
-            try {
+            background.launch { try {
                 kotlinx.coroutines.withTimeoutOrNull(BLOCKLIST_TIMEOUT_MS) {
                     AutoModeNetwork.fetchText(AutoModeNetwork.BLOCKLIST_URL, proxy)
                 }?.let { body ->
@@ -847,14 +880,19 @@ class AutoModeEngine(
                 throw e
             } catch (e: Exception) {
                 LogUtil.w(AppConfig.TAG, "AutoMode: remote blocklist skipped: ${e.message}")
-            }
+            } }
+            if (!cached) kotlinx.coroutines.withTimeoutOrNull(RemoteFeed.FETCH_TIMEOUT_MS) { feedJob.join() }
+        }
 
+    /** The published catalog, kept on the phone too; null when no route to it works. */
+    private suspend fun fetchCatalog(store: AutoModeStore, proxy: AutoModeProxy?): String? =
+        AutoModeNetwork.fetchText(store.subsUrl.ifBlank { AutoModeNetwork.DEFAULT_SUBS_URL }, proxy)
+            ?.also { AutoModeNetwork.cacheSubs(context, it) }
+
+    /** Folds [live], or the last copy when null, into the source list. True when it came off the network. */
+    private suspend fun mergeCatalog(store: AutoModeStore, live: String?): Boolean =
+        withContext(Dispatchers.IO) {
             val url = store.subsUrl.ifBlank { AutoModeNetwork.DEFAULT_SUBS_URL }
-
-            // Kept so a later run that cannot reach the network falls back on this rather
-            // than on whatever was compiled into the APK.
-            val live = AutoModeNetwork.fetchText(url, proxy)
-                ?.also { AutoModeNetwork.cacheSubs(context, it) }
 
             val body = live
                 ?: AutoModeNetwork.bundledSubs(context)?.also {

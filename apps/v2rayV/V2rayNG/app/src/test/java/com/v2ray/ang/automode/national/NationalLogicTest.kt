@@ -151,19 +151,12 @@ class DnsTunnelTest {
 class NationalLadderTest {
     @Test fun poolStagesOrder() {
         assertEquals(
-            listOf(Stage.ARCHIVE, Stage.GOLDEN, Stage.STARLINK, Stage.WHITE_SNI),
+            listOf(Stage.ARCHIVE, Stage.GOLDEN, Stage.STARLINK, Stage.FEED, Stage.WHITE_SNI),
             NationalLadder.poolStages(NetworkState.NATIONAL_ONLY),
         )
         assertEquals(NationalLadder.poolStages(NetworkState.TIERED), NationalLadder.poolStages(null))
         assertTrue(NationalLadder.poolStages(NetworkState.OPEN).isEmpty())
         assertTrue(NationalLadder.poolStages(NetworkState.TOTAL).isEmpty())
-    }
-    @Test fun starlinkCandidates() {
-        val key = { p: ProfileItem -> p.server.orEmpty() }
-        val pool = listOf(plain("9.161.65.1"), plain("9.161.65.1"), plain("9.161.65.2"), plain("203.0.113.5"))
-        val c = NationalLadder.starlinkCandidates(pool, setOf("9.161.65.2"), key)
-        assertEquals(listOf("9.161.65.1"), c.map { it.profile.server })
-        assertTrue(c.all { it.stage == Stage.STARLINK })
     }
     @Test fun whiteSniRoundRobinAndLimits() {
         val key = { p: ProfileItem -> p.server.orEmpty() }

@@ -134,6 +134,12 @@ object RemoteFeed {
     fun isDead(p: ProfileItem, nowMs: Long = System.currentTimeMillis(), lastOkMs: Long = 0L): Boolean =
         isDead(keyOf(p), nowMs, lastOkMs)
 
+    /** Puts the copy on the phone in place; true when it is fresh enough to race on without waiting for a download. */
+    fun useCached(context: Context, nowMs: Long = System.currentTimeMillis()): Boolean {
+        if (current == null) current = try { parse(AutoModeCache.get(context, CACHE_NAME)) } catch (_: Exception) { null }
+        return current?.let { it.top.isNotEmpty() && !it.isStale(nowMs) } == true
+    }
+
     /** Loads the cached copy and refetches (hard timeout, never throws) once its next run is due. */
     suspend fun refresh(context: Context, proxy: AutoModeProxy?, nowMs: Long = System.currentTimeMillis()): Parsed? {
         val cached = try { parse(AutoModeCache.get(context, CACHE_NAME)) } catch (_: Exception) { null }

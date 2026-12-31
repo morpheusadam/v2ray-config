@@ -353,6 +353,7 @@ object AutoModeScheduler {
                 // library can simply be initialised rather than reached for. Idempotent:
                 // the daemon may well have done it already.
                 CoreNativeManager.initCoreEnv(applicationContext)
+                com.v2ray.ang.automode.national.NationalFeed.refreshAsync(applicationContext).join()
                 AutoModePulse.run(applicationContext)
                 Result.success()
             } catch (e: Exception) {

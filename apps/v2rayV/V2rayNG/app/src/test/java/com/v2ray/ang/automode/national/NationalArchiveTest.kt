@@ -64,7 +64,7 @@ class NationalArchiveTest {
         assertEquals(listOf(Stage.NORMAL), NationalArchive.stageOrder(NetworkState.OPEN))
     }
     @Test fun stageOrderFull() {
-        val full = listOf(Stage.ARCHIVE, Stage.GOLDEN, Stage.STARLINK, Stage.WHITE_SNI, Stage.NORMAL, Stage.DNSTT)
+        val full = listOf(Stage.ARCHIVE, Stage.GOLDEN, Stage.STARLINK, Stage.FEED, Stage.WHITE_SNI, Stage.NORMAL, Stage.DNSTT)
         assertEquals(full, NationalArchive.stageOrder(NetworkState.NATIONAL_ONLY))
         assertEquals(full, NationalArchive.stageOrder(NetworkState.TIERED))
     }

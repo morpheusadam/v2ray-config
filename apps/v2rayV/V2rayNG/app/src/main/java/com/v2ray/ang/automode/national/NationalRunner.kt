@@ -38,6 +38,8 @@ object NationalRunner {
     const val SCRATCH_SUB = "automode-national-scratch"
     const val PARALLEL = 3
     const val BUDGET_MS = 120_000L
+    const val FEED_WAIT_MS = 4_000L
+    private const val ALIVE_PROBES = 80
 
     data class Win(
         val stage: Stage,
@@ -76,14 +78,37 @@ object NationalRunner {
         }
     }
 
-    /** ARCHIVE -> GOLDEN -> STARLINK -> WHITE_SNI. Null when none of them yields a working config. */
+    /** One parallel TCP connect per server (3 s at most in total), so only answering ones reach the gate. */
+    private suspend fun alive(context: Context, pool: List<ProfileItem>, skip: Set<String>, max: Int): List<ProfileItem> {
+        val items = pool.distinctBy { NationalEnv.keyOf(it) }.filter { NationalEnv.keyOf(it) !in skip }.take(ALIVE_PROBES)
+        val probed = coroutineScope {
+            items.map { p ->
+                async(kotlinx.coroutines.Dispatchers.IO.limitedParallelism(ALIVE_PROBES)) {
+                    if (com.v2ray.ang.automode.FastConnect.isUdpTransport(p)) return@async p to null
+                    val at = System.currentTimeMillis()
+                    p to if (NationalRetest.tcp(context, p.server, p.serverPort)) System.currentTimeMillis() - at else -1L
+                }
+            }.awaitAll()
+        }
+        return NationalLadder.aliveFirst(probed, max)
+    }
+
+    /** ARCHIVE -> GOLDEN -> STARLINK -> FEED -> WHITE_SNI. Null when none of them yields a working config. */
     suspend fun climb(context: Context, state: NetworkState?, report: (String) -> Unit): Win? {
         val t0 = System.currentTimeMillis()
         val now = t0
         val net = NationalEnv.networkId(context)
         val carrier = NationalEnv.carrier(context)
         val data = NationalEnv.store.data()
-        val pool = loadPool()
+        val refresh = NationalFeed.refreshAsync(context, restricted = true)
+        // Built only once the archive and golden stages have failed, which gives the refresh time to land.
+        var loaded: Triple<List<ProfileItem>, List<ProfileItem>, List<ProfileItem>>? = null
+        suspend fun pools() = loaded ?: run {
+            kotlinx.coroutines.withTimeoutOrNull(FEED_WAIT_MS) { refresh.join() }
+            val (star, rest) = NationalFeed.split(NationalFeed.load(context))
+            val saved = loadPool()
+            Triple(star + saved.filter { NationalLadder.isStarlinkProfile(it) }, rest, rest + saved)
+        }.also { loaded = it }
         val tried = HashSet<String>()
 
         for (stage in NationalLadder.poolStages(state)) {
@@ -91,9 +116,12 @@ object NationalRunner {
             val cands = when (stage) {
                 Stage.ARCHIVE -> NationalLadder.archiveCandidates(data.entries, data.profiles, now, carrier, net)
                 Stage.GOLDEN -> GoldenStage.candidates()
-                Stage.STARLINK -> NationalLadder.starlinkCandidates(pool, tried, NationalEnv::keyOf)
+                Stage.STARLINK -> alive(context, pools().first, tried, NationalLadder.STARLINK_MAX)
+                    .map { NationalCandidate(Stage.STARLINK, it, "starlink:${it.server}") }
+                Stage.FEED -> alive(context, pools().second, tried, NationalLadder.FEED_MAX)
+                    .map { NationalCandidate(Stage.FEED, it, "feed:${it.server}") }
                 Stage.WHITE_SNI -> NationalLadder.whiteSniCandidates(
-                    pool, scannedCleanIps(pool, net, now) + NationalBook.cfIps(data, net), (now / 86_400_000L).toInt(), NationalEnv::keyOf,
+                    pools().third, scannedCleanIps(pools().third, net, now) + NationalBook.cfIps(data, net), (now / 86_400_000L).toInt(), NationalEnv::keyOf,
                 )
                 else -> emptyList()
             }.filter { tried.add(NationalEnv.keyOf(it.profile)) }
@@ -234,6 +262,7 @@ object NationalRunner {
             l.startsWith("vmess://") -> VmessFmt.parse(l)
             l.startsWith("trojan://") -> TrojanFmt.parse(l)
             l.startsWith("ss://") -> ShadowsocksFmt.parse(l)
+            l.startsWith("hy2://") || l.startsWith("hysteria2://") -> com.v2ray.ang.fmt.Hysteria2Fmt.parse(l)
             else -> null
         }
     }.getOrNull()
@@ -253,7 +282,7 @@ object NationalRetest {
         return true
     }
 
-    private fun tcp(context: Context, host: String?, port: String?): Boolean {
+    internal fun tcp(context: Context, host: String?, port: String?): Boolean {
         val h = host?.trim().orEmpty()
         val pt = port?.toIntOrNull() ?: return false
         if (h.isEmpty()) return false

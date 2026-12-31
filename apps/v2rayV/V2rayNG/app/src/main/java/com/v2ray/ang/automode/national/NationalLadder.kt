@@ -14,7 +14,8 @@ data class NationalCandidate(
 /** Pure candidate construction for the national connect ladder. The orchestrator gates them in this order. */
 object NationalLadder {
     const val ARCHIVE_MAX = 12
-    const val STARLINK_MAX = 8
+    const val STARLINK_MAX = 12
+    const val FEED_MAX = 9
     const val WHITE_BASES = 4
     const val WHITE_PER_BASE = 4
 
@@ -46,10 +47,14 @@ object NationalLadder {
             .mapNotNull { e -> profiles[e.key]?.let { NationalCandidate(Stage.ARCHIVE, it, "archive:${e.key.take(8)}", e.key) } }
             .take(max)
 
-    fun starlinkCandidates(pool: List<ProfileItem>, skipKeys: Set<String>, keyOf: (ProfileItem) -> String, max: Int = STARLINK_MAX): List<NationalCandidate> =
-        pool.filter { isStarlinkProfile(it) && keyOf(it) !in skipKeys }
-            .distinctBy { keyOf(it) }.take(max)
-            .map { NationalCandidate(Stage.STARLINK, it, "starlink:${it.server}") }
+    /**
+     * [probed] = item to TCP connect time: null when TCP cannot tell (UDP protocols), negative when dead.
+     * Fastest first, then the unknown ones; a dead server never costs a 10 s gate slot.
+     */
+    fun <T> aliveFirst(probed: List<Pair<T, Long?>>, max: Int): List<T> =
+        probed.filter { (_, ms) -> ms == null || ms >= 0 }
+            .sortedBy { (_, ms) -> ms ?: Long.MAX_VALUE }
+            .take(max).map { it.first }
 
     fun whiteSniCandidates(
         pool: List<ProfileItem>,
