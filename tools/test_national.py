@@ -26,4 +26,13 @@ feed = [{"u": "x", "k": "x:1", "s": 90, "tierTag": "cdn"}, {"u": "y", "k": "y:1"
 top = N.build_top(new, feed, t)
 assert [e["k"] for e in top] == ["d:1", "a:1", "y:1", "x:1"], top
 assert [e["s"] for e in top] == sorted((e["s"] for e in top), reverse=True)
+
+ir = N.parse_iran("ripencc|IR|ipv4|5.22.0.0|768|2012|allocated|x\nripencc|DE|ipv4|5.23.0.0|256|2012|allocated|x\n")
+assert N.in_ranges("5.22.2.255", ir) and not N.in_ranges("5.22.3.0", ir) and not N.in_ranges("5.23.0.1", ir)
+assert N.tag_of("iran", "1.1.1.1", "DE", rg) == "relay"
+assert N.tag_of("iran", "5.22.0.1", "IR", rg) is None and N.tag_of("iran", "", "", rg) is None
+assert N.tag_of("label", "98.97.1.1", "US", rg) == "starlink" and N.tag_of("label", "1.1.1.1", "US", rg) is None
+assert N.STAR_LABEL.search(N.label_of("vless://x@h:1#%D8%A7%D8%B3%D8%AA%D8%A7%D8%B1%D9%84%DB%8C%D9%86%DA%A9"))
+mixed = {"s:1": {"u": "s", "lastOk": ago(0), "ok": 9, "tag": "starlink"}, "r:1": {"u": "r", "lastOk": ago(1), "ok": 1, "tag": "relay"}}
+assert [e["tierTag"] for e in N.build_top(mixed, [], t)] == ["relay", "starlink"]
 print("PASS national")

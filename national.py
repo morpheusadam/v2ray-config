@@ -3,13 +3,17 @@
 international line, collected BEFORE the cut and kept for 60 days.
 
   select  scan every raw source in subs/all.txt (not only the bundles) for servers on
-          Starlink addresses, by IP or by resolved name -> .cache/verify/national.txt
+          Iranian or Starlink addresses, by IP or by resolved name, and for links labelled
+          Starlink -> .cache/verify/national.txt
   apply   read the xray-knife results, update the archive, write app/national.json and
-          subs/bundles/national.txt: Starlink first, then CDN-fronted, then Reality
+          subs/bundles/national.txt: relays, then Starlink, then CDN-fronted, then Reality
+A relay is a server inside Iran whose exit is abroad: the only kind whose address is still
+on the national network after a cut.
 
 app/national.json has the shape of app/feed.json, so the app reads it with the same parser.
 """
 import argparse, ipaddress, json, re, socket, sys
+from urllib.parse import unquote
 from bisect import bisect_right
 from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
@@ -20,15 +24,19 @@ import verify as V
 RANGES_URL = "https://geoip.starlinkisp.net/feed.csv"
 RANGES_KT = (H.HERE / "apps/v2rayV/V2rayNG/app/src/main/java/com/v2ray/ang/automode"
              / "national/StarlinkRanges.kt")
+IRAN_URL = "https://ftp.ripe.net/pub/stats/ripencc/delegated-ripencc-latest"
+IRAN_KT = RANGES_KT.parents[1] / "IranAddressSpace.kt"
+STAR_LABEL = re.compile(r"star\s?link|استار\s?لینک", re.I)
 ARCHIVE = V.VERIFY_DIR / "national.json"
 OUT = H.HERE / "app" / "national.json"
 CAND = V.WORK / "national.txt"
+KINDS = V.WORK / "national-kinds.json"
 KEEP_DAYS = 60            # a Starlink server stays archived this long after it last worked
 UNPROVEN_DAYS = 7         # one that never worked is retried this long, then forgotten
 SOURCE_BYTES = 2_000_000
 MAX_CAND = 1500
-CAPS = {"starlink": 80, "cdn": 50, "reality": 30}
-BASE = {"starlink": 90, "cdn": 60, "reality": 40}
+CAPS = {"relay": 80, "starlink": 80, "cdn": 50, "reality": 30}
+BASE = {"relay": 120, "starlink": 90, "cdn": 60, "reality": 40}
 
 
 def parse_ranges(text: str) -> list[tuple[int, int]]:
@@ -43,6 +51,32 @@ def load_ranges() -> list[tuple[int, int]]:
     return live if len(live) >= 50 else parse_ranges(RANGES_KT.read_text(encoding="utf-8"))
 
 
+def parse_iran(registry: str) -> list[tuple[int, int]]:
+    """RIPE's own list: start address and a count, which need not be a power of two."""
+    out = []
+    for line in registry.splitlines():
+        f = line.split("|")
+        if len(f) > 4 and f[1] == "IR" and f[2] == "ipv4":
+            start = int(ipaddress.IPv4Address(f[3]))
+            out.append((start, start + int(f[4]) - 1))
+    return sorted(out)
+def load_iran() -> list[tuple[int, int]]:
+    r = H.http_get(IRAN_URL, max_bytes=60_000_000, timeout=60)
+    live = parse_iran(r.text()) if r and r.ok else []
+    if len(live) >= 1000:
+        return live
+    cidrs = re.findall(r"\d+\.\d+\.\d+\.\d+/\d+", IRAN_KT.read_text(encoding="utf-8").split("CIDRS", 1)[1])
+    return parse_ranges("\n".join(cidrs))
+def label_of(uri: str) -> str:
+    body = uri.split("://", 1)[-1]
+    return unquote(uri) + (H.try_base64(body) or "" if uri.startswith("vmess://") else "")
+def tag_of(kind: str | None, exit_ip: str, loc: str, star: list[tuple[int, int]]) -> str | None:
+    """What a server that passed really is; None = nothing special, or it exits inside Iran."""
+    if loc.upper() == "IR":
+        return None
+    if kind == "iran":
+        return "relay" if loc else None
+    return "starlink" if kind == "starlink" or in_ranges(exit_ip, star) else None
 def in_ranges(ip: str, ranges: list[tuple[int, int]]) -> bool:
     try:
         v = int(ipaddress.IPv4Address(ip))
@@ -84,7 +118,7 @@ def scan_source(url: str) -> dict[str, str]:
 
 
 def cmd_select(args) -> int:
-    ranges = load_ranges()
+    ranges, iran = load_ranges(), load_iran()
     links = [l.strip() for l in H.SUBS_FILE.read_text(encoding="utf-8").splitlines()
              if l.startswith("http")]
     pool: dict[str, str] = {}
@@ -94,10 +128,19 @@ def cmd_select(args) -> int:
                 pool.setdefault(k, u)
     names = sorted({h for h in (V.split_key(k)[0] for k in pool) if not is_ip(h)})
     with ThreadPoolExecutor(256) as ex:
-        star_names = {h for h, ips in zip(names, ex.map(resolve, names))
-                      if any(in_ranges(i, ranges) for i in ips)}
-    star = {k: u for k, u in pool.items()
-            if V.split_key(k)[0] in star_names or in_ranges(V.split_key(k)[0], ranges)}
+        addrs = {h: ips for h, ips in zip(names, ex.map(resolve, names)) if ips}
+    kinds: dict[str, str] = {}
+    for k, u in pool.items():
+        host = V.split_key(k)[0]
+        ips = addrs.get(host, [host])
+        if any(in_ranges(i, iran) for i in ips):
+            kinds[k] = "iran"
+        elif any(in_ranges(i, ranges) for i in ips):
+            kinds[k] = "starlink"
+        elif STAR_LABEL.search(label_of(u)):
+            kinds[k] = "label"
+    count = {n: sum(v == n for v in kinds.values()) for n in ("starlink", "iran", "label")}
+    star = {k: pool[k] for k in sorted(kinds, key=lambda k: list(count).index(kinds[k]))}
     old = H.load_json(ARCHIVE, {}).get("servers", {})
     # Proven servers first, so the cap can only ever drop new, unproven ones.
     known = sorted(old, key=lambda k: old[k].get("lastOk") or "", reverse=True)
@@ -107,13 +150,14 @@ def cmd_select(args) -> int:
     keys = list(cand)[:MAX_CAND]
     V.WORK.mkdir(parents=True, exist_ok=True)
     CAND.write_text("".join(cand[k] + "\n" for k in keys), encoding="utf-8")
-    H.log(f"national select: {len(links)} sources, {len(pool)} servers, {len(names)} names, "
-          f"{len(star)} on Starlink ({len(star_names)} by name), {len(keys)} to test")
+    H.save_json(KINDS, kinds)
+    H.log(f"national select: {len(links)} sources, {len(pool)} servers, {len(names)} names "
+          f"({len(addrs)} resolved), found {count}, {len(keys)} to test")
     return 0
 
 
 def update_archive(old: dict, tested: dict[str, str], verdicts: dict[str, str],
-                   speeds: dict, delays: dict, t) -> dict:
+                   speeds: dict, delays: dict, t, tags: dict | None = None) -> dict:
     """The archive after this run. A run in which nothing answered changes no verdict."""
     stamp = V.iso(t)
     healthy = any(v != "d" for v in verdicts.values())
@@ -127,6 +171,7 @@ def update_archive(old: dict, tested: dict[str, str], verdicts: dict[str, str],
         if verdicts.get(key) == "o":
             r["ok"] += 1
             r["lastOk"] = stamp
+            r["tag"] = (tags or {}).get(key) or "starlink"
             r["d"], r["sp"] = delays.get(key) or 0, round(speeds.get(key) or 0)
     if not healthy:
         return out
@@ -140,13 +185,15 @@ def update_archive(old: dict, tested: dict[str, str], verdicts: dict[str, str],
 
 
 def build_top(archive: dict, feed: list[dict], t) -> list[dict]:
-    """Starlink servers that ever worked, most recent first, then the feed's CDN and Reality ones."""
+    """Relays and Starlink servers that ever worked, latest first, then the feed's CDN and Reality."""
     rows = []
     proven = sorted((k for k, r in archive.items() if r.get("lastOk")),
                     key=lambda k: (archive[k]["lastOk"], archive[k]["ok"]), reverse=True)
-    for i, k in enumerate(proven[:CAPS["starlink"]]):
-        rows.append({"u": archive[k]["u"], "k": k, "s": round(BASE["starlink"] - i * 0.3, 1),
-                     "tier": 1, "tierTag": "starlink", "lastOk": archive[k]["lastOk"]})
+    for tag in ("relay", "starlink"):
+        mine = [k for k in proven if archive[k].get("tag", "starlink") == tag]
+        for i, k in enumerate(mine[:CAPS[tag]]):
+            rows.append({"u": archive[k]["u"], "k": k, "s": round(BASE[tag] - i * 0.3, 1),
+                         "tier": 1, "tierTag": tag, "lastOk": archive[k]["lastOk"]})
     seen = {r["k"] for r in rows}
     for tag in ("cdn", "reality"):
         picks = [e for e in feed if e.get("tierTag") == tag and e["k"] not in seen]
@@ -166,7 +213,7 @@ def cmd_apply(args) -> int:
             k = V.key_of(u)
             if k:
                 tested[k] = u
-    verdicts, speeds, delays = {}, {}, {}
+    verdicts, speeds, delays, exits = {}, {}, {}, {}
     for line in open(args.results, encoding="utf-8"):
         try:
             res = json.loads(line)
@@ -175,8 +222,16 @@ def cmd_apply(args) -> int:
             continue
         if key:
             verdicts[key], speeds[key], delays[key] = V.classify(res), V.speed_of(res), res.get("delay")
-    archive = update_archive(H.load_json(ARCHIVE, {}).get("servers", {}), tested, verdicts,
-                             speeds, delays, t)
+            exits[key] = (res.get("ip") or "", res.get("location") or "")
+    old = H.load_json(ARCHIVE, {}).get("servers", {})
+    kinds, star, tags = H.load_json(KINDS, {}), load_ranges(), {}
+    works = sum(v == "o" for v in verdicts.values())
+    for key in [k for k, v in verdicts.items() if v == "o"]:
+        kind = kinds.get(key) or {"relay": "iran"}.get(old.get(key, {}).get("tag"), "label")
+        tags[key] = tag_of(kind, *exits[key], star)
+        if not tags[key]:
+            verdicts[key] = "x"      # it works, but it is not what this pool is for
+    archive = update_archive(old, tested, verdicts, speeds, delays, t, tags)
     H.save_json(ARCHIVE, {"updatedAt": V.iso(t), "servers": archive})
     top = build_top(archive, H.load_json(V.FEED_PATH, {}).get("top", []), t)
     if not top:
@@ -185,10 +240,10 @@ def cmd_apply(args) -> int:
     H.save_json(OUT, {"v": 1, "updatedAt": V.iso(t), "nextAt": V.iso(t + timedelta(hours=3)),
                       "ttlHours": KEEP_DAYS * 24, "top": top, "families": {}, "dead": []})
     V.write_bundle("national", [e["u"] for e in top],
-                   "For days when only the national network works: Starlink servers first, "
-                   "then CDN-fronted, then Reality. Refreshed every 3 hours.")
+                   "For days when only the national network works: relays inside Iran first, "
+                   "then Starlink, then CDN-fronted, then Reality. Refreshed every 3 hours.")
     n = {tag: sum(e["tierTag"] == tag for e in top) for tag in CAPS}
-    H.log(f"national apply: {len(verdicts)} tested, {sum(v == 'o' for v in verdicts.values())} ok, "
+    H.log(f"national apply: {len(verdicts)} tested, {works} ok, {sum(map(bool, tags.values()))} of them fit, "
           f"archive {len(archive)}, published {n}")
     return 0
 
