@@ -1,6 +1,6 @@
 # format: v1
-# hysteria2 — 2036 configs, generated 2026-12-31T06:25:25Z by harvest.py
-# hysteria2 only, best source first. Verified first, dead/whitelist-only removed (2026-12-31T06:25:23Z).
+# hysteria2 — 2033 configs, generated 2026-12-31T13:04:25Z by harvest.py
+# hysteria2 only, best source first. Verified first, dead/whitelist-only removed (2026-12-31T13:04:23Z).
 # Built from sources this project fetched, decoded and scored itself.
 # https://github.com/morpheusadam/v2ray-config
 
@@ -28,7 +28,6 @@ hysteria2://0b396097d052915ef304b40d2bda6a2d@179.254.94.184:8443?insecure=1&sni=
 hysteria2://kZcIGgZ56NMs0lhYOyHoBdhTmTZoibQU@172.235.164.147:47751?insecure=1&obfs=salamander&obfs-password=wyoOcudctAvHXATWFq6_2dNYgOD3htWY&sni=api.push.apple.com#@Ariston_ch-311ms
 hy2://oGV1YVfn2ukvQw9C@82.24.154.22:26516?insecure=1&sni=f3b21at.de23.hopnode.icu#@Ariston_ch-326ms
 hysteria2://capadm0121188a%3A7GwCxrA3X6hhmf5ivbcHqNUl@66.70.179.198:8445?insecure=1&obfs=salamander&obfs-password=KCxd7iT2uwrrWvLM&sni=vpn.local#@Ariston_ch-116ms
-hysteria2://REPLACE_WITH_A_STRONG_PASSWORD@23.144.4.123:20000?sni=f.8800777.xyz#%F0%9F%87%BA%F0%9F%87%B8US_2662%7C5.6MB%2Fs%7CM003-260806
 hysteria2://H7mP2xY9kJ4nQ8wR5tF6vB3z@192.253.229.199:443?sni=maps.google.com&insecure=1#%F0%9F%87%AD%F0%9F%87%B0%20hysteria2-2219622599
 hysteria2://1671a252e2a97dc2bda4e515475931da@132.226.226.189:50160?sni=www.bing.com&insecure=1#%F0%9F%87%B0%F0%9F%87%B7%20hysteria2-1828373224
 hysteria2://H7mP2xY9kJ4nQ8wR5tF6vB3z@202.146.222.89:443?sni=https%253a%252f%252ft.me%252fclashv8%255cu0001f1e8%255cu0001f1f3&insecure=1#%F0%9F%87%AD%F0%9F%87%B0%20hysteria2-2074642019
@@ -1155,7 +1154,6 @@ hy2://Telegram%40vpnjey@31.76.27.23:37009?insecure=1&obfs=salamander&obfs-passwo
 hy2://Telegram%40vpnjey@77.110.96.201:36264?insecure=1&obfs=salamander&obfs-password=Telegram@vpnjey&sni=se.vpnjey2.dpdns.org
 hy2://Telegram--%3E%40Ln2Ray@[2a14:3f87:f001:9::a]:45000?insecure=1&obfs=salamander&obfs-password=Telegram--%3E@Ln2Ray&sni=gavazn.55994421.xyz
 hy2://Telegram--%3E%40Ln2Ray@gavazn.lnmarketplace.net:45000?insecure=1&obfs=salamander&obfs-password=Telegram--%3E@Ln2Ray&sni=gavazn.55994421.xyz
-hy2://Wo9rLCYw6gzcfTgIu11mhBVciVs@47.74.34.102:29282
 hy2://XvXbk2s6zvHzavka@137.175.79.36:8620?insecure=1&sni=https://bing.com/
 hy2://Yet-Another-Public-Config-1@[2a14:3f87:f001:13::a]:35200?obfs=salamander&obfs-password=Yet-Another-Public-Config-1&sni=YAPC-1.afshin.ir
 hy2://YwuvGJk36B@81.168.83.89:2083?insecure=1&obfs=salamander&obfs-password=khameniiko@smad@ret&sni=kotlet.arshiacomplus.dpdns.org
@@ -1350,7 +1348,6 @@ hysteria2://19f72087-4591-4d72-930b-2697078ec2be@es1.xiaoliyu.cyou:4433?insecure
 hysteria2://Jz40_mIJ934vK0_k9D3jz92_Vx48q_GHa1_sz0@85.204.107.171:8080?insecure=1&sni=hopp-romania-new.roxa.org#%F0%9F%87%A9%F0%9F%87%AADE_23%7C1.8MB%2Fs%7CR002-260618%2001
 hysteria2://19f72087-4591-4d72-930b-2697078ec2be@de1.xiaoliyu.cyou:4433?insecure=1&sni=de1.xiaoliyu.cyou#%F0%9F%87%A9%F0%9F%87%AADE_121%7C3.5MB%2Fs%7CR002-260618%2001
 hysteria2://HysTeria2026!Proxy@mz.hkychina.com:8443?sni=mz.hkychina.com#%E9%A6%99%E6%B8%AF%2059
-hysteria2://5d0a6445-a30d-4522-bb1f-94f1d3ad63be@msjp.mangshe.xyz:20562?insecure=1&sni=www.microsoft.com#%F0%9F%87%B8%F0%9F%87%ACSG_31%7C448KB%2Fs%7CR002-260618%2001
 hysteria2://we9_I1893UFj3149xbr1_k8qvJ8734ic_Mx82gH@82.38.64.229:8443?sni=hopp-swizland-new.mysynology.net#%F0%9F%87%A8%F0%9F%87%ADCH_9%7C1.4MB%2Fs%7CA004-260618%2001
 hysteria2://Jz40_mIJ934vK0_k9D3jz92_Vx48q_GHa1_sz0@85.204.107.183:8080?insecure=1&sni=hopp-romania-new.roxa.org#%F0%9F%87%A9%F0%9F%87%AADE_72%7C1.8MB%2Fs%7CA004-260618%2001
 hysteria2://17ab31f7-c021-4aec-83b2-ab48de8886bd@akmgzz.jiedddym.com:49490?insecure=1&sni=127.0.0.1#%F0%9F%87%BA%F0%9F%87%B8US_860%7C364KB%2Fs%7CP001-260618%2001
