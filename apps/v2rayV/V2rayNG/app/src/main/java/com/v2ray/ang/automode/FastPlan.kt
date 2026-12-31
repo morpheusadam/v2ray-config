@@ -17,7 +17,7 @@ class FastPlan(
     private val nInSub = HashMap<String, Int>()
     private val pool = NamePool()
     private val pinned = HashSet<String>()
-    private val leadRank = HashMap<String, Double>()
+    private val leadRank = java.util.concurrent.ConcurrentHashMap<String, Double>()
 
     private val mu = sources.associate { it.url to it.score }
 

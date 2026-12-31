@@ -3,6 +3,7 @@ package com.v2ray.ang.automode.gate
 import android.content.Context
 import com.v2ray.ang.AppConfig
 import com.v2ray.ang.automode.AutoModeSpeedTester
+import com.v2ray.ang.automode.LineLatency
 import com.v2ray.ang.automode.V3Tuning
 import com.v2ray.ang.util.LogUtil
 import kotlinx.coroutines.CoroutineScope
@@ -53,7 +54,8 @@ object GoLiveGate {
         thresholdFor: (sampleKBps: Double) -> Long,
     ): Outcome = withContext(Dispatchers.IO) {
         val t0 = System.currentTimeMillis()
-        val deadline = t0 + V3Tuning.GATE_CAP_MS
+        val deadline = t0 + LineLatency.scale(V3Tuning.GATE_CAP_MS)
+        val stepMs = LineLatency.scale(V3Tuning.STEP_MS.toLong())
         fun left() = (deadline - System.currentTimeMillis()).coerceAtLeast(0)
         fun elapsed() = System.currentTimeMillis() - t0
         fun fail(r: GateFail, dnsFb: Boolean = false) =
@@ -68,11 +70,11 @@ object GoLiveGate {
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
         try {
             val prog = Progress()
-            val d1 = scope.async { httpOk(proxy, G1_URL, minOf(V3Tuning.STEP_MS.toLong(), left())) }
+            val d1 = scope.async { httpOk(proxy, G1_URL, minOf(stepMs, left())) }
             val dDns = scope.async { dns(proxy, left()) }
-            val d3 = scope.async { httpOk(proxy, if (iranMode) G3_IRAN_URL else G3_URL, minOf(V3Tuning.STEP_MS.toLong(), left())) }
+            val d3 = scope.async { httpOk(proxy, if (iranMode) G3_IRAN_URL else G3_URL, minOf(stepMs, left())) }
             val dWeb = scope.async {
-                iranMode || com.v2ray.ang.automode.VerifyTargets.OPEN_WEB.any { httpOk(proxy, it, minOf(V3Tuning.STEP_MS.toLong(), left())) }
+                iranMode || com.v2ray.ang.automode.VerifyTargets.OPEN_WEB.any { httpOk(proxy, it, minOf(stepMs, left())) }
             }
             val dl = scope.async {
                 if (d1.await()) download(proxy, prog, deadline) else Unit
@@ -136,24 +138,26 @@ object GoLiveGate {
     }
 
     private fun dns(proxy: Proxy, leftMs: Long): DnsResult {
-        val step = minOf(V3Tuning.STEP_MS.toLong(), leftMs)
+        val stepMs = LineLatency.scale(V3Tuning.STEP_MS.toLong())
+        val step = minOf(stepMs, leftMs)
         if (dohOk(proxy, V3Tuning.DOH_PRIMARY, step)) return DnsResult.PRIMARY
-        val rest = minOf(V3Tuning.STEP_MS.toLong(), leftMs - step)
+        val rest = minOf(stepMs, leftMs - step)
         return if (dohOk(proxy, V3Tuning.DOH_FALLBACK, maxOf(rest, 1000))) DnsResult.FALLBACK else DnsResult.FAIL
     }
 
     /** G4: up to 256 KB, aborted early when it stalls; counters live in [prog]. */
     private fun download(proxy: Proxy, prog: Progress, deadline: Long) {
+        val stallMs = LineLatency.scale(V3Tuning.STALL_WINDOW_MS)
         for (url in V3Tuning.DOWNLOADS) {
             if (prog.bytes.get() > 0) return
             val budget = deadline - System.currentTimeMillis()
             if (budget < 500) return
             var c: HttpURLConnection? = null
             try {
-                c = open(proxy, url, minOf(budget, V3Tuning.STEP_MS.toLong()).toInt())
-                c.readTimeout = V3Tuning.STALL_WINDOW_MS.toInt()
+                c = open(proxy, url, minOf(budget, LineLatency.scale(V3Tuning.STEP_MS.toLong())).toInt())
+                c.readTimeout = stallMs.toInt()
                 if (c.responseCode != 200) continue
-                val stall = StallDetector()
+                val stall = StallDetector(windowMs = stallMs)
                 val buf = ByteArray(16 * 1024)
                 c.inputStream.use { ins ->
                     while (prog.bytes.get() < V3Tuning.GATE_BYTES && System.currentTimeMillis() < deadline) {

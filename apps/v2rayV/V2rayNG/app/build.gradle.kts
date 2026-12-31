@@ -49,6 +49,8 @@ android {
         // compile-hevtun), so moving it would mean rebuilding the native libraries to
         // match, for no gain — the namespace is invisible to users.
         applicationId = "com.v2rayv.app"
+        // Mirror inside Iran for the published lists: set at build time only, never in the repo.
+        buildConfigField("String", "NATIONAL_MIRROR", "\"${System.getenv("V2RV_NATIONAL_MIRROR").orEmpty()}\"")
         minSdk = 24
         targetSdk = 37
         // 2.4.0 adds Iran mode — connecting *into* Iran so an Iranian bank sees an Iranian

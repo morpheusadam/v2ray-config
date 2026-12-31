@@ -3,8 +3,10 @@ package com.v2ray.ang.automode.national
 import android.content.Context
 import com.google.gson.JsonParser
 import com.v2ray.ang.AppConfig
+import com.v2ray.ang.BuildConfig
 import com.v2ray.ang.automode.AutoModeCache
 import com.v2ray.ang.automode.AutoModeNetwork
+import com.v2ray.ang.automode.AutoModeProxy
 import com.v2ray.ang.automode.ProxiedFetch
 import com.v2ray.ang.automode.RemoteFeed
 import com.v2ray.ang.automode.RouteRace
@@ -54,12 +56,8 @@ object NationalFeed {
     private suspend fun refresh(context: Context, restricted: Boolean) {
         val have = load(context)
         if (!RemoteFeed.shouldRefetch(have, System.currentTimeMillis())) return
-        val mirrors = if (restricted) parseMirrors(AutoModeCache.get(context, MIRRORS_CACHE)) else emptyList()
-        val body = if (mirrors.isEmpty()) AutoModeNetwork.fetchText(RAW + CACHE) else {
-            RouteRace.first(mirrors.map { it + CACHE } + (RAW + CACHE)) { url ->
-                ProxiedFetch.get(url)?.takeIf { it.isSuccess }?.text()?.takeIf { newer(it, have) }
-            }
-        }
+        val listed = if (restricted) parseMirrors(AutoModeCache.get(context, MIRRORS_CACHE)) else emptyList()
+        val body = fetch(CACHE, null, listed) { newer(it, have) }
         if (body != null && newer(body, have)) {
             AutoModeCache.put(context, CACHE, body)
             LogUtil.i(AppConfig.TAG, "National: feed updated")
@@ -70,6 +68,22 @@ object NationalFeed {
                 ?.let { AutoModeCache.put(context, MIRRORS_CACHE, it) }
         }
     }
+
+    /**
+     * One of the published files: GitHub first, the mirror inside Iran right behind it, whichever answers with a
+     * [good] copy wins. With [listed] mirrors (a cut) those go first.
+     */
+    internal suspend fun fetch(
+        name: String, proxy: AutoModeProxy?, listed: List<String> = emptyList(), good: (String) -> Boolean,
+    ): String? {
+        val routes = (listed.map { it + name } + (RAW + name) + mirrorUrl(name)).filterNotNull().distinct()
+        return RouteRace.first(routes) { url -> ProxiedFetch.get(url)?.takeIf { it.isSuccess }?.text()?.takeIf(good) }
+            ?: proxy?.let { AutoModeNetwork.fetchText(RAW + name, it)?.takeIf(good) }
+    }
+
+    /** Built in at release time and kept out of the public repo; empty in a plain build. */
+    private fun mirrorUrl(name: String): String? =
+        BuildConfig.NATIONAL_MIRROR.takeIf { it.startsWith("https://") }?.let { it.trimEnd('/') + "/" + name }
 
     /** A mirror that stopped updating must not replace a newer copy. */
     internal fun newer(body: String?, have: RemoteFeed.Parsed?): Boolean {

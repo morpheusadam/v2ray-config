@@ -80,7 +80,7 @@ object VerifyTargets {
 class FastConnect(
     private val context: Context,
     private val iranMode: Boolean,
-    private val maxDelayMs: Long,
+    private val maxDelayMs: () -> Long,
     private val report: (String) -> Unit,
     private val isStopped: () -> Boolean,
 ) {
@@ -107,7 +107,7 @@ class FastConnect(
 
     /** 2.7 adaptive budgets: learned per network inside [0.6x, 1.5x] of the constants; no data = the constants. */
     private val tcpMs: Int by lazy { Timeouts.tcpMs(AutoModeHistory.networkKey, TCP_MS) }
-    private val probeMs: Long by lazy { Timeouts.probeMs(AutoModeHistory.networkKey, PROBE_MS) }
+    private val learnedProbeMs: Long by lazy { Timeouts.probeMs(AutoModeHistory.networkKey, PROBE_MS) }
     private val rescues = java.util.concurrent.atomic.AtomicInteger(0)
 
     private val allDelays = ConcurrentLinkedQueue<Long>()
@@ -201,12 +201,15 @@ class FastConnect(
                 tcp = withContext(Dispatchers.IO) { SpeedtestManager.socketConnectTime(host, port, tcpMs) }
                 if (tcp <= -1L) { ZombieGuard.markZombie(p, ZombieReason.TIMEOUT); return null }
             }
-            if (tcp >= 0) Timeouts.recordTcp(net, tcp)
+            if (tcp >= 0) { Timeouts.recordTcp(net, tcp); LineLatency.record(net, tcp) }
             tcpOk = true
         }
         val cfg = CoreConfigManager.getV2rayConfig4Speedtest(context, r.guid)
         if (!cfg.status) { ZombieGuard.markZombie(p, ZombieReason.NOT_TLS); return null }
         val u1 = VerifyTargets.list(iranMode)[0]
+        // Read after the TCP check: this race's own handshakes say how slow the line is.
+        val slow = LineLatency.factor()
+        val probeMs = if (slow > 1.0) maxOf(learnedProbeMs, (PROBE_MS * slow).toLong()) else learnedProbeMs
         var t0 = System.currentTimeMillis()
         var d1 = NativeProbe.measure(cfg.content, u1, probeMs)
         if (d1 <= 0) {
@@ -215,7 +218,7 @@ class FastConnect(
             d1 = NativeProbe.measure(cfg.content, u1, probeMs) // soft: one retry
             if (d1 <= 0) return failedProbe(r, cfg.content, u1, tcpOk, NativeProbe.takeReason(cfg.content) ?: ZombieReason.TIMEOUT)
         }
-        if (d1 > maxDelayMs) return null
+        if (d1 > maxDelayMs()) return null
         Timeouts.recordProbe(net, d1)
         allDelays.add(d1)
         return Probe(r, d1, cfg.content)
@@ -237,14 +240,14 @@ class FastConnect(
             val net = AutoModeHistory.networkKey
             val pk = FragmentTuner.profileKey(p)
             if (FragmentTuner.winner(net, pk) != null) FragmentTuner.forget(net, pk) // cached variant no longer works
-            val limit = minOf(probeMs, FragmentTuner.RESCUE_PROBE_MS)
+            val limit = minOf(learnedProbeMs, FragmentTuner.RESCUE_PROBE_MS)
             val won = try {
                 coroutineScope {
                     FragmentTuner.EXTRA.take(FragmentTuner.MAX_EXTRA).map { v ->
                         async {
                             val c = FragmentTuner.applyVariant(content, v) ?: return@async null
                             val d = NativeProbe.measure(c, url, limit)
-                            if (d in 1..maxDelayMs) Triple(v, d, c) else null
+                            if (d in 1..maxDelayMs()) Triple(v, d, c) else null
                         }
                     }.awaitAll().filterNotNull().minByOrNull { it.second }
                 }
@@ -302,6 +305,7 @@ class FastConnect(
         manual: Set<String> = emptySet(),
         gate: (suspend (Verified) -> Boolean)? = null,
         headStartMs: Long = 0,
+        limitMs: Long = RESERVE_MS,
     ): Verified? {
         if (reserve.isEmpty()) return null
         val byGuid = reserve.associateBy { it.guid }
@@ -333,7 +337,7 @@ class FastConnect(
             jobs.first().invokeOnCompletion { leaderDone.complete(Unit) }
             launch { jobs.joinAll(); winner.complete(null) }
             launch { while (!isStopped()) delay(100); winner.complete(null) }
-            val res = withTimeoutOrNull(RESERVE_MS) { winner.await() }
+            val res = withTimeoutOrNull(limitMs) { winner.await() }
             this.coroutineContext.job.cancelChildren()
             res
         }
@@ -409,7 +413,7 @@ class FastConnect(
                         if (pr == null) { outcome(r, false); AutoModeHistory.record(r.guid, false, 0, false); continue }
                         delays[r.guid] = pr.d1
                         MmkvManager.encodeServerTestDelayMillis(r.guid, pr.d1)
-                        if (v3) { vq.add(pr, pr.d1); continue }
+                        if (v3) { vq.add(pr, (pr.d1 / LineLatency.factor()).toLong()); continue }
                     }
                     val ver = try { verifyAny(pr) } finally { if (gated != null) gateSlots.release() }
                     outcome(r, ver != null)

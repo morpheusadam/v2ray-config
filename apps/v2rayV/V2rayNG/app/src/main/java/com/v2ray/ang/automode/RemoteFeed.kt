@@ -4,6 +4,7 @@ import android.content.Context
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
 import com.v2ray.ang.AppConfig
+import com.v2ray.ang.automode.national.NationalFeed
 import com.v2ray.ang.dto.entities.ProfileItem
 import com.v2ray.ang.enums.EConfigType
 import com.v2ray.ang.util.LogUtil
@@ -19,7 +20,8 @@ import java.util.concurrent.ConcurrentHashMap
  */
 object RemoteFeed {
     const val CACHE_NAME = "feed.json"
-    const val FETCH_TIMEOUT_MS = 4_000L
+    /** Nothing waits for this download: the race is already running on what the phone has. */
+    const val FETCH_TIMEOUT_MS = 12_000L
 
     /** Largest share of the pre-probe probability the feed may take (config with zero local tests). */
     const val FEED_CAP = 0.6
@@ -147,7 +149,7 @@ object RemoteFeed {
         if (!shouldRefetch(cached, nowMs)) return cached
         return try {
             val body = kotlinx.coroutines.withTimeoutOrNull(FETCH_TIMEOUT_MS) {
-                AutoModeNetwork.fetchText(AutoModeNetwork.FEED_URL, proxy)
+                NationalFeed.fetch(CACHE_NAME, proxy) { parse(it)?.isStale(nowMs) == false }
             }
             val fresh = parse(body)
             if (fresh != null) {

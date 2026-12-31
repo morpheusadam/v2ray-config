@@ -205,22 +205,31 @@ class AutoModeEngine(
          * with working servers available reported that it had found none.
          */
         private fun maxDelay(iranMode: Boolean): Long =
-            if (iranMode) IranMode.MAX_DELAY_MILLIS else MAX_ACCEPTABLE_DELAY
+            LineLatency.scale(if (iranMode) IranMode.MAX_DELAY_MILLIS else MAX_ACCEPTABLE_DELAY)
 
         /** Rough seconds one speed test costs, for the countdown. */
         private const val SPEED_TEST_SECONDS = 8.0
 
         /** How long the last server is tested alone; the others join earlier when it fails sooner. */
         private const val RECHECK_HEAD_START_MS = 4_000L
+        /** Then the full race takes over; it tries these same servers again next to the new ones. */
+        private const val RECHECK_MS = 7_000L
 
         private const val FETCH_CONCURRENCY = 6
         private const val FETCH_TIMEOUT_MS = 4_000L
         /** The two bundles every run adds itself; more than these means the catalog was merged before. */
         private const val BUILT_IN_SOURCES = 2
         private const val BLOCKLIST_TIMEOUT_MS = 6_000L
+        /** Servers taken from a list that is not fresh: enough to find one, few enough not to hold back the new list. */
+        private const val OLD_LEAD_MAX = 24
+        /** The hunt for a public proxy floods a weak line, so the race gets this long to make it unnecessary. */
+        private const val HUNT_WAIT_MS = 10_000L
     }
 
     private val stopped = AtomicBoolean(false)
+
+    /** One import at a time: they all write the profile store. */
+    private val importLock = kotlinx.coroutines.sync.Mutex()
 
     /**
      * Wall clock spent in each stage, in the order they ran.
@@ -370,6 +379,8 @@ class AutoModeEngine(
          */
         var pendingBaseline: Deferred<Double>? = null
         var producer: Deferred<Unit>? = null
+        var leadJob: kotlinx.coroutines.Job? = null
+        var raceJob: Deferred<Result<FastConnect.RaceResult>>? = null
         var reserveJob: Deferred<FastConnect.Verified?>? = null
         var catalog: Deferred<String?>? = null
         var sources: List<AutoModeSource> = emptyList()
@@ -431,7 +442,7 @@ class AutoModeEngine(
             val pinned = try { LastGoodPool.refs() } catch (_: Throwable) { emptyList() }
             // The user's own configs (no subscription): first verify wave, next to LastGoodPool.
             val manualRefs = try { manualConfigs() } catch (_: Throwable) { emptyList() }
-            val fc = FastConnect(context, store.iranMode, maxDelay(store.iranMode), ::report, ::isStopped)
+            val fc = FastConnect(context, store.iranMode, { maxDelay(store.iranMode) }, ::report, ::isStopped)
             val connected = AtomicBoolean(false)
             fun goLive(ref: ServerRef, delays: Map<String, Long>) {
                 if (connected.compareAndSet(false, true)) {
@@ -468,9 +479,37 @@ class AutoModeEngine(
                 } catch (e: CancellationException) { throw e } catch (_: Throwable) { null }
             }
 
+            // Phase B, also from the first second: the published list needs no route check and no catalog, so the
+            // race starts on it now and the sources below join the same feed when they arrive.
+            val feed = CandidateFeed<ServerRef>()
+            val fastPlan = FastPlan(emptyMap(), store.sources.toList())
+            val feedLed = AtomicBoolean(false)
+            if (USE_FAST_RACE) {
+                fastPlan.pin(pinned)
+                fastPlan.pin(manualRefs)
+                // Detached like the producer: a blocked socket read must not hold the run open.
+                leadJob = kotlinx.coroutines.CoroutineScope(Dispatchers.IO + kotlinx.coroutines.SupervisorJob()).launch {
+                    leadWithPublished(store, fastPlan, feed, feedLed)
+                }
+                // A Result: a failure belongs to the await below, not to the whole scope.
+                raceJob = async(Dispatchers.IO) {
+                    runCatching { fc.race(
+                        emptyList(), fastPlan::priority, fastPlan::sourceOf,
+                        { r, ok -> fastPlan.learn(r, ok) },
+                        { v -> goLive(v.ref, mapOf(v.ref.guid to v.delayMs)) },
+                        feed = feed,
+                        speedGate = speedGate,
+                        // Never an unverified go-live: only a fresh last-good config that proves
+                        // itself again (>=256 KB through a throwaway core) may connect at the hard stop.
+                        fallback = pinned,
+                        strict = { v -> withContext(Dispatchers.IO) { measureConfigKBps(v.ref) } > 0.0 },
+                    ) }
+                }
+            }
+
             // ---- find a way out, if the direct one is blocked ----------------------
             beginStage(AutoModeStage.ROUTING)
-            proxy = resolveRoute(store)
+            proxy = resolveRoute(store) { connected.get() }
 
             // ---- top up the source list from the catalog ---------------------------
             beginStage(AutoModeStage.FETCHING)
@@ -488,7 +527,10 @@ class AutoModeEngine(
             // return here would have made its recovery path unreachable.
             sources = AutoModeSourceManager.selectSources()
             if (sources.isEmpty()) {
-                if (reserveJob?.await() != null) {
+                leadJob?.join()
+                feed.close()
+                raceJob?.await()
+                if (reserveJob?.await() != null || connected.get()) {
                     result.success = true
                     result.topCount = 1
                     result.message = "Connected on a server that worked before."
@@ -503,15 +545,11 @@ class AutoModeEngine(
 
             // ---- fetch -------------------------------------------------------------
             var candidates: List<ServerRef> = emptyList()
-            val feed = CandidateFeed<ServerRef>()
-            val fastPlan = FastPlan(emptyMap(), sources)
             val fetchedLive = java.util.concurrent.ConcurrentHashMap<String, FetchResult>()
             val poolLive = java.util.concurrent.ConcurrentHashMap<String, List<ServerRef>>()
             if (USE_FAST_RACE) {
                 // Streaming: every source is fetched at once (4 s each) and its configs are
                 // scored and handed to the probe workers the moment it answers.
-                fastPlan.pin(pinned)
-                fastPlan.pin(manualRefs)
                 beginStage(AutoModeStage.IMPORTING)
                 val srcSnapshot = sources
                 val proxySnapshot = proxy
@@ -519,7 +557,12 @@ class AutoModeEngine(
                 // at once, and a child would hold the run open until it returned (minutes on
                 // a filtered line), leaving the screen spinning after the result was final.
                 producer = kotlinx.coroutines.CoroutineScope(Dispatchers.IO + kotlinx.coroutines.SupervisorJob()).async {
-                    streamSources(srcSnapshot, proxySnapshot, store, fastPlan, feed, fetchedLive, poolLive)
+                    try {
+                        streamSources(srcSnapshot, proxySnapshot, store, fastPlan, feed, feedLed, fetchedLive, poolLive)
+                        leadJob?.join()
+                    } finally {
+                        feed.close()
+                    }
                 }
             } else {
                 // ---- fetch -------------------------------------------------------------
@@ -596,17 +639,7 @@ class AutoModeEngine(
             val working: List<ServerRef>
             if (USE_FAST_RACE) {
                 beginStage(AutoModeStage.TUNNELING)
-                val rr = fc.race(
-                    emptyList(), fastPlan::priority, fastPlan::sourceOf,
-                    { r, ok -> fastPlan.learn(r, ok) },
-                    { v -> goLive(v.ref, mapOf(v.ref.guid to v.delayMs)) },
-                    feed = feed,
-                    speedGate = speedGate,
-                    // Never an unverified go-live: only a fresh last-good config that proves
-                    // itself again (>=256 KB through a throwaway core) may connect at the hard stop.
-                    fallback = pinned,
-                    strict = { v -> withContext(Dispatchers.IO) { measureConfigKBps(v.ref) } > 0.0 },
-                )
+                val rr = raceJob!!.await().getOrThrow()
                 reserveJob?.cancel()
                 producer?.cancel()
                 fastPlan.finish()
@@ -738,6 +771,8 @@ class AutoModeEngine(
             // be measured for, and it holds a socket for six seconds if left alone.
             pendingBaseline?.cancel()
             producer?.cancel()
+            leadJob?.cancel()
+            raceJob?.cancel()
             reserveJob?.cancel()
             catalog?.cancel()
             // Carries whatever was known — the cached figure, or nothing — into a result
@@ -780,8 +815,8 @@ class AutoModeEngine(
         if (refs.isEmpty()) return false
         beginStage(AutoModeStage.RECHECKING)
 
-        val win = FastConnect(context, iranMode, maxDelay(iranMode), ::report, ::isStopped)
-            .reserveRace(refs, setOf(selected), headStartMs = RECHECK_HEAD_START_MS)
+        val win = FastConnect(context, iranMode, { maxDelay(iranMode) }, ::report, ::isStopped)
+            .reserveRace(refs, setOf(selected), headStartMs = RECHECK_HEAD_START_MS, limitMs = RECHECK_MS)
         if (win == null || isStopped()) return false
 
         val guid = win.ref.guid
@@ -816,12 +851,15 @@ class AutoModeEngine(
      * page rather than a list. Checking reachability up front turns a silent wrong answer
      * into a route change, and costs one round trip when the network is open.
      */
-    private suspend fun resolveRoute(store: AutoModeStore): AutoModeProxy? {
+    private suspend fun resolveRoute(store: AutoModeStore, connected: () -> Boolean): AutoModeProxy? {
         val probeUrl = store.subsUrl.ifBlank { AutoModeNetwork.DEFAULT_SUBS_URL }
 
         if (withContext(Dispatchers.IO) { AutoModeNetwork.reachableDirectly(probeUrl) }) {
             return null
         }
+
+        kotlinx.coroutines.withTimeoutOrNull(HUNT_WAIT_MS) { while (!connected() && !isStopped()) kotlinx.coroutines.delay(100) }
+        if (connected() || isStopped()) return null
 
         report("Subscription host unreachable — looking for a proxy to fetch through.")
         val found = AutoModeProxyFinder.ensureProxy(context, probeUrl, ::report)
@@ -861,11 +899,9 @@ class AutoModeEngine(
             // Configs that passed a real-site check in the last few hours lead the candidates.
             AutoModeSourceManager.ensureSource(AutoModeNetwork.VERIFIED_SOURCE_URL)
 
-            // Smart feed: a fresh copy on the phone leads at once and is renewed behind it; without one
-            // the run waits for the download, 4 s at most.
+            // Smart feed: [leadWithPublished] already raced and asked for it directly; this is the try through the proxy.
             val background = kotlinx.coroutines.CoroutineScope(Dispatchers.IO + kotlinx.coroutines.SupervisorJob())
-            val cached = RemoteFeed.useCached(context)
-            val feedJob = background.launch { try { RemoteFeed.refresh(context, proxy) } catch (_: Exception) { } }
+            if (proxy != null) background.launch { try { RemoteFeed.refresh(context, proxy) } catch (_: Exception) { } }
 
             // Best-effort, small timeout: servers the Actions check saw refusing real sites.
             background.launch { try {
@@ -881,7 +917,6 @@ class AutoModeEngine(
             } catch (e: Exception) {
                 LogUtil.w(AppConfig.TAG, "AutoMode: remote blocklist skipped: ${e.message}")
             } }
-            if (!cached) kotlinx.coroutines.withTimeoutOrNull(RemoteFeed.FETCH_TIMEOUT_MS) { feedJob.join() }
         }
 
     /** The published catalog, kept on the phone too; null when no route to it works. */
@@ -945,21 +980,16 @@ class AutoModeEngine(
         store: AutoModeStore,
         plan: FastPlan,
         feed: CandidateFeed<ServerRef>,
+        feedLed: AtomicBoolean,
         fetchedOut: MutableMap<String, FetchResult>,
         poolOut: MutableMap<String, List<ServerRef>>,
     ) {
         val gate = Semaphore(FETCH_CONCURRENCY)
-        val importLock = kotlinx.coroutines.sync.Mutex()
         val quota = max(40, MAX_POOL_SIZE / max(1, sources.size))
         val removed = java.util.concurrent.atomic.AtomicInteger(0)
         val stale = java.util.concurrent.atomic.AtomicInteger(0)
         val seen = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
-        try {
-            // The feed's top list leads, in its own order, ahead of verified.txt.
-            try { importFeedTop(store, plan, feed) } catch (e: CancellationException) { throw e } catch (e: Exception) {
-                LogUtil.w(AppConfig.TAG, "AutoMode: feed lead skipped: ${e.message}")
-            }
-            coroutineScope {
+        coroutineScope {
                 sources.mapIndexed { index, source ->
                     launch {
                         val fetch = gate.withPermit { fetchOne(source, proxy) }
@@ -985,29 +1015,62 @@ class AutoModeEngine(
                         feed.offer(plan.top(fresh))
                     }
                 }.joinAll()
-            }
-        } finally {
-            feed.close()
         }
+        // Late arrival: the copy fetched through the proxy, when the direct try never got one.
+        leadFeed(RemoteFeed.current, "feed", store, plan, feed, feedLed)
         purgeHistory(stale.get(), removed.get())
     }
 
-    /** Imports a fresh feed's top configs into their own scratch group and offers them first. */
-    private fun importFeedTop(store: AutoModeStore, plan: FastPlan, feed: CandidateFeed<ServerRef>) {
-        val f = RemoteFeed.current ?: return
-        if (f.top.isEmpty() || f.isStale(System.currentTimeMillis())) return
-        val poolId = "${POOL_GROUP_PREFIX}feed"
-        ensureGroup(poolId, "pool feed")
-        val payload = stripSubscriptionUrls(extractUris(f.top.joinToString("\n") { it.uri }).joinToString("\n"))
-        if (payload.isBlank()) return
-        AngConfigManager.importBatchConfig(payload, poolId, false)
-        val order = f.top.withIndex().associate { it.value.key to it.index }
-        val refs = applyFilters(loadGroup(poolId), store).sortedBy { order[RemoteFeed.keyOf(it.profile)] ?: Int.MAX_VALUE }
-        if (refs.isEmpty()) return
-        plan.addSource("feed", refs)
-        plan.lead(refs)
-        feed.offer(plan.top(refs))
-        LogUtil.i(AppConfig.TAG, "AutoMode: feed leads with ${refs.size} configs")
+    /**
+     * The first wave: whatever published list is on the phone races at once, then the current one as soon as it
+     * arrives. The national list (it ships in the APK) covers a first run on a line where nothing downloads.
+     */
+    private suspend fun leadWithPublished(
+        store: AutoModeStore, plan: FastPlan, feed: CandidateFeed<ServerRef>, led: AtomicBoolean,
+    ) {
+        val fresh = RemoteFeed.useCached(context)
+        if (fresh) leadFeed(RemoteFeed.current, "feed", store, plan, feed, led)
+        else leadFeed(RemoteFeed.current, "oldfeed", store, plan, feed, max = OLD_LEAD_MAX)
+        coroutineScope {
+            val download = launch {
+                RemoteFeed.refresh(context, null)
+                leadFeed(RemoteFeed.current, "feed", store, plan, feed, led)
+            }
+            kotlinx.coroutines.withTimeoutOrNull(FETCH_TIMEOUT_MS) { download.join() }
+            // Its relays answer from Iranian addresses but leave abroad, which is not what Iran mode looks for.
+            if (!store.iranMode) leadFeed(NationalFeed.load(context), "national", store, plan, feed)
+        }
+    }
+
+    /**
+     * Imports a published list into its own scratch group and offers it in its own order. With [led] only a fresh
+     * list counts, and only once a run: importing again would replace servers that are being tested.
+     */
+    private suspend fun leadFeed(
+        f: RemoteFeed.Parsed?, name: String, store: AutoModeStore, plan: FastPlan, feed: CandidateFeed<ServerRef>,
+        led: AtomicBoolean? = null, max: Int = Int.MAX_VALUE,
+    ) = importLock.withLock {
+        try {
+            if (f == null || f.top.isEmpty()) return@withLock
+            if (led != null && (f.isStale(System.currentTimeMillis()) || !led.compareAndSet(false, true))) return@withLock
+            val top = f.top.take(max)
+            val poolId = "$POOL_GROUP_PREFIX$name"
+            ensureGroup(poolId, "pool $name")
+            val payload = stripSubscriptionUrls(extractUris(top.joinToString("\n") { it.uri }).joinToString("\n"))
+            if (payload.isBlank()) return@withLock
+            AngConfigManager.importBatchConfig(payload, poolId, false)
+            val order = top.withIndex().associate { it.value.key to it.index }
+            val refs = applyFilters(loadGroup(poolId), store).sortedBy { order[RemoteFeed.keyOf(it.profile)] ?: Int.MAX_VALUE }
+            if (refs.isEmpty()) return@withLock
+            plan.addSource(name, refs)
+            plan.lead(refs)
+            feed.offer(plan.top(refs))
+            LogUtil.i(AppConfig.TAG, "AutoMode: $name leads with ${refs.size} configs")
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            LogUtil.w(AppConfig.TAG, "AutoMode: $name lead skipped: ${e.message}")
+        }
     }
 
     /** Configs the user added by hand (default group, no subscription), minus trashed ones. */
