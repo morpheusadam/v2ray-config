@@ -414,6 +414,9 @@ FEED_QUOTA_TOP10 = 2       # soft quota: cdn and reality entries in the top 10 e
 FIELD_PATH = VERIFY_DIR / "field.json"
 FIELD_TTL_HOURS = 12       # older field runs are ignored
 FIELD_BOOST = 1.25         # opened from inside Iran in the last run
+# 31 Dec 2026: of 386 servers verified from the US only 38 opened from inside Iran, so one the
+# field run did not reach is far more likely dead there than alive.
+FIELD_UNTESTED = 0.4
 
 
 def is_cdn_ip(host: str) -> bool:
@@ -485,10 +488,11 @@ def load_field(path=None, t=None) -> dict:
 
 
 def field_factor(key: str, field: dict) -> float:
-    """0 = failed from inside Iran (drop from the feed), FIELD_BOOST = worked, 1 = untested."""
+    """0 = failed from inside Iran (drop from the feed), FIELD_BOOST = worked,
+    FIELD_UNTESTED = not in a fresh run, 1 = no fresh run at all."""
     f = field.get(key)
     if not isinstance(f, dict):
-        return 1.0
+        return FIELD_UNTESTED if field else 1.0
     try:
         ok, fail = int(f.get("ok", 0)), int(f.get("fail", 0))
     except Exception:
@@ -636,6 +640,7 @@ def write_feed(verdicts: dict, history: dict, uri_of: dict, t, stamp: str,
     pool.sort(key=lambda k: -sc[k])
 
     top = select_top(pool, sc, info, uri_of, tags)
+    top.sort(key=lambda k: field_factor(k, field) <= 1)   # the variety rule must not bury proven ones
     entries = []
     for key in top:
         r = history[key]

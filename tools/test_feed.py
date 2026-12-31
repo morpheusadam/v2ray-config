@@ -57,6 +57,10 @@ check("family cap overall", max(__import__("collections").Counter(V.family_of(*i
 # quota absent candidates: no crash
 sub = [k for k in pool if tags[k] == "other"]
 check("no quota candidates ok", len(V.select_top(sub, sc, info, uri_of, tags)) > 0)
+_fl = {"a": {"ok": 1}, "b": {"ok": 0, "fail": 1}}
+check("field: worked > untested > failed", V.field_factor("a", _fl) > V.field_factor("c", _fl) > V.field_factor("b", _fl) == 0)
+check("field: no fresh run changes nothing", V.field_factor("c", {}) == 1.0)
+
 # schema: write a feed to temp and compare keys with the v1 field set
 V.FEED_PATH = tmp / "feed.json"
 V.write_bundle = lambda *a, **k: None
