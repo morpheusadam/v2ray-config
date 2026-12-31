@@ -164,6 +164,7 @@ https://github.com/Amirhosseinzandi-web/geo-config-checker
 https://github.com/amirhp-com/SubStat
 https://github.com/AmirHT1981/daily-v2ray-subscription
 https://github.com/AmirHT1981/v2ray-subscription-generator
+https://github.com/amiri9080/my-v2ray-configs
 https://github.com/amirkma/proxykma
 https://github.com/Amirmahdavi2022/Panther-VPN
 https://github.com/Amirmax1/v2ray-config-generator
@@ -268,6 +269,7 @@ https://github.com/AzadNetCH/Clash
 https://github.com/azizirasam06-boop/my-v2ray-subscription
 https://github.com/azk470/azk47-sub
 https://github.com/AzozzALFiras/AXProxy
+https://github.com/Badgertronics/mahsaNG-desktop
 https://github.com/badhope/nodepulse
 https://github.com/baiqigo/baiqi-cf-worker-mihomo
 https://github.com/balochscript/free-vpn-configs
@@ -414,6 +416,7 @@ https://github.com/DanikChub/vpn-platform
 https://github.com/danilog28/V2ray_Configs
 https://github.com/DanteG41/xray-subscription-update
 https://github.com/dapynileas/mianfei-jiedian-yunxing
+https://github.com/Darkman822/vpn-aggregator
 https://github.com/DarknessShade/Config-Converter
 https://github.com/DartPanel/dart-panel
 https://github.com/davidazad1/free_v2rayconf
@@ -446,6 +449,7 @@ https://github.com/devmmk/smartsub
 https://github.com/devmramirOrg/AlaVpn
 https://github.com/DevQissy/Vsky
 https://github.com/devvertex1859/node
+https://github.com/dew0176/radik-vpn-backend
 https://github.com/dfantomasd/MyVPN-subscription
 https://github.com/dfhhvc/freenodes
 https://github.com/DgekStr/FocusVPN
@@ -539,6 +543,7 @@ https://github.com/Everyday-VPN/Everyday-VPN
 https://github.com/evgeny-rudenko/proxy-xray
 https://github.com/EXE88/x-ui-accounter
 https://github.com/ExTreeMe7/xray-tutorial
+https://github.com/f-emampour/f_xrayConfigBench
 https://github.com/F0rc3Run/F0rc3Run
 https://github.com/F0rc3Run/F0rc3Run-panel
 https://github.com/F0rc3Run/RailPanel
@@ -572,6 +577,7 @@ https://github.com/Filizaker2/happ-vpn-guide
 https://github.com/Filizaker2/incy-alternative
 https://github.com/Filizaker2/klyuch-dlya-vpn
 https://github.com/Filizaker2/vless-reality-2026
+https://github.com/Finwishez/yajarvis-xray-connect
 https://github.com/Firmfox/Proxify
 https://github.com/Fl1pse/vless-subs
 https://github.com/flclash-us/airport-rec-61wwvk
@@ -707,6 +713,7 @@ https://github.com/haloshin/vless-to-clash
 https://github.com/HalyavusVPNUS/vless-subscription
 https://github.com/HamblesDev/WorkerVless2sub
 https://github.com/Hamed-Gharghi/V2Ray-Checker
+https://github.com/HamedAp/V2ray-Subscription
 https://github.com/hamedcode/Browser-v2ray-runner
 https://github.com/hamedcode/port-based-v2ray-configs
 https://github.com/hamedmoradi70701-dotcom/Free-v2ray-Configs
@@ -741,6 +748,7 @@ https://github.com/hessm3464/v2rayng-panel
 https://github.com/heydarlaptop-sys/v2ray.subscription
 https://github.com/Hezhi921/freefq-clash
 https://github.com/Hidashimora/free-vpn-anti-rkn
+https://github.com/hidecard/solo-vpn
 https://github.com/hidooch980/vpn-sub
 https://github.com/Hinderchik/free-vless
 https://github.com/hj445300/QtV2rayFrontend-prototype
@@ -1024,8 +1032,8 @@ https://github.com/m43126053-cmd/subscription-v2ray-
 https://github.com/m4574608-cyber/Vanta-VPN
 https://github.com/mablue/MariaRay
 https://github.com/mablue/v2ray-filtered-subs
-https://github.com/Maestix/Bliss
 https://github.com/Maestix/bliss
+https://github.com/Maestix/Bliss
 https://github.com/magicdawn/clash-config-manager
 https://github.com/Mahan-Imanian/tunray
 https://github.com/mahan403/v2ray
@@ -1772,6 +1780,7 @@ https://github.com/v2macapp/v2mac
 https://github.com/v2ray-For-Myanmar/sub
 https://github.com/V2RAYCONFIGSPOOL/V2RAY_SUB
 https://github.com/V2rayFreenet/V2rayConfig
+https://github.com/v2rayNplus/v2ray-config-retag
 https://github.com/V2RayRoot/V2RayConfig
 https://github.com/V2RayRoot/V2Root
 https://github.com/V2RayRoot/V2Root-ConfigPilot
