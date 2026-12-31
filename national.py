@@ -33,7 +33,7 @@ CAND = V.WORK / "national.txt"
 KINDS = V.WORK / "national-kinds.json"
 KEEP_DAYS = 60            # a server stays archived this long after it last worked
 SOURCE_BYTES = 2_000_000
-MAX_CAND = 1500
+MAX_CAND = 2500
 CAPS = {"relay": 80, "starlink": 80, "cdn": 50, "reality": 30}
 BASE = {"relay": 120, "starlink": 90, "cdn": 60, "reality": 40}
 
@@ -198,13 +198,15 @@ def update_archive(old: dict, tested: dict[str, str], verdicts: dict[str, str],
     return {k: r for k, r in out.items() if keep(r)}
 
 
-def build_top(archive: dict, feed: list[dict], t) -> list[dict]:
+def build_top(archive: dict, feed: list[dict], t, field: dict | None = None) -> list[dict]:
     """Relays and Starlink servers that ever worked, latest first, then the feed's CDN and Reality."""
     rows = []
     proven = sorted((k for k, r in archive.items() if r.get("lastOk")),
                     key=lambda k: (archive[k]["lastOk"], archive[k]["ok"]), reverse=True)
     for tag in ("relay", "starlink"):
         mine = [k for k in proven if archive[k].get("tag", "starlink") == tag]
+        # Opened from inside Iran first; a failure there only moves a server back, never out.
+        mine.sort(key=lambda k: -V.field_factor(k, field or {}))
         for i, k in enumerate(mine[:CAPS[tag]]):
             rows.append({"u": archive[k]["u"], "k": k, "s": round(BASE[tag] - i * 0.3, 1),
                          "tier": 1, "tierTag": tag, "lastOk": archive[k]["lastOk"]})
@@ -247,7 +249,7 @@ def cmd_apply(args) -> int:
             verdicts[key] = "x"      # it works, but it is not what this pool is for
     archive = update_archive(old, tested, verdicts, speeds, delays, t, tags)
     H.save_json(ARCHIVE, {"updatedAt": V.iso(t), "servers": archive})
-    top = build_top(archive, H.load_json(V.FEED_PATH, {}).get("top", []), t)
+    top = build_top(archive, H.load_json(V.FEED_PATH, {}).get("top", []), t, V.load_field(t=t))
     if not top:
         H.log("national apply: nothing to publish, national.json left as it was")
         return 0

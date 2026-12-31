@@ -127,11 +127,12 @@ def key_of(uri):
 
 def candidates(limit):
     seen, out = set(), []
-    try:
-        for e in json.loads((HERE / "app" / "feed.json").read_text(encoding="utf-8")).get("top", []):
-            out.append(e["u"])
-    except Exception:
-        pass
+    for name in ("national.json", "feed.json"):
+        try:
+            for e in json.loads((HERE / "app" / name).read_text(encoding="utf-8")).get("top", []):
+                out.append(e["u"])
+        except Exception:
+            pass
     vf = HERE / "subs" / "bundles" / "verified.txt"
     if vf.exists():
         out += [l.strip() for l in vf.read_text(encoding="utf-8").splitlines() if "://" in l and not l.startswith("#")]
