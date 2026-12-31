@@ -1,6 +1,6 @@
 # format: v1
-# wireguard — 627 configs, generated 2026-12-31T23:21:35Z by harvest.py
-# wireguard only, best source first. Verified first, dead/whitelist-only removed (2026-12-31T23:21:31Z).
+# wireguard — 626 configs, generated 2026-12-31T23:40:07Z by harvest.py
+# wireguard only, best source first. Verified first, dead/whitelist-only removed (2026-12-31T23:40:04Z).
 # Built from sources this project fetched, decoded and scored itself.
 # https://github.com/morpheusadam/v2ray-config
 
@@ -335,7 +335,6 @@ wireguard://IFtP%2FeHN86dlFh9F8g7W1TPnXCep2UqGwBj%2FZ%2BVtgH8%3D@8.6.112.187:891
 wireguard://wOi1KeUfg1N98cEGXzCUtDQbrcZwgqzVfg5vJl8wrmA%3D@8.6.112.50:891?wnoise=random&presharedkey=&address=172.16.0.2%2F32&reserved=163%2C123%2C204&keepalive=5&wpayloadsize=5-10&publickey=bmXOC%2BF1FxEMF9dyiK2H5%2F1SUtzH0JuVo51h2wPfgyo%3D&wnoisedelay=2-5&wnoisecount=5&mtu=1280#@HamyarVpnProxy
 wireguard://GCwCFzLBl3amfSw3lH7LLmWWNmzjYZEy7KDoj04El1Y%3D@8.6.112.236:891?wnoise=random&presharedkey=&address=172.16.0.2%2F32&reserved=130%2C140%2C206&keepalive=5&wpayloadsize=5-10&publickey=bmXOC%2BF1FxEMF9dyiK2H5%2F1SUtzH0JuVo51h2wPfgyo%3D&wnoisedelay=2-5&wnoisecount=5&mtu=1280#@HamyarVpnProxy
 wireguard://aCf6k%2Bkb8inVs43pZo74hK9gCnbf4ISeeKmP8x2Ue3I%3D@8.6.112.255:2408?wnoise=random&presharedkey=&address=172.16.0.2%2F32&reserved=149%2C134%2C214&keepalive=5&wpayloadsize=5-10&publickey=bmXOC%2BF1FxEMF9dyiK2H5%2F1SUtzH0JuVo51h2wPfgyo%3D&wnoisedelay=2-5&wnoisecount=5&mtu=1280#@HamyarVpnProxy
-wireguard://KMh6pLP3asUc0YMrQ%2FF2jHUs%2B9DexjI3AgR2cP%2Bkyls%3D@[2606:4700:d0:0:742d:f85f:75c5:70fa]:988?wnoise=random&presharedkey=&address=172.16.0.2%2F32&reserved=218%2C81%2C85&keepalive=5&wpayloadsize=5-10&publickey=bmXOC%2BF1FxEMF9dyiK2H5%2F1SUtzH0JuVo51h2wPfgyo%3D&wnoisedelay=2-5&wnoisecount=5&mtu=1280#@HamyarVpnProxy
 wireguard://mPnmwn7AYN31Fb%2Fg4MSKD503dQq9gZgcqN4Qw9P8n0c%3D@[2606:4700:d1:0:6914:8411:3bfe:307c]:4500?wnoise=random&presharedkey=&address=172.16.0.2%2F32&reserved=224%2C201%2C203&keepalive=5&wpayloadsize=5-10&publickey=bmXOC%2BF1FxEMF9dyiK2H5%2F1SUtzH0JuVo51h2wPfgyo%3D&wnoisedelay=2-5&wnoisecount=5&mtu=1280#@HamyarVpnProxy
 wireguard://gB%2FC2LkllM46ul7z7jGlk%2BKJkWpSgz38Of3qC536Elk%3D@[2606:4700:d0:0:3362:c08f:3048:7d9e]:4500?wnoise=random&presharedkey=&address=172.16.0.2%2F32&reserved=181%2C129%2C97&keepalive=5&wpayloadsize=5-10&publickey=bmXOC%2BF1FxEMF9dyiK2H5%2F1SUtzH0JuVo51h2wPfgyo%3D&wnoisedelay=2-5&wnoisecount=5&mtu=1280#@HamyarVpnProxy
 wireguard://kOrupqqnKqG5vV8FZdsatZ%2BlQUtn49OJXKXQ%2B4VYXHg%3D@[2606:4700:d0:0:b64e:29cb:7cdf:2cab]:891?wnoise=random&presharedkey=&address=172.16.0.2%2F32&reserved=246%2C48%2C57&keepalive=5&wpayloadsize=5-10&publickey=bmXOC%2BF1FxEMF9dyiK2H5%2F1SUtzH0JuVo51h2wPfgyo%3D&wnoisedelay=2-5&wnoisecount=5&mtu=1280#@HamyarVpnProxy

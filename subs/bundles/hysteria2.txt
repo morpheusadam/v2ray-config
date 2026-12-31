@@ -1,6 +1,6 @@
 # format: v1
-# hysteria2 — 2217 configs, generated 2026-12-31T23:21:32Z by harvest.py
-# hysteria2 only, best source first. Verified first, dead/whitelist-only removed (2026-12-31T23:21:31Z).
+# hysteria2 — 2206 configs, generated 2026-12-31T23:40:05Z by harvest.py
+# hysteria2 only, best source first. Verified first, dead/whitelist-only removed (2026-12-31T23:40:04Z).
 # Built from sources this project fetched, decoded and scored itself.
 # https://github.com/morpheusadam/v2ray-config
 
@@ -33,7 +33,6 @@ hysteria://137.175.82.41:45678?alpn=h3&auth=dongtaiwang.com&downmbps=55
 hysteria://204.202.24.21:35678?alpn=h3&auth=dongtaiwang.com&downmbps=20
 hysteria://137.175.82.41:25671?alpn=h3&auth=dongtaiwang.com&auth_str=dongtaiwang.com&downmbps=55&protocol=udp&insecure=1&udp=true&upmbps=11#052-%F0%9F%87%BA%F0%9F%87%B8%20US%20tls%20%E2%9C%82%EF%B8%8F@GheychiAmoozesh
 hysteria://137.175.82.43:25672?alpn=h3&auth=dongtaiwang.com&downmbps=55&protocol=udp&insecure=1&upmbps=11&x_toolall-mihomo=true&udp=true#053-%F0%9F%87%BA%F0%9F%87%B8%20US%20tls%20%E2%9C%82%EF%B8%8F@GheychiAmoozesh
-hysteria://137.175.82.42:25671?alpn=h3&auth=dongtaiwang.com&downmbps=55
 hysteria://137.175.82.41:25672?alpn=h3&auth=dongtaiwang.com&downmbps=55&password=dongtaiwang.com&servername=bing.com&insecure=1&peer=bing.com&upmbps=11&x_toolall-mihomo=true&udp=true#055-%F0%9F%87%BA%F0%9F%87%B8%20US%20tls%20%E2%9C%82%EF%B8%8F@GheychiAmoozesh
 hysteria://137.175.82.41:25673?alpn=h3&auth=dongtaiwang.com&downmbps=55
 hysteria://38.174.184.195:25674?alpn=h3&auth=dongtaiwang.com&downmbps=20&password=dongtaiwang.com&servername=bing.com&insecure=1&peer=bing.com&upmbps=20&x_toolall-mihomo=true&udp=true#057-%F0%9F%87%BA%F0%9F%87%B8%20US%20tls%20%E2%9C%82%EF%B8%8F@GheychiAmoozesh
@@ -74,13 +73,6 @@ hysteria2://39pV8Po7JIz0BOTJ6nS7P5VoT64jGdGK@104.224.169.240:8443?sni=vps.zxmoon
 hysteria2://ev98SLmY6ryn9ojNIcwt@141.11.138.75:443?obfs=salamander&obfs-password=pqB5vngXlBmrlwih&sni=jp2-hy2.yuzakitsukasa.top#%F0%9F%87%AF%F0%9F%87%B5%20%D0%AF%D0%BF%D0%BE%D0%BD%D0%B8%D1%8F%20%2313%20%7C%20343ms%20%7C%206.2%20Mbps%20%7C%20%F0%9F%A4%96%20Gemini%2BGPT
 hysteria2://Yg9xK2mQ7pL4vN8t@64.176.57.60:2096?sni=node.yuguai102938.top#%F0%9F%87%AF%F0%9F%87%B5%20%D0%AF%D0%BF%D0%BE%D0%BD%D0%B8%D1%8F%20%2314%20%7C%20349ms%20%7C%207.6%20Mbps%20%7C%20%F0%9F%A4%96%20Gemini%2BGPT
 hysteria2://kZcIGgZ56NMs0lhYOyHoBdhTmTZoibQU@172.239.240.66:47751?insecure=1&obfs=salamander&obfs-password=wyoOcudctAvHXATWFq6_2dNYgOD3htWY&sni=api.push.apple.com#074-%F0%9F%87%B3%F0%9F%87%B1%20NL%20tls%20%E2%9C%82%EF%B8%8F@GheychiAmoozesh
-hysteria2://Yet-Another-Public-Config-1@206.71.158.37:35000?security=tls&obfs=salamander&obfs-password=Yet-Another-Public-Config-1&insecure=1&sni=YAPC-1.afshin.ir#128-tls%20%E2%9C%82%EF%B8%8F@GheychiAmoozesh
-hysteria2://Yet-Another-Public-Config-1@206.71.158.37:35200?security=tls&obfs=salamander&obfs-password=Yet-Another-Public-Config-1&insecure=1&sni=YAPC-1.afshin.ir#134-tls%20%E2%9C%82%EF%B8%8F@GheychiAmoozesh
-hysteria2://b4bd0613-ff7c-4f2f-954d-185915e6ddad@206.71.158.41:35000?security=tls&obfs=salamander&obfs-password=%2540JavidnamanIran-Javid-SHAH-KingRezaPahlavi&insecure=0&sni=api.kermanshahi.org#136-tls%20%E2%9C%82%EF%B8%8F@GheychiAmoozesh
-hysteria2://Yet-Another-Public-Config-1@206.71.158.37:36600?security=tls&obfs=salamander&obfs-password=Yet-Another-Public-Config-1&insecure=1&sni=YAPC-1.afshin.ir#137-tls%20%E2%9C%82%EF%B8%8F@GheychiAmoozesh
-hysteria2://Yet-Another-Public-Config-1@206.71.158.37:36400?security=tls&obfs=salamander&obfs-password=Yet-Another-Public-Config-1&insecure=1&sni=YAPC-1.afshin.ir#142-tls%20%E2%9C%82%EF%B8%8F@GheychiAmoozesh
-hysteria2://b4bd0613-ff7c-4f2f-954d-185915e6ddad@206.71.158.40:35000?security=tls&obfs=salamander&obfs-password=%2540JavidnamanIran-Javid-SHAH-KingRezaPahlavi&insecure=0&sni=api.kermanshahi.org#144-tls%20%E2%9C%82%EF%B8%8F@GheychiAmoozesh
-hysteria2://Yet-Another-Public-Config-1@206.71.158.37:36300?security=tls&obfs=salamander&obfs-password=Yet-Another-Public-Config-1&insecure=1&sni=YAPC-1.afshin.ir#161-tls%20%E2%9C%82%EF%B8%8F@GheychiAmoozesh
 hysteria2://5wnfo81jw35128k0@31.76.27.151:48295?security=tls&obfs=salamander&obfs-password=141bykif4148rtll&insecure=0&sni=31.76.27.151#DE
 hysteria2://b652305a-0c63-4527-8cb3-0ea582076124@195.128.101.253:2443?sni=ka2.freeguard.org&path=%2f#DE
 hysteria2://NL2026hy@147.45.149.88:8443?security=tls&obfs=salamander&obfs-password=SalamanderNL2026&insecure=0&sni=nl.nobelchat.ru#%F0%9F%87%B3%F0%9F%87%B1%20NL%20%7C%20hysteria2%20%7C%20391ms
@@ -224,7 +216,6 @@ hysteria2://t8t2qojzsykqazfu@assets.gateway-stream.com:52067?alpn=h3&fm=%7B%22ud
 hy2://2c366360-0333-4738-9423-6d5b378e3594@108.181.9.242:443?sni=iosapps.itunes.apple.com&insecure=1#%F0%9F%9A%B997%40v2ray_configs_pools
 hy2://qQe1z5kU8kN6SlKnDt9Ru3Qp@54.213.89.22:443?sni=vk.com&insecure=1#%F0%9F%87%BA%F0%9F%87%B8139909%20%7C%20%E2%9A%A1%EF%B8%8FTelegram%20%3D%20t.me%2FS...
 hy2://AJ02ZEa6nTedX4HpVsdk@176.122.142.220:8444?sni=www.lovelive-anime.jp&insecure=1#%F0%9F%9A%B9100%40v2ray_configs_pools
-hysteria2://55sr4jfcmwvaddh4@dl.shayanshopsoftnew.ir:27822?insecure=0&alpn=h3&sni=dl.shayanshopsoftnew.ir&obfs=salamander&obfs-password=eqzkfwjlso4xl4dn#%20%E2%9A%9C%EF%B8%8FJoin%20-%3E%5BTelegram%3Atik7net_vp...
 hysteria2://6aab8efdf13945829ae3699c342be406@31.76.80.69:443?insecure=0&sni=fiproxy1.lockdwn.com&obfs=salamander&obfs-password=uw9b2qq5rx#Telegram%3A%40v2rayng3
 hysteria2://71rv8razg7dylovi@128.140.7.223:30000?insecure=0&sni=dash.mahdighofran.xyz&obfs=salamander&obfs-password=ovhugc2itg9w5jyx#%40EXPRESSVPN_420
 hysteria2://KevinZakarian@179.61.132.96:8443?insecure=1&sni=179.61.132.96&obfs=salamander&obfs-password=KevinZakarian#%F0%9F%A9%B5%2B%40Azarakhsh_Proxy%2B%F0%9F%A9%B7
@@ -248,7 +239,6 @@ hysteria2://capadm912be8e6%3AoOFamDlufuLeHFOMNHg5qoj1@212.227.235.66:8447?insecu
 hy2://21a94b87-449a-4542-8537-af5f97599d5b@117.18.125.227:33000?insecure=1&sni=maps.google.com#TH
 hysteria2://083417772bc618cd61f0cca23dd91680@167.179.34.31:55443?insecure=1&sni=gorbachev-new-th.kvnfreetest.uk#TH
 hysteria2://2691cbe7c20cced8b0aeb12c812d09077e5b3eec7669fb8f@replay.wwwinternetvideo.click:443?insecure=1&sni=replay.wwwinternetvideo.click#DE
-hysteria2://2vwMMy8t5Sjl5lfK9dNF1OrU9d0K25V2RNWLbTKwJ6o@89.125.156.80:443?insecure=1&sni=pixelcast.wwwinternetvideo.click#DE
 hysteria2://6f7a8009ecf6a12e10d03f9d88493c89@167.179.34.13:55443?insecure=1&sni=gorbachev-th.kvnfreetest.uk#TH
 hysteria2://8294f130408299df8cab08c80bf6f819@24.233.8.109:443?insecure=1&obfs=salamander&obfs-password=c8827ab99e316c5bd414e21afa915ddf&sni=www.bing.com#HK
 hysteria2://8674df07-56b3-43ea-b687-aef2b1a20137@31.76.22.210:443?insecure=1&sni=crt.ultimagamest.com#PL
@@ -1698,7 +1688,6 @@ hy2://b50f923f-1508-4991-a4c9-b22ce9a50085@142.93.215.128:10001?sni=IN.1010520.s
 hy2://sysadmin.sysadmin@154.23.175.126:6813?insecure=1#🔒
 hy2://f0126e9fe4014e17@77.91.77.27:39292?obfs=salamander&obfs-password=5449c086723e86d4&insecure=1&sni=TG.@WangCai2#🔒
 hysteria://173.234.25.54:48919?upmbps=80&downmbps=100&auth=dongtaiwang.com&insecure=1&peer=vkvd127.mycdn.me&alpn=h3#🔒
-hy2://f206702e@82.152.142.67:3341?insecure=1&sni=www.bing.com#🔒
 hy2://de02ad7f-f076-4e8d-abe8-9f2b21a557b5@79.72.49.232:50000?insecure=1&sni=www.microsoft.com#🔒
 hy2://bf88563e-86fc-4331-b165-1f85531b6c6a@141.11.217.113:8080?insecure=1&sni=www.bing.com#🔒
 hy2://d38b31c5-11db-4fb7-b4ea-248359c2d142@163.123.192.167:443?insecure=1&sni=www.microsoft.com#🔒
