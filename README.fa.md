@@ -98,34 +98,34 @@ https://cdn.jsdelivr.net/gh/morpheusadam/v2ray-config@main/subs/bundles/verified
 ## 🏆 ۱۰ کانفیگ برتر: همه را یک‌جا کپی کن
 
 <!-- BEST:START -->
-<sub>🕒 Last test <b>2027-01-01T21:23:42Z</b> · only fast servers (ping &lt; 2.5 s, &gt; 40 kB/s) · 🇮🇷 10 also opened from inside Iran</sub>
+<sub>🕒 Last test <b>2027-01-01T23:24:36Z</b> · only fast servers (ping &lt; 2.5 s, &gt; 40 kB/s) · 🇮🇷 10 also opened from inside Iran</sub>
 
 | Rank | Protocol | Security | Transport | Server | Ping | Speed | Iran |
 |:-:|:--|:--|:--|:-:|--:|--:|:-:|
-| 🥇 1 | **Shadowsocks** | — | TCP | 🇺🇸 US | 341 ms | 442 kB/s | ✅ |
-| 🥈 2 | **Shadowsocks** | — | TCP | 🇺🇸 US | 106 ms | 1.4 MB/s | ✅ |
-| 🥉 3 | **VLESS** | 🔒 TLS | XHTTP | 🇩🇪 DE | 818 ms | 826 kB/s | ✅ |
-| 🏅 4 | **Shadowsocks** | — | TCP | 🇺🇸 US | 101 ms | 1.3 MB/s | ✅ |
-| 🏅 5 | **Shadowsocks** | — | TCP | 🇺🇸 US | 161 ms | 659 kB/s | ✅ |
-| 🏅 6 | **Shadowsocks** | — | TCP | 🇺🇸 US | 104 ms | 916 kB/s | ✅ |
-| 🏅 7 | **Shadowsocks** | — | TCP | 🇺🇸 US | 1785 ms | 679 kB/s | ✅ |
-| 🏅 8 | **Shadowsocks** | — | TCP | 🇺🇸 US | 165 ms | 1.2 MB/s | ✅ |
-| 🏅 9 | **Shadowsocks** | — | TCP | 🇺🇸 US | 163 ms | 1.4 MB/s | ✅ |
-| 🏅 10 | **VLESS** | 🛡️ Reality | XHTTP | 🇺🇸 US | 222 ms | 2.2 MB/s | ✅ |
+| 🥇 1 | **Shadowsocks** | — | TCP | 🇺🇸 US | 370 ms | 295 kB/s | ✅ |
+| 🥈 2 | **Shadowsocks** | — | TCP | 🇺🇸 US | 119 ms | 963 kB/s | ✅ |
+| 🥉 3 | **VLESS** | 🔒 TLS | XHTTP | 🇩🇪 DE | 832 ms | 849 kB/s | ✅ |
+| 🏅 4 | **Shadowsocks** | — | TCP | 🇺🇸 US | 121 ms | 1.3 MB/s | ✅ |
+| 🏅 5 | **Shadowsocks** | — | TCP | 🇺🇸 US | 138 ms | 614 kB/s | ✅ |
+| 🏅 6 | **Shadowsocks** | — | TCP | 🇺🇸 US | 118 ms | 1.1 MB/s | ✅ |
+| 🏅 7 | **Shadowsocks** | — | TCP | 🇺🇸 US | 1124 ms | 913 kB/s | ✅ |
+| 🏅 8 | **Shadowsocks** | — | TCP | 🇺🇸 US | 183 ms | 1.2 MB/s | ✅ |
+| 🏅 9 | **Shadowsocks** | — | TCP | 🇺🇸 US | 204 ms | 1.1 MB/s | ✅ |
+| 🏅 10 | **VLESS** | 🛡️ Reality | XHTTP | 🌐 | 222 ms | 2.2 MB/s | ✅ |
 
 **📋 All 10 in one box.** Press the copy icon at the top right of the box, then in your app choose **Import from clipboard**: every line becomes one server.
 
 ```text
-ss://YWVzLTI1Ni1nY206a0RXdlhZWm9UQmNHa0M0@15.204.246.108:8881#%F0%9F%87%BA%F0%9F%87%B8%20United%20States%20%C2%B7%20Reston%20%C2%B7%206f1881aa
-ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0=@79.110.54.178:19999#@v2FreeHub
+ss://YWVzLTI1Ni1nY206a0RXdlhZWm9UQmNHa0M0@15.204.246.108:8881
+ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@79.110.54.178:19999#US
 vless://e09c2ee4-ccec-47b9-fe5c-9d3a3de10a8a@kala.fortresshost.ir:443?type=xhttp&encryption=mlkem768x25519plus.native.0rtt.0Vh97j6xS7KWSt0KJUlPGDqvOnB6YEWo0xWQ3HQgYm4&path=%2FMeh%3Fdi%3D443&host=kala.fortresshost.ir&mode=auto&extra=%7B%22scMaxBufferedPosts%22%3A30%2C%22scMaxEachPostBytes%22%3A%221000000%22%2C%22scStreamUpServerSecs%22%3A%2220-80%22%2C%22xPaddingBytes%22%3A%22100-1000%22%2C%22scMinPostsIntervalMs%22%3A%2230%22%2C%22xmux%22%3A%7B%22maxConcurrency%22%3A%2216-32%22%2C%22hMaxRequestTimes%22%3A%22600-900%22%2C%22hMaxReusableSecs%22%3A%221800-3000%22%7D%7D&security=tls&fp=chrome&alpn=h2&sni=kala.fortresshost.ir#%F0%9F%87%A9%F0%9F%87%AA%20DE%20tls-0130
-ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@82.102.31.194:19999#%F0%9F%87%BA%F0%9F%87%B8%20%5B294.5ms%20%2B%2F-4ms%5D%204Mohsen-5716cb1d54
+ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@82.102.31.194:19999#%F0%9F%87%BA%F0%9F%87%B8%20Las%20Vegas
 ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@67.220.67.58:19999#US
-ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0=@82.102.30.34:19999#@v2FreeHub
-ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0=@142.202.48.52:19999#%F0%9F%87%BA%F0%9F%87%B8%20%E7%BE%8E%E5%9B%BD%20%28United%20States%29%20143%20-%20xiaohe
+ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@82.102.30.34:19999#US
+ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@142.202.48.52:19999#3d03ed00
 ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0=@15.204.106.185:19999#@v2FreeHub
-ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0=@15.204.108.134:19999#%F0%94%92%B0%E2%80%8E%20%EF%BC%B3%EF%BC%A5%EF%BC%A7%EF%BC%A1%EF%BC%B2%EF%BC%AF
-vless://525253ff-1c7d-4303-a11a-5de41ad00ae1@66.179.95.26:443?encryption=none&extra=%7B%22xmux%22:%7B%22hKeepAlivePeriod%22:0%2C%22hMaxReusableSecs%22:%221800-3000%22%2C%22maxConcurrency%22:%220%22%2C%22maxConnections%22:%223%22%7D%7D&fp=safari&host=us1.waspguard.ru&mode=auto&path=/api/geo/hjgkhjgkhjgk&pbk=HNG3LMuumgm0WC7-8cvvQseY0Iz-1jyQfY_S1RMEsw8&security=reality&sid=ae15116a1fb99374&sni=us1.waspguard.ru&type=xhttp#@Ariston_ch-280ms
+ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@15.204.108.134:19999#%5Bsource-claimed%5D%20%5Bsocket%3Apassed%5D%20%5B%F0%9F%87%BA%F0%9F%87%B8%20US%5D%20SS%20%7C%20src%3A0xradikal-all%20%7C%2011ms
+vless://525253ff-1c7d-4303-a11a-5de41ad00ae1@66.179.95.26:443/?type=xhttp&encryption=none&flow=&sni=us1.waspguard.ru&fp=safari&security=reality&pbk=HNG3LMuumgm0WC7-8cvvQseY0Iz-1jyQfY_S1RMEsw8&sid=ae15116a1fb99374
 ```
 <!-- BEST:END -->
 

@@ -260,6 +260,7 @@ https://github.com/Augustus1220/fleet-panel
 https://github.com/Autonomous120/xray-node-updater
 https://github.com/AvenCores/goida-vpn-site
 https://github.com/aviamastersgh/vpn-free-russia
+https://github.com/aviamastersgh/vpn-tools-russia
 https://github.com/awen77/v2ray-config
 https://github.com/Awhiteowl/config-forge
 https://github.com/awsl1414/sing-box-aio
@@ -1038,8 +1039,8 @@ https://github.com/m43126053-cmd/subscription-v2ray-
 https://github.com/m4574608-cyber/Vanta-VPN
 https://github.com/mablue/MariaRay
 https://github.com/mablue/v2ray-filtered-subs
-https://github.com/Maestix/bliss
 https://github.com/Maestix/Bliss
+https://github.com/Maestix/bliss
 https://github.com/magicdawn/clash-config-manager
 https://github.com/Mahan-Imanian/tunray
 https://github.com/mahan403/v2ray
@@ -1648,6 +1649,7 @@ https://github.com/somet8611-ux/God-Confiqs
 https://github.com/SonyCore/V2RayGen
 https://github.com/soroushse7o/SEVO-panel
 https://github.com/soroushyasini/proxysmith
+https://github.com/sorrowless/dolya
 https://github.com/Sparky2273/V2RayConverter
 https://github.com/sparrow-proxy/sparrow-proxy-panel
 https://github.com/SpecterLogic/Drkozol
@@ -1904,8 +1906,8 @@ https://github.com/xLyouLx/Filter-duplicates-key
 https://github.com/xLyouLx/SNI-sub-filter
 https://github.com/xmeng-cx/ipv6-socks-panelv3
 https://github.com/xmwengxing/CFPilot
-https://github.com/xno1n/nexora
 https://github.com/xno1n/NEXORA
+https://github.com/xno1n/nexora
 https://github.com/xpersian/zarib-config
 https://github.com/Xpos587/vless-sub-server
 https://github.com/xsmac/ClashX-V2Ray-TopFreeProxy
