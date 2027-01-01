@@ -1,15 +1,13 @@
 # format: v1
-# wireguard — 579 configs, generated 2027-01-01T23:24:40Z by harvest.py
-# wireguard only, best source first. Verified first, dead/whitelist-only removed (2027-01-01T23:24:36Z).
+# wireguard — 578 configs, generated 2027-01-01T23:27:59Z by harvest.py
+# wireguard only, best source first. Verified first, dead/whitelist-only removed (2027-01-01T23:27:53Z).
 # Built from sources this project fetched, decoded and scored itself.
 # https://github.com/morpheusadam/v2ray-config
 
 wireguard://QFIw5Gi3vtoOfg3j%2Brouk5iFj%2Busz7PJC74BUWUsoUc%3D@8.6.112.29:2408?wnoise=random&presharedkey=&address=172.16.0.2%2F32&reserved=19%2C102%2C159&keepalive=5&wpayloadsize=5-10&publickey=bmXOC%2BF1FxEMF9dyiK2H5%2F1SUtzH0JuVo51h2wPfgyo%3D&wnoisedelay=2-5&wnoisecount=5&mtu=1280#@HamyarVpnProxy
 wireguard://QHNYzRgNEr5aDd%2BpuFMsTjWLnNXMnAJxmcGbPPmKZGo%3D@8.6.112.236:4500?wnoise=random&presharedkey=&address=172.16.0.2%2F32&reserved=222%2C128%2C105&keepalive=5&wpayloadsize=5-10&publickey=bmXOC%2BF1FxEMF9dyiK2H5%2F1SUtzH0JuVo51h2wPfgyo%3D&wnoisedelay=2-5&wnoisecount=5&mtu=1280#@HamyarVpnProxy
 wireguard://EGBBz+BQnmM3+gD6y7uGlwGeLe%2F6wn6AS6ZxNrCBAGc=@162.159.192.5:942?address=172.16.0.2%2F32&keepalive=5&mtu=1280&publickey=bmXOC%2BF1FxEMF9dyiK2H5%2F1SUtzH0JuVo51h2wPfgyo%3D&reserved=126%2C97%2C13#REALITY%20%7C%20%40PulseConfigs%20%7C%208cc972
-wireguard://oIJI1bYivodfQPsjpa8%2FX74YOPBkN9tS50Z0QVVdSFo%3D@188.114.97.168:1018?publickey=bmXOC%2BF1FxEMF9dyiK2H5%2F1SUtzH0JuVo51h2wPfgyo%3D&address=172.16.0.2%2F32&mtu=1280#%E7%BE%8E%E5%9B%BD%28yudou99.com%20%E7%8E%89%E8%B1%86%E5%88%86%E4%BA%AB%29
-wireguard://mNL2pg8LMMi2bIjoSR0fRSL6QO1BMvfsr8%2FZog6ZW0c%3D@188.114.97.6:7281?publickey=bmXOC%2BF1FxEMF9dyiK2H5%2F1SUtzH0JuVo51h2wPfgyo%3D&address=172.16.0.2%2F32&mtu=1420#%E7%BE%8E%E5%9B%BD%28yudou99.com%20%E7%8E%89%E8%B1%86%E5%88%86%E4%BA%AB%29
-wireguard://kK%2FDhxAUbX%2FCr0n2sSEl%2FLEiZS8d4uXTMqMbea5OrUc%3D@188.114.96.169:2408?publickey=bmXOC%2BF1FxEMF9dyiK2H5%2F1SUtzH0JuVo51h2wPfgyo%3D&address=172.16.0.2%2F32&mtu=1280#%E7%BE%8E%E5%9B%BD%28yudou99.com%20%E7%8E%89%E8%B1%86%E5%88%86%E4%BA%AB%29
+wireguard://MC8qonKC+T65mVSAKr+UK%2Fj94tlzxdaspVPiGw+X0nY=@8.6.112.122:988?address=172.16.0.2%2F32&keepalive=5&mtu=1280&publickey=bmXOC%2BF1FxEMF9dyiK2H5%2F1SUtzH0JuVo51h2wPfgyo%3D&reserved=46%2C71%2C241#Rose%20%7C%20WIREGUARD%20%7C%206412
 wireguard://eGpcqvonUvA7%2Fm1lcaERbf2opGESbp375ieSliLc3WU%3D@8.6.112.100:878?publickey=bmXOC%2BF1FxEMF9dyiK2H5%2F1SUtzH0JuVo51h2wPfgyo%3D&address=172.16.0.2%2F32%2C2606%3A4700%3A110%3A8af2%3A447b%3Aa9b9%3Ab420%3Aebff%2F128&mtu=1420#US%E7%BE%8E%E5%9B%BD%28mibei77.com%20%E7%B1%B3%E8%B4%9D%E8%8A%82%E7%82%B9%E5%88%86%E4%BA%AB%29
 wireguard://6JAZtzBETGDcm9f%2B7%2FXQbG7eZNE3jglhTlQS2HdwllM%3D@188.114.96.228:854?publickey=bmXOC%2BF1FxEMF9dyiK2H5%2F1SUtzH0JuVo51h2wPfgyo%3D&address=172.16.0.2%2F32%2C2606%3A4700%3A110%3A8ead%3A3847%3A92dd%3Aad1f%3Ae7d%2F128&mtu=1280#US%E7%BE%8E%E5%9B%BD%28mibei77.com%20%E7%B1%B3%E8%B4%9D%E8%8A%82%E7%82%B9%E5%88%86%E4%BA%AB%29
 wireguard://6JAZtzBETGDcm9f%2B7%2FXQbG7eZNE3jglhTlQS2HdwllM%3D@188.114.96.103:945?publickey=bmXOC%2BF1FxEMF9dyiK2H5%2F1SUtzH0JuVo51h2wPfgyo%3D&address=172.16.0.2%2F32%2C2606%3A4700%3A110%3A8ead%3A3847%3A92dd%3Aad1f%3Ae7d%2F128&mtu=1280#US%E7%BE%8E%E5%9B%BD%28mibei77.com%20%E7%B1%B3%E8%B4%9D%E8%8A%82%E7%82%B9%E5%88%86%E4%BA%AB%29
