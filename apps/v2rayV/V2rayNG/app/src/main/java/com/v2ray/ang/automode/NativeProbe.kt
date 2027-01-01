@@ -25,14 +25,14 @@ object NativeProbe {
     fun takeReason(config: String): ZombieReason? = reasons.remove(config.hashCode())
 
     /** Delay in ms, or -1 on failure or when [timeoutMs] elapsed first. */
-    suspend fun measure(config: String, url: String, timeoutMs: Long): Long {
+    suspend fun measure(config: String, url: String, timeoutMs: Long, pageBytes: Long = 0): Long {
         val result = CompletableDeferred<Long>()
         val ok = withTimeoutOrNull(timeoutMs) { gate.acquire(); true } ?: return -1L
         if (!ok) return -1L
         try {
             pool.execute {
                 try {
-                    val d = CoreNativeManager.measureOutboundDelay(config, url, timeoutMs)
+                    val d = CoreNativeManager.measureOutboundDelay(config, url, timeoutMs, pageBytes)
                     if (d <= 0) {
                         ZombieBook.reasonFromLog(CoreNativeManager.lastProbeError.get())?.let {
                             if (reasons.size > 256) reasons.clear()

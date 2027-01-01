@@ -60,6 +60,7 @@ object VerifyTargets {
      * cloudflare) and reset every other TLS connection: connected, but YouTube/BBC never load.
      * Outside Iran mode a config must also open one of these.
      */
+    const val PAGE = "https://www.youtube.com/"
     val OPEN_WEB = listOf("https://www.youtube.com/generate_204", "https://www.wikipedia.org/")
 
     fun list(iranMode: Boolean): List<String> =
@@ -130,7 +131,7 @@ class FastConnect(
 
     /** When a server went live, from here or from elsewhere. The line then belongs to the user's first page for [SETTLE_MS]. */
     @Volatile var liveAt = 0L
-    private fun settling() = liveAt.let { it != 0L && System.currentTimeMillis() - it < SETTLE_MS }
+    fun settling() = liveAt.let { it != 0L && System.currentTimeMillis() - it < SETTLE_MS }
 
     /** Failures seen before any server answered may be the line's fault; they count only once one did. */
     private val suspects = ConcurrentLinkedQueue<Pair<ProfileItem, ZombieReason>>()
@@ -269,18 +270,21 @@ class FastConnect(
         if (tcpOk && !knocked && !knock(p)) return null
         val cfg = CoreConfigManager.getV2rayConfig4Speedtest(context, r.guid)
         if (!cfg.status) { mark(p, ZombieReason.NOT_TLS); return null }
-        // A filtered site at once: a server that only opens allowed sites is no use.
-        val u1 = if (iranMode) VerifyTargets.list(true)[0] else VerifyTargets.OPEN_WEB[0]
+        // A filtered site at once: a server that only opens allowed sites is no use. Its real page, past the point where
+        // the filter cuts a connection it lets start (about 16 KB), so a server that passes may go live right away.
+        val page = !iranMode && !cut
+        val u1 = if (iranMode) VerifyTargets.list(true)[0] else if (page) VerifyTargets.PAGE else VerifyTargets.OPEN_WEB[0]
         // Read after the TCP check: this race's own handshakes say how slow the line is.
         val slow = LineLatency.factor()
         val probeMs = if (slow > 1.0) maxOf(learnedProbeMs, (PROBE_MS * slow).toLong()) else learnedProbeMs
         // No retry: the core itself redials a silent first flight (core-patch/hedge.go) inside this one probe.
-        val d1 = NativeProbe.measure(cfg.content, u1, probeMs)
+        val d1 = NativeProbe.measure(cfg.content, u1, probeMs, if (page) PAGE_BYTES else 0)
         if (d1 <= 0) return failedProbe(r, cfg.content, u1, tcpOk, NativeProbe.takeReason(cfg.content) ?: ZombieReason.TIMEOUT)
         if (d1 > maxDelayMs()) return null
         Timeouts.recordProbe(net, d1)
         allDelays.add(d1)
         lineProven()
+        if (page && liveAt == 0L) keepSoft(Verified(r, d1, scoreOf(r, d1, 0.5)), System.currentTimeMillis())
         return Probe(r, d1, cfg.content)
     }
 
@@ -461,7 +465,9 @@ class FastConnect(
                     if (settling()) { delay(200); continue }
                     // v3: take the best probed config (delay ascending, slow ones last) when a gate slot is free.
                     var gated: Probe? = null
-                    if (v3 && gateSlots.tryAcquire()) {
+                    // While a server that opened a page waits to go live, a second look at it would only slow that down.
+                    val landing = firstAt.get() == 0L && !iranMode && !cut && soft.isNotEmpty()
+                    if (v3 && !landing && gateSlots.tryAcquire()) {
                         gated = vq.poll(allowLate = System.currentTimeMillis() - start >= V3Tuning.LATE_VERIFY_AFTER_MS || !moreComing())
                         if (gated == null) gateSlots.release()
                     }
@@ -652,6 +658,7 @@ class FastConnect(
         const val CUT_GATES = 2
         const val CUT_READY_MAX = 60
         const val PROBE_MS = 5_000L
+        const val PAGE_BYTES = 20_000L
         const val MAX_PROBES = 200
 
         fun isUdpTransport(p: ProfileItem): Boolean =

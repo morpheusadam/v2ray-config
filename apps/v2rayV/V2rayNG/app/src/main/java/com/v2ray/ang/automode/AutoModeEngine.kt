@@ -223,7 +223,8 @@ class AutoModeEngine(
         private const val BLOCKLIST_TIMEOUT_MS = 6_000L
         /** Servers taken from a list that is not fresh: enough to find one, few enough not to hold back the new list. */
         private const val OLD_LEAD_MAX = 24
-        private const val LINE_CHECK_AFTER_MS = 2_000L
+        private const val SOURCES_AFTER_MS = 5_000L
+        private const val LINE_CHECK_AFTER_MS = 1_000L
         /** From the tap: a cut with no way out is said by then. */
         private const val VERDICT_MS = 9_000L
         private const val CUT_SAVED_MAX = 60
@@ -353,8 +354,12 @@ class AutoModeEngine(
         val before = NationalEnv.freshState()
         if (before?.cut != true && !NationalMode.isEnabled(context)) waitUntil(start + LINE_CHECK_AFTER_MS)
         if (done()) return
-        var state = look()
-        if (state.cut && before?.cut != true && !done()) state = look()
+        if (NetworkStateProbe.plainOpens(context)) {
+            if (before?.cut == true) NationalEnv.saveState(NetworkState.FILTERED)
+            return
+        }
+        if (done()) return
+        val state = look()
         if (!state.cut || done()) return
         lineCut = true
         LogUtil.i(AppConfig.TAG, "AutoMode: line is cut: $state")
@@ -574,7 +579,7 @@ class AutoModeEngine(
                 fastPlan.pin(manualRefs)
                 // Detached like the producer: a blocked socket read must not hold the run open.
                 leadJob = kotlinx.coroutines.CoroutineScope(Dispatchers.IO + kotlinx.coroutines.SupervisorJob()).launch {
-                    try { leadWithPublished(store, fastPlan, feed, feedLed) } finally { leadSpent = true }
+                    try { leadWithPublished(store, fastPlan, feed, feedLed) { while (fc.settling() && !isStopped()) kotlinx.coroutines.delay(200) } } finally { leadSpent = true }
                 }
                 // A Result: a failure belongs to the await below, not to the whole scope.
                 raceJob = async(Dispatchers.IO) {
@@ -594,6 +599,10 @@ class AutoModeEngine(
                     try { watchLine(fc, store, fastPlan, feed, raceJob!!, connected, offered) } finally { offered.complete(Unit) }
                 }
             }
+
+            // The published list gets the line to itself first: the other sources are megabytes of variety.
+            kotlinx.coroutines.withTimeoutOrNull(SOURCES_AFTER_MS) { while (!connected.get() && !isStopped()) kotlinx.coroutines.delay(50) }
+            while (fc.settling() && !isStopped()) kotlinx.coroutines.delay(200)
 
             // ---- find a way out, if the direct one is blocked ----------------------
             beginStage(AutoModeStage.ROUTING)
@@ -1127,6 +1136,7 @@ class AutoModeEngine(
      */
     private suspend fun leadWithPublished(
         store: AutoModeStore, plan: FastPlan, feed: CandidateFeed<ServerRef>, led: AtomicBoolean,
+        quiet: suspend () -> Unit,
     ) {
         val fresh = RemoteFeed.useCached(context)
         if (fresh) leadFeed(RemoteFeed.current, "feed", store, plan, feed, led)
@@ -1134,9 +1144,11 @@ class AutoModeEngine(
         coroutineScope {
             val download = launch {
                 RemoteFeed.refresh(context, null)
+                quiet()
                 leadFeed(RemoteFeed.current, "feed", store, plan, feed, led)
             }
             kotlinx.coroutines.withTimeoutOrNull(FETCH_TIMEOUT_MS) { download.join() }
+            quiet()
             // Its relays answer from Iranian addresses but leave abroad, which is not what Iran mode looks for.
             if (!store.iranMode) leadFeed(NationalFeed.load(context), "national", store, plan, feed)
         }

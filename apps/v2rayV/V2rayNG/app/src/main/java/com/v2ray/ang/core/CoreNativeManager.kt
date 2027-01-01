@@ -81,10 +81,12 @@ object CoreNativeManager {
     /** Message of the last native probe failure on this thread (for the zombie reason). */
     val lastProbeError = ThreadLocal<String?>()
 
-    fun measureOutboundDelay(config: String, testUrl: String, timeoutMs: Long = 0): Long {
+    /** With [pageBytes] the page itself is loaded up to that size, in one request; otherwise only its answer is timed. */
+    fun measureOutboundDelay(config: String, testUrl: String, timeoutMs: Long = 0, pageBytes: Long = 0): Long {
         lastProbeError.set(null)
         return try {
-            Libv2ray.measureOutboundDelay(config, testUrl, (timeoutMs + 999) / 1000)
+            val sec = (timeoutMs + 999) / 1000
+            if (pageBytes > 0) Libv2ray.openPage(config, testUrl, pageBytes, sec) else Libv2ray.measureOutboundDelay(config, testUrl, sec)
         } catch (e: Exception) {
             lastProbeError.set(e.message)
             LogUtil.e(AppConfig.TAG, "Failed to measure outbound delay", e)

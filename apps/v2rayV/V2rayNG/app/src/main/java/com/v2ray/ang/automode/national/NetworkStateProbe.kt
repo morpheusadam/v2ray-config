@@ -21,6 +21,10 @@ import java.util.concurrent.TimeUnit
  */
 object NetworkStateProbe {
     const val TOTAL_MS = 3000L
+    private const val PLAIN_MS = 1500L
+
+    /** Probes start this far apart: a small home modem drops everything when twenty connections open at once. */
+    private const val GAP_MS = 80L
     private const val PER_PROBE_MS = 2500
 
     val FOREIGN = listOf(
@@ -42,11 +46,13 @@ object NetworkStateProbe {
         val net = underlyingNetwork(context)
         val pool = Executors.newCachedThreadPool()
         try {
-            val fT = FOREIGN.map { (u, k) -> pool.submit(Callable { ForeignProbe(hostOf(u), k, http(net, u, true)) }) }
-            val dT = DOMESTIC.map { u -> pool.submit(Callable { DomesticProbe(hostOf(u), http(net, u, false)) }) }
-            val sysT = pool.submit(Callable { systemDns(net) })
-            val pubT = PUBLIC_DNS.map { s -> pool.submit(Callable { publicDns(net, s) }) }
-            val tcpT = TCP_IPS.map { (ip, port) -> pool.submit(Callable { TcpProbe(ip, port, tcp(net, ip, port)) }) }
+            var n = 0
+            fun <T> go(f: () -> T): java.util.concurrent.Future<T> = (GAP_MS * n++).let { wait -> pool.submit(Callable { Thread.sleep(wait); f() }) }
+            val fT = FOREIGN.map { (u, k) -> go { ForeignProbe(hostOf(u), k, http(net, u, true)) } }
+            val dT = DOMESTIC.map { u -> go { DomesticProbe(hostOf(u), http(net, u, false)) } }
+            val sysT = go { systemDns(net) }
+            val pubT = PUBLIC_DNS.map { s -> go { publicDns(net, s) } }
+            val tcpT = TCP_IPS.map { (ip, port) -> go { TcpProbe(ip, port, tcp(net, ip, port)) } }
             val deadline = System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(TOTAL_MS)
             fun <T> get(f: java.util.concurrent.Future<T>): T? = runCatching {
                 f.get((deadline - System.nanoTime()).coerceAtLeast(1), TimeUnit.NANOSECONDS)
@@ -58,6 +64,25 @@ object NetworkStateProbe {
                 publicDnsUdpOk = pubT.any { get(it) == true },
                 tcp = tcpT.mapIndexed { i, f -> get(f) ?: TcpProbe(TCP_IPS[i].first, TCP_IPS[i].second, false) },
             )
+        } finally {
+            pool.shutdownNow()
+        }
+    }
+
+    /** One ordinary foreign site that opens is proof enough that the line is not cut: three connections instead of fourteen. */
+    fun plainOpens(context: Context): Boolean {
+        val net = underlyingNetwork(context)
+        val pool = Executors.newCachedThreadPool()
+        try {
+            val done = java.util.concurrent.ExecutorCompletionService<Boolean>(pool)
+            val sites = FOREIGN.filter { it.second == ForeignKind.PLAIN }
+            sites.forEachIndexed { i, (u, _) -> done.submit { Thread.sleep(GAP_MS * i); http(net, u, true) } }
+            val end = System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(PLAIN_MS)
+            repeat(sites.size) {
+                val f = done.poll((end - System.nanoTime()).coerceAtLeast(1), TimeUnit.NANOSECONDS) ?: return false
+                if (runCatching { f.get() }.getOrDefault(false)) return true
+            }
+            return false
         } finally {
             pool.shutdownNow()
         }
