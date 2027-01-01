@@ -213,9 +213,14 @@ def baseline():
 
 
 def country():
-    r = subprocess.run(['curl', '-s', '-m', '15', '--noproxy', '*', 'https://www.cloudflare.com/cdn-cgi/trace'],
-                       capture_output=True, text=True)
-    return next((l[4:] for l in r.stdout.splitlines() if l.startswith('loc=')), '')
+    # Half of the new connections to Cloudflare die on this line, and one miss used to skip the whole run.
+    for url in ("https://www.cloudflare.com/cdn-cgi/trace", "https://ipinfo.io/country", "http://ip-api.com/line/?fields=countryCode") * 3:
+        r = subprocess.run(['curl', '-s', '-m', '6', '--noproxy', '*', url], capture_output=True, text=True)
+        for line in r.stdout.splitlines():
+            c = line.removeprefix("loc=").strip()
+            if len(c) == 2 and c.isupper():
+                return c
+    return ""
 
 
 def git(*a):
@@ -265,6 +270,7 @@ def main():
     for _ in range(4 if a.push else 1):
         if a.push:      # verify.yml rewrites the same feed: always rank on top of its newest version
             git("fetch", "-q")
+            git("checkout", "-q", "--", "subs", "app")
             git("reset", "-q", "--keep", "@{u}")
         OUT.parent.mkdir(parents=True, exist_ok=True)
         OUT.write_text(report, encoding="utf-8")
