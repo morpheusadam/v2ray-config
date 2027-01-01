@@ -1,14 +1,14 @@
 # format: v1
-# tuic — 256 configs, generated 2027-01-01T23:27:58Z by harvest.py
-# tuic only, best source first. Verified first, dead/whitelist-only removed (2027-01-01T23:27:53Z).
+# tuic — 254 configs, generated 2027-01-01T23:42:33Z by harvest.py
+# tuic only, best source first. Verified first, dead/whitelist-only removed (2027-01-01T23:42:30Z).
 # Built from sources this project fetched, decoded and scored itself.
 # https://github.com/morpheusadam/v2ray-config
 
 tuic://4aa8b639-21ab-45df-acf3-1b9f9a605e35:alvin9999.com@198.247.70.193:33556?security=tls&sni=quick2.634570.xyz&alpn=h3#ProxyRift%20019
 tuic://4aa8b639-21ab-45df-acf3-1b9f9a605e35:alvin9999.com@quick2.634570.xyz:33556?alpn=h3&congestion_control=cubic&sni=quick2.634570.xyz&sub_tag=M003-260806&udp=true&udp_relay_mode=native#%F0%9F%87%BA%F0%9F%87%B8%20US%20%7C%20tuic%20%7C%20263ms
+tuic://4aa8b639-21ab-45df-acf3-1b9f9a605e35:alvin9999.com@198.247.124.153:33556?alpn=h3&congestion_control=cubic&sni=quick2.634570.xyz&sub_tag=B004-260618&udp=true&udp_relay_mode=native#ProxyRift%20014
 tuic://c11ff50c-f582-11ee-94df-f23c9164ca5d:c11ff50c-f582-11ee-94df-f23c9164ca5d@04877f03-tpneo0-u3xqxa-1q91p.sj.gotochinatown.net:443?alpn=h3&congestion_control=bbr&sni=04877f03-tpneo0-u3xqxa-1q91p.sj.gotochinatown.net&sub_tag=M003-260806&udp=true&udp_relay_mode=native#%F0%9F%87%BA%F0%9F%87%B8US_2645%7C1.8MB%2Fs%7CM003-260806
 tuic://8e0f8ef2-5fe3-11ec-a8bf-f23c91cfbbc9:8e0f8ef2-5fe3-11ec-a8bf-f23c91cfbbc9@07579ade-tpneo0-u5ip77-duku.sj.gotochinatown.net:443?alpn=h3&congestion_control=bbr&sni=07579ade-tpneo0-u5ip77-duku.sj.gotochinatown.net&sub_tag=M003-260806&udp=true&udp_relay_mode=native#%F0%9F%87%BA%F0%9F%87%B8US_2644%7C1.9MB%2Fs%7CM003-260806
-tuic://4aa8b639-21ab-45df-acf3-1b9f9a605e35:alvin9999.com@198.247.124.153:33556?alpn=h3&congestion_control=cubic&sni=quick2.634570.xyz&sub_tag=B004-260618&udp=true&udp_relay_mode=native#ProxyRift%20014
 tuic://cde6f2b9-44d3-4d1b-8351-95dbad496e81:KnZbydeoghEquDyBQNMQ@45.196.97.184:8444?allow_insecure=1&alpn=h3&congestion_control=bbr&congestion_controller=bbr&sni=www.bing.com&udp_relay_mode=native&version=5#🇩🇪
 tuic://542bd1db-f5e7-4c81-a08a-d95da62a914b:542bd1db-f5e7-4c81-a08a-d95da62a914b@69.63.204.31:46501?alpn=h3&congestion_control=bbr&congestion_controller=bbr&sni=www.bing.com&udp_relay_mode=native&version=5#%5B%F0%9F%87%BA%F0%9F%87%B8%20US%5D%20TUIC%20%7C%20src%3Amorpheus-iran
 tuic://e3bc601b-364e-4304-8fea-46f04a9ccad4:e3bc601b-364e-4304-8fea-46f04a9ccad4@162.251.161.155:18662?alpn=h3&congestion_control=bbr&fingerprint=84c855b4a09bba0ff518c778c0540da87acb9871dd3ae6dc5e8f78423e7ede05&sni=www.bing.com&udp_relay_mode=native&tls_fingerprint=84c855b4a09bba0ff518c778c0540da87acb9871dd3ae6dc5e8f78423e7ede05#%5B%F0%9F%87%BA%F0%9F%87%B8%20US%5D%20TUIC%20%7C%20src%3Amorpheus-iran
@@ -199,7 +199,6 @@ tuic://bad7770a-ea0e-43cb-8aec-414c4e9b6f08:bad7770a-ea0e-43cb-8aec-414c4e9b6f08
 tuic://a1102edc-f382-4720-99f5-ecc0a74507af:a1102edc-f382-4720-99f5-ecc0a74507af@204.152.198.183:40572?sni=www.python.org&alpn=h3&congestion_control=bbr&udp_relay_mode=native#%5B%F0%9F%87%BA%F0%9F%87%B8%20US%5D%20TUIC%20%7C%20src%3Asub-88b8ecacfa
 tuic://ceeb8370-d87a-40c7-b8b9-566716210763:ceeb8370-d87a-40c7-b8b9-566716210763@2778.qwq1145.com:2001?sni=&alpn=h3&congestion_control=bbr&allow_insecure=1&disable_sni=1&udp_relay_mode=native#%5B%F0%9F%87%AF%F0%9F%87%B5%20JP%5D%20TUIC%20%7C%20src%3Asub-88b8ecacfa
 tuic://3618921b-adeb-4bd3-a2a0-f98b72a674b1:dongtaiwang@108.181.24.7:23450?congestion_control=bbr&udp_relay_mode=native&sni=www.google.com&alpn=h3&allow_insecure=1#%5B%F0%9F%8C%90%20XX%5D%20TUIC%20%7C%20src%3Acoldwater-all
-tuic://5663790a-0291-422f-ac20-d873c42a39e4:5663790a-0291-422f-ac20-d873c42a39e4@[2001:19f0:5001:22bf:5400:4ff:fec6:b13]:57034?congestion_control=bbr&udp_relay_mode=native&sni=www.bing.com&alpn=h3&allow_insecure=1#%5B%F0%9F%8C%90%20XX%5D%20TUIC%20%7C%20src%3Acoldwater-all
 tuic://975b32a7-51dc-45c4-ba8d-3b57dc71e453:opetateam1tuic@188.132.209.49:52300?congestion_control=bbr&udp_relay_mode=native&alpn=h3%2Cspdy%2F3.1&allow_insecure=1&path=%2F#%5B%F0%9F%87%B9%F0%9F%87%B7%20TR%5D%20TUIC%20%7C%20src%3Asub-88b8ecacfa
 tuic://50032dd1-b59f-4002-9842-b10211e6b9d1:Payande_Iran@tuic3.freelines.net:443?congestion_control=bbr&udp_relay_mode=native&alpn=h3%2Cspdy%2F3.1&allow_insecure=1&path=%2F#%5B%F0%9F%8C%90%20XX%5D%20TUIC%20%7C%20src%3Acoldwater-all
 tuic://28213b50-7ed5-11ee-add6-f23c91369f2d:28213b50-7ed5-11ee-add6-f23c91369f2d@3edd5edb-tegxs0-tqgocx-1plv4.hk2.hyhuawei.com:443?sni=3edd5edb-tegxs0-tqgocx-1plv4.hk2.hyhuawei.com&alpn=h3&congestion_control=bbr&udp_relay_mode=native#%5B%F0%9F%87%AD%F0%9F%87%B0%20HK%5D%20TUIC%20%7C%20src%3Asub-88b8ecacfa

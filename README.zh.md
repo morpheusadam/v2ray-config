@@ -94,19 +94,19 @@ https://cdn.jsdelivr.net/gh/morpheusadam/v2ray-config@main/subs/bundles/verified
 ## 🏆 前 10 名配置：一次复制全部
 
 <!-- BEST:START -->
-<sub>🕒 Last test <b>2027-01-01T23:27:53Z</b> · only fast servers (ping &lt; 2.5 s, &gt; 40 kB/s) · 🇮🇷 10 also opened from inside Iran</sub>
+<sub>🕒 Last test <b>2027-01-01T23:42:30Z</b> · only fast servers (ping &lt; 2.5 s, &gt; 40 kB/s) · 🇮🇷 10 also opened from inside Iran</sub>
 
 | Rank | Protocol | Security | Transport | Server | Ping | Speed | Iran |
 |:-:|:--|:--|:--|:-:|--:|--:|:-:|
-| 🥇 1 | **Shadowsocks** | — | TCP | 🇺🇸 US | 228 ms | 477 kB/s | ✅ |
-| 🥈 2 | **Shadowsocks** | — | TCP | 🇺🇸 US | 140 ms | 963 kB/s | ✅ |
-| 🥉 3 | **VLESS** | 🔒 TLS | XHTTP | 🇩🇪 DE | 776 ms | 878 kB/s | ✅ |
-| 🏅 4 | **Shadowsocks** | — | TCP | 🇺🇸 US | 134 ms | 916 kB/s | ✅ |
-| 🏅 5 | **Shadowsocks** | — | TCP | 🇺🇸 US | 156 ms | 584 kB/s | ✅ |
-| 🏅 6 | **Shadowsocks** | — | TCP | 🇺🇸 US | 138 ms | 692 kB/s | ✅ |
-| 🏅 7 | **Shadowsocks** | — | TCP | 🇺🇸 US | 1097 ms | 491 kB/s | ✅ |
-| 🏅 8 | **Shadowsocks** | — | TCP | 🇺🇸 US | 215 ms | 982 kB/s | ✅ |
-| 🏅 9 | **Shadowsocks** | — | TCP | 🇺🇸 US | 203 ms | 1.1 MB/s | ✅ |
+| 🥇 1 | **Shadowsocks** | — | TCP | 🇺🇸 US | 275 ms | 395 kB/s | ✅ |
+| 🥈 2 | **Shadowsocks** | — | TCP | 🇺🇸 US | 128 ms | 716 kB/s | ✅ |
+| 🥉 3 | **VLESS** | 🔒 TLS | XHTTP | 🇩🇪 DE | 860 ms | 830 kB/s | ✅ |
+| 🏅 4 | **Shadowsocks** | — | TCP | 🇺🇸 US | 130 ms | 1.4 MB/s | ✅ |
+| 🏅 5 | **Shadowsocks** | — | TCP | 🇺🇸 US | 161 ms | 548 kB/s | ✅ |
+| 🏅 6 | **Shadowsocks** | — | TCP | 🇺🇸 US | 128 ms | 1.2 MB/s | ✅ |
+| 🏅 7 | **Shadowsocks** | — | TCP | 🇺🇸 US | 733 ms | 848 kB/s | ✅ |
+| 🏅 8 | **Shadowsocks** | — | TCP | 🇺🇸 US | 192 ms | 1.0 MB/s | ✅ |
+| 🏅 9 | **Shadowsocks** | — | TCP | 🇺🇸 US | 208 ms | 1.0 MB/s | ✅ |
 | 🏅 10 | **VLESS** | 🛡️ Reality | XHTTP | 🌐 | 222 ms | 2.2 MB/s | ✅ |
 
 **📋 All 10 in one box.** Press the copy icon at the top right of the box, then in your app choose **Import from clipboard**: every line becomes one server.
