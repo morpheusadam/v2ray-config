@@ -48,14 +48,21 @@ class WhiteSniTest {
         val v = WhiteSni.variants(cdn(), listOf("104.16.1.1"), 3, 4)
         assertEquals(4, v.size)
         assertEquals("104.16.1.1", v[0].profile.server)
-        assertEquals(WhiteSni.Kind.CLEAN_IP, v[0].kind)
-        assertTrue(v.any { it.kind == WhiteSni.Kind.SNI_SWAP })
         assertEquals(v.size, v.map { it.profile.server }.distinct().size)
-        v.filter { it.kind == WhiteSni.Kind.SNI_SWAP }.forEach {
-            assertTrue(it.profile.sni in WhiteSni.WHITE_SNIS)
-            assertEquals("front.example.com", it.profile.host)
-        }
+        assertEquals(setOf(cdn().sni), v.map { it.profile.sni }.toSet())
         assertTrue(WhiteSni.variants(plain("203.0.113.5"), emptyList(), 0).isEmpty())
+    }
+    @Test fun cutRankPutsReachableServersFirst() {
+        assertEquals(0, WhiteSni.cutRank(plain("185.143.233.120")))
+        assertEquals(1, WhiteSni.cutRank(plain("203.0.113.5").also { it.sni = "www.microsoft.com" }))
+        assertEquals(2, WhiteSni.cutRank(plain("203.0.113.5").also { it.sni = "notgoogle.com" }))
+    }
+    @Test fun urgentCandidatesGoFirst() {
+        val f = com.v2ray.ang.automode.CandidateFeed<String>()
+        f.offer(listOf("a", "b", "in")); f.promote { it == "in" }; f.offer(listOf("k"), first = true)
+        assertEquals(listOf("in", "k", null), List(3) { f.pollUrgent() })
+        assertEquals("a", f.poll())
+        assertFalse(f.isEmpty())
     }
     @Test fun ipPoolLearnedFirstAndFiltered() {
         val p = WhiteSni.ipPool(listOf("1.2.3.4", "bad"), 5)

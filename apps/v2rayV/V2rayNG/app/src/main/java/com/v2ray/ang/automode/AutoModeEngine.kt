@@ -10,6 +10,7 @@ import com.v2ray.ang.automode.national.NationalMode
 import com.v2ray.ang.automode.national.NationalRunner
 import com.v2ray.ang.automode.national.NetworkState
 import com.v2ray.ang.automode.national.NetworkStateProbe
+import com.v2ray.ang.automode.national.WhiteSni
 import com.v2ray.ang.dto.RealPingEvent
 import com.v2ray.ang.dto.entities.ProfileItem
 import com.v2ray.ang.dto.entities.SubscriptionItem
@@ -232,7 +233,7 @@ class AutoModeEngine(
         private const val RETRY_MAX_MS 
 = 300_000L
         private const val RETRY_FOR_MS = 3 * 3_600_000L
-        const val NO_WAY_OUT = "No way out right now: only sites inside Iran open on this line. Still trying; leave this on."
+        const val NO_WAY_OUT = "No way out right now: this line reaches nothing outside Iran. Still trying; leave this on."
         /** The hunt for a public proxy floods a weak line, so the race gets this long to make it unnecessary. */
         private const val HUNT_WAIT_MS = 10_000L
     }
@@ -370,10 +371,10 @@ class AutoModeEngine(
             return
         }
         fc.cut = true
-        report("Only the national network answers. Trying the servers kept for this.")
+        report("Nothing outside Iran answers. Trying the servers kept for this.")
         coroutineScope {
             val offers = launch(Dispatchers.IO) {
-                try { offerKept(store, plan, feed, state) } finally { offered.complete(Unit) }
+                try { offerKept(store, plan, feed) } finally { offered.complete(Unit) }
                 feed.close()
             }
             val verdict = launch {
@@ -396,8 +397,8 @@ class AutoModeEngine(
         if (!connected.get() || viaTunnel != null) cutOff.complete(Unit)
     }
 
-    /** What may still work on a cut line, best first: servers that passed in an earlier cut, the national list, every saved one, and white-SNI variants. */
-    private suspend fun offerKept(store: AutoModeStore, plan: FastPlan, feed: CandidateFeed<ServerRef>, state: NetworkState) {
+    /** What may still work on a cut line, best first: servers that passed in an earlier cut, the national list, every saved one, and clean-address variants. */
+    private suspend fun offerKept(store: AutoModeStore, plan: FastPlan, feed: CandidateFeed<ServerRef>) {
         val now = System.currentTimeMillis()
         val net = NationalEnv.networkId(context)
         val data = NationalEnv.store.data()
@@ -410,12 +411,12 @@ class AutoModeEngine(
                 ServerRef(g, p)
             }
             plan.addSource("cut", refs)
-            feed.offer(refs)
+            feed.offer(refs, first = true)
         }
         offer(NationalLadder.archiveCandidates(data.entries, data.profiles, now, NationalEnv.carrier(context), net).map { it.profile })
-        leadFeed(NationalFeed.load(context), "national", store, plan, feed)
         val saved = NationalRunner.loadPool()
-        feed.offer(saved.take(CUT_SAVED_MAX).map { ServerRef(it.first, it.second) })
+        leadFeed(NationalFeed.load(context), "national", store, plan, feed, urgent = true)
+        feed.offer(saved.sortedBy { WhiteSni.cutRank(it.second) }.take(CUT_SAVED_MAX).map { ServerRef(it.first, it.second) }, first = true)
         offer(NationalRunner.whiteSni(NationalFeed.split(NationalFeed.load(context)).second + saved.map { it.second }, net, now, data).map { it.profile })
     }
 
@@ -1160,7 +1161,7 @@ class AutoModeEngine(
      */
     private suspend fun leadFeed(
         f: RemoteFeed.Parsed?, name: String, store: AutoModeStore, plan: FastPlan, feed: CandidateFeed<ServerRef>,
-        led: AtomicBoolean? = null, max: Int = Int.MAX_VALUE,
+        led: AtomicBoolean? = null, max: Int = Int.MAX_VALUE, urgent: Boolean = false,
     ) = importLock.withLock {
         try {
             if (f == null || f.top.isEmpty()) return@withLock
@@ -1176,7 +1177,8 @@ class AutoModeEngine(
             if (refs.isEmpty()) return@withLock
             plan.addSource(name, refs)
             plan.lead(refs)
-            feed.offer(plan.top(refs, keepAll = true))
+            val lead = plan.top(refs, keepAll = true)
+            feed.offer(if (urgent) lead.sortedBy { WhiteSni.cutRank(it.profile) } else lead, urgent)
             LogUtil.i(AppConfig.TAG, "AutoMode: $name leads with ${refs.size} configs")
         } catch (e: CancellationException) {
             throw e

@@ -1,20 +1,17 @@
 package com.v2ray.ang.automode.national
 
+import com.v2ray.ang.automode.IranMode
 import com.v2ray.ang.automode.StaticDeny
 import com.v2ray.ang.dto.entities.ProfileItem
 import com.v2ray.ang.enums.EConfigType
 
 /**
- * White-SNI stage (pure). Under tiered/national filtering a CDN-fronted config can still work when its dial
- * address is a clean Cloudflare IP (the DPI keys on SNI/IP, not on the host header) or when the TLS SNI is a
- * domain the filter whitelists. Two variant families:
- *  - CLEAN_IP: address = clean CF IP, SNI and Host header kept (cert still matches).
- *  - SNI_SWAP: address = clean CF IP, SNI = whitelisted domain, Host header kept (cert will not match: insecure).
+ * CDN stage (pure). Under tiered/national filtering a CDN-fronted config can still work when its dial address is a
+ * clean Cloudflare IP (SNI and Host header kept, so the certificate still matches). Putting an allowed name in the SNI
+ * is no use: Cloudflare answers 403 when SNI and Host belong to different sites (checked 1 Jan 2027).
  */
 object WhiteSni {
-    enum class Kind { CLEAN_IP, SNI_SWAP }
-
-    data class Variant(val kind: Kind, val profile: ProfileItem, val label: String)
+    data class Variant(val profile: ProfileItem, val label: String)
 
     private val CDN_TRANSPORTS = setOf("ws", "xhttp", "splithttp", "grpc", "httpupgrade")
     private val CF_HTTPS_PORTS = setOf(443, 2053, 2083, 2087, 2096, 8443)
@@ -27,9 +24,10 @@ object WhiteSni {
         "141.101.120.1", "108.162.193.1", "198.41.200.1", "173.245.58.1", "190.93.245.1",
     )
 
-    /** Domains that are usually reachable under whitelisting and sit on Cloudflare. */
-    val WHITE_SNIS: List<String> = listOf(
-        "hcaptcha.com", "challenges.cloudflare.com", "cdnjs.cloudflare.com", "www.cloudflare.com", "www.hcaptcha.com",
+    /** Names that stayed open during the whitelist weeks of January 2026. */
+    val ALLOWED_NAMES: List<String> = listOf(
+        "google.com", "gstatic.com", "googleapis.com", "microsoft.com", "apple.com", "icloud.com", "bing.com",
+        "cloudflare.com", "hcaptcha.com", "samsung.com",
     )
 
     private fun clean(s: String?) = s?.trim().orEmpty()
@@ -65,7 +63,6 @@ object WhiteSni {
         val front = frontDomain(p) ?: return emptyList()
         return ips.filter { it != clean(p.server) }.take(max).map { ip ->
             Variant(
-                Kind.CLEAN_IP,
                 p.copy(
                     server = ip,
                     sni = clean(p.sni).ifEmpty { front },
@@ -77,33 +74,20 @@ object WhiteSni {
         }
     }
 
-    fun sniSwapVariants(p: ProfileItem, ips: List<String>, snis: List<String>, max: Int): List<Variant> {
-        val front = frontDomain(p) ?: return emptyList()
-        val out = ArrayList<Variant>()
-        val pool = ips.filter { it != clean(p.server) }
-        var i = 0
-        for (ip in pool) {
-            if (out.size >= max || snis.isEmpty()) break
-            val sni = snis[i % snis.size]; i++
-            out += Variant(
-                Kind.SNI_SWAP,
-                p.copy(
-                    server = ip, sni = sni, host = clean(p.host).ifEmpty { front }, insecure = true,
-                    remarks = "${p.remarks} [wsni $sni]",
-                ),
-                "sni:$sni@$ip",
-            )
-        }
-        return out
-    }
+    /** Up to [max] clean-address variants for one config. */
+    fun variants(p: ProfileItem, learned: List<String>, seed: Int, max: Int = 4): List<Variant> =
+        if (isCdnFronted(p)) cleanIpVariants(p, ipPool(learned, seed), max) else emptyList()
 
-    /** Up to [max] variants for one config: two thirds clean-IP, the rest SNI swaps (distinct IPs). */
-    fun variants(p: ProfileItem, learned: List<String>, seed: Int, max: Int = 4): List<Variant> {
-        if (!isCdnFronted(p)) return emptyList()
-        val ips = ipPool(learned, seed)
-        val nClean = ((max * 2) / 3).coerceAtLeast(1)
-        val clean = cleanIpVariants(p, ips, nClean)
-        val swapIps = ips.drop(clean.size)
-        return clean + sniSwapVariants(p, swapIps, WHITE_SNIS, max - clean.size)
+    /**
+     * Who goes first on a cut line: a server inside Iran, then one that already speaks under a name such filters let
+     * through, then the rest.
+     */
+    fun cutRank(p: ProfileItem): Int {
+        val name = clean(p.sni).lowercase()
+        return when {
+            IranMode.isIranianAddress(p.server) -> 0
+            ALLOWED_NAMES.any { name == it || name.endsWith(".$it") } -> 1
+            else -> 2
+        }
     }
 }

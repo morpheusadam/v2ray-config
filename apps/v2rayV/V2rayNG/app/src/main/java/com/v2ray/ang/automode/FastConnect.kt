@@ -250,6 +250,7 @@ class FastConnect(
             nextKnock = maxOf(nextKnock + KNOCK_GAP_MS, now)
             nextKnock - now
         })
+        while (settling() && !isStopped()) delay(200) // a server went live while this one waited its turn
         val t0 = System.currentTimeMillis()
         val tcp = withContext(Dispatchers.IO) { SpeedtestManager.socketConnectTime(host, port, tcpMs) }
         if (tcp <= -1L) {
@@ -433,9 +434,10 @@ class FastConnect(
         // knocks run wide and cheap, and a test worker never waits on a dead address.
         val ready = ConcurrentLinkedQueue<AutoModeEngine.ServerRef>()
         val knocking = java.util.concurrent.atomic.AtomicInteger(0)
-        fun nextRef(): AutoModeEngine.ServerRef? = ready.poll()
+        val readyFirst = ConcurrentLinkedQueue<AutoModeEngine.ServerRef>()
+        fun nextRef(): AutoModeEngine.ServerRef? = readyFirst.poll() ?: ready.poll()
         fun unknocked(): Boolean = !queue.isEmpty() || (feed != null && (feed.isOpen || !feed.isEmpty()))
-        fun moreComing(): Boolean = unknocked() || knocking.get() > 0 || !ready.isEmpty()
+        fun moreComing(): Boolean = unknocked() || knocking.get() > 0 || !ready.isEmpty() || !readyFirst.isEmpty()
         val verified = CopyOnWriteArrayList<Verified>()
         val working = CopyOnWriteArrayList<AutoModeEngine.ServerRef>()
         val delays = java.util.concurrent.ConcurrentHashMap<String, Long>()
@@ -513,12 +515,13 @@ class FastConnect(
                 while (!stop.get() && !isStopped() && isActive) {
                     if (id >= WORKERS_LIVE && firstAt.get() != 0L) break
                     if (settling()) { delay(200); continue }
-                    if (ready.size >= (if (cut) CUT_READY_MAX else READY_MAX)) { delay(FEED_POLL_MS); continue }
+                    if (feed?.hasUrgent() != true && ready.size >= (if (cut) CUT_READY_MAX else READY_MAX)) { delay(FEED_POLL_MS); continue }
                     knocking.incrementAndGet()
                     try {
-                        val r = queue.poll() ?: feed?.poll()
+                        val first = feed?.pollUrgent()
+                        val r = first ?: queue.poll() ?: feed?.poll()
                         if (r != null) {
-                            if (!needsKnock(r.profile) || knock(r.profile)) ready.add(r)
+                            if (!needsKnock(r.profile) || knock(r.profile)) (if (first != null) readyFirst else ready).add(r)
                             else { outcome(r, false); AutoModeHistory.record(r.guid, false, 0, false) }
                             continue
                         }
@@ -547,6 +550,9 @@ class FastConnect(
 
             val wide = launch {
                 while (!cut) delay(FEED_POLL_MS)
+                val likely = { r: AutoModeEngine.ServerRef -> WhiteSni.cutRank(r.profile) < 2 }
+                feed?.offer(queue.filter { likely(it) && queue.remove(it) }.sortedBy { WhiteSni.cutRank(it.profile) }, first = true)
+                feed?.promote(likely)
                 repeat(CUT_GATES) { gateSlots.release() }
                 repeat(CUT_KNOCKERS) { i -> launch { knockLoop(KNOCKERS + i) } }
                 repeat(CUT_WORKERS) { i -> workers.add(launch { workerLoop(WORKERS + WIDEN_EXTRA + i) }) }
