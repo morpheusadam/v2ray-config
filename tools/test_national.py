@@ -36,7 +36,7 @@ assert N.STAR_LABEL.search(N.label_of("vless://x@h:1#%D8%A7%D8%B3%D8%AA%D8%A7%D8
 mixed = {"s:1": {"u": "s", "lastOk": ago(0), "ok": 9, "tag": "starlink"}, "r:1": {"u": "r", "lastOk": ago(1), "ok": 1, "tag": "relay"}}
 assert [e["tierTag"] for e in N.build_top(mixed, [], t)] == ["relay", "starlink"]
 two = {k: {"u": k, "lastOk": ago(d), "ok": 1, "tag": "relay"} for k, d in (("new:1", 0), ("ir:1", 2))}
-assert [e["k"] for e in N.build_top(two, [], t, {"ir:1": {"ok": 1}, "new:1": {"fail": 1}})] == ["ir:1", "new:1"]
+assert [e["k"] for e in N.build_top(two, [], t, {"ir:1": {"ok": 1, "fail": 0}, "new:1": {"ok": 0, "fail": 1}})] == ["ir:1", "new:1"]
 import socket
 srv = socket.create_server(("127.0.0.1", 0)); p = srv.getsockname()[1]
 assert N.port_open(f"127.0.0.1:{p}", "vless://x"); srv.close()

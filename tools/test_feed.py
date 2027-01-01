@@ -57,11 +57,15 @@ check("family cap overall", max(__import__("collections").Counter(V.family_of(*i
 # quota absent candidates: no crash
 sub = [k for k in pool if tags[k] == "other"]
 check("no quota candidates ok", len(V.select_top(sub, sc, info, uri_of, tags)) > 0)
-_fl = {"a": {"ok": 1}, "b": {"ok": 0, "fail": 1}}
+_fl = {"a": {"ok": 1, "fail": 0}, "b": {"ok": 0, "fail": 1}}
 check("field: worked > untested > failed", V.field_factor("a", _fl) > V.field_factor("c", _fl) > V.field_factor("b", _fl) == 0)
-_sp = {"fast": {"ok": 1, "d": 900, "sp": 160_000}, "slow": {"ok": 1, "d": 4200, "sp": 40_000}, "bare": {"ok": 1}}
-check("field: fast from Iran > slow from Iran > untested",
-      V.field_factor("fast", _sp) > V.field_factor("slow", _sp) > V.field_factor("new", _sp) == V.FIELD_UNTESTED and V.field_factor("bare", _sp) > 1)
+_r = lambda ok, fail, d=900, sp=900: V.field_rank({"ok": ok, "fail": fail, "d": d, "sp": sp})
+check("field: 3 of 3 > 1 of 3, proven twice > once, fast > slow", _r(3, 0) > _r(1, 2) and _r(6, 0) > _r(3, 0) and _r(3, 0) > _r(3, 0, 4200, 40))
+_u = [k for k in pool][:6]
+_ir = V.iran_first([{"u": uri_of[k], "k": k, "s": 150.0, "ir": True} for k in _u[:5]],
+                   {_u[5]: {"ok": 3, "fail": 0, "d": 900, "sp": 900, "u": uri_of[_u[5]]}, _u[0]: {"ok": 0, "fail": 2}}, "x")
+check("iran_first: proven on top even when GitHub did not list it, failed one gone, rest kept below",
+      [e["k"] for e in _ir] == [_u[5]] + _u[1:5] and _ir[0]["ir"] and "ir" not in _ir[1] and _ir[0]["s"] > _ir[1]["s"])
 check("field: no fresh run changes nothing", V.field_factor("c", {}) == 1.0)
 
 # schema: write a feed to temp and compare keys with the v1 field set

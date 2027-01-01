@@ -415,6 +415,8 @@ FIELD_PATH = VERIFY_DIR / "field.json"
 FIELD_TTL_HOURS = 12       # older field runs are ignored
 FIELD_BOOST = 2.5          # opened from inside Iran in the last run, at full speed
 FIELD_FAST_MS = 2500
+FIELD_TOP = 40             # feed places for servers proven from Iran
+FIELD_NEIGHBOUR = 0.9
 # 31 Dec 2026: of 386 servers verified from the US only 38 opened from inside Iran, so one the
 # field run did not reach is far more likely dead there than alive.
 FIELD_UNTESTED = 0.4
@@ -476,11 +478,11 @@ def crowd_factor(key: str, crowd: dict) -> float:
 
 
 def load_field(path=None, t=None) -> dict:
-    """field.json keys -> {'ok','fail',...} when the run is fresh; {} otherwise."""
+    """field.json keys -> {'ok','fail','d','sp','u'} when the run is fresh; {} otherwise."""
     try:
         j = json.loads((path or FIELD_PATH).read_text(encoding="utf-8"))
         at = parse_iso(j.get("ranAt"))
-        if j.get("v") != 1 or at is None or (t or now()) - at > timedelta(hours=FIELD_TTL_HOURS):
+        if j.get("v") != 2 or at is None or (t or now()) - at > timedelta(hours=FIELD_TTL_HOURS):
             return {}
         keys = j.get("keys")
         return keys if isinstance(keys, dict) else {}
@@ -488,29 +490,64 @@ def load_field(path=None, t=None) -> dict:
         return {}
 
 
-def field_speed(f: dict) -> float:
-    """(0, 1]: how soon a server that opened from Iran gets a user online there, i.e. its delay plus
-    the 256 KB the app pulls before it goes live. 1 = FIELD_FAST_MS or better."""
-    try:
-        d, sp = float(f.get("d") or 0), float(f.get("sp") or 0)
-    except (TypeError, ValueError):
-        return 0.5
-    return min(1.0, FIELD_FAST_MS / max(d + (256_000 / sp if sp > 0 else 0), 1)) if d > 0 else 0.5
+def field_rank(f: dict) -> float:
+    """[0, 1): chance that a try from Iran opens YouTube (faded counts, one doubtful prior try), lowered for
+    servers that need long to open it or to pull the 256 KB the app checks before going live."""
+    p = f["ok"] / (f["ok"] + f["fail"] + 1)
+    wait = (f.get("d") or 2000) + (256_000 / f["sp"] if f.get("sp") else 5000)
+    return p * min(1.0, FIELD_FAST_MS / wait) ** 0.5
 
 
 def field_factor(key: str, field: dict) -> float:
-    """0 = failed from inside Iran (drop from the feed), up to FIELD_BOOST = worked (faster = more),
-    FIELD_UNTESTED = not in a fresh run, 1 = no fresh run at all."""
+    """0 = failed from inside Iran (drop from the feed), >1 = opened lately, FIELD_UNTESTED = not in a fresh
+    run, 1 = no fresh run at all."""
     f = field.get(key)
     if not isinstance(f, dict):
         return FIELD_UNTESTED if field else 1.0
-    try:
-        ok, fail = int(f.get("ok", 0)), int(f.get("fail", 0))
-    except Exception:
-        return 1.0
-    if ok > 0:
-        return 1 + (FIELD_BOOST - 1) * field_speed(f)
-    return 0.0 if fail > 0 else 1.0
+    return 1 + (FIELD_BOOST - 1) * field_rank(f) if f["ok"] > 0 else 0.0
+
+
+def iran_first(rest: list, field: dict, stamp: str) -> list:
+    """Feed entries: servers that opened from Iran lately, best first, then [rest] without the ones that failed there.
+    A neighbour (same /24) of a server already picked counts a little less: they get blocked together."""
+    had = {e["k"]: e for e in rest}
+    left = {k: field_rank(f) for k, f in field.items() if f["ok"] > 0 and f.get("u")}
+    net = {k: net24(split_key(k)[0]) or k for k in left}
+    top, nets = [], {}
+    while left and len(top) < FIELD_TOP:
+        k = max(left, key=lambda x: left[x] * FIELD_NEIGHBOUR ** nets.get(net[x], 0))
+        s = left.pop(k)
+        nets[net[k]] = nets.get(net[k], 0) + 1
+        f = field[k]
+        p, tr, sec = proto_of(f["u"])
+        reach = reach_of(split_key(k)[0], sni_of(f["u"]), p, tr, sec)
+        top.append({**had.get(k, {}), "u": f["u"], "k": k, "s": round(100 + 100 * s, 1), "d": int(f.get("d") or 0),
+                    "sp": int(f.get("sp") or 0), "ok": round(f["ok"]), "n": round(f["ok"] + f["fail"]), "st": had.get(k, {}).get("st", 0),
+                    "lastOk": stamp, "p": p, "net": tr, "sec": sec, "cdn": reach[2], "tierTag": reach[1], "ir": True})
+    got = {e["k"] for e in top}
+    for e in rest:
+        if e["k"] not in got and field_factor(e["k"], field) in (1.0, FIELD_UNTESTED):
+            top.append({**{a: b for a, b in e.items() if a != "ir"}, "s": min(e["s"], 99.0)})
+    top = top[:FEED_MAX]
+    for i, e in enumerate(top, 1):
+        e["tier"] = 1 if i <= 10 else 2 if i <= 30 else 3
+    return top
+
+
+def iran_refresh() -> None:
+    """After a field run: put its winners on top of the published feed at once."""
+    feed, field = H.load_json(FEED_PATH, {}), load_field()
+    if not feed.get("top") or not field:
+        return
+    t = now()
+    feed["top"] = iran_first(feed["top"], field, iso(t))
+    feed["updatedAt"] = iso(t)
+    keep = {e["k"] for e in feed["top"]}
+    feed["dead"] = [k for k in feed.get("dead", []) if k not in keep]
+    H.save_json(FEED_PATH, feed)
+    write_bundle("top", [e["u"] for e in feed["top"][:FEED_TOP_TXT]],
+                 f"The {FEED_TOP_TXT} servers that open YouTube from Iran most reliably at {iso(t)}, "
+                 "best first. Refreshed every hour.")
 
 
 def select_top(pool: list, sc: dict, info: dict, uri_of: dict, tags: dict) -> list:
@@ -651,7 +688,6 @@ def write_feed(verdicts: dict, history: dict, uri_of: dict, t, stamp: str,
     pool.sort(key=lambda k: -sc[k])
 
     top = select_top(pool, sc, info, uri_of, tags)
-    top.sort(key=lambda k: field_factor(k, field) <= 1)   # the variety rule must not bury proven ones
     entries = []
     for key in top:
         r = history[key]
@@ -665,12 +701,10 @@ def write_feed(verdicts: dict, history: dict, uri_of: dict, t, stamp: str,
              "cdn": reach[key][2], "tierTag": tags[key]}
         if r.get("loc"):
             e["loc"] = r["loc"]
-        if field_factor(key, field) > 1:
-            e["ir"] = True
         if old_top and key not in old_top:
             e["new"] = True
         entries.append(e)
-    top = entries
+    top = iran_first(entries, field, stamp) if field else entries
 
     failing = ("d", "f", "w")
     dead = [k for k in sorted((old_top | prev_keys) - {e["k"] for e in top})

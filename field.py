@@ -2,15 +2,17 @@
 """Field test: the feed's best servers tested from a real Iranian ISP.
 
 GitHub runners (verify.yml) sit in the US, so a server they reach can still be blocked
-or crawl inside Iran. This runs on a machine inside Iran (systemd timer, every 3 h,
-before verify.yml), tunnels through each candidate with plain xray (socks inbound on
-localhost only, nothing system-wide), fetches generate_204 and a small download, and
-writes subs/verify/field.json. verify.py then drops servers that failed here and
-puts the ones that worked first (README top 10, app/feed.json, top.txt).
+or crawl inside Iran. This runs on a machine inside Iran (systemd timer, hourly), tunnels
+through each candidate with plain xray (socks inbound on localhost only, nothing
+system-wide) and opens YouTube. One try is a coin flip on a filtered line (a good server
+fails about half of them), so every server gets TRIES tries and the counts are kept across
+runs, fading with HALF_LIFE_H. Output: subs/verify/field.json, and right after it the top of
+app/feed.json (verify.iran_first), without waiting for the next verify.yml run.
 
-usage: field.py [--push] [--max N] [--workers N] [--timeout S]
+usage: field.py [--push] [--full] [--max N] [--workers N] [--timeout S]
+  default: only servers that opened from here lately. --full: the whole pool, closed ports dropped first.
 """
-import sys, json, base64, subprocess, tempfile, os, time, socket, argparse, contextlib, urllib.parse as up
+import sys, random, json, base64, subprocess, tempfile, os, time, socket, argparse, contextlib, urllib.parse as up
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
@@ -20,6 +22,9 @@ XRAY = os.environ.get("XRAY") or os.path.expanduser("~/.local/share/v2rayN-Pro-M
 BYTES = int(os.environ.get("FIELD_BYTES", "200000"))
 MIN_KBS = 25            # slower than this through the tunnel = not usable
 OUT = HERE / "subs" / "verify" / "field.json"
+SITE = "https://www.youtube.com/generate_204"
+TRIES = 3
+HALF_LIFE_H = 6.0       # how fast an old result stops counting
 def b64d(s):
     s = s.strip().replace('-', '+').replace('_', '/')
     return base64.b64decode(s + '=' * (-len(s) % 4)).decode('utf-8', 'ignore')
@@ -106,25 +111,45 @@ def tunnel(link):
         p.kill(); p.wait(); os.unlink(path)
 
 
+def fetch(proxy, url, timeout):
+    r = subprocess.run(['curl', '-s', '-o', os.devnull, '-w', '%{http_code} %{time_total} %{speed_download}', '-m', str(timeout),
+                        '--socks5-hostname', proxy, url], capture_output=True, text=True)
+    code, sec, spd = (r.stdout.split() + ['0', '0', '0'])[:3]
+    return code, int(float(sec) * 1000), float(spd) / 1024
+
+
 def test(link, timeout):
+    """(opened, missed, median ms, kB/s); None when our parser or xray refuses the link."""
     try:
         outbound(link)
-    except Exception as e:
-        return ('PARSE', 0, str(e)[:60])
+    except Exception:
+        return None
     with tunnel(link) as proxy:
         if not proxy:
-            return ('BADCFG', 0, '')
-        t0 = time.time()
-        r = subprocess.run(['curl', '-s', '-o', os.devnull, '-w', '%{http_code}', '-m', str(timeout),
-                            '--socks5-hostname', proxy, 'https://www.gstatic.com/generate_204'],
-                           capture_output=True, text=True)
-        ms = int((time.time() - t0) * 1000)
-        if r.stdout.strip() != '204':
-            return ('FAIL', ms, r.stdout.strip())
-        r2 = subprocess.run(['curl', '-s', '-o', os.devnull, '-w', '%{http_code} %{speed_download}', '-m', str(timeout + 5),
-                             '--socks5-hostname', proxy, f'https://speed.cloudflare.com/__down?bytes={BYTES}'],
-                            capture_output=True, text=True)
-        return ('OK', ms, r2.stdout.strip())
+            return None
+        ms, sp = [], 0.0
+        for i in range(TRIES):
+            code, t, _ = fetch(proxy, SITE, timeout)
+            if code == '204':
+                ms.append(t)
+            elif i == 1 and not ms:
+                return (0, 2, 0, 0.0)           # two misses in a row: dead, save the third wait
+        code, _, sp = fetch(proxy, f'https://speed.cloudflare.com/__down?bytes={BYTES}', timeout + 5)
+        return (len(ms), TRIES - len(ms), sorted(ms)[len(ms) // 2], sp if code == '200' else 0.0)
+
+
+def port_open(link):
+    """Measured on this line: a reachable server always answers TCP within 0.8 s, so one short try is enough."""
+    try:
+        ob = outbound(link)
+        st = ob['settings']
+        if ob['protocol'] == 'wireguard':
+            return True
+        srv = (st.get('vnext') or st.get('servers'))[0]
+        with socket.create_connection((srv['address'], srv['port']), timeout=1.5):
+            return True
+    except Exception:
+        return False
 
 
 def key_of(uri):
@@ -133,26 +158,47 @@ def key_of(uri):
     return V.key_of(uri)
 
 
-def candidates(limit):
-    seen, out = set(), []
-    for name in ("national.json", "feed.json"):
-        try:
-            for e in json.loads((HERE / "app" / name).read_text(encoding="utf-8")).get("top", []):
-                out.append(e["u"])
-        except Exception:
-            pass
-    vf = HERE / "subs" / "bundles" / "verified.txt"
-    if vf.exists():
-        out += [l.strip() for l in vf.read_text(encoding="utf-8").splitlines() if "://" in l and not l.startswith("#")]
-    res = []
+def load_hist():
+    try:
+        j = json.loads(OUT.read_text(encoding="utf-8"))
+        return j["keys"] if j.get("v") == 2 else {}
+    except Exception:
+        return {}
+
+
+def fade(keys, at):
+    """Old counts lose half their weight every HALF_LIFE_H; what no longer says anything is dropped."""
+    out = {}
+    for k, r in keys.items():
+        w = 0.5 ** (max(0.0, at - r["at"]) / 3600 / HALF_LIFE_H)
+        ok, fail = r["ok"] * w, r["fail"] * w
+        if ok >= 0.05 or (fail >= 0.5 and not r["ok"]):
+            out[k] = {**r, "ok": round(ok, 3), "fail": round(fail, 3), "at": int(at)}
+    return out
+
+
+def candidates(limit, hist, full):
+    out = [r["u"] for r in sorted(hist.values(), key=lambda r: -r["ok"]) if r.get("u")]
+    if full or not out:
+        for name in ("national.json", "feed.json"):
+            try:
+                out += [e["u"] for e in json.loads((HERE / "app" / name).read_text(encoding="utf-8")).get("top", [])]
+            except Exception:
+                pass
+        for name in ("verified", "all"):
+            f = HERE / "subs" / "bundles" / f"{name}.txt"
+            if f.exists():
+                l = [x.strip() for x in f.read_text(encoding="utf-8").splitlines() if "://" in x and not x.startswith("#")]
+                # "all" is far bigger than one run: another random slice every time
+                out += random.sample(l, min(len(l), limit * 2)) if name == "all" else l
+    res = {}
     for u in out:
         k = key_of(u)
-        if k and k not in seen:
-            seen.add(k)
-            res.append((k, u))
+        if k and k not in res:
+            res[k] = u
         if len(res) >= limit:
             break
-    return res
+    return list(res.items())
 
 
 def baseline():
@@ -179,7 +225,8 @@ def git(*a):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--push", action="store_true")
-    ap.add_argument("--max", type=int, default=150)
+    ap.add_argument("--full", action="store_true")
+    ap.add_argument("--max", type=int, default=2000)
     ap.add_argument("--workers", type=int, default=12)
     ap.add_argument("--timeout", type=int, default=8)
     a = ap.parse_args()
@@ -190,42 +237,49 @@ def main():
         # The laptop is abroad, behind a VPN, or offline: a verdict from here would be wrong.
         print(f"field: skipped, line is {loc or 'unknown'}, baseline {base:.0f} kB/s")
         return 0
-    cand = candidates(a.max)
+    hist = load_hist()
+    cand = candidates(a.max, hist, a.full)
+    with ThreadPoolExecutor(64) as ex:
+        up_ = list(ex.map(lambda c: port_open(c[1]), cand))
+    todo = [c for c, o in zip(cand, up_) if o]
     with ThreadPoolExecutor(a.workers) as ex:
-        res = list(ex.map(lambda c: test(c[1], a.timeout), cand))
-    keys, n_ok = {}, 0
-    for (k, _), (st, ms, det) in zip(cand, res):
-        if st in ("PARSE", "BADCFG"):
-            continue                                  # our parser, not the server: no verdict
-        sp = 0.0
-        if st == "OK":
-            try:
-                code, spd = det.split()
-                sp = float(spd) / 1024 if code == "200" else 0.0
-            except ValueError:
-                sp = 0.0
-        # On a slow home line the speed floor would fail everything: then reachability decides.
-        good = st == "OK" and (sp >= MIN_KBS or base < MIN_KBS * 3)
-        n_ok += good
-        keys[k] = {"ok": int(good), "fail": int(not good), "d": ms, "sp": round(sp)}
+        res = dict(zip((k for k, _ in todo), ex.map(lambda c: test(c[1], a.timeout), todo)))
+    at = time.time()
+    keys, n_ok = fade(hist, at), 0
+    for (k, u), o in zip(cand, up_):
+        r = res.get(k) if o else (0, TRIES, 0, 0.0)
+        if r is None or (not o and k not in hist):
+            continue                                  # no verdict / never worked and closed: not worth a row
+        ok, fail, d, sp = r
+        old = keys.get(k, {"ok": 0, "fail": 0})
+        n_ok += ok > 0
+        keys[k] = {"ok": round(old["ok"] + ok, 3), "fail": round(old["fail"] + fail, 3), "at": int(at),
+                   "d": d or old.get("d", 0), "sp": round(sp) or old.get("sp", 0)}
+        if keys[k]["ok"] > 0:
+            keys[k]["u"] = u
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps({"v": 1, "ranAt": stamp, "where": "IR", "baselineKBs": round(base),
-                               "tested": len(keys), "ok": n_ok, "keys": keys},
-                              separators=(",", ":"), sort_keys=True) + "\n", encoding="utf-8")
-    print(f"field: {n_ok}/{len(keys)} ok from Iran, baseline {base:.0f} kB/s")
-    if a.push and keys:
-        git("add", str(OUT))
-        c = git("-c", "user.name=morpheusadam", "-c", "user.email=morpheusadam@users.noreply.github.com",
-                "commit", "-q", "-m", f"Field: {n_ok}/{len(keys)} open from inside Iran")
-        if c.returncode == 0:
-            for _ in range(3):
-                git("pull", "--rebase", "--autostash", "-q")
-                if git("push", "-q").returncode == 0:
-                    print("field: pushed")
-                    break
-                time.sleep(20)
-    return 0
+    report = json.dumps({"v": 2, "ranAt": stamp, "where": "IR", "baselineKBs": round(base),
+                         "tested": len(todo), "ok": n_ok, "keys": keys}, separators=(",", ":"), sort_keys=True) + "
+"
+    print(f"field: {n_ok} of {len(todo)} open ports ({len(cand)} servers) opened YouTube from Iran, baseline {base:.0f} kB/s")
+    import verify as V
+    for _ in range(4 if a.push else 1):
+        if a.push:      # verify.yml rewrites the same feed: always rank on top of its newest version
+            git("fetch", "-q")
+            git("reset", "-q", "--keep", "@{u}")
+        OUT.parent.mkdir(parents=True, exist_ok=True)
+        OUT.write_text(report, encoding="utf-8")
+        V.iran_refresh()
+        if not a.push:
+            break
+        git("add", "subs", "app")
+        git("-c", "user.name=morpheusadam", "-c", "user.email=morpheusadam@users.noreply.github.com",
+            "commit", "-q", "-m", f"Field: {n_ok}/{len(todo)} open from inside Iran")
+        if git("push", "-q").returncode == 0:
+            print("field: pushed")
+            return 0
+        time.sleep(20)
+    return 1 if a.push else 0
 
 
 if __name__ == "__main__":
