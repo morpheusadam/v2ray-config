@@ -45,6 +45,19 @@ class NetworkStateClassifierTest {
     @Test fun total() {
         assertEquals(NetworkState.TOTAL, st(r(foreign(false, false), false, false, false, false)).state)
     }
+    private fun plain(ok: Boolean) = listOf(f("debian", ForeignKind.PLAIN, ok), f("example", ForeignKind.PLAIN, ok))
+    @Test fun openPortsWithSilentSitesAreACut() {
+        assertEquals(NetworkState.NATIONAL_ONLY, st(r(foreign(false, false) + plain(false), true, false, false, true)).state)
+    }
+    @Test fun onlyAllowlistedSitesAreTieredEvenWithOpenPorts() {
+        assertEquals(NetworkState.TIERED, st(r(foreign(true, false) + plain(false), true, true, false, true)).state)
+    }
+    @Test fun ordinarySitesOpenIsJustFiltered() {
+        assertEquals(NetworkState.FILTERED, st(r(foreign(true, false) + plain(true), true, true, true, true)).state)
+    }
+    @Test fun nothingDomesticEitherIsABadLineNotACut() {
+        assertFalse(st(r(foreign(true, false) + plain(false), false, true, true, true)).state.cut)
+    }
     @Test fun emptyInputIsTotal() { assertEquals(NetworkState.TOTAL, st(ProbeResults()).state) }
     @Test fun domesticOnlyIsNationalOnly() {
         val p = ProbeResults(domestic = dom(true), publicDnsUdpOk = false, systemDnsOk = false)

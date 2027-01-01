@@ -14,12 +14,15 @@ object NetworkStateClassifier {
         val anyForeignHttp = fOk > 0
         val anyForeignAny = anyForeignHttp || tOk > 0 || publicDns || p.systemDnsOk == true
         val anyDomestic = dOk > 0
+        // The filter of a cut completes the TCP handshake and then stays silent, so an open port proves nothing.
+        val plain = p.foreign.filter { it.kind == ForeignKind.PLAIN }
+        val plainGone = plain.isNotEmpty() && plain.none { it.ok } && anyDomestic
 
         val state = when {
             !anyForeignAny && !anyDomestic -> NetworkState.TOTAL
             !anyForeignHttp && tOk == 0 -> NetworkState.NATIONAL_ONLY // publicDns may still allow a DNS tunnel
-            !anyForeignHttp -> NetworkState.FILTERED // IP/DNS leaks through, web does not
-            isAllowlistOnly(p, tOk) -> NetworkState.TIERED
+            !anyForeignHttp -> if (plainGone) NetworkState.NATIONAL_ONLY else NetworkState.FILTERED // IP/DNS leaks through, web does not
+            isAllowlistOnly(p, tOk) || plainGone && p.foreign.none { it.ok && it.kind == ForeignKind.BLOCK } -> NetworkState.TIERED
             fOk.toDouble() / p.foreign.size >= OPEN_RATIO && !dnsPoisoned -> NetworkState.OPEN
             else -> NetworkState.FILTERED
         }

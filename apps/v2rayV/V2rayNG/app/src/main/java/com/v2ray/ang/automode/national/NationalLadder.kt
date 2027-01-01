@@ -11,19 +11,11 @@ data class NationalCandidate(
     val archiveKey: String? = null,
 )
 
-/** Pure candidate construction for the national connect ladder. The orchestrator gates them in this order. */
+/** Pure candidate construction for the national connect ladder. */
 object NationalLadder {
     const val ARCHIVE_MAX = 12
-    const val STARLINK_MAX = 12
-    const val FEED_MAX = 9
     const val WHITE_BASES = 4
     const val WHITE_PER_BASE = 4
-
-    /** Unknown/failed detection behaves like NATIONAL_ONLY (try everything, archive first). */
-    fun order(state: NetworkState?): List<Stage> = NationalArchive.stageOrder(state ?: NetworkState.NATIONAL_ONLY)
-
-    /** Stages that produce candidates from the already-known pool. DNSTT has its own runner. */
-    fun poolStages(state: NetworkState?): List<Stage> = order(state).filter { it != Stage.NORMAL && it != Stage.DNSTT }
 
     fun traitsOf(p: ProfileItem): ConfigTraits = ConfigTraits(
         starlinkIp = isStarlinkProfile(p),
@@ -46,15 +38,6 @@ object NationalLadder {
         NationalArchive.ranked(entries, now, carrier, networkId)
             .mapNotNull { e -> profiles[e.key]?.let { NationalCandidate(Stage.ARCHIVE, it, "archive:${e.key.take(8)}", e.key) } }
             .take(max)
-
-    /**
-     * [probed] = item to TCP connect time: null when TCP cannot tell (UDP protocols), negative when dead.
-     * Fastest first, then the unknown ones; a dead server never costs a 10 s gate slot.
-     */
-    fun <T> aliveFirst(probed: List<Pair<T, Long?>>, max: Int): List<T> =
-        probed.filter { (_, ms) -> ms == null || ms >= 0 }
-            .sortedBy { (_, ms) -> ms ?: Long.MAX_VALUE }
-            .take(max).map { it.first }
 
     fun whiteSniCandidates(
         pool: List<ProfileItem>,

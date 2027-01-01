@@ -308,6 +308,11 @@
         </service>
 
         <service
+            android:name=".service.WarmService"
+            android:exported="false"
+            android:process=":RunSoLibV2RayDaemon" />
+
+        <service
             android:name=".service.AutoModeRunService"
             android:exported="false"
             android:foregroundServiceType="specialUse"

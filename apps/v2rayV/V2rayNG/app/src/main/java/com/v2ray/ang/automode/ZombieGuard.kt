@@ -136,6 +136,18 @@ class ZombieBook(private val v3: Boolean = true, private val now: () -> Long = {
         return false
     }
 
+    /**
+     * Strikes of [k] when timeouts on this network are all that speaks against it, else 0. On a line that drops one
+     * connection in four a timeout is weak evidence: such a server is tried last, not left out.
+     */
+    fun timeouts(k: Keys, net: String = ""): Int {
+        val t = now()
+        val e = scopes(net).mapNotNull { byFp[keyOf(k.fp, it)] }.filter { !it.slow && it.until > t }
+        if (e.isEmpty() || e.any { it.reason != ZombieReason.TIMEOUT }) return 0
+        if (isBlocked(Keys("", k.sniPort, k.secret, k.net24, k.host), net)) return 0
+        return e.maxOf { it.strikes }
+    }
+
     /** True while one slow sample is on record: rank it last, do not trash it yet. */
     fun isDemoted(k: Keys): Boolean {
         val e = byFp[k.fp] ?: return false
@@ -162,7 +174,7 @@ class ZombieBook(private val v3: Boolean = true, private val now: () -> Long = {
         }
         val strikes = if (old != null && !old.slow && old.until + REPEAT_WINDOW_MS > t && !flaky) old.strikes + 1 else 1
         val ttl = when {
-            reason == ZombieReason.WHITELIST -> TTL_LONG
+            reason == ZombieReason.WHITELIST -> if (strikes >= 2) TTL_LONG else TTL_FLAKY // one look at a lossy line
             laddered -> NET_STEPS[minOf(strikes, NET_STEPS.size) - 1]
             strikes >= 2 -> TTL_LONG
             flaky -> TTL_FLAKY
@@ -203,8 +215,8 @@ class ZombieBook(private val v3: Boolean = true, private val now: () -> Long = {
                 blockedHostPort[nk] = maxOf(blockedHostPort[nk] ?: 0, minOf(e.until, t + TTL_ZOMBIE))
             }
         }
-        // 3+ live zombies in one /24 block the whole /24 for 6 h.
-        live.filter { it.net24.isNotEmpty() && !StaticDeny.isCloudflare(it.host) }.groupBy { it.scope to it.net24 }.forEach { (g, es) ->
+        // 3+ live zombies in one /24 block the whole /24 for 6 h; a first timeout is no proof.
+        live.filter { it.net24.isNotEmpty() && !(it.reason == ZombieReason.TIMEOUT && it.strikes < 2) && !StaticDeny.isCloudflare(it.host) }.groupBy { it.scope to it.net24 }.forEach { (g, es) ->
             if (es.map { it.fp }.toSet().size >= 3) blockedNet["${g.first}|${g.second}"] = minOf(es.maxOf { it.until }, t + TTL_NET)
         }
     }
@@ -381,6 +393,12 @@ object ZombieGuard {
 
     fun isBlocked(p: ProfileItem): Boolean = view().isBlocked(keys(p), net())
 
+    /** Blocked for more than timeouts on this network. */
+    fun isBad(p: ProfileItem): Boolean = keys(p).let { k -> net().let { n -> view().isBlocked(k, n) && view().timeouts(k, n) == 0 } }
+
+    /** [p] works: what was held against it is void. */
+    fun forgive(p: ProfileItem) { if (isBlocked(p)) restore(fingerprint(p)) }
+
     /** One slow sample on record: sort it after the clean candidates. */
     fun isDemoted(p: ProfileItem): Boolean = view().isDemoted(keys(p))
 
@@ -412,21 +430,27 @@ object ZombieGuard {
         view().entries().groupingBy { it.reason }.eachCount().entries
             .joinToString("\n") { "${it.key}: ${it.value}" }.ifEmpty { "Trash is empty" }
 
-    /** Drops static-deny and blocklisted configs before any probe, across all subs. */
-    fun <T> prefilter(items: List<T>, profileOf: (T) -> ProfileItem): List<T> {
+    /** Drops static-deny and blocklisted configs before any probe, across all subs; timed-out ones go last.
+     *  With [keepAll] blocked ones stay too, at the very end: the list was opened from Iran hours ago, our own look may be older. */
+    fun <T> prefilter(items: List<T>, keepAll: Boolean = false, profileOf: (T) -> ProfileItem): List<T> {
         val book = view()
         val n = net()
         var stat = 0
         var blocked = 0
+        val late = ArrayList<Pair<Int, T>>()
         val kept = items.filter {
             val p = profileOf(it)
             when {
                 StaticDeny.reason(p) != null -> { stat++; false }
-                book.isBlocked(keys(p), n) -> { blocked++; false }
+                book.isBlocked(keys(p), n) -> {
+                    val timeouts = book.timeouts(keys(p), n)
+                    if (timeouts > 0) late.add(timeouts to it) else if (keepAll) late.add(Int.MAX_VALUE to it) else blocked++
+                    false
+                }
                 else -> true
             }
-        }
-        LogUtil.i(ZOMBIE_TAG, "prefilter: ${items.size} in, static=$stat blocked=$blocked kept=${kept.size}; blocklist=${book.count()} ${book.countByReason()}")
+        } + late.sortedBy { it.first }.map { it.second }
+        LogUtil.i(ZOMBIE_TAG, "prefilter: ${items.size} in, static=$stat blocked=$blocked late=${late.size} kept=${kept.size}; blocklist=${book.count()} ${book.countByReason()}")
         return kept
     }
 }

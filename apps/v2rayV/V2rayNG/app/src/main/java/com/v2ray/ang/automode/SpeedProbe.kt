@@ -46,6 +46,10 @@ data class SpeedReport(val foreign: SpeedResult?, val iranOk: Boolean) {
 /** Downloads through the local core's SOCKS inbound (or the VPN when [proxy] is null). */
 object SpeedProbe {
 
+    /** Does data still flow? Enough bytes to get past the filter's cut after the first ~16 KB, no more. */
+    fun alive(proxy: Proxy?): Boolean =
+        listOf("https://speed.cloudflare.com/__down?bytes=65536", SpeedTargets.FOREIGN[1]).any { download(it, proxy, 65_536).bytes >= 32_768 }
+
     fun localProxy(): Proxy =
         Proxy(Proxy.Type.SOCKS, InetSocketAddress(AppConfig.LOOPBACK, SettingsManager.getSocksPort()))
 

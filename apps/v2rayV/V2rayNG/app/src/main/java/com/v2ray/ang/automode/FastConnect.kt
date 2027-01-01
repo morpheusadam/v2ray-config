@@ -13,6 +13,9 @@ import com.v2ray.ang.automode.brain.Timeouts
 import com.v2ray.ang.automode.gate.VerifyQueue
 import com.v2ray.ang.automode.health.Health
 import com.v2ray.ang.automode.health.HealthGuard
+import com.v2ray.ang.automode.national.NVerdict
+import com.v2ray.ang.automode.national.NationalGate
+import com.v2ray.ang.automode.national.WhiteSni
 import com.v2ray.ang.core.CoreConfigManager
 import com.v2ray.ang.dto.entities.ProfileItem
 import com.v2ray.ang.enums.EConfigType
@@ -106,7 +109,7 @@ class FastConnect(
     private val preWarmStopped = try { PreWarm.cancel() } catch (_: Throwable) {}
 
     /** 2.7 adaptive budgets: learned per network inside [0.6x, 1.5x] of the constants; no data = the constants. */
-    private val tcpMs: Int by lazy { Timeouts.tcpMs(AutoModeHistory.networkKey, TCP_MS) }
+    private val tcpMs: Int by lazy { maxOf(TCP_MS, Timeouts.tcpMs(AutoModeHistory.networkKey, TCP_MS)) }
     private val learnedProbeMs: Long by lazy { Timeouts.probeMs(AutoModeHistory.networkKey, PROBE_MS) }
     private val rescues = java.util.concurrent.atomic.AtomicInteger(0)
 
@@ -118,6 +121,30 @@ class FastConnect(
     private val soft = CopyOnWriteArrayList<Verified>()
     private val softReadyAt = java.util.concurrent.ConcurrentHashMap<String, Long>()
     @Volatile private var raceStart = System.currentTimeMillis()
+
+    /**
+     * The line is cut (national internet): few servers can work and nothing else uses the line, so test wide, and
+     * accept what moves data at all ([NationalGate]).
+     */
+    @Volatile var cut = false
+
+    /** When a server went live, from here or from elsewhere. The line then belongs to the user's first page for [SETTLE_MS]. */
+    @Volatile var liveAt = 0L
+    private fun settling() = liveAt.let { it != 0L && System.currentTimeMillis() - it < SETTLE_MS }
+
+    /** Failures seen before any server answered may be the line's fault; they count only once one did. */
+    private val suspects = ConcurrentLinkedQueue<Pair<ProfileItem, ZombieReason>>()
+    @Volatile private var lineProven = false
+
+    private fun mark(p: ProfileItem, reason: ZombieReason) {
+        if (lineProven) ZombieGuard.markZombie(p, reason) else suspects.add(p to reason)
+    }
+
+    private fun lineProven() {
+        if (lineProven || cut) return
+        lineProven = true
+        while (true) { val (p, r) = suspects.poll() ?: break; ZombieGuard.markZombie(p, r) }
+    }
 
     private fun keepSoft(v: Verified, readyAt: Long) {
         softReadyAt[v.ref.guid] = readyAt
@@ -133,6 +160,13 @@ class FastConnect(
 
     /** v3 go-live gate on one throwaway core. PASS gives a Verified; SOFT is kept aside; FAIL is marked. */
     private suspend fun gateVerify(p: Probe): Verified? {
+        if (cut) {
+            val o = NationalGate.run(context, p.ref.guid, needUpload = WhiteSni.isCdnFronted(p.ref.profile))
+            LogUtil.i(SpeedTargets.TAG, "cut gate ${p.ref.guid.take(6)} ${o.verdict} ${o.downBytes} B ${o.ms} ms")
+            val v = Verified(p.ref, p.d1, scoreOf(p.ref, p.d1, if (o.verdict == NVerdict.PASS) 1.0 else 0.5))
+            if (o.verdict == NVerdict.SOFT) keepSoft(v, System.currentTimeMillis() + SOFT_WAIT_MS)
+            return v.takeIf { o.verdict == NVerdict.PASS }
+        }
         val net = AutoModeHistory.networkKey
         val usable = { keepSoft(Verified(p.ref, p.d1, scoreOf(p.ref, p.d1, 0.5)), System.currentTimeMillis()) }
         val o = GoLiveGate.run(context, p.ref.guid, iranMode, usable) { sample ->
@@ -163,9 +197,8 @@ class FastConnect(
             }
             GateVerdict.FAIL -> {
                 com.v2ray.ang.automode.golden.GoldenBook.recordFail(p.ref.profile)
-                ZombieGuard.markZombie(p.ref.profile, when (o.reason) {
+                mark(p.ref.profile, when (o.reason) {
                     GateFail.DEAD_AFTER_CONNECT -> ZombieReason.DEAD_AFTER_CONNECT
-                        GateFail.WHITELIST -> ZombieReason.WHITELIST
                     else -> ZombieReason.TIMEOUT // the probe just passed: a flaky line, not a dead server
                 })
                 null
@@ -198,21 +231,29 @@ class FastConnect(
         return PingCensor.floorFor(allDelays)
     }
 
+    private val knockLock = Any()
+    private var nextKnock = 0L
+
     private fun needsKnock(p: ProfileItem) = !isUdpTransport(p) && !p.configType.isComplexType()
 
     /**
-     * Does the server's port answer? One try, no retry: measured from Iran, handshakes to reachable servers never got
-     * lost (300 of 300 under 0.8 s), so silence means blocked or dead.
+     * Does the server's port answer? One try, long enough for the second SYN (sent after 1 s): on a bad hour one
+     * first SYN in five is lost, and then a good server answers after 1.2 to 1.4 s.
      */
     private suspend fun knock(p: ProfileItem): Boolean {
         val port = p.serverPort?.toIntOrNull() ?: return false
         val host = p.server ?: return false
         val net = AutoModeHistory.networkKey
+        delay(synchronized(knockLock) {
+            val now = System.currentTimeMillis()
+            nextKnock = maxOf(nextKnock + KNOCK_GAP_MS, now)
+            nextKnock - now
+        })
         val t0 = System.currentTimeMillis()
         val tcp = withContext(Dispatchers.IO) { SpeedtestManager.socketConnectTime(host, port, tcpMs) }
         if (tcp <= -1L) {
             val fast = System.currentTimeMillis() - t0 < tcpMs - 300
-            ZombieGuard.markZombie(p, if (fast) ZombieReason.CONN_REFUSED else ZombieReason.TIMEOUT)
+            mark(p, if (fast) ZombieReason.CONN_REFUSED else ZombieReason.TIMEOUT)
             return false
         }
         Timeouts.recordTcp(net, tcp)
@@ -227,8 +268,9 @@ class FastConnect(
         val tcpOk = needsKnock(p)
         if (tcpOk && !knocked && !knock(p)) return null
         val cfg = CoreConfigManager.getV2rayConfig4Speedtest(context, r.guid)
-        if (!cfg.status) { ZombieGuard.markZombie(p, ZombieReason.NOT_TLS); return null }
-        val u1 = VerifyTargets.list(iranMode)[0]
+        if (!cfg.status) { mark(p, ZombieReason.NOT_TLS); return null }
+        // A filtered site at once: a server that only opens allowed sites is no use.
+        val u1 = if (iranMode) VerifyTargets.list(true)[0] else VerifyTargets.OPEN_WEB[0]
         // Read after the TCP check: this race's own handshakes say how slow the line is.
         val slow = LineLatency.factor()
         val probeMs = if (slow > 1.0) maxOf(learnedProbeMs, (PROBE_MS * slow).toLong()) else learnedProbeMs
@@ -238,6 +280,7 @@ class FastConnect(
         if (d1 > maxDelayMs()) return null
         Timeouts.recordProbe(net, d1)
         allDelays.add(d1)
+        lineProven()
         return Probe(r, d1, cfg.content)
     }
 
@@ -275,7 +318,7 @@ class FastConnect(
                 return Probe(r, won.second, won.third, won.first)
             }
         }
-        ZombieGuard.markZombie(p, reason)
+        mark(p, reason)
         return null
     }
 
@@ -297,7 +340,7 @@ class FastConnect(
         // Check URLs answer but YouTube does not: one more real site before calling it whitelist-only.
         if (ds.size >= 2 && !webOk) webOk = NativeProbe.measure(p.content, VerifyTargets.OPEN_WEB[1], PROBE_MS) > 0
         if (ds.size < 2 || !webOk) {
-            ZombieGuard.markZombie(p.ref.profile, if (ds.size >= 2) ZombieReason.WHITELIST else ZombieReason.HTTP_FAIL)
+            mark(p.ref.profile, if (ds.size >= 2) ZombieReason.WHITELIST else ZombieReason.HTTP_FAIL)
             return null
         }
         val floor = floorFor(p.ref.profile)
@@ -378,9 +421,9 @@ class FastConnect(
         strict: (suspend (Verified) -> Boolean)? = null,
     ): RaceResult {
         val poolTarget = FastSettings.poolTarget
-        val queue = ConcurrentLinkedQueue(ZombieGuard.prefilter(candidates) { it.profile }.sortedByDrawDescending(priority))
+        val queue = ConcurrentLinkedQueue(ZombieGuard.prefilter(candidates.sortedByDrawDescending(priority)) { it.profile })
         val gateLock = kotlinx.coroutines.sync.Mutex()
-        val gateSlots = Semaphore(V3Tuning.GATE_PARALLEL)
+        val gateSlots = Semaphore(V3Tuning.GATE_PARALLEL + CUT_GATES, CUT_GATES)
         val vq = VerifyQueue<Probe>()
         // Servers whose port answered, in the order they answered. Most of a list is dead on a filtered line, so the
         // knocks run wide and cheap, and a test worker never waits on a dead address.
@@ -415,6 +458,7 @@ class FastConnect(
             suspend fun workerLoop(id: Int) {
                 while (!stop.get() && !isStopped() && isActive) {
                     if (id >= WORKERS_LIVE && firstAt.get() != 0L) break
+                    if (settling()) { delay(200); continue }
                     // v3: take the best probed config (delay ascending, slow ones last) when a gate slot is free.
                     var gated: Probe? = null
                     if (v3 && gateSlots.tryAcquire()) {
@@ -462,7 +506,8 @@ class FastConnect(
             suspend fun knockLoop(id: Int) {
                 while (!stop.get() && !isStopped() && isActive) {
                     if (id >= WORKERS_LIVE && firstAt.get() != 0L) break
-                    if (ready.size >= READY_MAX) { delay(FEED_POLL_MS); continue }
+                    if (settling()) { delay(200); continue }
+                    if (ready.size >= (if (cut) CUT_READY_MAX else READY_MAX)) { delay(FEED_POLL_MS); continue }
                     knocking.incrementAndGet()
                     try {
                         val r = queue.poll() ?: feed?.poll()
@@ -494,6 +539,12 @@ class FastConnect(
                 }
             }
 
+            val wide = launch {
+                while (!cut) delay(FEED_POLL_MS)
+                repeat(CUT_GATES) { gateSlots.release() }
+                repeat(CUT_KNOCKERS) { i -> launch { knockLoop(KNOCKERS + i) } }
+                repeat(CUT_WORKERS) { i -> workers.add(launch { workerLoop(WORKERS + WIDEN_EXTRA + i) }) }
+            }
             val knockers = List(KNOCKERS) { i -> launch { knockLoop(i) } }
             repeat(WORKERS) { i -> workers.add(launch { workerLoop(i) }) }
             val widen = launch {
@@ -541,6 +592,7 @@ class FastConnect(
             }
             workers.forEach { it.join() }
             widen.join()
+            wide.cancel()
             knockers.forEach { it.cancel() }
             watchdog.cancel()
         }
@@ -564,6 +616,14 @@ class FastConnect(
         const val WORKERS = 5
         /** Once connected, filling the spare pool must not slow the user down. */
         const val WORKERS_LIVE = 2
+        /**
+         * A home modem under test passed 20 new connections a second and dropped everything, its own page included,
+         * from 30 on. Knocks and server tests together stay below that.
+         */
+        const val KNOCK_GAP_MS = 160L
+        const val DIALS_PER_SECOND = 8
+        const val DIALS_WHEN_LIVE = 5
+        const val SETTLE_MS = 10_000L
         const val FEED_POLL_MS = 40L
         const val WIDEN_EXTRA = 2
         const val WIDEN_MS = 12_000L
@@ -583,9 +643,14 @@ class FastConnect(
         const val POOL_PER_NET = 2
         const val POOL_BUDGET_MS = 90_000L
         /** The slowest reachable server measured from Iran answered in 0.5 s; [Timeouts] stretches this on a slow line. */
-        const val TCP_MS = 1500
-        const val KNOCKERS = 8
+        const val TCP_MS = 1_700
+        const val KNOCKERS = 11
         const val READY_MAX = 10
+        /** On a cut line, on top of the numbers above. */
+        const val CUT_KNOCKERS = 16
+        const val CUT_WORKERS = 10
+        const val CUT_GATES = 2
+        const val CUT_READY_MAX = 60
         const val PROBE_MS = 5_000L
         const val MAX_PROBES = 200
 

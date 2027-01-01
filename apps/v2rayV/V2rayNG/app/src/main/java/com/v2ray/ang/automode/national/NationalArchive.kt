@@ -97,12 +97,4 @@ object NationalArchive {
     fun seedEntry(key: String, fingerprint: String, traits: ConfigTraits, now: Long): ArchiveEntry? =
         if (!seedWorthy(traits)) null
         else ArchiveEntry(key, fingerprint, "seed", NetworkState.NATIONAL_ONLY, traits, now, now, alpha = 1.0, beta = 1.0)
-
-    /** Order in which national mode tries sources. dnstt is always last. */
-    fun stageOrder(state: NetworkState): List<Stage> = when (state) {
-        NetworkState.NATIONAL_ONLY, NetworkState.TIERED ->
-            listOf(Stage.ARCHIVE, Stage.GOLDEN, Stage.STARLINK, Stage.FEED, Stage.WHITE_SNI, Stage.NORMAL, Stage.DNSTT)
-        NetworkState.TOTAL -> emptyList()
-        else -> listOf(Stage.NORMAL)
-    }
 }

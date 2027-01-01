@@ -40,6 +40,10 @@ object GoLiveGate {
     private const val G3_URL = "https://www.cloudflare.com/cdn-cgi/trace"
     private const val G3_IRAN_URL = "https://www.aparat.com/"
 
+    /** A filtered site that answers with a real page. The cookie skips the consent page shown in Europe. */
+    private const val WEB_URL = "https://www.youtube.com/"
+    private const val WEB_COOKIE = "SOCS=CAI"
+
     /** Past the point where the filter cuts a connection it lets start (about 16 KB). */
     private const val USABLE_BYTES = 32 * 1024L
 
@@ -77,28 +81,24 @@ object GoLiveGate {
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
         try {
             val prog = Progress()
-            val d1 = scope.async { httpOk(proxy, G1_URL, minOf(stepMs, left())) }
+            // One connection settles most candidates: a filtered page that opens and keeps flowing. Only then the rest.
+            val webBytes = AtomicLong(0)
+            val first = scope.async {
+                if (iranMode) httpOk(proxy, G1_URL, minOf(stepMs, left())) else page(proxy, webBytes, minOf(stepMs, left()))
+            }
+            if (!(withTimeoutOrNull(left()) { first.await() } ?: false)) return@withContext fail(GateFail.HTTP)
             val dDns = scope.async { dns(proxy, left()) }
             val d3 = scope.async { httpOk(proxy, if (iranMode) G3_IRAN_URL else G3_URL, minOf(stepMs, left())) }
-            val dWeb = scope.async {
-                iranMode || com.v2ray.ang.automode.VerifyTargets.OPEN_WEB.any { httpOk(proxy, it, minOf(stepMs, left())) }
-            }
             val dl = scope.async {
                 download(proxy, prog, deadline)
             }
             if (!iranMode) scope.launch {
-                if (!dWeb.await()) return@launch
-                while (prog.bytes.get() < USABLE_BYTES) delay(50)
+                while (webBytes.get() + prog.bytes.get() < USABLE_BYTES) delay(50)
                 onUsable()
             }
-            // One lost connection is normal on a filtered line: a filtered site that opened proves as much.
-            val g1 = withTimeoutOrNull(left()) { d1.await() || (!iranMode && dWeb.await()) } ?: false
-            if (!g1) return@withContext fail(GateFail.HTTP)
             withTimeoutOrNull(left()) { dl.await() }
             val dnsRes = withTimeoutOrNull(left()) { dDns.await() } ?: DnsResult.FAIL
             val g3 = withTimeoutOrNull(left()) { d3.await() } ?: false
-            val web = withTimeoutOrNull(left()) { dWeb.await() } ?: false
-            if (!web) return@withContext fail(GateFail.WHITELIST)
 
             val bytes = prog.bytes.get()
             val kbps = kbpsOf(prog)
@@ -136,6 +136,22 @@ object GoLiveGate {
             c = open(proxy, url, budgetMs.toInt())
             val code = c.responseCode
             code in 200..399
+        } catch (_: Throwable) { false } finally { try { c?.disconnect() } catch (_: Throwable) {} }
+    }
+
+    /** True when the page answered; [seen] counts what arrived, up to [USABLE_BYTES]. */
+    private fun page(proxy: Proxy, seen: AtomicLong, budgetMs: Long): Boolean {
+        if (budgetMs <= 100) return false
+        var c: HttpURLConnection? = null
+        return try {
+            c = open(proxy, WEB_URL, budgetMs.toInt())
+            c.setRequestProperty("Cookie", WEB_COOKIE)
+            if (c.responseCode !in 200..399) return false
+            try {
+                val buf = ByteArray(8 * 1024)
+                c.inputStream.use { while (seen.get() < USABLE_BYTES) { val n = it.read(buf); if (n < 0) break; seen.addAndGet(n.toLong()) } }
+            } catch (_: java.io.IOException) {} // cut off after it opened: the download below decides
+            true
         } catch (_: Throwable) { false } finally { try { c?.disconnect() } catch (_: Throwable) {} }
     }
 

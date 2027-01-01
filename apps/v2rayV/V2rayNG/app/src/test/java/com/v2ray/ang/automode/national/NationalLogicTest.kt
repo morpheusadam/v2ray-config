@@ -149,15 +149,6 @@ class DnsTunnelTest {
 }
 
 class NationalLadderTest {
-    @Test fun poolStagesOrder() {
-        assertEquals(
-            listOf(Stage.ARCHIVE, Stage.GOLDEN, Stage.STARLINK, Stage.FEED, Stage.WHITE_SNI),
-            NationalLadder.poolStages(NetworkState.NATIONAL_ONLY),
-        )
-        assertEquals(NationalLadder.poolStages(NetworkState.TIERED), NationalLadder.poolStages(null))
-        assertTrue(NationalLadder.poolStages(NetworkState.OPEN).isEmpty())
-        assertTrue(NationalLadder.poolStages(NetworkState.TOTAL).isEmpty())
-    }
     @Test fun whiteSniRoundRobinAndLimits() {
         val key = { p: ProfileItem -> p.server.orEmpty() }
         val pool = listOf(cdn("a.example.com"), cdn("b.example.com"), plain("203.0.113.5"))
@@ -245,25 +236,5 @@ class NationalBookTest {
         assertSame(d2, NationalTunnels.add(d2, "garbage").let { if (it == d2) d2 else it })
         assertEquals(1, NationalTunnels.add(d2, "dnstt://K@t.example.com?kind=xdns").tunnels.size)
         assertEquals(d2, NationalBook.parse(NationalBook.encode(d2)))
-    }
-}
-
-class GoldenStageTest {
-    private fun ref(guid: String, server: String) =
-        com.v2ray.ang.automode.AutoModeEngine.ServerRef(guid, plain(server))
-
-    @Test fun goldenRefsBecomeGoldenStageCandidatesInOrder() {
-        val out = GoldenStage.fromRefs(listOf(ref("g1", "a.example.com"), ref("g2", "b.example.com")))
-        assertEquals(listOf(Stage.GOLDEN, Stage.GOLDEN), out.map { it.stage })
-        assertEquals(listOf("a.example.com", "b.example.com"), out.map { it.profile.server })
-    }
-
-    @Test fun duplicateEndpointOfferedOnce() {
-        val out = GoldenStage.fromRefs(listOf(ref("g1", "a.example.com"), ref("g2", "a.example.com")))
-        assertEquals(1, out.size)
-    }
-
-    @Test fun emptyBasketFallsThrough() {
-        assertTrue(GoldenStage.fromRefs(emptyList()).isEmpty())
     }
 }

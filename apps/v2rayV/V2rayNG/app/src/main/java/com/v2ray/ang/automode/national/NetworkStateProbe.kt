@@ -29,6 +29,9 @@ object NetworkStateProbe {
         "https://cp.cloudflare.com/generate_204" to ForeignKind.ALLOW,
         "https://api.telegram.org/" to ForeignKind.BLOCK,
         "https://www.instagram.com/" to ForeignKind.BLOCK,
+        "https://www.debian.org/" to ForeignKind.PLAIN,
+        "https://example.com/" to ForeignKind.PLAIN,
+        "https://www.kernel.org/" to ForeignKind.PLAIN,
     )
     val DOMESTIC = listOf("https://www.aparat.com/", "https://www.digikala.com/", "https://dl2.soft98.ir/")
     const val DNS_NAME = "www.wikipedia.org"

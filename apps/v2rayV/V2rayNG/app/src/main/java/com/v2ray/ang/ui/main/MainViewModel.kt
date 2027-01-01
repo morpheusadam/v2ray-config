@@ -1113,8 +1113,8 @@ class MainViewModel(
     private var watchJob: Job? = null
 
     /**
-     * Post-connect check at ~2 s (fail over when the foreign probe is below the floor), then a
-     * 60 s monitor: two consecutive failures mark the config a zombie and switch to the next one.
+     * A small download once the user's first page had the line to itself, then one a minute. A failure is checked
+     * again at once: two in a row mark the config a zombie and switch to the next one.
      */
     private fun startPostConnectWatch(first: String) {
         watchJob?.cancel()
@@ -1123,10 +1123,10 @@ class MainViewModel(
             var fails = 0
             var startedAt = System.currentTimeMillis()
             var milestones = 0
-            delay(2_000)
+            delay(WATCH_FIRST_MS)
             var firstCheck = true
             while (uiState.value.isRunning) {
-                val ok = com.v2ray.ang.automode.SpeedProbe.foreign(com.v2ray.ang.automode.SpeedProbe.localProxy()) != null
+                val ok = com.v2ray.ang.automode.SpeedProbe.alive(com.v2ray.ang.automode.SpeedProbe.localProxy())
                 if (ok) {
                     fails = 0
                     stabilityTick(current, startedAt, milestones).let { milestones = it }
@@ -1135,7 +1135,7 @@ class MainViewModel(
                         android.util.Log.i(com.v2ray.ang.automode.SpeedTargets.TAG, "post-connect ok for ${current.take(6)}; line=${line} KB/s")
                     }
                 } else {
-                    fails += if (firstCheck) 2 else 1
+                    fails++
                 }
                 firstCheck = false
                 if (fails >= 2) {
@@ -1151,14 +1151,16 @@ class MainViewModel(
                     startedAt = System.currentTimeMillis()
                     milestones = 0
                     dataSource.restartTunnel(next)
-                    delay(2_000)
+                    delay(WATCH_FIRST_MS)
                     continue
                 }
-                delay(60_000)
+                delay(if (fails > 0) WATCH_AGAIN_MS else 60_000L)
             }
         }
     }
 
+    private val WATCH_FIRST_MS = 8_000L
+    private val WATCH_AGAIN_MS = 3_000L
     private val milestonesMs = longArrayOf(3_600_000L, 6 * 3_600_000L, 24 * 3_600_000L)
 
     private fun stabilityKeys(guid: String): Triple<String, String, String>? {

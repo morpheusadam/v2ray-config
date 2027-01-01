@@ -42,6 +42,9 @@ object AutoModeSourceManager {
     @Volatile
     private var cached: AutoModeStore? = null
 
+    /** The stored text [cached] was read from or written as. */
+    private var raw: String? = null
+
     private val lock = Any()
 
     fun getStore(): AutoModeStore {
@@ -52,6 +55,11 @@ object AutoModeSourceManager {
             cached = store
             return store
         }
+    }
+
+    /** What is on disk now, parsed again only when the other process changed it: the store is over 1 MB. */
+    fun latest(): AutoModeStore = synchronized(lock) {
+        cached?.takeIf { raw != null && raw == storage.decodeString(KEY_STORE) } ?: reload()
     }
 
     /**
@@ -72,6 +80,7 @@ object AutoModeSourceManager {
     private fun load(): AutoModeStore {
         try {
             val json = storage.decodeString(KEY_STORE)
+            raw = json
             if (!json.isNullOrBlank()) {
                 val store = JsonUtil.fromJsonSafe(json, AutoModeStore::class.java)
                 if (store != null) {
@@ -111,7 +120,9 @@ object AutoModeSourceManager {
         synchronized(lock) {
             val store = cached ?: return
             try {
-                storage.encode(KEY_STORE, JsonUtil.toJson(store))
+                val json = JsonUtil.toJson(store)
+                storage.encode(KEY_STORE, json)
+                raw = json
             } catch (e: Exception) {
                 LogUtil.e(AppConfig.TAG, "AutoMode: failed to save source store", e)
             }
@@ -156,7 +167,9 @@ object AutoModeSourceManager {
             store.aliveByGuid.keys.retainAll(present)
             store.reserveCheckedMillis = checkedAt
             try {
-                storage.encode(KEY_STORE, JsonUtil.toJson(store))
+                val json = JsonUtil.toJson(store)
+                storage.encode(KEY_STORE, json)
+                raw = json
             } catch (e: Exception) {
                 LogUtil.e(AppConfig.TAG, "AutoMode: failed to save reserve liveness", e)
             }

@@ -12,6 +12,7 @@ import (
 	"github.com/xtls/xray-core/common/net"
 	"github.com/xtls/xray-core/common/pipe"
 	"github.com/xtls/xray-core/common/session"
+	"github.com/xtls/xray-core/transport/internet"
 )
 
 // Hedged first flight.
@@ -277,7 +278,9 @@ func (h *Handler) process(ctx context.Context, link *buf.Link) error {
 				errors.LogInfo(ctx, "hedged stream to ", ob.Target, " answered after ", started, " tries, ", time.Since(began).Milliseconds(), " ms")
 			}
 		case <-timer.C:
-			if started < hedgeMax {
+			if started < hedgeMax && internet.DialsBusy(ctx) {
+				timer.Reset(wait / 4)
+			} else if started < hedgeMax {
 				start()
 				started, running = started+1, running+1
 				timer.Reset(wait)

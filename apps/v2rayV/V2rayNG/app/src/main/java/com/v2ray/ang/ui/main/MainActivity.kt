@@ -95,12 +95,23 @@ class MainActivity : HelperBaseComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         mainViewModel.onAction(MainAction.Initialize)
+        bindService(Intent(this, com.v2ray.ang.service.WarmService::class.java), warm, BIND_AUTO_CREATE)
 
         checkAndRequestPermission(PermissionType.POST_NOTIFICATIONS) {}
         try {
             val bp = com.tencent.mmkv.MMKV.mmkvWithID("UX_PROMPTS", com.tencent.mmkv.MMKV.MULTI_PROCESS_MODE)
             bp.encode("launches", bp.decodeInt("launches", 0) + 1)
         } catch (_: Throwable) {}
+    }
+
+    private val warm = object : android.content.ServiceConnection {
+        override fun onServiceConnected(name: android.content.ComponentName?, service: android.os.IBinder?) {}
+        override fun onServiceDisconnected(name: android.content.ComponentName?) {}
+    }
+
+    override fun onDestroy() {
+        unbindService(warm)
+        super.onDestroy()
     }
 
     override fun onResume() {

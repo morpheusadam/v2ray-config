@@ -57,15 +57,4 @@ class NationalArchiveTest {
         assertNotNull(NationalArchive.seedEntry("x", "f", ConfigTraits(starlinkIp = true), 0))
         assertNotNull(NationalArchive.seedEntry("x", "f", ConfigTraits(dnstt = true), 0))
     }
-    @Test fun stageOrderDnsttLast() {
-        assertEquals(Stage.DNSTT, NationalArchive.stageOrder(NetworkState.NATIONAL_ONLY).last())
-        assertEquals(Stage.ARCHIVE, NationalArchive.stageOrder(NetworkState.TIERED).first())
-        assertTrue(NationalArchive.stageOrder(NetworkState.TOTAL).isEmpty())
-        assertEquals(listOf(Stage.NORMAL), NationalArchive.stageOrder(NetworkState.OPEN))
-    }
-    @Test fun stageOrderFull() {
-        val full = listOf(Stage.ARCHIVE, Stage.GOLDEN, Stage.STARLINK, Stage.FEED, Stage.WHITE_SNI, Stage.NORMAL, Stage.DNSTT)
-        assertEquals(full, NationalArchive.stageOrder(NetworkState.NATIONAL_ONLY))
-        assertEquals(full, NationalArchive.stageOrder(NetworkState.TIERED))
-    }
 }

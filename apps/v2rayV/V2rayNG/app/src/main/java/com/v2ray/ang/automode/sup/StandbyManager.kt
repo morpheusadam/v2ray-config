@@ -176,7 +176,6 @@ object StandbyManager {
                 if (guid !in manualGuids()) runCatching {
                     ZombieGuard.markZombie(p, when (o.reason) {
                         GateFail.DEAD_AFTER_CONNECT -> ZombieReason.DEAD_AFTER_CONNECT
-                        GateFail.WHITELIST -> ZombieReason.WHITELIST
                         else -> ZombieReason.TIMEOUT // the probe just passed: a flaky line, not a dead server
                     })
                 }

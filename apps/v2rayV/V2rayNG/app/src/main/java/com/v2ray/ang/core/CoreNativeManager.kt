@@ -75,6 +75,9 @@ object CoreNativeManager {
      * @param timeoutMs The core gives up (and frees its sockets) after this, rounded up to a second; 0 = its default
      * @return Delay in milliseconds, or -1 if test failed
      */
+    /** At most [perSecond] new server connections from this process, 0 = no limit. */
+    fun limitDials(perSecond: Int) = Libv2ray.setDialRate(perSecond.toLong())
+
     /** Message of the last native probe failure on this thread (for the zombie reason). */
     val lastProbeError = ThreadLocal<String?>()
 

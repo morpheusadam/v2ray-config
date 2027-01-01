@@ -18,30 +18,11 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.isActive
 
-/**
- * The GOLDEN stage of the ladder: the golden basket, best first. The candidates still go through
- * the national relaxed gate like every other stage.
- */
-object GoldenStage {
-    fun candidates(): List<NationalCandidate> =
-        runCatching { fromRefs(com.v2ray.ang.automode.golden.GoldenBook.stageCandidates()) }.getOrDefault(emptyList())
-
-    /** Pure mapping, order kept (best first); the same endpoint is never offered twice. */
-    internal fun fromRefs(refs: List<com.v2ray.ang.automode.AutoModeEngine.ServerRef>): List<NationalCandidate> =
-        refs.distinctBy { com.v2ray.ang.automode.store.ConfigKey.of(it.profile) }.map {
-            NationalCandidate(Stage.GOLDEN, it.profile, "golden " + (it.profile.remarks.ifBlank { it.profile.server.orEmpty() }))
-        }
-}
-
-/** Orchestrates the national connect ladder over the pure candidate builders in [NationalLadder]. */
+/** What only a cut line needs: white-SNI variants and the DNS tunnel. */
 object NationalRunner {
     const val SCRATCH_SUB = "automode-national-scratch"
     const val PARALLEL = 3
     const val BUDGET_MS = 120_000L
-    const val FEED_WAIT_MS = 4_000L
-    private const val ALIVE_PROBES = 80
-    /** At once; 80 together choke a small modem (see FastConnect.WORKERS). */
-    private const val ALIVE_PARALLEL = 16
 
     data class Win(
         val stage: Stage,
@@ -80,64 +61,11 @@ object NationalRunner {
         }
     }
 
-    /** One parallel TCP connect per server (3 s at most in total), so only answering ones reach the gate. */
-    private suspend fun alive(context: Context, pool: List<ProfileItem>, skip: Set<String>, max: Int): List<ProfileItem> {
-        val items = pool.distinctBy { NationalEnv.keyOf(it) }.filter { NationalEnv.keyOf(it) !in skip }.take(ALIVE_PROBES)
-        val io = kotlinx.coroutines.Dispatchers.IO.limitedParallelism(ALIVE_PARALLEL)
-        val probed = coroutineScope {
-            items.map { p ->
-                async(io) {
-                    if (com.v2ray.ang.automode.FastConnect.isUdpTransport(p)) return@async p to null
-                    val at = System.currentTimeMillis()
-                    p to if (NationalRetest.tcp(context, p.server, p.serverPort)) System.currentTimeMillis() - at else -1L
-                }
-            }.awaitAll()
-        }
-        return NationalLadder.aliveFirst(probed, max)
-    }
-
-    /** ARCHIVE -> GOLDEN -> STARLINK -> FEED -> WHITE_SNI. Null when none of them yields a working config. */
-    suspend fun climb(context: Context, state: NetworkState?, report: (String) -> Unit): Win? {
-        val t0 = System.currentTimeMillis()
-        val now = t0
-        val net = NationalEnv.networkId(context)
-        val carrier = NationalEnv.carrier(context)
-        val data = NationalEnv.store.data()
-        val refresh = NationalFeed.refreshAsync(context, restricted = true)
-        // Built only once the archive and golden stages have failed, which gives the refresh time to land.
-        var loaded: Triple<List<ProfileItem>, List<ProfileItem>, List<ProfileItem>>? = null
-        suspend fun pools() = loaded ?: run {
-            kotlinx.coroutines.withTimeoutOrNull(FEED_WAIT_MS) { refresh.join() }
-            val (star, rest) = NationalFeed.split(NationalFeed.load(context))
-            val saved = loadPool()
-            Triple(star + saved.filter { NationalLadder.isStarlinkProfile(it) }, rest, rest + saved)
-        }.also { loaded = it }
-        val tried = HashSet<String>()
-
-        for (stage in NationalLadder.poolStages(state)) {
-            if (!currentCoroutineContext().isActive || System.currentTimeMillis() - t0 > BUDGET_MS) break
-            val cands = when (stage) {
-                Stage.ARCHIVE -> NationalLadder.archiveCandidates(data.entries, data.profiles, now, carrier, net)
-                Stage.GOLDEN -> GoldenStage.candidates()
-                Stage.STARLINK -> alive(context, pools().first, tried, NationalLadder.STARLINK_MAX)
-                    .map { NationalCandidate(Stage.STARLINK, it, "starlink:${it.server}") }
-                Stage.FEED -> alive(context, pools().second, tried, NationalLadder.FEED_MAX)
-                    .map { NationalCandidate(Stage.FEED, it, "feed:${it.server}") }
-                Stage.WHITE_SNI -> NationalLadder.whiteSniCandidates(
-                    pools().third, scannedCleanIps(pools().third, net, now) + NationalBook.cfIps(data, net), (now / 86_400_000L).toInt(), NationalEnv::keyOf,
-                )
-                else -> emptyList()
-            }.filter { tried.add(NationalEnv.keyOf(it.profile)) }
-            if (cands.isEmpty()) continue
-            report("National: trying ${stage.name.lowercase()} (${cands.size})")
-            val win = gateStage(context, stage, cands, t0)
-            if (win != null) {
-                remember(win, state, net, carrier, data)
-                return win
-            }
-        }
-        return null
-    }
+    /** CDN-fronted servers under an allowlisted name, on clean Cloudflare addresses. */
+    suspend fun whiteSni(pool: List<ProfileItem>, net: String, now: Long, data: NationalBookData): List<NationalCandidate> =
+        NationalLadder.whiteSniCandidates(
+            pool, scannedCleanIps(pool, net, now) + NationalBook.cfIps(data, net), (now / 86_400_000L).toInt(), NationalEnv::keyOf,
+        )
 
     /**
      * DNS-tunnel stage, last resort: dnstt first (bundled child process; top-3 resolvers of this line, one child per
@@ -234,28 +162,13 @@ object NationalRunner {
         }
     }
 
-    private fun remember(win: Win, state: NetworkState?, net: String, carrier: String, before: NationalBookData) {
-        val st = state ?: return
-        if (!NationalArchive.shouldRecord(st, true)) return
-        val key = NationalEnv.keyOf(win.profile)
-        val now = System.currentTimeMillis()
-        NationalEnv.store.mutate { d ->
-            var out = NationalBook.record(d, key, key, win.profile, net, st, carrier, now)
-            if (win.stage == Stage.WHITE_SNI) {
-                win.profile.server?.takeIf { WhiteSni.CF_SAMPLE.contains(it) || com.v2ray.ang.automode.StaticDeny.isCloudflare(it) }
-                    ?.let { out = NationalBook.learnCfIp(out, net, it) }
-            }
-            out
-        }
-    }
-
-    private fun loadPool(): List<ProfileItem> {
-        val saved = MmkvManager.decodeAllServerList().mapNotNull { MmkvManager.decodeServerConfig(it) }
-        val good = LastGoodPool.refs().map { it.profile }
-        return (saved + good)
-            .filter { it.configType != EConfigType.CUSTOM && it.subscriptionId != SCRATCH_SUB }
-            .filter { (it.serverPort?.toIntOrNull() ?: 0) > 0 && !it.server.isNullOrBlank() }
-            .distinctBy { NationalEnv.keyOf(it) }
+    /** Every saved server, the last good ones first. */
+    fun loadPool(): List<Pair<String, ProfileItem>> {
+        val saved = MmkvManager.decodeAllServerList().mapNotNull { g -> MmkvManager.decodeServerConfig(g)?.let { g to it } }
+        return (LastGoodPool.refs().map { it.guid to it.profile } + saved)
+            .filter { (_, p) -> p.configType != EConfigType.CUSTOM && p.subscriptionId != SCRATCH_SUB }
+            .filter { (_, p) -> (p.serverPort?.toIntOrNull() ?: 0) > 0 && !p.server.isNullOrBlank() }
+            .distinctBy { NationalEnv.keyOf(it.second) }
     }
 
     internal fun parseInner(link: String): ProfileItem? = runCatching {

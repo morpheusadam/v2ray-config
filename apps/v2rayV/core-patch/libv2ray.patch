@@ -1,0 +1,19 @@
+--- a/libv2ray_main.go
++++ b/libv2ray_main.go
+@@ -1,6 +1,7 @@
+ package libv2ray
+ 
+ import (
++	"github.com/xtls/xray-core/transport/internet"
+ 	"context"
+ 	"fmt"
+ 	"log"
+@@ -266,3 +267,8 @@
+ 		}
+ 	}
+ }
++
++// SetDialRate limits new outbound connections of this process per second; 0 lifts the limit.
++func SetDialRate(perSecond int) {
++	internet.SetDialRate(perSecond)
++}

@@ -5,7 +5,7 @@ import java.util.PriorityQueue
 
 enum class DnsResult { PRIMARY, FALLBACK, FAIL }
 enum class GateVerdict { PASS, SOFT, FAIL }
-enum class GateFail { HTTP, DNS, DEAD_AFTER_CONNECT, SLOW, WHITELIST }
+enum class GateFail { HTTP, DNS, DEAD_AFTER_CONNECT, SLOW }
 
 /** What one gate run measured on its single throwaway core. */
 data class GateSteps(

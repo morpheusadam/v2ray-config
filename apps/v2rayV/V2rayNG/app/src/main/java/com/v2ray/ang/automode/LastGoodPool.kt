@@ -16,7 +16,7 @@ object LastGoodPool {
     const val MAX = 6
     const val TTL_MS = 6L * 3600_000
 
-    data class Item(var guid: String = "", var profile: ProfileItem? = null, var at: Long = 0)
+    data class Item(var guid: String = "", var profile: ProfileItem? = null, var at: Long = 0, var missed: Boolean = false)
     /** UDP "handshake then drop" counter for one host:port key. */
     data class Drop(var n: Int = 0, var at: Long = 0)
     private data class Book(var items: MutableList<Item> = mutableListOf(), var drops: MutableMap<String, Drop> = mutableMapOf())
@@ -106,6 +106,15 @@ object LastGoodPool {
         return m
     }
 
+    /** One failed test may be the line's fault; the second in a row drops it. */
+    @Synchronized
+    fun miss(guid: String) {
+        val b = load()
+        val i = b.items.firstOrNull { it.guid == guid } ?: return
+        if (i.missed) b.items.remove(i) else i.missed = true
+        save(b)
+    }
+
     @Synchronized
     fun drop(guid: String) {
         val b = load()
@@ -122,7 +131,7 @@ object LastGoodPool {
     /** Fresh entries as refs; re-registers each profile so the probe can find it by guid. */
     @Synchronized
     fun refs(now: Long = System.currentTimeMillis()): List<AutoModeEngine.ServerRef> =
-        freshItems(now) { ZombieGuard.isBlocked(it) }
+        freshItems(now) { ZombieGuard.isBad(it) }
             .filter { !RemoteFeed.isDead(it.profile!!, now, it.at) }
             .let { demotedLast(it, now) }
             .map { MmkvManager.encodeServerConfig(it.guid, it.profile!!); AutoModeEngine.ServerRef(it.guid, it.profile!!) }

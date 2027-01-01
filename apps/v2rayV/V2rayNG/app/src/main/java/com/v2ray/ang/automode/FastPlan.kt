@@ -83,21 +83,20 @@ class FastPlan(
     fun priority(r: AutoModeEngine.ServerRef): Double =
         leadRank[RemoteFeed.keyOf(r.profile)] ?: if (r.guid in pinned) 10.0 else (draws[r.guid] ?: 0.0)
 
-    /** Dedupe, drop Trash, static-deny and feed-dead, then the best [n] by draw. */
+    /** Dedupe, drop Trash (unless [keepAll]), static-deny and feed-dead, then the best [n] by draw. */
     @Synchronized
-    fun top(all: List<AutoModeEngine.ServerRef>, n: Int = TOP_N): List<AutoModeEngine.ServerRef> {
+    fun top(all: List<AutoModeEngine.ServerRef>, n: Int = TOP_N, keepAll: Boolean = false): List<AutoModeEngine.ServerRef> {
         val now = System.currentTimeMillis()
         val ok = LastGoodPool.lastOkByKey()
         val d = ConfigDedupe.dedupeProfiles(all) { it.profile }.filter {
             val k = RemoteFeed.keyOf(it.profile)
             !RemoteFeed.isDead(k, now, ok[k] ?: 0L)
         }
-        val k = ZombieGuard.prefilter(d) { it.profile }
-        return k.sortedByDrawDescending { priority(it) }.take(n)
+        return ZombieGuard.prefilter(d.sortedByDrawDescending { priority(it) }, keepAll) { it.profile }.take(n)
     }
 
     fun learn(r: AutoModeEngine.ServerRef, ok: Boolean) {
-        if (ok) { LastGoodPool.record(r.guid, r.profile); RemoteFeed.noteOk(RemoteFeed.keyOf(r.profile)) } else LastGoodPool.drop(r.guid)
+        if (ok) { LastGoodPool.record(r.guid, r.profile); RemoteFeed.noteOk(RemoteFeed.keyOf(r.profile)); ZombieGuard.forgive(r.profile) } else LastGoodPool.miss(r.guid)
         if (ok) NationalEnv.recordIfRestricted(r.profile, true)
         feats[r.guid]?.let { ConfigScorer.learn(it, ok) }
         tmplOf[r.guid]?.let { TemplateBook.credit(it, ok, nInSub[r.guid] ?: 1) }

@@ -11,7 +11,6 @@ import (
 	"github.com/xtls/xray-core/common/net"
 	"github.com/xtls/xray-core/common/pipe"
 	"github.com/xtls/xray-core/common/session"
-	"github.com/xtls/xray-core/transport/internet"
 )
 
 // silentProxy never answers its first [silent] streams, then echoes.
@@ -19,7 +18,7 @@ type silentProxy struct{ silent, calls atomic.Int32 }
 
 func (*silentProxy) Name() string { return "vless" }
 func (*silentProxy) Close() error { return nil }
-func (p *silentProxy) Process(ctx context.Context, link *buf.Link, _ ...internet.Dialer) error {
+func (p *silentProxy) Process(ctx context.Context, link *buf.Link) error {
 	if p.calls.Add(1) <= p.silent.Load() {
 		<-ctx.Done()
 		return ctx.Err()

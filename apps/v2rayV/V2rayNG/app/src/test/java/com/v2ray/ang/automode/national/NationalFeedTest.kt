@@ -28,9 +28,4 @@ class NationalFeedTest {
         assertTrue(NationalFeed.parseMirrors("nope").isEmpty())
         assertTrue(NationalFeed.parseMirrors(null).isEmpty())
     }
-
-    @Test fun `alive order is fastest first, unprobed next, dead dropped`() {
-        assertEquals(listOf("b", "a", "udp"), NationalLadder.aliveFirst(listOf("a" to 90L, "dead" to -1L, "udp" to null, "b" to 20L), 9))
-        assertEquals(listOf("b"), NationalLadder.aliveFirst(listOf("a" to 90L, "b" to 20L), 1))
-    }
 }

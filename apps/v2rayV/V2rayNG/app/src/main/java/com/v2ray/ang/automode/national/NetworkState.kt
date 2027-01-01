@@ -11,11 +11,17 @@ enum class NetworkState {
     /** Domestic works, every foreign path is cut. */
     NATIONAL_ONLY,
     /** Nothing answers at all. */
-    TOTAL,
+    TOTAL;
+
+    /** A cut: ordinary foreign sites are gone. */
+    val cut: Boolean get() = this == NATIONAL_ONLY || this == TIERED || this == TOTAL
 }
 
-/** Which kind of foreign endpoint: ALLOW = usually allowlisted (Google, GitHub), BLOCK = usually filtered (Telegram, Instagram). */
-enum class ForeignKind { ALLOW, BLOCK }
+/**
+ * Which kind of foreign endpoint: ALLOW = usually allowlisted (Google, GitHub), BLOCK = usually filtered (Telegram,
+ * Instagram), PLAIN = ordinary sites nobody filters and nobody allowlists. When every PLAIN one is gone, it is a cut.
+ */
+enum class ForeignKind { ALLOW, BLOCK, PLAIN }
 
 data class ForeignProbe(val host: String, val kind: ForeignKind, val ok: Boolean)
 data class DomesticProbe(val host: String, val ok: Boolean)

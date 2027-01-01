@@ -23,7 +23,7 @@ object AutoModeReserve {
             .filter { g ->
                 MmkvManager.decodeServerConfig(g)?.let {
                     val k = RemoteFeed.keyOf(it)
-                    !runCatching { ZombieGuard.isBlocked(it) }.getOrDefault(false) &&
+                    !runCatching { ZombieGuard.isBad(it) }.getOrDefault(false) &&
                         !RemoteFeed.isDead(k, now, ok[k] ?: 0L)
                 } == true
             }

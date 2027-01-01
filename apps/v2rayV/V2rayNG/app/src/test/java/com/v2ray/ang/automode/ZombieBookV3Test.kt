@@ -34,6 +34,20 @@ class ZombieBookV3Test {
         t += 47 * H; assertTrue(book.isBlocked(x, "n"))
     }
 
+    @Test fun timeoutsAloneOnlyPushAServerBack() {
+        val x = k("1.1.1.1")
+        assertEquals(0, book.timeouts(x, "n"))
+        book.mark(x, ZombieReason.TIMEOUT, "n")
+        assertEquals(1, book.timeouts(x, "n"))
+        book.mark(k("2.2.2.2"), ZombieReason.NOT_TLS, "n") // same sni:port is refused now
+        assertEquals(0, book.timeouts(x, "n"))
+    }
+    @Test fun firstTimeoutsDoNotBlockTheSubnet() {
+        for (i in 1..3) book.mark(k("9.9.9.$i", sni = "s$i.com", s = "p$i"), ZombieReason.TIMEOUT, "n")
+        assertFalse(book.isBlocked(k("9.9.9.9", sni = "z.com", s = "z"), "n"))
+        for (i in 1..3) book.mark(k("9.9.9.$i", sni = "s$i.com", s = "p$i"), ZombieReason.TIMEOUT, "n")
+        assertTrue(book.isBlocked(k("9.9.9.9", sni = "z.com", s = "z"), "n"))
+    }
     @Test fun tlsFailureIsPerNetworkToo() {
         val x = k("1.1.1.1")
         book.mark(x, ZombieReason.TLS_HANDSHAKE_FAILURE, "n")

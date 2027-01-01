@@ -23,9 +23,12 @@ class ZombieWhitelistTest {
     }
 
     @Test
-    fun whitelistIsLongAndGlobal() {
+    fun secondWhitelistIsLongAndGlobal() {
         val b = book()
         val bad = b.keysOf("83.243.86.215", "8443", "durov.example.top", "uuid-a")
+        b.mark(bad, ZombieReason.WHITELIST, "wifi1")
+        t += 13 * ZombieBook.H
+        assertFalse(b.isBlocked(bad, "otherNet")) // one look at a lossy line may be wrong
         b.mark(bad, ZombieReason.WHITELIST, "wifi1")
         t += 6 * 24 * ZombieBook.H
         assertTrue(b.isBlocked(bad, "otherNet"))

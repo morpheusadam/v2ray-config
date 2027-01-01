@@ -2,8 +2,10 @@ package com.v2ray.ang.automode
 
 import android.content.Context
 import com.v2ray.ang.AppConfig
+import com.v2ray.ang.core.CoreNativeManager
 import com.v2ray.ang.automode.national.NationalEnv
 import com.v2ray.ang.automode.national.NationalFeed
+import com.v2ray.ang.automode.national.NationalLadder
 import com.v2ray.ang.automode.national.NationalMode
 import com.v2ray.ang.automode.national.NationalRunner
 import com.v2ray.ang.automode.national.NetworkState
@@ -212,7 +214,6 @@ class AutoModeEngine(
 
         /** The last server's chance to prove itself; the full race, with every other known server, starts the moment it fails. */
         private const val RECHECK_MS = 7_000L
-        private const val RECHECK_HEAD_MS = 1_500L
         private const val SOURCES_WAIT_MS = 6_000L
 
         private const val FETCH_CONCURRENCY = 6
@@ -222,6 +223,15 @@ class AutoModeEngine(
         private const val BLOCKLIST_TIMEOUT_MS = 6_000L
         /** Servers taken from a list that is not fresh: enough to find one, few enough not to hold back the new list. */
         private const val OLD_LEAD_MAX = 24
+        private const val LINE_CHECK_AFTER_MS = 2_000L
+        /** From the tap: a cut with no way out is said by then. */
+        private const val VERDICT_MS = 9_000L
+        private const val CUT_SAVED_MAX = 60
+        private const val RETRY_FIRST_MS = 30_000L
+        private const val RETRY_MAX_MS 
+= 300_000L
+        private const val RETRY_FOR_MS = 3 * 3_600_000L
+        const val NO_WAY_OUT = "No way out right now: only sites inside Iran open on this line. Still trying; leave this on."
         /** The hunt for a public proxy floods a weak line, so the race gets this long to make it unnecessary. */
         private const val HUNT_WAIT_MS = 10_000L
     }
@@ -284,57 +294,124 @@ class AutoModeEngine(
     private fun isStopped(): Boolean = stopped.get()
 
     /**
-     * Entry point. With the national toggle off this is exactly the normal pipeline. With it on and
-     * the line detected as restricted, the national ladder (archive, golden, Starlink, white-SNI)
-     * runs first, then the normal pipeline, then the DNS-tunnel stage as the last resort.
+     * Entry point. The race starts at once; [watchLine] looks at the line next to it and, on a cut, widens the race
+     * and feeds it the servers kept for one. While the cut leaves no way out the run stays up and tries again.
      */
     suspend fun run(): AutoModeRunResult {
         runCatching { AutoModeHistory.refreshNetworkKey(context) }
         NationalFeed.refreshAsync(context)
-        val chosen = NationalMode.isEnabled(context)
-        var tried: AutoModeRunResult? = null
-        if (!chosen) {
-            val normal = runNormal().also { tried = it }
-            if (normal.success || isStopped() || AutoModeSourceManager.getStore().iranMode) return normal
-            // Nothing worked: on a national-only line climb the ladder without waiting for the toggle.
-            NationalEnv.saveState(withContext(Dispatchers.IO) { NetworkStateProbe.detect(context).state })
-            val seen = NationalEnv.freshState()
-            if (seen != NetworkState.NATIONAL_ONLY && seen != NetworkState.TIERED) return normal
-            report("Only the national network answers: trying servers kept for this.")
+        val giveUp = System.currentTimeMillis() + RETRY_FOR_MS
+        var wait = RETRY_FIRST_MS
+        while (true) {
+            val result = runOnce()
+            if (result.success || isStopped() || !lineCut || System.currentTimeMillis() > giveUp) return result
+            report(NO_WAY_OUT)
+            val until = System.currentTimeMillis() + wait
+            while (System.currentTimeMillis() < until && !isStopped()) kotlinx.coroutines.delay(500)
+            if (isStopped()) return result
+            wait = (wait * 2).coerceAtMost(RETRY_MAX_MS)
+            lineCut = false
+            quiet = false
+            cutOff = kotlinx.coroutines.CompletableDeferred()
         }
-        val state = withContext(Dispatchers.IO) {
-            NationalEnv.freshState()
-                ?: try { NetworkStateProbe.detect(context).state.also { NationalEnv.saveState(it) } } catch (e: Exception) { null }
+    }
+
+    /** One run; a cut line that gave no server ends it early, instead of after every download has timed out. */
+    private suspend fun runOnce(): AutoModeRunResult = kotlinx.coroutines.coroutineScope {
+        val job = async { runNormal() }
+        val cut = launch { cutOff.await(); job.cancel() }
+        try {
+            job.await()
+        } catch (e: CancellationException) {
+            if (!cutOff.isCompleted) throw e
+            viaTunnel ?: AutoModeRunResult(success = false, message = NO_WAY_OUT)
+        } finally {
+            cut.cancel()
         }
-        if (state == NetworkState.OPEN || state == NetworkState.FILTERED) return runNormal()
+    }
+
+    /** Set by [watchLine]: ordinary foreign sites are gone. */
+    @Volatile private var lineCut = false
+    /** The verdict is on the screen: progress lines of a search that goes nowhere must not replace it. */
+    @Volatile private var quiet = false
+    @Volatile private var viaTunnel: AutoModeRunResult? = null
+    private var cutOff = kotlinx.coroutines.CompletableDeferred<Unit>()
+
+    /**
+     * Is this a cut (national internet)? Asked only when the race has nothing after [LINE_CHECK_AFTER_MS], or at once
+     * when the last look said so, and believed only when two looks agree: a bad minute looks the same.
+     */
+    private suspend fun watchLine(
+        fc: FastConnect, store: AutoModeStore, plan: FastPlan, feed: CandidateFeed<ServerRef>,
+        race: Deferred<*>, connected: AtomicBoolean, offered: kotlinx.coroutines.CompletableDeferred<Unit>,
+    ) {
+        val start = System.currentTimeMillis()
+        fun done() = connected.get() || isStopped()
+        suspend fun waitUntil(at: Long) { while (!done() && System.currentTimeMillis() < at) kotlinx.coroutines.delay(50) }
+        fun look() = NetworkStateProbe.detect(context).state.also { NationalEnv.saveState(it) }
+
+        val before = NationalEnv.freshState()
+        if (before?.cut != true && !NationalMode.isEnabled(context)) waitUntil(start + LINE_CHECK_AFTER_MS)
+        if (done()) return
+        var state = look()
+        if (state.cut && before?.cut != true && !done()) state = look()
+        if (!state.cut || done()) return
+        lineCut = true
+        LogUtil.i(AppConfig.TAG, "AutoMode: line is cut: $state")
         if (state == NetworkState.TOTAL) {
-            val msg = "National mode: the line reaches no server at all; only local sharing works."
-            report(msg)
-            return AutoModeRunResult(success = false, message = msg)
+            report("This line has no internet at all right now.")
+            quiet = true
+            cutOff.complete(Unit)
+            return
         }
-
-        val climbed = try {
-            NationalRunner.climb(context, state, ::report)
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            LogUtil.i(AppConfig.TAG, "AutoMode: national ladder failed: ${e.message}")
-            null
+        fc.cut = true
+        report("Only the national network answers. Trying the servers kept for this.")
+        coroutineScope {
+            val offers = launch(Dispatchers.IO) {
+                try { offerKept(store, plan, feed, state) } finally { offered.complete(Unit) }
+                feed.close()
+            }
+            val verdict = launch {
+                waitUntil(start + VERDICT_MS)
+                if (!done()) { report(NO_WAY_OUT); quiet = true }
+            }
+            val tunnel = launch(Dispatchers.IO) {
+                val win = try { NationalRunner.tunnel(context, state, ::report) } catch (e: CancellationException) { throw e } catch (e: Exception) {
+                    LogUtil.i(AppConfig.TAG, "AutoMode: national tunnel stage failed: ${e.message}")
+                    null
+                } ?: return@launch
+                if (connected.compareAndSet(false, true)) quiet = false else return@launch
+                viaTunnel = publishNational(win)
+            }
+            offers.join()
+            race.join()
+            tunnel.join()
+            verdict.cancel()
         }
-        if (climbed != null) return publishNational(climbed)
+        if (!connected.get() || viaTunnel != null) cutOff.complete(Unit)
+    }
 
-        val normal = tried ?: runNormal()
-        if (normal.success) return normal
-
-        val tunnel = try {
-            NationalRunner.tunnel(context, state, ::report)
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            LogUtil.i(AppConfig.TAG, "AutoMode: national tunnel stage failed: ${e.message}")
-            null
+    /** What may still work on a cut line, best first: servers that passed in an earlier cut, the national list, every saved one, and white-SNI variants. */
+    private suspend fun offerKept(store: AutoModeStore, plan: FastPlan, feed: CandidateFeed<ServerRef>, state: NetworkState) {
+        val now = System.currentTimeMillis()
+        val net = NationalEnv.networkId(context)
+        val data = NationalEnv.store.data()
+        val poolId = "${POOL_GROUP_PREFIX}cut"
+        ensureGroup(poolId, "pool cut")
+        fun offer(profiles: List<ProfileItem>) {
+            val refs = profiles.map { p ->
+                val g = Utils.getUuid()
+                MmkvManager.encodeServerConfig(g, p.copy(subscriptionId = poolId))
+                ServerRef(g, p)
+            }
+            plan.addSource("cut", refs)
+            feed.offer(refs)
         }
-        return if (tunnel != null) publishNational(tunnel) else normal
+        offer(NationalLadder.archiveCandidates(data.entries, data.profiles, now, NationalEnv.carrier(context), net).map { it.profile })
+        leadFeed(NationalFeed.load(context), "national", store, plan, feed)
+        val saved = NationalRunner.loadPool()
+        feed.offer(saved.take(CUT_SAVED_MAX).map { ServerRef(it.first, it.second) })
+        offer(NationalRunner.whiteSni(NationalFeed.split(NationalFeed.load(context)).second + saved.map { it.second }, net, now, data).map { it.profile })
     }
 
     private fun publishNational(win: NationalRunner.Win): AutoModeRunResult {
@@ -381,6 +458,7 @@ class AutoModeEngine(
         var producer: Deferred<Unit>? = null
         var leadJob: kotlinx.coroutines.Job? = null
         var raceJob: Deferred<Result<FastConnect.RaceResult>>? = null
+        var lineJob: kotlinx.coroutines.Job? = null
         var reserveJob: Deferred<FastConnect.Verified?>? = null
         var recheckJob: Deferred<FastConnect.Verified?>? = null
         var catalog: Deferred<String?>? = null
@@ -404,20 +482,12 @@ class AutoModeEngine(
 
         runInFlight.set(true)
         try {
-            val store = AutoModeSourceManager.getStore()
+            CoreNativeManager.limitDials(FastConnect.DIALS_PER_SECOND)
+            val store = AutoModeSourceManager.latest()
             // Ahead of the run bookkeeping: a recheck refreshes no source, so it must not make the reserve look current.
             if (recheckFirst) {
-                // A short head start, then the full race joins: the last server may have died since.
+                // First in the dial queue, with the full race right behind it: the last server may have died since.
                 recheckJob = async(Dispatchers.IO) { recheck(store.iranMode) }
-                val win = kotlinx.coroutines.withTimeoutOrNull(RECHECK_HEAD_MS) { recheckJob.await() }
-                if (win != null) {
-                    LastGoodPool.record(win.ref.guid, win.ref.profile)
-                    onFirstUsable(win.ref.guid)
-                    result.success = true
-                    result.topCount = 1
-                    result.message = "Connected on a server that was just re-tested."
-                    return@withContext result
-                }
                 if (isStopped()) return@withContext cancelled(result)
             }
             store.runCount++
@@ -452,6 +522,9 @@ class AutoModeEngine(
             val connected = AtomicBoolean(false)
             fun goLive(ref: ServerRef, delays: Map<String, Long>) {
                 if (connected.compareAndSet(false, true)) {
+                    quiet = false
+                    fc.liveAt = System.currentTimeMillis()
+                    CoreNativeManager.limitDials(FastConnect.DIALS_WHEN_LIVE)
                     RemoteFeed.noteOk(RemoteFeed.keyOf(ref.profile))
                     publishProvisional(listOf(ref), delays, store.iranMode)
                 }
@@ -489,14 +562,19 @@ class AutoModeEngine(
             // Phase B, also from the first second: the published list needs no route check and no catalog, so the
             // race starts on it now and the sources below join the same feed when they arrive.
             val feed = CandidateFeed<ServerRef>()
+            raceFeed = feed
+            leadSpent = false
             val fastPlan = FastPlan(emptyMap(), store.sources.toList())
             val feedLed = AtomicBoolean(false)
+            // The feed may close only after [watchLine] had its say: on a cut line its servers are the only ones.
+            val offered = kotlinx.coroutines.CompletableDeferred<Unit>()
+            if (!USE_FAST_RACE) offered.complete(Unit)
             if (USE_FAST_RACE) {
                 fastPlan.pin(pinned)
                 fastPlan.pin(manualRefs)
                 // Detached like the producer: a blocked socket read must not hold the run open.
                 leadJob = kotlinx.coroutines.CoroutineScope(Dispatchers.IO + kotlinx.coroutines.SupervisorJob()).launch {
-                    leadWithPublished(store, fastPlan, feed, feedLed)
+                    try { leadWithPublished(store, fastPlan, feed, feedLed) } finally { leadSpent = true }
                 }
                 // A Result: a failure belongs to the await below, not to the whole scope.
                 raceJob = async(Dispatchers.IO) {
@@ -512,6 +590,9 @@ class AutoModeEngine(
                         strict = { v -> withContext(Dispatchers.IO) { measureConfigKBps(v.ref) } > 0.0 },
                     ) }
                 }
+                lineJob = launch(Dispatchers.IO) {
+                    try { watchLine(fc, store, fastPlan, feed, raceJob!!, connected, offered) } finally { offered.complete(Unit) }
+                }
             }
 
             // ---- find a way out, if the direct one is blocked ----------------------
@@ -522,9 +603,12 @@ class AutoModeEngine(
             beginStage(AutoModeStage.FETCHING)
             refreshHints(proxy)
             if (store.sources.size > BUILT_IN_SOURCES) {
-                // This phone already knows sources: refresh the catalog while the race runs, merge it afterwards.
+                // This phone already knows sources: refresh the catalog after the race (it is 400 KB), merge it afterwards.
                 val via = proxy
-                catalog = kotlinx.coroutines.CoroutineScope(Dispatchers.IO + kotlinx.coroutines.SupervisorJob()).async { fetchCatalog(store, via) }
+                catalog = kotlinx.coroutines.CoroutineScope(Dispatchers.IO + kotlinx.coroutines.SupervisorJob()).async {
+                    awaitConnected()
+                    fetchCatalog(store, via)
+                }
             } else {
                 reachedNetwork = mergeCatalog(store, fetchCatalog(store, proxy))
             }
@@ -535,6 +619,7 @@ class AutoModeEngine(
             sources = AutoModeSourceManager.selectSources()
             if (sources.isEmpty()) {
                 leadJob?.join()
+                offered.await()
                 feed.close()
                 raceJob?.await()
                 if (reserveJob?.await() != null || connected.get()) {
@@ -567,6 +652,7 @@ class AutoModeEngine(
                     try {
                         streamSources(srcSnapshot, proxySnapshot, store, fastPlan, feed, feedLed, fetchedLive, poolLive)
                         leadJob?.join()
+                        offered.await()
                     } finally {
                         feed.close()
                     }
@@ -634,6 +720,7 @@ class AutoModeEngine(
             // in the run where a download does not distort anything. See the note above.
             if (cachedBaseline == null) {
                 pendingBaseline = async(Dispatchers.IO) {
+                    awaitConnected()
                     AutoModeBaseline.measure(
                         context,
                         onProgress = ::report,
@@ -777,10 +864,12 @@ class AutoModeEngine(
 
             // A run that bailed out early leaves the baseline probe with nothing left to
             // be measured for, and it holds a socket for six seconds if left alone.
+            CoreNativeManager.limitDials(0)
             pendingBaseline?.cancel()
             producer?.cancel()
             leadJob?.cancel()
             raceJob?.cancel()
+            lineJob?.cancel()
             reserveJob?.cancel()
             recheckJob?.cancel()
             catalog?.cancel()
@@ -825,7 +914,7 @@ class AutoModeEngine(
     }
 
     private fun List<String>.toRefs(): List<ServerRef> =
-        mapNotNull { g -> MmkvManager.decodeServerConfig(g)?.takeIf { !ZombieGuard.isBlocked(it) }?.let { ServerRef(g, it) } }
+        mapNotNull { g -> MmkvManager.decodeServerConfig(g)?.takeIf { !ZombieGuard.isBad(it) }?.let { ServerRef(g, it) } }
 
     private fun cancelled(result: AutoModeRunResult): AutoModeRunResult {
         result.message = "Auto Mode stopped."
@@ -916,6 +1005,17 @@ class AutoModeEngine(
             } }
         }
 
+    @Volatile private var raceFeed: CandidateFeed<ServerRef>? = null
+    @Volatile private var leadSpent = false
+
+    /** Big downloads wait here, so they never take the line away from the race; once it has nothing left to try they start. */
+    private suspend fun awaitConnected() {
+        kotlinx.coroutines.withTimeoutOrNull(SOURCES_WAIT_MS) {
+            while (!provisionalPublished && !(leadSpent && raceFeed?.isEmpty() == true)) kotlinx.coroutines.delay(100)
+        }
+        if (provisionalPublished) kotlinx.coroutines.delay(FastConnect.SETTLE_MS)
+    }
+
     /** The published catalog, kept on the phone too; null when no route to it works. */
     private suspend fun fetchCatalog(store: AutoModeStore, proxy: AutoModeProxy?): String? =
         AutoModeNetwork.fetchText(store.subsUrl.ifBlank { AutoModeNetwork.DEFAULT_SUBS_URL }, proxy)
@@ -983,7 +1083,7 @@ class AutoModeEngine(
     ) {
         // The published list is already racing: the big lists are only its backup. They wait for the connection, then
         // come one at a time, so they never take the line away from the first tests or the user's first page.
-        if (feedLed.get()) kotlinx.coroutines.withTimeoutOrNull(SOURCES_WAIT_MS) { while (!provisionalPublished) kotlinx.coroutines.delay(100) }
+        if (feedLed.get()) awaitConnected()
         val gate = Semaphore(if (feedLed.get()) 1 else FETCH_CONCURRENCY)
         val quota = max(40, MAX_POOL_SIZE / max(1, sources.size))
         val removed = java.util.concurrent.atomic.AtomicInteger(0)
@@ -1064,7 +1164,7 @@ class AutoModeEngine(
             if (refs.isEmpty()) return@withLock
             plan.addSource(name, refs)
             plan.lead(refs)
-            feed.offer(plan.top(refs))
+            feed.offer(plan.top(refs, keepAll = true))
             LogUtil.i(AppConfig.TAG, "AutoMode: $name leads with ${refs.size} configs")
         } catch (e: CancellationException) {
             throw e
@@ -1076,7 +1176,7 @@ class AutoModeEngine(
     /** Configs the user added by hand (default group, no subscription), minus trashed ones. */
     private fun manualConfigs(): List<ServerRef> =
         MmkvManager.decodeServerList(AppConfig.DEFAULT_SUBSCRIPTION_ID).mapNotNull { g ->
-            MmkvManager.decodeServerConfig(g)?.takeIf { !ZombieGuard.isBlocked(it) }?.let { ServerRef(g, it) }
+            MmkvManager.decodeServerConfig(g)?.takeIf { !ZombieGuard.isBad(it) }?.let { ServerRef(g, it) }
         }
 
     /** One watermarked download through a throwaway core: KB/s, 0 when it could not be measured. */
@@ -1931,6 +2031,7 @@ class AutoModeEngine(
 
     private fun report(message: String) {
         LogUtil.i(AppConfig.TAG, "AutoMode: $message")
+        if (quiet) return
         onProgress(message)
     }
 

@@ -46,6 +46,15 @@ class LastGoodPoolTest {
         assertEquals(listOf("c"), LastGoodPool.freshItems(t0 + 1) { false }.map { it.guid })
     }
 
+    @Test
+    fun oneMissIsForgivenTwoAreNot() {
+        LastGoodPool.record("a", prof(1), t0)
+        LastGoodPool.miss("a")
+        assertEquals(1, LastGoodPool.freshItems(t0 + 1) { false }.size)
+        LastGoodPool.miss("a")
+        assertEquals(0, LastGoodPool.freshItems(t0 + 1) { false }.size)
+    }
+
     @Test fun reRecordMovesToEndWithoutDuplicate() {
         LastGoodPool.record("a", prof(1), t0)
         LastGoodPool.record("b", prof(2), t0)
