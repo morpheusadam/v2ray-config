@@ -1,6 +1,6 @@
 # format: v1
-# top — 30 configs, generated 2027-01-01T01:05:43Z by harvest.py
-# The 30 servers that open YouTube from Iran most reliably at 2027-01-01T01:05:43Z, best first. Refreshed every hour.
+# top — 30 configs, generated 2027-01-01T06:58:04Z by harvest.py
+# The 30 fastest servers that opened real sites at 2027-01-01T06:58:02Z, best first. Refreshed every 3 hours.
 # Built from sources this project fetched, decoded and scored itself.
 # https://github.com/morpheusadam/v2ray-config
 
