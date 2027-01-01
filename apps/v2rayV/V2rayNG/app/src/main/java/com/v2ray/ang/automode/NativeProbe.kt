@@ -32,7 +32,7 @@ object NativeProbe {
         try {
             pool.execute {
                 try {
-                    val d = CoreNativeManager.measureOutboundDelay(config, url)
+                    val d = CoreNativeManager.measureOutboundDelay(config, url, timeoutMs)
                     if (d <= 0) {
                         ZombieBook.reasonFromLog(CoreNativeManager.lastProbeError.get())?.let {
                             if (reasons.size > 256) reasons.clear()

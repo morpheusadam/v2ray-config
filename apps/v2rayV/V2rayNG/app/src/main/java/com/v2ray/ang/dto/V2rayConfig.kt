@@ -99,6 +99,8 @@ data class V2rayConfig(
             var reserved: List<Int>? = null,
             var mtu: Int? = null,
             var domainStrategy: String? = null,
+            /*DNS*/
+            var rules: List<Map<String, Any>>? = null,
         ) {
             data class WireGuardBean(
                 var publicKey: String = "",

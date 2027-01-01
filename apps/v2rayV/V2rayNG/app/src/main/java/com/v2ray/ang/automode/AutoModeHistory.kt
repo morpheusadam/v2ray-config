@@ -81,7 +81,7 @@ object AutoModeHistory {
     @Synchronized
     fun order(guids: List<String>): List<String> {
         val now = System.currentTimeMillis()
-        return guids.sortedByDescending { draw(it, now) ?: -1.0 }
+        return guids.sortedByDrawDescending { draw(it, now) ?: -1.0 }
     }
 
     @Synchronized

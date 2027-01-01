@@ -175,14 +175,15 @@ object AngConfigManager {
      * @param server The server string.
      * @param subid The subscription ID.
      * @param append Whether to append the configurations.
+     * @param keep GUIDs of the group that survive a replacement even when the new list lacks them.
      * @return A pair containing the number of configurations and subscriptions imported.
      */
-    fun importBatchConfig(server: String?, subid: String, append: Boolean): Pair<Int, Int> {
+    fun importBatchConfig(server: String?, subid: String, append: Boolean, keep: Set<String> = emptySet()): Pair<Int, Int> {
         // DNS-tunnel endpoints (dnstt:// link or JSON profile) go to the national book.
         val tunnels = try { NationalImport.absorb(server) } catch (e: Exception) { 0 }
-        var count = parseBatchConfig(Utils.decode(server), subid, append)
+        var count = parseBatchConfig(Utils.decode(server), subid, append, keep)
         if (count <= 0) {
-            count = parseBatchConfig(server, subid, append)
+            count = parseBatchConfig(server, subid, append, keep)
         }
         if (count <= 0 && tunnels <= 0) {
             count = parseCustomConfigServer(server?.let { JsonOutboundImport.wrap(it) } ?: server, subid, append)
@@ -235,7 +236,7 @@ object AngConfigManager {
      * @param append Whether to append the configurations.
      * @return The number of configurations parsed.
      */
-    private fun parseBatchConfig(servers: String?, subid: String, append: Boolean): Int {
+    private fun parseBatchConfig(servers: String?, subid: String, append: Boolean, keep: Set<String> = emptySet()): Int {
         try {
             if (servers == null) {
                 return 0
@@ -261,10 +262,12 @@ object AngConfigManager {
             if (configs.isNotEmpty()) {
                 // One canonical key everywhere: drop repeats inside the batch and servers already saved elsewhere.
                 val unique = com.v2ray.ang.automode.store.ServerDedupe.filterIncoming(configs, if (append) null else subid)
-                if (!append) {
-                    MmkvManager.removeServerViaSubid(subid)
-                }
-                val keyToProfile = batchSaveConfigs(unique, subid)
+                // A server that is still in the list keeps its GUID: its history survives, and a test running on it
+                // does not lose its profile halfway.
+                val old = if (append) emptyList() else MmkvManager.decodeServerList(subid).toList()
+                val oldByKey = old.mapNotNull { g -> MmkvManager.decodeServerConfig(g)?.let { com.v2ray.ang.automode.store.ConfigKey.of(it) to g } }.toMap()
+                val keyToProfile = batchSaveConfigs(unique, subid) { oldByKey[com.v2ray.ang.automode.store.ConfigKey.of(it)] }
+                MmkvManager.removeServers(old.filter { it !in keyToProfile && it !in keep }, subid)
                 var matchKey = findMatchedProfileKey(keyToProfile, removedSelected)
                 if (matchKey == null && removedSelected != null && com.v2ray.ang.automode.store.ConfigKey.dedupable(removedSelected)) {
                     // The replaced selected server survives as a duplicate in another group: keep it selected.
@@ -288,20 +291,19 @@ object AngConfigManager {
      * @param subid The subscription ID.
      * @return Map of generated keys to their corresponding ProfileItem.
      */
-    private fun batchSaveConfigs(configs: List<ProfileItem>, subid: String): Map<String, ProfileItem> {
+    private fun batchSaveConfigs(configs: List<ProfileItem>, subid: String, guidOf: (ProfileItem) -> String?): Map<String, ProfileItem> {
         val keyToProfile = mutableMapOf<String, ProfileItem>()
 
         // Read serverList once
         val serverList = MmkvManager.decodeServerList(subid)
 
         configs.forEach { config ->
-            val key = Utils.getUuid()
+            val key = guidOf(config)?.takeIf { it !in keyToProfile } ?: Utils.getUuid()
             // Save profile directly without updating serverList
             MmkvManager.encodeProfileDirect(key, JsonUtil.toJson(config))
 
-            if (!serverList.contains(key)) {
-                serverList.add(0, key)
-            }
+            serverList.remove(key)
+            serverList.add(0, key)
             keyToProfile[key] = config
         }
 

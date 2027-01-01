@@ -22,8 +22,8 @@ object V3Tuning {
     const val D1_DEPRIORITIZE_MS = 2_500L
     /** Late (slow-delay) configs are verified anyway once the race is this old and nothing is live. */
     const val LATE_VERIFY_AFTER_MS = 8_000L
-    /** Gates running at once in the race (3 cores). */
-    const val GATE_PARALLEL = 3
+    /** Gates running at once in the race; each opens several connections (see FastConnect.WORKERS). */
+    const val GATE_PARALLEL = 2
     /** A stored line baseline older than this is combined with the fresh sample by max(). */
     const val BASELINE_FRESH_MS = 10 * 60 * 1000L
     /** A DoH answer from the fallback resolver counts as a pass only once P5 makes the user path use it. */

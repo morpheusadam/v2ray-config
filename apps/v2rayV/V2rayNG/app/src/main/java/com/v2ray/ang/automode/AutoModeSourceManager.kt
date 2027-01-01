@@ -422,7 +422,7 @@ object AutoModeSourceManager {
 
         val pool = live.filter { s -> picked.none { it === s } }
         picked.addAll(
-            pool.sortedByDescending { BetaSampler.sample(it.alpha, it.beta) }
+            pool.sortedByDrawDescending { BetaSampler.sample(it.alpha, it.beta) }
                 .take(max(0, wanted - picked.size))
         )
 

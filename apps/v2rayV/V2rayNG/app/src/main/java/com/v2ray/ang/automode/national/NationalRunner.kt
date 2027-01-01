@@ -40,6 +40,8 @@ object NationalRunner {
     const val BUDGET_MS = 120_000L
     const val FEED_WAIT_MS = 4_000L
     private const val ALIVE_PROBES = 80
+    /** At once; 80 together choke a small modem (see FastConnect.WORKERS). */
+    private const val ALIVE_PARALLEL = 16
 
     data class Win(
         val stage: Stage,
@@ -81,9 +83,10 @@ object NationalRunner {
     /** One parallel TCP connect per server (3 s at most in total), so only answering ones reach the gate. */
     private suspend fun alive(context: Context, pool: List<ProfileItem>, skip: Set<String>, max: Int): List<ProfileItem> {
         val items = pool.distinctBy { NationalEnv.keyOf(it) }.filter { NationalEnv.keyOf(it) !in skip }.take(ALIVE_PROBES)
+        val io = kotlinx.coroutines.Dispatchers.IO.limitedParallelism(ALIVE_PARALLEL)
         val probed = coroutineScope {
             items.map { p ->
-                async(kotlinx.coroutines.Dispatchers.IO.limitedParallelism(ALIVE_PROBES)) {
+                async(io) {
                     if (com.v2ray.ang.automode.FastConnect.isUdpTransport(p)) return@async p to null
                     val at = System.currentTimeMillis()
                     p to if (NationalRetest.tcp(context, p.server, p.serverPort)) System.currentTimeMillis() - at else -1L

@@ -11,7 +11,8 @@ object NationalImport {
     fun absorb(text: String?): Int {
         if (text.isNullOrBlank()) return 0
         val raw = text.trim()
-        val decoded = runCatching { Utils.decode(raw) }.getOrNull().orEmpty()
+        // A list of links is not base64: decoding it only fills the log and burns the first second of a connect.
+        val decoded = if (raw.contains("://")) "" else runCatching { Utils.decode(raw) }.getOrNull().orEmpty()
         val chunks = LinkedHashSet<String>()
         for (body in listOf(raw, decoded)) {
             if (body.isBlank()) continue

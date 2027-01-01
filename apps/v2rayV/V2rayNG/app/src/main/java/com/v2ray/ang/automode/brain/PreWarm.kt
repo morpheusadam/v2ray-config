@@ -9,6 +9,7 @@ import android.os.Build
 import com.v2ray.ang.automode.AutoModeHistory
 import com.v2ray.ang.automode.FastConnect
 import com.v2ray.ang.automode.LastGoodPool
+import com.v2ray.ang.automode.RemoteFeed
 import com.v2ray.ang.extension.isComplexType
 import com.v2ray.ang.handler.SpeedtestManager
 import com.v2ray.ang.util.LogUtil
@@ -86,6 +87,10 @@ object PreWarm {
             if (job?.isActive == true) return
             last = now
             job = scope.launch { try { warm() } catch (_: Throwable) {} }
+            // Not part of [job]: the tap that cancels the warm-up is exactly what this download is for.
+            scope.launch {
+                try { RemoteFeed.refresh(com.v2ray.ang.AngApplication.application, null) } catch (_: Throwable) {}
+            }
         } catch (_: Throwable) {}
     }
 

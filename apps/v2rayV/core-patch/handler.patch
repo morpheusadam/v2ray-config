@@ -1,0 +1,27 @@
+--- a/app/proxyman/outbound/handler.go
++++ b/app/proxyman/outbound/handler.go
+@@ -7,6 +7,7 @@
+ 	"io"
+ 	"math/big"
+ 	"sync"
++	"sync/atomic"
+ 
+ 	"github.com/xtls/xray-core/app/outbound"
+ 	"github.com/xtls/xray-core/app/policy"
+@@ -68,6 +69,7 @@
+ 	Proxy           proxy.Outbound
+ 	UplinkCounter   stats.Counter
+ 	DownlinkCounter stats.Counter
++	hedgeDelay      atomic.Int64
+ }
+ 
+ // CreateProxy builds an outbound proxy and returns the decoded proxy config.
+@@ -194,7 +196,7 @@
+ 		link.Writer = &buf.EndpointOverrideWriter{Writer: link.Writer, Dest: ob.Target.Address, OriginalDest: ob.OriginalTarget.Address}
+ 	}
+ 
+-	err := h.Proxy.Process(ctx, link)
++	err := h.process(ctx, link)
+ 	if !stop() {
+ 		return
+ 	}

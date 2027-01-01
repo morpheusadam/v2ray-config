@@ -58,3 +58,11 @@ object BetaSampler {
         return sqrt(-2.0 * ln(u1)) * cos(2.0 * Math.PI * u2)
     }
 }
+
+/**
+ * Best first, asking [key] exactly once per item. For keys that change between calls (a random draw, a rank other
+ * threads are updating): `sortedByDescending` asks again on every comparison, and the sort then dies with
+ * "Comparison method violates its general contract!", which used to end the whole connect.
+ */
+inline fun <T> List<T>.sortedByDrawDescending(key: (T) -> Double): List<T> =
+    map { it to key(it) }.sortedByDescending { it.second }.map { it.first }

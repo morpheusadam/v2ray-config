@@ -53,7 +53,7 @@ class ScoreWeightsTest {
 
     @Test fun fastDefaults() {
         assertEquals(100, FastPlan.TOP_N)
-        assertEquals(12, FastConnect.WORKERS)
+        assertEquals(5, FastConnect.WORKERS)
         assertEquals(6L * 3600_000, LastGoodPool.TTL_MS)
     }
 }

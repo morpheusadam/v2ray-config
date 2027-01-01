@@ -344,8 +344,9 @@ object SettingsManager {
      * @return A list of domestic DNS servers.
      */
     fun getDomesticDnsServers(): List<String> {
-        val domesticDns =
-            MmkvManager.decodeSettingsString(AppConfig.PREF_DOMESTIC_DNS) ?: AppConfig.DNS_DIRECT
+        val domesticDns = MmkvManager.decodeSettingsString(AppConfig.PREF_DOMESTIC_DNS)
+            ?.takeIf { it != "223.5.5.5" } // the default written by versions before 2.9.0
+            ?: AppConfig.DNS_DIRECT
         val ret = domesticDns.split(",").filter { Utils.isPureIpAddress(it) || Utils.isCoreDNSAddress(it) }
         if (ret.isEmpty()) {
             return listOf(AppConfig.DNS_DIRECT)
@@ -364,7 +365,8 @@ object SettingsManager {
         if (ret.isEmpty()) {
             return listOf(AppConfig.DNS_PROXY)
         }
-        return ret
+        // One resolver is one point of failure; a list the user typed stays as typed.
+        return if (ret == listOf(AppConfig.DNS_PROXY)) ret + AppConfig.DNS_PROXY_SECOND else ret
     }
 
     /**

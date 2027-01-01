@@ -210,10 +210,10 @@ class AutoModeEngine(
         /** Rough seconds one speed test costs, for the countdown. */
         private const val SPEED_TEST_SECONDS = 8.0
 
-        /** How long the last server is tested alone; the others join earlier when it fails sooner. */
-        private const val RECHECK_HEAD_START_MS = 4_000L
-        /** Then the full race takes over; it tries these same servers again next to the new ones. */
+        /** The last server's chance to prove itself; the full race, with every other known server, starts the moment it fails. */
         private const val RECHECK_MS = 7_000L
+        private const val RECHECK_HEAD_MS = 1_500L
+        private const val SOURCES_WAIT_MS = 6_000L
 
         private const val FETCH_CONCURRENCY = 6
         private const val FETCH_TIMEOUT_MS = 4_000L
@@ -275,7 +275,7 @@ class AutoModeEngine(
      * run: the point is to end the wait, and after that every further change of server should
      * have a measurement behind it.
      */
-    private var provisionalPublished = false
+    @Volatile private var provisionalPublished = false
 
     fun stop() {
         stopped.set(true)
@@ -382,6 +382,7 @@ class AutoModeEngine(
         var leadJob: kotlinx.coroutines.Job? = null
         var raceJob: Deferred<Result<FastConnect.RaceResult>>? = null
         var reserveJob: Deferred<FastConnect.Verified?>? = null
+        var recheckJob: Deferred<FastConnect.Verified?>? = null
         var catalog: Deferred<String?>? = null
         var sources: List<AutoModeSource> = emptyList()
         var fetched: Map<String, FetchResult> = emptyMap()
@@ -406,7 +407,12 @@ class AutoModeEngine(
             val store = AutoModeSourceManager.getStore()
             // Ahead of the run bookkeeping: a recheck refreshes no source, so it must not make the reserve look current.
             if (recheckFirst) {
-                if (recheck(store.iranMode)) {
+                // A short head start, then the full race joins: the last server may have died since.
+                recheckJob = async(Dispatchers.IO) { recheck(store.iranMode) }
+                val win = kotlinx.coroutines.withTimeoutOrNull(RECHECK_HEAD_MS) { recheckJob.await() }
+                if (win != null) {
+                    LastGoodPool.record(win.ref.guid, win.ref.profile)
+                    onFirstUsable(win.ref.guid)
                     result.success = true
                     result.topCount = 1
                     result.message = "Connected on a server that was just re-tested."
@@ -450,6 +456,7 @@ class AutoModeEngine(
                     publishProvisional(listOf(ref), delays, store.iranMode)
                 }
             }
+            recheckJob?.let { j -> launch { j.await()?.let { goLive(it.ref, mapOf(it.ref.guid to it.delayMs)) } } }
             var lineKBps = 0L
             var lineSummary = ""
             val gateMutex = kotlinx.coroutines.sync.Mutex()
@@ -641,6 +648,7 @@ class AutoModeEngine(
                 beginStage(AutoModeStage.TUNNELING)
                 val rr = raceJob!!.await().getOrThrow()
                 reserveJob?.cancel()
+                recheckJob?.cancel()
                 producer?.cancel()
                 fastPlan.finish()
                 if (rr.working.isNotEmpty()) com.v2ray.ang.automode.golden.GoldenBook.piggyback(context, store.iranMode)
@@ -774,6 +782,7 @@ class AutoModeEngine(
             leadJob?.cancel()
             raceJob?.cancel()
             reserveJob?.cancel()
+            recheckJob?.cancel()
             catalog?.cancel()
             // Carries whatever was known — the cached figure, or nothing — into a result
             // that bailed out before the stage that would otherwise have set it.
@@ -801,30 +810,18 @@ class AutoModeEngine(
     }
 
     /**
-     * The last server gets a head start through the go-live gate (real sites, DNS, speed against
-     * this line), then golden, last-good and reserve servers join. True when one went live.
+     * The last server alone, through the go-live gate (real sites, DNS, speed against this line).
+     * The server when it works. Golden, last-good and reserve servers race in the full run right after.
      */
-    private suspend fun recheck(iranMode: Boolean): Boolean {
+    private suspend fun recheck(iranMode: Boolean): FastConnect.Verified? {
         val selected = MmkvManager.getSelectServer().orEmpty()
-        val held = AutoModeReserve.servers()
-        val golden = runCatching { com.v2ray.ang.automode.golden.GoldenBook.stageCandidates() }.getOrDefault(emptyList())
-        val pinned = runCatching { LastGoodPool.refs() }.getOrDefault(emptyList())
-        val refs = (
-            listOf(selected).toRefs() + golden + pinned + held.toRefs()
-        ).distinctBy { it.guid }.filter { !iranMode || IranMode.isIranianAddress(it.profile.server) }
-        if (refs.isEmpty()) return false
+        val refs = listOf(selected).toRefs().filter { !iranMode || IranMode.isIranianAddress(it.profile.server) }
+        if (refs.isEmpty()) return null
         beginStage(AutoModeStage.RECHECKING)
 
-        val win = FastConnect(context, iranMode, { maxDelay(iranMode) }, ::report, ::isStopped)
-            .reserveRace(refs, setOf(selected), headStartMs = RECHECK_HEAD_START_MS, limitMs = RECHECK_MS)
-        if (win == null || isStopped()) return false
-
-        val guid = win.ref.guid
-        LastGoodPool.record(guid, win.ref.profile)
-        // Already listed: connect to it as it is instead of publishing a copy.
-        if (guid == selected || guid in held) onFirstUsable(guid)
-        else publishProvisional(listOf(win.ref), mapOf(guid to win.delayMs), iranMode)
-        return true
+        return FastConnect(context, iranMode, { maxDelay(iranMode) }, ::report, ::isStopped)
+            .reserveRace(refs, setOf(selected), limitMs = RECHECK_MS)
+            ?.takeIf { !isStopped() }
     }
 
     private fun List<String>.toRefs(): List<ServerRef> =
@@ -984,7 +981,10 @@ class AutoModeEngine(
         fetchedOut: MutableMap<String, FetchResult>,
         poolOut: MutableMap<String, List<ServerRef>>,
     ) {
-        val gate = Semaphore(FETCH_CONCURRENCY)
+        // The published list is already racing: the big lists are only its backup. They wait for the connection, then
+        // come one at a time, so they never take the line away from the first tests or the user's first page.
+        if (feedLed.get()) kotlinx.coroutines.withTimeoutOrNull(SOURCES_WAIT_MS) { while (!provisionalPublished) kotlinx.coroutines.delay(100) }
+        val gate = Semaphore(if (feedLed.get()) 1 else FETCH_CONCURRENCY)
         val quota = max(40, MAX_POOL_SIZE / max(1, sources.size))
         val removed = java.util.concurrent.atomic.AtomicInteger(0)
         val stale = java.util.concurrent.atomic.AtomicInteger(0)
@@ -1058,7 +1058,7 @@ class AutoModeEngine(
             ensureGroup(poolId, "pool $name")
             val payload = stripSubscriptionUrls(extractUris(top.joinToString("\n") { it.uri }).joinToString("\n"))
             if (payload.isBlank()) return@withLock
-            AngConfigManager.importBatchConfig(payload, poolId, false)
+            AngConfigManager.importBatchConfig(payload, poolId, false, inUse)
             val order = top.withIndex().associate { it.value.key to it.index }
             val refs = applyFilters(loadGroup(poolId), store).sortedBy { order[RemoteFeed.keyOf(it.profile)] ?: Int.MAX_VALUE }
             if (refs.isEmpty()) return@withLock
@@ -1151,6 +1151,11 @@ class AutoModeEngine(
         return result
     }
 
+    /** Servers this run is testing right now: an import must not delete their profiles. */
+    private val inUse: Set<String> by lazy {
+        (LastGoodPool.refs().map { it.guid } + MmkvManager.getSelectServer().orEmpty()).toSet()
+    }
+
     private fun clearGroup(poolId: String): Int {
         val guids = MmkvManager.decodeServerList(poolId).toList()
         if (guids.isNotEmpty()) MmkvManager.removeServers(guids, poolId)
@@ -1179,7 +1184,7 @@ class AutoModeEngine(
 
         // append = false clears whatever the previous run left in this group.
         removed.addAndGet(loadGroup(poolId).size)
-        val (_, subsImported) = AngConfigManager.importBatchConfig(payload, poolId, false)
+        val (_, subsImported) = AngConfigManager.importBatchConfig(payload, poolId, false, inUse)
         if (subsImported > 0) {
             LogUtil.w(AppConfig.TAG, "AutoMode: ${source.url} added $subsImported subscriptions unexpectedly")
         }

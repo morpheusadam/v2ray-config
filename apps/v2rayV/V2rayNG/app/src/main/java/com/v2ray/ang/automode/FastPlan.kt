@@ -93,7 +93,7 @@ class FastPlan(
             !RemoteFeed.isDead(k, now, ok[k] ?: 0L)
         }
         val k = ZombieGuard.prefilter(d) { it.profile }
-        return k.sortedByDescending { priority(it) }.take(n)
+        return k.sortedByDrawDescending { priority(it) }.take(n)
     }
 
     fun learn(r: AutoModeEngine.ServerRef, ok: Boolean) {

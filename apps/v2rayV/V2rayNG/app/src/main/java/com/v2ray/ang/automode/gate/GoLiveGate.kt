@@ -11,6 +11,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import java.net.HttpURLConnection
@@ -38,6 +40,9 @@ object GoLiveGate {
     private const val G3_URL = "https://www.cloudflare.com/cdn-cgi/trace"
     private const val G3_IRAN_URL = "https://www.aparat.com/"
 
+    /** Past the point where the filter cuts a connection it lets start (about 16 KB). */
+    private const val USABLE_BYTES = 32 * 1024L
+
     private class Progress {
         val bytes = AtomicLong(0)
         @Volatile var firstAt = 0L
@@ -51,6 +56,8 @@ object GoLiveGate {
         context: Context,
         guid: String,
         iranMode: Boolean,
+        /** Once, as soon as a filtered site opened and some data flowed: good enough to connect, before the verdict. */
+        onUsable: () -> Unit = {},
         thresholdFor: (sampleKBps: Double) -> Long,
     ): Outcome = withContext(Dispatchers.IO) {
         val t0 = System.currentTimeMillis()
@@ -77,9 +84,15 @@ object GoLiveGate {
                 iranMode || com.v2ray.ang.automode.VerifyTargets.OPEN_WEB.any { httpOk(proxy, it, minOf(stepMs, left())) }
             }
             val dl = scope.async {
-                if (d1.await()) download(proxy, prog, deadline) else Unit
+                download(proxy, prog, deadline)
             }
-            val g1 = withTimeoutOrNull(left()) { d1.await() } ?: false
+            if (!iranMode) scope.launch {
+                if (!dWeb.await()) return@launch
+                while (prog.bytes.get() < USABLE_BYTES) delay(50)
+                onUsable()
+            }
+            // One lost connection is normal on a filtered line: a filtered site that opened proves as much.
+            val g1 = withTimeoutOrNull(left()) { d1.await() || (!iranMode && dWeb.await()) } ?: false
             if (!g1) return@withContext fail(GateFail.HTTP)
             withTimeoutOrNull(left()) { dl.await() }
             val dnsRes = withTimeoutOrNull(left()) { dDns.await() } ?: DnsResult.FAIL

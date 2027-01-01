@@ -112,6 +112,8 @@ class CoreVpnService : VpnService(), ServiceControl {
             stopAllService()
             return
         }
+        // After the core: packets wait in the TUN queue instead of being lost (a lost first DNS query costs 5 s).
+        runTun2socks()
 
         // Start LAN sharing if enabled in settings
         RootLanSharing.startClientSharing(this)
@@ -151,7 +153,6 @@ class CoreVpnService : VpnService(), ServiceControl {
             return false
         }
 
-        runTun2socks()
         return true
     }
 
