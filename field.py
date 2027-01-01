@@ -24,6 +24,7 @@ MIN_KBS = 25            # slower than this through the tunnel = not usable
 OUT = HERE / "subs" / "verify" / "field.json"
 SITE = "https://www.youtube.com/generate_204"
 TRIES = 3
+PORTS = 12              # with --workers 5: more at once and a home 4G modem drops everybody's connections
 HALF_LIFE_H = 6.0       # how fast an old result stops counting
 def b64d(s):
     s = s.strip().replace('-', '+').replace('_', '/')
@@ -232,7 +233,7 @@ def main():
     ap.add_argument("--push", action="store_true")
     ap.add_argument("--full", action="store_true")
     ap.add_argument("--max", type=int, default=2000)
-    ap.add_argument("--workers", type=int, default=12)
+    ap.add_argument("--workers", type=int, default=5)
     ap.add_argument("--timeout", type=int, default=8)
     a = ap.parse_args()
     if a.push:
@@ -244,7 +245,7 @@ def main():
         return 0
     hist = load_hist()
     cand = candidates(a.max, hist, a.full)
-    with ThreadPoolExecutor(64) as ex:
+    with ThreadPoolExecutor(PORTS) as ex:
         up_ = list(ex.map(lambda c: port_open(c[1]), cand))
     todo = [c for c, o in zip(cand, up_) if o]
     with ThreadPoolExecutor(a.workers) as ex:
