@@ -98,20 +98,20 @@ https://cdn.jsdelivr.net/gh/morpheusadam/v2ray-config@main/subs/bundles/verified
 ## 🏆 ۱۰ کانفیگ برتر: همه را یک‌جا کپی کن
 
 <!-- BEST:START -->
-<sub>🕒 Last test <b>2027-01-01T21:20:23Z</b> · only fast servers (ping &lt; 2.5 s, &gt; 40 kB/s) · 🇮🇷 10 also opened from inside Iran</sub>
+<sub>🕒 Last test <b>2027-01-01T21:23:42Z</b> · only fast servers (ping &lt; 2.5 s, &gt; 40 kB/s) · 🇮🇷 10 also opened from inside Iran</sub>
 
 | Rank | Protocol | Security | Transport | Server | Ping | Speed | Iran |
 |:-:|:--|:--|:--|:-:|--:|--:|:-:|
-| 🥇 1 | **Shadowsocks** | — | TCP | 🇺🇸 US | 383 ms | 297 kB/s | ✅ |
-| 🥈 2 | **Shadowsocks** | — | TCP | 🇺🇸 US | 89 ms | 1.6 MB/s | ✅ |
-| 🥉 3 | **VLESS** | 🔒 TLS | XHTTP | 🇩🇪 DE | 3046 ms | 649 kB/s | ✅ |
-| 🏅 4 | **Shadowsocks** | — | TCP | 🇺🇸 US | 86 ms | 856 kB/s | ✅ |
-| 🏅 5 | **Shadowsocks** | — | TCP | 🇺🇸 US | 198 ms | 671 kB/s | ✅ |
-| 🏅 6 | **Shadowsocks** | — | TCP | 🇺🇸 US | 99 ms | 920 kB/s | ✅ |
-| 🏅 7 | **Shadowsocks** | — | TCP | 🇺🇸 US | 191 ms | 702 kB/s | ✅ |
-| 🏅 8 | **Shadowsocks** | — | TCP | 🇺🇸 US | 106 ms | 2.4 MB/s | ✅ |
-| 🏅 9 | **Shadowsocks** | — | TCP | 🇺🇸 US | 102 ms | 2.8 MB/s | ✅ |
-| 🏅 10 | **VLESS** | 🛡️ Reality | XHTTP | 🌐 | 265 ms | 1.4 MB/s | ✅ |
+| 🥇 1 | **Shadowsocks** | — | TCP | 🇺🇸 US | 341 ms | 442 kB/s | ✅ |
+| 🥈 2 | **Shadowsocks** | — | TCP | 🇺🇸 US | 106 ms | 1.4 MB/s | ✅ |
+| 🥉 3 | **VLESS** | 🔒 TLS | XHTTP | 🇩🇪 DE | 818 ms | 826 kB/s | ✅ |
+| 🏅 4 | **Shadowsocks** | — | TCP | 🇺🇸 US | 101 ms | 1.3 MB/s | ✅ |
+| 🏅 5 | **Shadowsocks** | — | TCP | 🇺🇸 US | 161 ms | 659 kB/s | ✅ |
+| 🏅 6 | **Shadowsocks** | — | TCP | 🇺🇸 US | 104 ms | 916 kB/s | ✅ |
+| 🏅 7 | **Shadowsocks** | — | TCP | 🇺🇸 US | 1785 ms | 679 kB/s | ✅ |
+| 🏅 8 | **Shadowsocks** | — | TCP | 🇺🇸 US | 165 ms | 1.2 MB/s | ✅ |
+| 🏅 9 | **Shadowsocks** | — | TCP | 🇺🇸 US | 163 ms | 1.4 MB/s | ✅ |
+| 🏅 10 | **VLESS** | 🛡️ Reality | XHTTP | 🇺🇸 US | 222 ms | 2.2 MB/s | ✅ |
 
 **📋 All 10 in one box.** Press the copy icon at the top right of the box, then in your app choose **Import from clipboard**: every line becomes one server.
 
@@ -125,7 +125,7 @@ ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0
 ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0=@142.202.48.52:19999#%F0%9F%87%BA%F0%9F%87%B8%20%E7%BE%8E%E5%9B%BD%20%28United%20States%29%20143%20-%20xiaohe
 ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0=@15.204.106.185:19999#@v2FreeHub
 ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0=@15.204.108.134:19999#%F0%94%92%B0%E2%80%8E%20%EF%BC%B3%EF%BC%A5%EF%BC%A7%EF%BC%A1%EF%BC%B2%EF%BC%AF
-vless://525253ff-1c7d-4303-a11a-5de41ad00ae1@66.179.95.26:443/?type=xhttp&encryption=none&flow=&sni=us1.waspguard.ru&fp=safari&security=reality&pbk=HNG3LMuumgm0WC7-8cvvQseY0Iz-1jyQfY_S1RMEsw8&sid=ae15116a1fb99374
+vless://525253ff-1c7d-4303-a11a-5de41ad00ae1@66.179.95.26:443?encryption=none&extra=%7B%22xmux%22:%7B%22hKeepAlivePeriod%22:0%2C%22hMaxReusableSecs%22:%221800-3000%22%2C%22maxConcurrency%22:%220%22%2C%22maxConnections%22:%223%22%7D%7D&fp=safari&host=us1.waspguard.ru&mode=auto&path=/api/geo/hjgkhjgkhjgk&pbk=HNG3LMuumgm0WC7-8cvvQseY0Iz-1jyQfY_S1RMEsw8&security=reality&sid=ae15116a1fb99374&sni=us1.waspguard.ru&type=xhttp#@Ariston_ch-280ms
 ```
 <!-- BEST:END -->
 

@@ -1,13 +1,21 @@
 {
  "v": 1,
- "updatedAt": "2027-01-01T17:37:13Z",
- "nextAt": "2027-01-01T20:37:13Z",
+ "updatedAt": "2027-01-01T21:32:39Z",
+ "nextAt": "2027-01-02T00:32:39Z",
  "ttlHours": 1440,
  "top": [
   {
-   "u": "vless://08987aa6-86c6-402f-9046-5edc810c88b4@panel.eblisnet.ir:8080?fp=chrome&pbk=JJTJG50ajs-wiUPKsU-iSpmyq3hZ_p1v3pKSY53FHQ0&security=reality&sid=c420&sni=www.google.com&spx=%2F9b8200e8ec7349f&support-x25519mlkem768=true&type=raw#%F0%9F%87%AE%F0%9F%87%B1%20AetrisVPN",
-   "k": "panel.eblisnet.ir:8080",
+   "u": "vmess://eyJhZGQiOiJ0YW5lbC5nYWZlZ2VwLmlyIiwiYWlkIjoiMCIsImlkIjoiYTUyMTJmNmItODQwOC00Y2Q0LWJmZjUtNWQ1NjI5ZjBmNTM3IiwibmV0IjoidGNwIiwicG9ydCI6ODA4MCwicHMiOiLwn4eu8J+HtyBJUiB8IHZtZXNzIHwgNzMwbXMiLCJzY3kiOiJhdXRvIiwidHlwZSI6Im5vbmUiLCJ2IjoiMiJ9",
+   "k": "tanel.gafegep.ir:8080",
    "s": 120.0,
+   "tier": 1,
+   "tierTag": "relay",
+   "lastOk": "2027-01-01T17:37:13Z"
+  },
+  {
+   "u": "vless://08987aa6-86c6-402f-9046-5edc810c88b4@panel.eblisnet.ir:8080?encryption=none&fp=chrome&pbk=JJTJG50ajs-wiUPKsU-iSpmyq3hZ_p1v3pKSY53FHQ0&security=reality&sid=c420&sni=www.google.com&spx=/9b8200e8ec7349f&support-x25519mlkem768=true&type=tcp#REALITY%20%7C%20%40PulseConfigs%20%7C%20d2ca70",
+   "k": "panel.eblisnet.ir:8080",
+   "s": 119.7,
    "tier": 1,
    "tierTag": "relay",
    "lastOk": "2026-12-31T23:49:23Z"
@@ -15,39 +23,47 @@
   {
    "u": "vless://85443204-3ffb-4b46-8bee-c1c1125c5941@nl1.shemrongold.com:443?security=reality&amp;encryption=none&amp;pbk=hmlIR-wKRjKr4fkO1DVyZqkAdARn3AWnl-CUxcOYGDo&amp;headerType=none&amp;fp=chrome&amp;spx=%2F&amp;type=tcp&amp;flow=xtls-rprx-vision&amp;sni=www.microsoft.com&amp;sid=f0c4279ba5770be1#[6665][IR][0][VLESS][None][FreakConfig][2027-01-01][2027-01-01",
    "k": "nl1.shemrongold.com:443",
-   "s": 119.7,
+   "s": 119.4,
    "tier": 1,
    "tierTag": "relay",
    "lastOk": "2026-12-31T23:49:23Z"
   },
   {
-   "u": "vmess://eyJhZGQiOiAidGFuZWwuZ2FmZWdlcC5pciIsICJhaWQiOiAiMCIsICJpZCI6ICJhNTIxMmY2Yi04NDA4LTRjZDQtYmZmNS01ZDU2MjlmMGY1MzciLCAibmV0IjogInRjcCIsICJwb3J0IjogODA4MCwgInBzIjogIvCUkrDigI4g77yz77yl77yn77yh77yy77yvIiwgInNjeSI6ICJhdXRvIiwgInR5cGUiOiAibm9uZSIsICJ2IjogIjIifQ==",
-   "k": "tanel.gafegep.ir:8080",
-   "s": 119.4,
-   "tier": 1,
-   "tierTag": "relay",
-   "lastOk": "2027-01-01T17:37:13Z"
-  },
-  {
-   "u": "vless://45c34f82-6b08-45a6-97f5-35d14d37ccd2@menu1.lezzattimel.ir:6950?encryption=none&extra=%7B%22scMaxEachPostBytes%22:+1000000%2C+%22scMaxConcurrentPosts%22:+100%2C+%22scMinPostsIntervalMs%22:+30%2C+%22xPaddingBytes%22:+%22100-1000%22%2C+%22noGRPCHeader%22:+false%7D&fp=chrome&mode=auto&path=/&pbk=8V62XfzNYJwXlqohC2kJ7LKOj-anP94cIFSroSA_SiU&security=reality&sid=574c3f184f6035a3&sni=aparat.com&type=xhttp#@Ariston_ch-1236ms",
-   "k": "menu1.lezzattimel.ir:6950",
+   "u": "vless://6cf23cdc-8797-473d-9fc6-634a76439cf9@212.16.92.54:443?encryption=none&security=tls&sni=mother-earth.fyi&fp=firefox&alpn=h2&type=xhttp&host=mother-earth.fyi&path=%2Fapi%2Fv1%2FuploadFile&mode=packet-up&extra=%7B%22xPaddingBytes%22%3A%22100-1000%22%2C%22xPaddingObfsMode%22%3Atrue%2C%22xPaddingKey%22%3A%22_dc%22%2C%22xPaddingPlacement%22%3A%22query%22%2C%22xPaddingMethod%22%3A%22tokenish%22%2C%22xmux%22%3A%7B%22maxConnections%22%3A%2232-64%22%2C%22cMaxReuseTimes%22%3A%2216-32%22%2C%22hMaxRequestTimes%22%3A%2230-60%22%2C%22hMaxReusableSecs%22%3A%2260-180%22%2C%22hKeepAlivePeriod%22%3A300%7D%7D#%5B%F0%9F%8C%90%20XX%5D%20VLESS-xhttp%20%7C%20src%3A0xradikal-all",
+   "k": "212.16.92.54:443",
    "s": 119.1,
    "tier": 1,
    "tierTag": "relay",
-   "lastOk": "2027-01-01T17:37:13Z"
+   "lastOk": "2027-01-01T21:32:39Z"
   },
   {
-   "u": "vless://6cf23cdc-8797-473d-9fc6-634a76439cf9@212.16.92.54:443?encryption=none&security=tls&sni=mother-earth.fyi&fp=firefox&alpn=h2&type=xhttp&host=mother-earth.fyi&path=%2Fapi%2Fv1%2FuploadFile&mode=packet-up&extra=%7B%22xPaddingBytes%22%3A%22100-1000%22%2C%22xPaddingObfsMode%22%3Atrue%2C%22xPaddingKey%22%3A%22_dc%22%2C%22xPaddingPlacement%22%3A%22query%22%2C%22xPaddingMethod%22%3A%22tokenish%22%2C%22xmux%22%3A%7B%22maxConnections%22%3A%2232-64%22%2C%22cMaxReuseTimes%22%3A%2216-32%22%2C%22hMaxRequestTimes%22%3A%2230-60%22%2C%22hMaxReusableSecs%22%3A%2260-180%22%2C%22hKeepAlivePeriod%22%3A300%7D%7D#%5B%F0%9F%8C%90%20XX%5D%20VLESS-xhttp%20%7C%20src%3A0xradikal-all",
-   "k": "212.16.92.54:443",
+   "u": "vmess://eyJ2IjoiMiIsInBzIjoiVVMg8J+HuvCfh7ggfCBAUmF5ZGlrYWx4IHwgSVLinpxVUyA4NTg4QUQiLCJhZGQiOiJ1cy5jLmRpZ2lzdG9yZXRnLmlyIiwicG9ydCI6IjYwNjAiLCJpZCI6ImFjZDBkZjlkLWM2NjYtNDAzMy1hMWI2LWYyYzFmZTgyZWQ5YSIsImFpZCI6IjAiLCJzY3kiOiJhdXRvIiwibmV0IjoidGNwIiwidHlwZSI6Im5vbmUiLCJob3N0IjoiIiwicGF0aCI6IiIsInRscyI6IiIsInNuaSI6IiIsImFscG4iOiIiLCJmcCI6IiIsImluc2VjdXJlIjoiIiwicGNzIjoiIiwidmNuIjoiIiwiZWNoIjoiIiwicHF2IjoiIn0=",
+   "k": "us.c.digistoretg.ir:6060",
    "s": 118.8,
    "tier": 1,
    "tierTag": "relay",
-   "lastOk": "2027-01-01T07:07:00Z"
+   "lastOk": "2027-01-01T21:32:39Z"
+  },
+  {
+   "u": "ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTp3RWltYTZEX0F5dFladDJUamljTjFBaHlaRlRMYWVmYw@213.176.16.147:1080#44da4831",
+   "k": "213.176.16.147:1080",
+   "s": 118.5,
+   "tier": 1,
+   "tierTag": "relay",
+   "lastOk": "2027-01-01T21:32:39Z"
+  },
+  {
+   "u": "vmess://eyJhZGQiOiJnYi5jLmRpZ2lzdG9yZXRnLmlyIiwiYWlkIjoiMCIsImFscG4iOiIiLCJmcCI6IiIsImhvc3QiOiIiLCJpZCI6IjZiZDllN2FjLWRhZGUtNGE3Mi05ODJkLWQ5NjRkOGM4YzIyYyIsImluc2VjdXJlIjoiMCIsIm5ldCI6InRjcCIsInBhdGgiOiIiLCJwY3MiOiIiLCJwb3J0IjoiNjA2MCIsInBzIjoi8J+HrPCfh6cgQHNreWxpaW5rX3ZwbiIsInNjeSI6ImF1dG8iLCJzbmkiOiIiLCJ0bHMiOiIiLCJ0eXBlIjoibm9uZSIsInYiOiIyIiwidmNuIjoiIn0=",
+   "k": "gb.c.digistoretg.ir:6060",
+   "s": 118.2,
+   "tier": 1,
+   "tierTag": "relay",
+   "lastOk": "2027-01-01T21:32:39Z"
   },
   {
    "u": "ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTphNV91cGxVQjhkTGplOXlWQXRidnVwRXl3SmFwTF9uSg@195.24.236.54:49787#%F0%9F%87%A9%F0%9F%87%AA+DE+%7C+freekeys.org+%7C+1800ms",
    "k": "195.24.236.54:49787",
-   "s": 118.5,
+   "s": 117.9,
    "tier": 1,
    "tierTag": "relay",
    "lastOk": "2026-12-31T13:11:29Z"
@@ -55,15 +71,23 @@
   {
    "u": "ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTphNV91cGxVQjhkTGplOXlWQXRidnVwRXl3SmFwTF9uSg@195.24.236.54:30399#%F0%9F%87%B3%F0%9F%87%B1%20%D0%9D%D0%B8%D0%B4%D0%B5%D1%80%D0%BB%D0%B0%D0%BD%D0%B4%D1%8B%20%232%20%7C%20276ms%20%7C%2014.0%20Mbps%20%7C%20%F0%9F%A4%96%20GPT",
    "k": "195.24.236.54:30399",
-   "s": 118.2,
+   "s": 117.6,
    "tier": 1,
    "tierTag": "relay",
    "lastOk": "2026-12-31T13:11:29Z"
   },
   {
+   "u": "vless://45c34f82-6b08-45a6-97f5-35d14d37ccd2@menu1.lezzattimel.ir:6950?mode=auto&path=%2F&security=reality&pbk=8V62XfzNYJwXlqohC2kJ7LKOj-anP94cIFSroSA_SiU&fp=chrome&type=xhttp&sni=aparat.com&sid=574c3f184f6035a3#%F0%9F%87%AA%F0%9F%87%BA%20AetrisVPN",
+   "k": "menu1.lezzattimel.ir:6950",
+   "s": 117.3,
+   "tier": 1,
+   "tierTag": "relay",
+   "lastOk": "2027-01-01T21:32:39Z"
+  },
+  {
    "u": "ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTphNV91cGxVQjhkTGplOXlWQXRidnVwRXl3SmFwTF9uSg@Main.sorixety.zqpm.ir:30399#🇮🇷",
    "k": "main.sorixety.zqpm.ir:30399",
-   "s": 117.9,
+   "s": 117.0,
    "tier": 1,
    "tierTag": "relay",
    "lastOk": "2027-01-01T07:07:00Z"
@@ -71,7 +95,7 @@
   {
    "u": "ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTphNV91cGxVQjhkTGplOXlWQXRidnVwRXl3SmFwTF9uSg@Main.sorixety.zqpm.ir:49787#🇮🇷",
    "k": "main.sorixety.zqpm.ir:49787",
-   "s": 117.6,
+   "s": 116.7,
    "tier": 1,
    "tierTag": "relay",
    "lastOk": "2027-01-01T07:07:00Z"
@@ -82,7 +106,7 @@
    "s": 60.0,
    "tier": 2,
    "tierTag": "cdn",
-   "lastOk": "2027-01-01T17:28:20Z"
+   "lastOk": "2027-01-01T21:23:42Z"
   },
   {
    "u": "trojan://YDMXZS3EHN7wJLMC_ZKF6URu9gBpNMbm@lv.bloody-vpn.fun:443?type=grpc&security=tls&serviceName=reserve&sni=lv.bloody-vpn.fun&fp=chrome&alpn=h2#@fastkanfig",
@@ -90,7 +114,7 @@
    "s": 59.7,
    "tier": 2,
    "tierTag": "cdn",
-   "lastOk": "2027-01-01T17:28:20Z"
+   "lastOk": "2027-01-01T21:23:42Z"
   },
   {
    "u": "vless://525253ff-1c7d-4303-a11a-5de41ad00ae1@66.179.95.26:443?encryption=none&extra=%7B%22xmux%22:%7B%22hKeepAlivePeriod%22:0%2C%22hMaxReusableSecs%22:%221800-3000%22%2C%22maxConcurrency%22:%220%22%2C%22maxConnections%22:%223%22%7D%7D&fp=safari&host=us1.waspguard.ru&mode=auto&path=/api/geo/hjgkhjgkhjgk&pbk=HNG3LMuumgm0WC7-8cvvQseY0Iz-1jyQfY_S1RMEsw8&security=reality&sid=ae15116a1fb99374&sni=us1.waspguard.ru&type=xhttp#@Ariston_ch-280ms",
@@ -98,7 +122,7 @@
    "s": 40.0,
    "tier": 2,
    "tierTag": "reality",
-   "lastOk": "2027-01-01T17:28:20Z"
+   "lastOk": "2027-01-01T21:23:42Z"
   },
   {
    "u": "vless://67289a8d-0af5-40cb-84ba-8574bf65650e@104.224.47.123:443?security=reality&pbk=SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc&flow=xtls-rprx-vision&fp=chrome&sni=mother-earth.fyi#ProxyRift%20052",
@@ -106,7 +130,7 @@
    "s": 39.7,
    "tier": 2,
    "tierTag": "reality",
-   "lastOk": "2027-01-01T17:28:20Z"
+   "lastOk": "2027-01-01T21:23:42Z"
   },
   {
    "u": "vless://be0b86c7-0784-4f34-8776-10f8410d9220@5.180.20.205:10443?encryption=none&flow=xtls-rprx-vision&type=tcp&security=reality&sni=kz1.myspeedytest.org&fp=firefox&pbk=3iQcZzGuajRuGh2aR9Px1mRUQ7jQ7PU_5e_gZOaK7kY&sid=34dcdcbf662be8f8#%F0%9F%87%B0%F0%9F%87%BF%20Kazakhstan%201376%20ms%20%C2%B7%2099%20h%20%C2%B7%203.3%20Mbps",
@@ -114,15 +138,15 @@
    "s": 39.4,
    "tier": 2,
    "tierTag": "reality",
-   "lastOk": "2027-01-01T17:28:20Z"
+   "lastOk": "2027-01-01T21:23:42Z"
   },
   {
-   "u": "vless://67289a8d-0af5-40cb-84ba-8574bf65650e@de-tube-03.wl-hub.stre4m.net:443?&security=reality&flow=xtls-rprx-vision&pbk=SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc&fp=chrome&sni=mother-earth.fyi&type=tcp&headerType=none&host=de-tube-03.wl-hub.stre4m.net&path=%2F#%F0%9F%87%A9%F0%9F%87%AA%20DE%20reality-0149",
-   "k": "de-tube-03.wl-hub.stre4m.net:443",
+   "u": "vless://b26ede7c-b82f-4ad1-8635-e09f75b42323@16.216.65.71:8314?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.bing.com&fp=chrome&pbk=mPzSxJ8V-0t3VFYpoqyeyEr_gFlodSVuREJfhsB5lAA&sid=ee0263689c974c50&type=tcp&headerType=none",
+   "k": "16.216.65.71:8314",
    "s": 39.1,
    "tier": 2,
    "tierTag": "reality",
-   "lastOk": "2027-01-01T17:28:20Z"
+   "lastOk": "2027-01-01T21:23:42Z"
   },
   {
    "u": "vless://48b0e993-c3a4-4f7e-a771-36c64095fb0e@154.40.137.87:443?flow=xtls-rprx-vision&fp=safari&pbk=6f45-R8BVMbqU6BUjTTw-edUuD-Ec3IFVu9jlL-f-ng&security=reality&sid=93923204863bd5bd&sni=www.apple.com&type=tcp#%F0%9F%87%BA%F0%9F%87%B8%20USA-Vless-%5B%40BS1388%5D%20%2392",
@@ -130,95 +154,95 @@
    "s": 38.8,
    "tier": 2,
    "tierTag": "reality",
-   "lastOk": "2027-01-01T17:28:20Z"
-  },
-  {
-   "u": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@50.3.39.43:52014?security=reality&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&sid=d4b7e8c1a9f2b3e5&fp=random&sni=cloudflare.com&flow=xtls-rprx-vision&type=tcp#%F0%9F%87%BA%F0%9F%87%B8%20%5B311.9ms%20%2B%2F-49ms%5D%20vless-2174057012",
-   "k": "50.3.39.43:52014",
-   "s": 38.5,
-   "tier": 2,
-   "tierTag": "reality",
-   "lastOk": "2027-01-01T17:28:20Z"
-  },
-  {
-   "u": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@45.43.206.115:52014?flow=xtls-rprx-vision&fp=random&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&security=reality&sid=d4b7e8c1a9f2b3e5&sni=cloudflare.com&type=tcp#vless-2197404419",
-   "k": "45.43.206.115:52014",
-   "s": 38.2,
-   "tier": 2,
-   "tierTag": "reality",
-   "lastOk": "2027-01-01T17:28:20Z"
-  },
-  {
-   "u": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@176.126.194.7:52014?flow=xtls-rprx-vision&fp=chrome&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&security=reality&sid=d4b7e8c1a9f2b3e5&sni=cloudflare.com&type=tcp#🇬🇧%20@CAA_V2ray%20|%20TS",
-   "k": "176.126.194.7:52014",
-   "s": 37.9,
-   "tier": 2,
-   "tierTag": "reality",
-   "lastOk": "2027-01-01T17:28:20Z"
-  },
-  {
-   "u": "vless://052ff513-0ecd-42cd-b724-190fb42c67b4@23.238.110.6:443?security=reality&type=tcp&packetEncoding=none&sni=apple.com&fp=chrome&flow=xtls-rprx-vision&sid=b53f8b8c&pbk=1_CSS7nA3U8kSSv58ByLZ00QiWviEabgHdH6KpjwBTs#%F0%9F%87%BA%F0%9F%87%B8%20USA-Vless-%5B%40BS1388%5D%20%23148",
-   "k": "23.238.110.6:443",
-   "s": 37.6,
-   "tier": 2,
-   "tierTag": "reality",
-   "lastOk": "2027-01-01T17:28:20Z"
+   "lastOk": "2027-01-01T21:23:42Z"
   },
   {
    "u": "vless://308e77f3-497c-44e9-bdd7-fef91bde53ac@82.148.230.249:443?flow=xtls-rprx-vision&fp=chrome&pbk=zn1jAkO7M5Uxt0efmijQMBlhYEdiWbI-q-r98hn39U8&security=reality&sid=ae003b493b7cb759&sni=www.apple.com&type=tcp#%F0%9F%87%BA%F0%9F%87%B8%20USA-Vless-%5B%40BS1388%5D%20%2386",
    "k": "82.148.230.249:443",
+   "s": 38.5,
+   "tier": 2,
+   "tierTag": "reality",
+   "lastOk": "2027-01-01T21:23:42Z"
+  },
+  {
+   "u": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@173.232.182.7:52014?security=reality&type=tcp&packetEncoding=xudp&sni=cloudflare.com&fp=chrome&flow=xtls-rprx-vision&sid=d4b7e8c1a9f2b3e5&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s#🇺🇸%20@CAA_V2ray%20|%20TS",
+   "k": "173.232.182.7:52014",
+   "s": 38.2,
+   "tier": 2,
+   "tierTag": "reality",
+   "lastOk": "2027-01-01T21:23:42Z"
+  },
+  {
+   "u": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@173.232.182.133:52014?flow=xtls-rprx-vision&fp=chrome&host=cloudflare.com&path=/&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&security=reality&sid=d4b7e8c1a9f2b3e5&sni=cloudflare.com&type=tcp#🇺🇸%20@CAA_V2ray%20|%20TS",
+   "k": "173.232.182.133:52014",
+   "s": 37.9,
+   "tier": 2,
+   "tierTag": "reality",
+   "lastOk": "2027-01-01T21:23:42Z"
+  },
+  {
+   "u": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@67.220.73.147:52014?encryption=none&flow=xtls-rprx-vision&fp=&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&security=reality&sid=d4b7e8c1a9f2b3e5&sni=cloudflare.com&type=tcp#%F0%9F%87%BA%F0%9F%87%B8%20USA-Vless-%5B%40BS1388%5D%20%2387",
+   "k": "67.220.73.147:52014",
+   "s": 37.6,
+   "tier": 2,
+   "tierTag": "reality",
+   "lastOk": "2027-01-01T21:23:42Z"
+  },
+  {
+   "u": "vless://052ff513-0ecd-42cd-b724-190fb42c67b4@23.238.110.6:443?security=reality&type=tcp&packetEncoding=none&sni=apple.com&fp=chrome&flow=xtls-rprx-vision&sid=b53f8b8c&pbk=1_CSS7nA3U8kSSv58ByLZ00QiWviEabgHdH6KpjwBTs#%F0%9F%87%BA%F0%9F%87%B8%20USA-Vless-%5B%40BS1388%5D%20%23148",
+   "k": "23.238.110.6:443",
    "s": 37.3,
    "tier": 2,
    "tierTag": "reality",
-   "lastOk": "2027-01-01T17:28:20Z"
-  },
-  {
-   "u": "vless://a061d5a3-c962-4d05-978d-b3e14d667165@15.204.73.189:443?fp=random&pbk=_dEVhyu4A7XiGfGIjw_OmIHQSGQOC1RkjqFGI1yinRc&security=reality&sid=c9&sni=hive.codes&type=tcp#vless-2215356613",
-   "k": "15.204.73.189:443",
-   "s": 37.0,
-   "tier": 2,
-   "tierTag": "reality",
-   "lastOk": "2027-01-01T17:28:20Z"
+   "lastOk": "2027-01-01T21:23:42Z"
   },
   {
    "u": "vless://cdb5ab76-8610-45d9-b22d-dbb351e2b135@5.161.29.23:443?encryption=none&flow=xtls-rprx-vision&fp=&pbk=IYPQm99cxRVVB_mrSBDHwfcuuCLBN0VtBmVf7Ad8Gjk&security=reality&sid=f79125b987dc2e81&sni=www.python.org&type=tcp#%F0%9F%87%BA%F0%9F%87%B8%20USA-Vless-%5B%40BS1388%5D%20%231",
    "k": "5.161.29.23:443",
-   "s": 36.7,
+   "s": 37.0,
    "tier": 2,
    "tierTag": "reality",
-   "lastOk": "2027-01-01T17:28:20Z"
-  },
-  {
-   "u": "vless://46eb36a9-1ac0-4127-9c62-671c55e6f3da@15.204.73.189:80?fp=chrome&pbk=eNKogugQcLeYNThGzdlaD07Gc1aYyxnOUBRCAy6kaxs&security=reality&sid=badc3dc14ab0&sni=journalofbigdata.springeropen.com&type=tcp#@Ariston_ch-53ms",
-   "k": "15.204.73.189:80",
-   "s": 36.4,
-   "tier": 2,
-   "tierTag": "reality",
-   "lastOk": "2027-01-01T17:28:20Z"
-  },
-  {
-   "u": "vless://224e5387-a8b9-43e1-b3ae-eef73fe1945c@193.42.38.158:443?security=reality&type=tcp&packetEncoding=xudp&sni=www.ubuntu.com&fp=chrome&flow=xtls-rprx-vision&sid=2bbf564be527e2ca&pbk=9v1RU3Tryalm3GfYhAVUZYrX1o6PPdoorUAzz0Nvigs&encryption=none#%F0%9F%87%BA%F0%9F%87%B8%20USA-Vless-%5B%40BS1388%5D%20%23145",
-   "k": "193.42.38.158:443",
-   "s": 36.1,
-   "tier": 2,
-   "tierTag": "reality",
-   "lastOk": "2027-01-01T17:28:20Z"
+   "lastOk": "2027-01-01T21:23:42Z"
   },
   {
    "u": "vless://65cce62b-c419-4c6b-9471-7f909217ac49@34.31.250.243:49202?security=reality&type=raw&packetEncoding=xudp&sni=apple.com&fp=chrome&flow=xtls-rprx-vision&sid=404101ae&pbk=2oShGm2uYyfEGfUYqWTrtH8XFVga6Q5K2COdR0GyXWI#%F0%9F%87%BA%F0%9F%87%B8%20USA-Vless-%5B%40BS1388%5D%20%2384",
    "k": "34.31.250.243:49202",
-   "s": 35.8,
+   "s": 36.7,
    "tier": 2,
    "tierTag": "reality",
-   "lastOk": "2027-01-01T17:28:20Z"
+   "lastOk": "2027-01-01T21:23:42Z"
+  },
+  {
+   "u": "vless://d2147855-9cea-445e-9e04-16e29f5cdbdb@5.161.16.83:443?security=reality&pbk=LnZaCOjY8aYSxSHKUiXzZ7gOZPbl4QqDFsJ9KELcQC4&sid=bec997b2f7&fp=firefox&sni=www.oracle.com#%F0%9F%87%BA%F0%9F%87%B8%20%E7%BE%8E%E5%9B%BD%20%28United%20States%29%20100%20-%20xiaohe",
+   "k": "5.161.16.83:443",
+   "s": 36.4,
+   "tier": 2,
+   "tierTag": "reality",
+   "lastOk": "2027-01-01T21:23:42Z"
+  },
+  {
+   "u": "vless://a061d5a3-c962-4d05-978d-b3e14d667165@15.204.73.189:443?fp=random&pbk=_dEVhyu4A7XiGfGIjw_OmIHQSGQOC1RkjqFGI1yinRc&security=reality&sid=c9&sni=hive.codes&type=tcp#vless-2215356613",
+   "k": "15.204.73.189:443",
+   "s": 36.1,
+   "tier": 2,
+   "tierTag": "reality",
+   "lastOk": "2027-01-01T21:23:42Z"
   },
   {
    "u": "vless://80183e62-bbbf-44bc-bf61-b668f0e4bbb4@140.174.186.5:443?pbk=q02Pca5OGdTkcpCAKds1EjHX49pnnDABufY5vbdRJ2U&security=reality&sid=f26d7bf37d722479&sni=www.cloudflare.com&type=tcp#vless-2226641626",
    "k": "140.174.186.5:443",
+   "s": 35.8,
+   "tier": 2,
+   "tierTag": "reality",
+   "lastOk": "2027-01-01T21:23:42Z"
+  },
+  {
+   "u": "vless://46eb36a9-1ac0-4127-9c62-671c55e6f3da@15.204.73.189:80?fp=chrome&pbk=eNKogugQcLeYNThGzdlaD07Gc1aYyxnOUBRCAy6kaxs&security=reality&sid=badc3dc14ab0&sni=journalofbigdata.springeropen.com&type=tcp#@Ariston_ch-53ms",
+   "k": "15.204.73.189:80",
    "s": 35.5,
    "tier": 2,
    "tierTag": "reality",
-   "lastOk": "2027-01-01T17:28:20Z"
+   "lastOk": "2027-01-01T21:23:42Z"
   },
   {
    "u": "vless://66171cbe-0b4b-4b24-99f6-d5a822f4dc9a@158.101.151.157:443?flow=xtls-rprx-vision&pbk=99eQkMBHqOEKororOWKFlmH8M0o9VaVpV9w1vQIxhz8&security=reality&sid=684c7531e599dec0&sni=www.microsoft.com&type=tcp#vless-2056837088",
@@ -226,31 +250,15 @@
    "s": 35.2,
    "tier": 2,
    "tierTag": "reality",
-   "lastOk": "2027-01-01T17:28:20Z"
+   "lastOk": "2027-01-01T21:23:42Z"
   },
   {
-   "u": "vless://58c71bfc-ec29-4b4a-b255-b32d9bc4b125@38.125.120.177:443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.apple.com&fp=safari&pbk=LgR1YOZUolFwgJp_c3lUldgcriz9W0-7bwiC0o_owl8&sid=472c65f5eb2cec18&type=tcp&headerType=none#%5Bsource-claimed%5D%20%5Bsocket%3Apassed%5D%20%5B%F0%9F%87%BA%F0%9F%87%B8%20US%5D%20VLESS-Reality%20%7C%20src%3A0xradikal-all%20%7C%2078ms",
-   "k": "38.125.120.177:443",
+   "u": "vless://6203df6c-58ef-4cc6-af5a-7e293057fb48@143.246.138.123:443?encryption=none&pbk=Paj_MAQXUwvQseElftM9WGuDef-EUbRkZPsPzzHsI2c&sid=0b470b3f4abe9ca2&security=reality&type=tcp&sni=www.ubuntu.com&fp=chrome&flow=xtls-rprx-vision#%F0%9F%87%BA%F0%9F%87%B8%20USA-Vless-%5B%40BS1388%5D%20%23112",
+   "k": "143.246.138.123:443",
    "s": 34.9,
    "tier": 2,
    "tierTag": "reality",
-   "lastOk": "2027-01-01T17:28:20Z"
-  },
-  {
-   "u": "vless://df8e499f-c469-4b96-b230-6d205b6281b7@79.141.172.225:443?flow=xtls-rprx-vision&fp=chrome&pbk=%2Dt3Ja2o76YJsoP7NGmbLo6IizdSA1cPy7DHBRNpergQ&security=reality&sid=6520e95e18259743&sni=www.ubuntu.com&type=tcp#%F0%9F%87%BA%F0%9F%87%B8%20USA-Vless-%5B%40BS1388%5D%20%2352",
-   "k": "79.141.172.225:443",
-   "s": 34.6,
-   "tier": 2,
-   "tierTag": "reality",
-   "lastOk": "2027-01-01T17:28:20Z"
-  },
-  {
-   "u": "vless://d2147855-9cea-445e-9e04-16e29f5cdbdb@5.161.16.83:443?security=reality&pbk=LnZaCOjY8aYSxSHKUiXzZ7gOZPbl4QqDFsJ9KELcQC4&sid=bec997b2f7&fp=firefox&sni=www.oracle.com#%F0%9F%87%BA%F0%9F%87%B8%20%E7%BE%8E%E5%9B%BD%20%28United%20States%29%20100%20-%20xiaohe",
-   "k": "5.161.16.83:443",
-   "s": 34.3,
-   "tier": 2,
-   "tierTag": "reality",
-   "lastOk": "2027-01-01T17:28:20Z"
+   "lastOk": "2027-01-01T21:23:42Z"
   }
  ],
  "families": {},
