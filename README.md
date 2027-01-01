@@ -153,34 +153,34 @@ https://cdn.jsdelivr.net/gh/morpheusadam/v2ray-config@main/subs/bundles/verified
 ## 🏆 03 · Top 10: copy all of them in one go
 
 <!-- BEST:START -->
-<sub>🕒 Last test <b>2027-01-01T17:28:20Z</b> · only fast servers (ping &lt; 2.5 s, &gt; 40 kB/s) · 🇮🇷 10 also opened from inside Iran</sub>
+<sub>🕒 Last test <b>2027-01-01T21:20:23Z</b> · only fast servers (ping &lt; 2.5 s, &gt; 40 kB/s) · 🇮🇷 10 also opened from inside Iran</sub>
 
 | Rank | Protocol | Security | Transport | Server | Ping | Speed | Iran |
 |:-:|:--|:--|:--|:-:|--:|--:|:-:|
-| 🥇 1 | **VLESS** | 🔒 TLS | XHTTP | 🇩🇪 DE | 838 ms | 794 kB/s | ✅ |
-| 🥈 2 | **Shadowsocks** | — | TCP | 🇺🇸 US | 180 ms | 406 kB/s | ✅ |
-| 🥉 3 | **Shadowsocks** | — | TCP | 🇺🇸 US | 85 ms | 1.4 MB/s | ✅ |
-| 🏅 4 | **Shadowsocks** | — | TCP | 🇺🇸 US | 94 ms | 1.6 MB/s | ✅ |
-| 🏅 5 | **Shadowsocks** | — | TCP | 🇺🇸 US | 81 ms | 1.2 MB/s | ✅ |
-| 🏅 6 | **VLESS** | 🛡️ Reality | XHTTP | 🇺🇸 US | 265 ms | 1.4 MB/s | ✅ |
-| 🏅 7 | **Shadowsocks** | — | TCP | 🇺🇸 US | 179 ms | 786 kB/s | ✅ |
-| 🏅 8 | **VLESS** | 🛡️ Reality | TCP | 🇩🇪 DE | 577 ms | 427 kB/s | ✅ |
-| 🏅 9 | **Shadowsocks** | — | TCP | 🇺🇸 US | 92 ms | 1.3 MB/s | ✅ |
-| 🏅 10 | **Shadowsocks** | — | TCP | 🇺🇸 US | 111 ms | 1.5 MB/s | ✅ |
+| 🥇 1 | **Shadowsocks** | — | TCP | 🇺🇸 US | 383 ms | 297 kB/s | ✅ |
+| 🥈 2 | **Shadowsocks** | — | TCP | 🇺🇸 US | 89 ms | 1.6 MB/s | ✅ |
+| 🥉 3 | **VLESS** | 🔒 TLS | XHTTP | 🇩🇪 DE | 3046 ms | 649 kB/s | ✅ |
+| 🏅 4 | **Shadowsocks** | — | TCP | 🇺🇸 US | 86 ms | 856 kB/s | ✅ |
+| 🏅 5 | **Shadowsocks** | — | TCP | 🇺🇸 US | 198 ms | 671 kB/s | ✅ |
+| 🏅 6 | **Shadowsocks** | — | TCP | 🇺🇸 US | 99 ms | 920 kB/s | ✅ |
+| 🏅 7 | **Shadowsocks** | — | TCP | 🇺🇸 US | 191 ms | 702 kB/s | ✅ |
+| 🏅 8 | **Shadowsocks** | — | TCP | 🇺🇸 US | 106 ms | 2.4 MB/s | ✅ |
+| 🏅 9 | **Shadowsocks** | — | TCP | 🇺🇸 US | 102 ms | 2.8 MB/s | ✅ |
+| 🏅 10 | **VLESS** | 🛡️ Reality | XHTTP | 🌐 | 265 ms | 1.4 MB/s | ✅ |
 
 **📋 All 10 in one box.** Press the copy icon at the top right of the box, then in your app choose **Import from clipboard**: every line becomes one server.
 
 ```text
-vless://e09c2ee4-ccec-47b9-fe5c-9d3a3de10a8a@kala.fortresshost.ir:443?type=xhttp&encryption=mlkem768x25519plus.native.0rtt.0Vh97j6xS7KWSt0KJUlPGDqvOnB6YEWo0xWQ3HQgYm4&path=%2FMeh%3Fdi%3D443&host=kala.fortresshost.ir&mode=auto&extra=%7B%22scMaxBufferedPosts%22%3A30%2C%22scMaxEachPostBytes%22%3A%221000000%22%2C%22scStreamUpServerSecs%22%3A%2220-80%22%2C%22xPaddingBytes%22%3A%22100-1000%22%2C%22scMinPostsIntervalMs%22%3A%2230%22%2C%22xmux%22%3A%7B%22maxConcurrency%22%3A%2216-32%22%2C%22hMaxRequestTimes%22%3A%22600-900%22%2C%22hMaxReusableSecs%22%3A%221800-3000%22%7D%7D&security=tls&fp=chrome&alpn=h2&sni=kala.fortresshost.ir#%F0%9F%87%A9%F0%9F%87%AA%20DE%20tls-0130
 ss://YWVzLTI1Ni1nY206a0RXdlhZWm9UQmNHa0M0@15.204.246.108:8881#%F0%9F%87%BA%F0%9F%87%B8%20United%20States%20%C2%B7%20Reston%20%C2%B7%206f1881aa
 ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0=@79.110.54.178:19999#@v2FreeHub
-ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0=@185.242.5.114:19999#@v2FreeHub
+vless://e09c2ee4-ccec-47b9-fe5c-9d3a3de10a8a@kala.fortresshost.ir:443?type=xhttp&encryption=mlkem768x25519plus.native.0rtt.0Vh97j6xS7KWSt0KJUlPGDqvOnB6YEWo0xWQ3HQgYm4&path=%2FMeh%3Fdi%3D443&host=kala.fortresshost.ir&mode=auto&extra=%7B%22scMaxBufferedPosts%22%3A30%2C%22scMaxEachPostBytes%22%3A%221000000%22%2C%22scStreamUpServerSecs%22%3A%2220-80%22%2C%22xPaddingBytes%22%3A%22100-1000%22%2C%22scMinPostsIntervalMs%22%3A%2230%22%2C%22xmux%22%3A%7B%22maxConcurrency%22%3A%2216-32%22%2C%22hMaxRequestTimes%22%3A%22600-900%22%2C%22hMaxReusableSecs%22%3A%221800-3000%22%7D%7D&security=tls&fp=chrome&alpn=h2&sni=kala.fortresshost.ir#%F0%9F%87%A9%F0%9F%87%AA%20DE%20tls-0130
 ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@82.102.31.194:19999#%F0%9F%87%BA%F0%9F%87%B8%20%5B294.5ms%20%2B%2F-4ms%5D%204Mohsen-5716cb1d54
-vless://525253ff-1c7d-4303-a11a-5de41ad00ae1@66.179.95.26:443?encryption=none&extra=%7B%22xmux%22:%7B%22hKeepAlivePeriod%22:0%2C%22hMaxReusableSecs%22:%221800-3000%22%2C%22maxConcurrency%22:%220%22%2C%22maxConnections%22:%223%22%7D%7D&fp=safari&host=us1.waspguard.ru&mode=auto&path=/api/geo/hjgkhjgkhjgk&pbk=HNG3LMuumgm0WC7-8cvvQseY0Iz-1jyQfY_S1RMEsw8&security=reality&sid=ae15116a1fb99374&sni=us1.waspguard.ru&type=xhttp#@Ariston_ch-280ms
-ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0=@142.202.48.52:19999#%F0%9F%87%BA%F0%9F%87%B8%20%E7%BE%8E%E5%9B%BD%20%28United%20States%29%20143%20-%20xiaohe
-vless://67289a8d-0af5-40cb-84ba-8574bf65650e@104.224.47.123:443?security=reality&pbk=SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc&flow=xtls-rprx-vision&fp=chrome&sni=mother-earth.fyi#ProxyRift%20052
+ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@67.220.67.58:19999#US
 ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0=@82.102.30.34:19999#@v2FreeHub
-ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0=@23.157.40.85:19999#%F0%9F%87%AA%F0%9F%87%BA%20AetrisVPN
+ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0=@142.202.48.52:19999#%F0%9F%87%BA%F0%9F%87%B8%20%E7%BE%8E%E5%9B%BD%20%28United%20States%29%20143%20-%20xiaohe
+ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0=@15.204.106.185:19999#@v2FreeHub
+ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0=@15.204.108.134:19999#%F0%94%92%B0%E2%80%8E%20%EF%BC%B3%EF%BC%A5%EF%BC%A7%EF%BC%A1%EF%BC%B2%EF%BC%AF
+vless://525253ff-1c7d-4303-a11a-5de41ad00ae1@66.179.95.26:443/?type=xhttp&encryption=none&flow=&sni=us1.waspguard.ru&fp=safari&security=reality&pbk=HNG3LMuumgm0WC7-8cvvQseY0Iz-1jyQfY_S1RMEsw8&sid=ae15116a1fb99374
 ```
 <!-- BEST:END -->
 
@@ -271,15 +271,15 @@ Fork of v2rayN for Windows, Linux and macOS. The same Auto Mode brain as v2rayV,
 <summary><b>📊 All bundles and the latest test numbers</b></summary>
 
 <!-- VERIFIED:START -->
-Last check 2027-01-01T17:28:20Z: 5000 servers tested through real sites (YouTube, Wikipedia, BBC), not just a ping.
+Last check 2027-01-01T21:20:23Z: 5000 servers tested through real sites (YouTube, Wikipedia, BBC), not just a ping.
 
 | Result | Servers |
 |---|---|
-| ✅ opened real sites | 3089 |
-| 🚫 whitelist-only (ping works, sites don't) | 7 |
+| ✅ opened real sites | 2923 |
+| 🚫 whitelist-only (ping works, sites don't) | 2 |
 | 🧊 froze under load | 0 |
-| ⚠️ partial | 132 |
-| ❌ dead | 1772 |
+| ⚠️ partial | 76 |
+| ❌ dead | 1999 |
 
 **verified** (500): `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/verified.txt` · **verified-lite**: `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/verified-lite.txt` · **verified-iran**: `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/verified-iran.txt` · **top 30, fastest** (30): `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/top.txt`
 <!-- VERIFIED:END -->
@@ -287,19 +287,19 @@ Last check 2027-01-01T17:28:20Z: 5000 servers tested through real sites (YouTube
 <!-- BUNDLES:START -->
 | Bundle | Configs | Link |
 |---|---|---|
-| **all** | 74606 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/all.txt` |
+| **all** | 75229 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/all.txt` |
 | **mini** | 100 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/mini.txt` |
 | **lite** | 300 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/lite.txt` |
 | **medium** | 1000 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/medium.txt` |
-| **vless** | 36711 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/vless.txt` |
-| **vmess** | 9603 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/vmess.txt` |
-| **trojan** | 9568 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/trojan.txt` |
-| **shadowsocks** | 15242 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/shadowsocks.txt` |
-| **hysteria2** | 2353 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/hysteria2.txt` |
-| **tuic** | 271 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/tuic.txt` |
-| **wireguard** | 631 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/wireguard.txt` |
-| **reality** | 13694 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/reality.txt` |
-| **tls** | 30180 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/tls.txt` |
+| **vless** | 36488 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/vless.txt` |
+| **vmess** | 9718 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/vmess.txt` |
+| **trojan** | 10491 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/trojan.txt` |
+| **shadowsocks** | 15076 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/shadowsocks.txt` |
+| **hysteria2** | 2365 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/hysteria2.txt` |
+| **tuic** | 273 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/tuic.txt` |
+| **wireguard** | 588 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/wireguard.txt` |
+| **reality** | 13695 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/reality.txt` |
+| **tls** | 30693 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/tls.txt` |
 | **best** | 2000 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/best.txt` |
 | **iran** | 3000 | `https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/iran.txt` |
 <!-- BUNDLES:END -->
