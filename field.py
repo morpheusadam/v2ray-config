@@ -259,8 +259,7 @@ def main():
             keys[k]["u"] = u
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     report = json.dumps({"v": 2, "ranAt": stamp, "where": "IR", "baselineKBs": round(base),
-                         "tested": len(todo), "ok": n_ok, "keys": keys}, separators=(",", ":"), sort_keys=True) + "
-"
+                         "tested": len(todo), "ok": n_ok, "keys": keys}, separators=(",", ":"), sort_keys=True) + "\n"
     print(f"field: {n_ok} of {len(todo)} open ports ({len(cand)} servers) opened YouTube from Iran, baseline {base:.0f} kB/s")
     import verify as V
     for _ in range(4 if a.push else 1):
