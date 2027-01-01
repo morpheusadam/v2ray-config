@@ -37,6 +37,11 @@ mixed = {"s:1": {"u": "s", "lastOk": ago(0), "ok": 9, "tag": "starlink"}, "r:1":
 assert [e["tierTag"] for e in N.build_top(mixed, [], t)] == ["relay", "starlink"]
 two = {k: {"u": k, "lastOk": ago(d), "ok": 1, "tag": "relay"} for k, d in (("new:1", 0), ("ir:1", 2))}
 assert [e["k"] for e in N.build_top(two, [], t, {"ir:1": {"ok": 1, "fail": 0}, "new:1": {"ok": 0, "fail": 1}})] == ["ir:1", "new:1"]
+# A Reality server that opened from Iran is published though the feed has no room for it; one that failed there is not.
+R = "vless://id@%s:443?security=reality&sni=www.apple.com&pbk=x&type=tcp"
+fld = {"9.9.9.1:443": {"ok": 2, "fail": 0, "u": R % "9.9.9.1"}, "9.9.9.2:443": {"ok": 0, "fail": 1, "u": R % "9.9.9.2"}}
+got = N.build_top({}, [{"u": "w", "k": "9.9.9.2:443", "s": 99, "tierTag": "reality"}, {"u": "q", "k": "q:1", "s": 99, "tierTag": "reality"}], t, fld)
+assert [(e["k"], e.get("ir")) for e in got] == [("9.9.9.1:443", True), ("q:1", None)], got
 import socket
 srv = socket.create_server(("127.0.0.1", 0)); p = srv.getsockname()[1]
 assert N.port_open(f"127.0.0.1:{p}", "vless://x"); srv.close()

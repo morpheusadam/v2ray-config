@@ -211,13 +211,20 @@ def build_top(archive: dict, feed: list[dict], t, field: dict | None = None) -> 
             rows.append({"u": archive[k]["u"], "k": k, "s": round(BASE[tag] - i * 0.3, 1),
                          "tier": 1, "tierTag": tag, "lastOk": archive[k]["lastOk"]})
     seen = {r["k"] for r in rows}
+    field = field or {}
+    # The feed keeps only a few of the servers that opened from Iran; here every one of them counts.
+    pool = {e["k"]: e for e in feed if V.field_factor(e["k"], field) > 0}
+    for k, f in field.items():
+        if isinstance(f, dict) and f.get("ok", 0) > 0 and f.get("u"):
+            tag = V.reach_of(V.split_key(k)[0], V.sni_of(f["u"]), *V.proto_of(f["u"]))[1]
+            pool[k] = {"lastOk": V.iso(t), **pool.get(k, {}), "u": f["u"], "k": k, "tierTag": tag, "ir": True,
+                       "s": 100 + 100 * V.field_rank(f)}
     for tag in ("cdn", "reality"):
-        picks = [e for e in feed if e.get("tierTag") == tag and e["k"] not in seen]
-        # ir = opened from inside Iran in the last field run
+        picks = [e for e in pool.values() if e.get("tierTag") == tag and e["k"] not in seen]
         picks.sort(key=lambda e: (not e.get("ir"), -e.get("s", 0)))
         for i, e in enumerate(picks[:CAPS[tag]]):
             rows.append({"u": e["u"], "k": e["k"], "s": round(BASE[tag] - i * 0.3, 1),
-                         "tier": 2, "tierTag": tag, "lastOk": e.get("lastOk")})
+                         "tier": 2, "tierTag": tag, "lastOk": e.get("lastOk"), **({"ir": True} if e.get("ir") else {})})
     return rows
 
 
