@@ -1,53 +1,53 @@
 {
  "v": 1,
- "updatedAt": "2027-01-01T23:51:06Z",
- "nextAt": "2027-01-02T02:51:06Z",
+ "updatedAt": "2027-01-02T06:26:43Z",
+ "nextAt": "2027-01-02T09:26:43Z",
  "ttlHours": 1440,
  "top": [
   {
-   "u": "vmess://eyJuZXQiOiAidGNwIiwgInNjeSI6ICJhdXRvIiwgInR5cGUiOiAibm9uZSIsICJwcyI6ICJb8J+HrvCfh7cgSVJdIFZNZXNzLXRjcCB8IHNyYzoweHJhZGlrYWwtYWxsIiwgImFkZCI6ICJ0YW5lbC5nYWZlZ2VwLmlyIiwgInBvcnQiOiA4MDgwLCAiaWQiOiAiYzc0MzAwNDktNjE2Zi00ZDA1LTgyN2QtOTZlYzhhMTI1ODQ2In0=",
+   "u": "vmess://eyJ2IjoiMiIsInBzIjoiREUg8J+HqfCfh6ogfCBAUmF5ZGlrYWx4IHwgMzk0OTQ5IiwiYWRkIjoidGFuZWwuZ2FmZWdlcC5pciIsInBvcnQiOiI4MDgwIiwiaWQiOiJmMTc5MjI1Mi0xZDE3LTQ2NjUtYTlkOC1iODk1MzhlZjJkYjciLCJhaWQiOiIwIiwic2N5IjoiYXV0byIsIm5ldCI6InRjcCIsInR5cGUiOiIiLCJ0bHMiOiIifQ==",
    "k": "tanel.gafegep.ir:8080",
    "s": 120.0,
    "tier": 1,
    "tierTag": "relay",
-   "lastOk": "2027-01-01T17:37:13Z"
+   "lastOk": "2027-01-02T06:26:43Z"
   },
   {
-   "u": "vless://08987aa6-86c6-402f-9046-5edc810c88b4@panel.eblisnet.ir:8080?encryption=none&fp=chrome&pbk=JJTJG50ajs-wiUPKsU-iSpmyq3hZ_p1v3pKSY53FHQ0&security=reality&sid=c420&sni=www.google.com&spx=%2F9b8200e8ec7349f&support-x25519mlkem768=true&type=tcp#4Jadi-5e187b7781",
-   "k": "panel.eblisnet.ir:8080",
+   "u": "vless://08987aa6-86c6-402f-9046-5edc810c88b4@176.117.107.2:8080?encryption=none&fp=chrome&pbk=JJTJG50ajs-wiUPKsU-iSpmyq3hZ_p1v3pKSY53FHQ0&security=reality&sid=c420&sni=www.google.com&spx=%2F9b8200e8ec7349f&support-x25519mlkem768=true&type=tcp#4Jadi-5e187b7781",
+   "k": "176.117.107.2:8080",
    "s": 119.7,
    "tier": 1,
    "tierTag": "relay",
    "lastOk": "2026-12-31T23:49:23Z"
   },
   {
-   "u": "vless://85443204-3ffb-4b46-8bee-c1c1125c5941@nl1.shemrongold.com:443?allowInsecure=1&encryption=none&flow=xtls-rprx-vision&fp=chrome&headerType=none&insecure=1&pbk=hmlIR-wKRjKr4fkO1DVyZqkAdARn3AWnl-CUxcOYGDo&security=reality&sid=f0c4279ba5770be1&sni=www.microsoft.com&spx=/&type=tcp#@Ariston_ch-895ms",
-   "k": "nl1.shemrongold.com:443",
+   "u": "vless://85443204-3ffb-4b46-8bee-c1c1125c5941@176.117.107.152:443?encryption=none&type=tcp&security=reality&headerType=none&sni=www.microsoft.com&fp=chrome&insecure=1&allowInsecure=1&pbk=hmlIR-wKRjKr4fkO1DVyZqkAdARn3AWnl-CUxcOYGDo&sid=f0c4279ba5770be1&spx=/&flow=xtls-rprx-vision#IR",
+   "k": "176.117.107.152:443",
    "s": 119.4,
    "tier": 1,
    "tierTag": "relay",
-   "lastOk": "2026-12-31T23:49:23Z"
+   "lastOk": "2027-01-02T06:26:43Z"
   },
   {
    "u": "vless://6cf23cdc-8797-473d-9fc6-634a76439cf9@212.16.92.54:443?encryption=none&security=tls&sni=mother-earth.fyi&fp=firefox&alpn=h2&type=xhttp&host=mother-earth.fyi&path=%2Fapi%2Fv1%2FuploadFile&mode=packet-up&extra=%7B%22xPaddingBytes%22%3A%22100-1000%22%2C%22xPaddingObfsMode%22%3Atrue%2C%22xPaddingKey%22%3A%22_dc%22%2C%22xPaddingPlacement%22%3A%22query%22%2C%22xPaddingMethod%22%3A%22tokenish%22%2C%22xmux%22%3A%7B%22maxConnections%22%3A%2232-64%22%2C%22cMaxReuseTimes%22%3A%2216-32%22%2C%22hMaxRequestTimes%22%3A%2230-60%22%2C%22hMaxReusableSecs%22%3A%2260-180%22%2C%22hKeepAlivePeriod%22%3A300%7D%7D#%5B%F0%9F%8C%90%20XX%5D%20VLESS-xhttp%20%7C%20src%3A0xradikal-all",
    "k": "212.16.92.54:443",
-   "s": 119.1,
-   "tier": 1,
-   "tierTag": "relay",
-   "lastOk": "2027-01-01T23:51:06Z"
-  },
-  {
-   "u": "ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTp3RWltYTZEX0F5dFladDJUamljTjFBaHlaRlRMYWVmYw@213.176.16.147:1080#%F0%9F%87%B3%F0%9F%87%B1%20The%20Netherlands%20%C2%B7%20Amsterdam%20%C2%B7%2044da4831",
-   "k": "213.176.16.147:1080",
    "s": 118.8,
    "tier": 1,
    "tierTag": "relay",
    "lastOk": "2027-01-01T23:51:06Z"
   },
   {
-   "u": "vmess://eyJ2IjogIjIiLCAicHMiOiAi8J+HqfCfh6og0JPQtdGA0LzQsNC90LjRjyAjOSB8IDg0NW1zIHwgMTYuMCBNYnBzIiwgImFkZCI6ICI5NC4xODQuMzkuMTgwIiwgInBvcnQiOiAiODA4MCIsICJpZCI6ICJkNjBiYzZhNi04M2Y4LTRjYTItOTIxZC0yNWMwMzE1MGYzNGEiLCAiYWlkIjogIjAiLCAic2N5IjogImF1dG8iLCAibmV0IjogInRjcCIsICJ0eXBlIjogIm5vbmUiLCAiaG9zdCI6ICIiLCAicGF0aCI6ICIiLCAidGxzIjogIiJ9",
-   "k": "94.184.39.180:8080",
+   "u": "ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTp3RWltYTZEX0F5dFladDJUamljTjFBaHlaRlRMYWVmYw==@213.176.16.147:1080#0088",
+   "k": "213.176.16.147:1080",
    "s": 118.5,
+   "tier": 1,
+   "tierTag": "relay",
+   "lastOk": "2027-01-01T23:51:06Z"
+  },
+  {
+   "u": "vmess://eyJhZGQiOiI5NC4xODQuMzkuMTgwIiwiYWlkIjoiMCIsImFscG4iOiIiLCJmcCI6IiIsImhvc3QiOiIiLCJpZCI6ImQ2MGJjNmE2LTgzZjgtNGNhMi05MjFkLTI1YzAzMTUwZjM0YSIsIm5ldCI6InRjcCIsInBhdGgiOiIiLCJwb3J0IjoiODA4MCIsInBzIjoi8J+HqvCfh7ogQWV0cmlzVlBOIiwic2N5IjoiYXV0byIsInNuaSI6IiIsInRscyI6IiIsInR5cGUiOiJub25lIiwidiI6IjIifQ==",
+   "k": "94.184.39.180:8080",
+   "s": 118.2,
    "tier": 1,
    "tierTag": "relay",
    "lastOk": "2027-01-01T23:51:06Z"
@@ -55,7 +55,7 @@
   {
    "u": "vmess://eyJ2IjoiMiIsInBzIjoi8J+HuvCfh7ggdC5tZS9WMnJheW5nVlBOIiwiYWRkIjoidXMuYy5kaWdpc3RvcmV0Zy5pciIsInBvcnQiOiI2MDYwIiwiaWQiOiJhY2QwZGY5ZC1jNjY2LTQwMzMtYTFiNi1mMmMxZmU4MmVkOWEiLCJhaWQiOiIwIiwic2N5IjoiYXV0byIsIm5ldCI6InRjcCIsInR5cGUiOiJub25lIiwiaG9zdCI6IiIsInBhdGgiOiIiLCJ0bHMiOiIiLCJzbmkiOiIiLCJhbHBuIjoiIiwiZnAiOiIiLCJpbnNlY3VyZSI6IiIsInBjcyI6IiIsInZjbiI6IiIsImVjaCI6IiIsInBxdiI6IiJ9",
    "k": "us.c.digistoretg.ir:6060",
-   "s": 118.2,
+   "s": 117.9,
    "tier": 1,
    "tierTag": "relay",
    "lastOk": "2027-01-01T21:32:39Z"
@@ -63,7 +63,7 @@
   {
    "u": "vmess://eyJhZGQiOiJnYi5jLmRpZ2lzdG9yZXRnLmlyIiwiYWlkIjoiMCIsImFscG4iOiIiLCJmcCI6IiIsImhvc3QiOiIiLCJpZCI6IjZiZDllN2FjLWRhZGUtNGE3Mi05ODJkLWQ5NjRkOGM4YzIyYyIsImluc2VjdXJlIjoiMCIsIm5ldCI6InRjcCIsInBhdGgiOiIiLCJwY3MiOiIiLCJwb3J0IjoiNjA2MCIsInBzIjoi8J+HrPCfh6cgVW5pdGVkIEtpbmdkb20sIE1vcnRsYWtlIHwgW0JMXSIsInNjeSI6ImF1dG8iLCJzbmkiOiIiLCJ0bHMiOiIiLCJ0eXBlIjoibm9uZSIsInYiOiIyIiwidmNuIjoiIn0=",
    "k": "gb.c.digistoretg.ir:6060",
-   "s": 117.9,
+   "s": 117.6,
    "tier": 1,
    "tierTag": "relay",
    "lastOk": "2027-01-01T21:32:39Z"
@@ -71,7 +71,7 @@
   {
    "u": "ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTphNV91cGxVQjhkTGplOXlWQXRidnVwRXl3SmFwTF9uSg@195.24.236.54:49787#%F0%9F%87%A9%F0%9F%87%AA+DE+%7C+freekeys.org+%7C+1800ms",
    "k": "195.24.236.54:49787",
-   "s": 117.6,
+   "s": 117.3,
    "tier": 1,
    "tierTag": "relay",
    "lastOk": "2026-12-31T13:11:29Z"
@@ -79,50 +79,42 @@
   {
    "u": "ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTphNV91cGxVQjhkTGplOXlWQXRidnVwRXl3SmFwTF9uSg@195.24.236.54:30399#%F0%9F%87%B3%F0%9F%87%B1%20%D0%9D%D0%B8%D0%B4%D0%B5%D1%80%D0%BB%D0%B0%D0%BD%D0%B4%D1%8B%20%232%20%7C%20276ms%20%7C%2014.0%20Mbps%20%7C%20%F0%9F%A4%96%20GPT",
    "k": "195.24.236.54:30399",
-   "s": 117.3,
-   "tier": 1,
-   "tierTag": "relay",
-   "lastOk": "2026-12-31T13:11:29Z"
-  },
-  {
-   "u": "vless://45c34f82-6b08-45a6-97f5-35d14d37ccd2@menu1.lezzattimel.ir:6950?mode=auto&path=%2F&security=reality&pbk=8V62XfzNYJwXlqohC2kJ7LKOj-anP94cIFSroSA_SiU&fp=chrome&type=xhttp&sni=aparat.com&sid=574c3f184f6035a3#%F0%9F%87%AA%F0%9F%87%BA%20AetrisVPN",
-   "k": "menu1.lezzattimel.ir:6950",
    "s": 117.0,
    "tier": 1,
    "tierTag": "relay",
    "lastOk": "2026-12-31T13:11:29Z"
   },
   {
-   "u": "ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTphNV91cGxVQjhkTGplOXlWQXRidnVwRXl3SmFwTF9uSg@Main.sorixety.zqpm.ir:30399#🇮🇷",
-   "k": "main.sorixety.zqpm.ir:30399",
+   "u": "vless://45c34f82-6b08-45a6-97f5-35d14d37ccd2@62.60.144.99:6950?mode=auto&path=%2F&security=reality&pbk=8V62XfzNYJwXlqohC2kJ7LKOj-anP94cIFSroSA_SiU&fp=chrome&type=xhttp&sni=aparat.com&sid=574c3f184f6035a3#%F0%9F%87%AA%F0%9F%87%BA%20AetrisVPN",
+   "k": "62.60.144.99:6950",
    "s": 116.7,
-   "tier": 1,
-   "tierTag": "relay",
-   "lastOk": "2027-01-01T23:36:50Z"
-  },
-  {
-   "u": "ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTphNV91cGxVQjhkTGplOXlWQXRidnVwRXl3SmFwTF9uSg@Main.sorixety.zqpm.ir:49787#🇮🇷",
-   "k": "main.sorixety.zqpm.ir:49787",
-   "s": 116.4,
-   "tier": 1,
-   "tierTag": "relay",
-   "lastOk": "2027-01-01T23:36:50Z"
-  },
-  {
-   "u": "vless://45c34f82-6b08-45a6-97f5-35d14d37ccd2@menu1.lezzattimel.ir:6950?mode=auto&path=%2F&security=reality&pbk=8V62XfzNYJwXlqohC2kJ7LKOj-anP94cIFSroSA_SiU&fp=chrome&type=xhttp&sni=aparat.com&sid=574c3f184f6035a3#%F0%9F%87%AA%F0%9F%87%BA%20AetrisVPN",
-   "k": "menu1.lezzattimel.ir:6950",
-   "s": 116.4,
    "tier": 1,
    "tierTag": "relay",
    "lastOk": "2027-01-01T21:32:39Z"
   },
   {
-   "u": "vless://e09c2ee4-ccec-47b9-fe5c-9d3a3de10a8a@kala.fortresshost.ir:443?type=xhttp&encryption=mlkem768x25519plus.native.0rtt.0Vh97j6xS7KWSt0KJUlPGDqvOnB6YEWo0xWQ3HQgYm4&path=%2FMeh%3Fdi%3D443&host=kala.fortresshost.ir&mode=auto&extra=%7B%22scMaxBufferedPosts%22%3A30%2C%22scMaxEachPostBytes%22%3A%221000000%22%2C%22scStreamUpServerSecs%22%3A%2220-80%22%2C%22xPaddingBytes%22%3A%22100-1000%22%2C%22scMinPostsIntervalMs%22%3A%2230%22%2C%22xmux%22%3A%7B%22maxConcurrency%22%3A%2216-32%22%2C%22hMaxRequestTimes%22%3A%22600-900%22%2C%22hMaxReusableSecs%22%3A%221800-3000%22%7D%7D&security=tls&fp=chrome&alpn=h2&sni=kala.fortresshost.ir#%F0%9F%87%A9%F0%9F%87%AA%20DE%20tls-0130",
-   "k": "kala.fortresshost.ir:443",
+   "u": "ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTphNV91cGxVQjhkTGplOXlWQXRidnVwRXl3SmFwTF9uSg@194.195.95.75:30399#🇮🇷",
+   "k": "194.195.95.75:30399",
+   "s": 116.4,
+   "tier": 1,
+   "tierTag": "relay",
+   "lastOk": "2027-01-01T07:07:00Z"
+  },
+  {
+   "u": "ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTphNV91cGxVQjhkTGplOXlWQXRidnVwRXl3SmFwTF9uSg@194.195.95.75:49787#🇮🇷",
+   "k": "194.195.95.75:49787",
+   "s": 116.1,
+   "tier": 1,
+   "tierTag": "relay",
+   "lastOk": "2027-01-01T07:07:00Z"
+  },
+  {
+   "u": "vless://e09c2ee4-ccec-47b9-fe5c-9d3a3de10a8a@91.107.247.173:443?type=xhttp&encryption=mlkem768x25519plus.native.0rtt.0Vh97j6xS7KWSt0KJUlPGDqvOnB6YEWo0xWQ3HQgYm4&path=%2FMeh%3Fdi%3D443&host=kala.fortresshost.ir&mode=auto&extra=%7B%22scMaxBufferedPosts%22%3A30%2C%22scMaxEachPostBytes%22%3A%221000000%22%2C%22scStreamUpServerSecs%22%3A%2220-80%22%2C%22xPaddingBytes%22%3A%22100-1000%22%2C%22scMinPostsIntervalMs%22%3A%2230%22%2C%22xmux%22%3A%7B%22maxConcurrency%22%3A%2216-32%22%2C%22hMaxRequestTimes%22%3A%22600-900%22%2C%22hMaxReusableSecs%22%3A%221800-3000%22%7D%7D&security=tls&fp=chrome&alpn=h2&sni=kala.fortresshost.ir#%F0%9F%87%A9%F0%9F%87%AA%20DE%20tls-0130",
+   "k": "91.107.247.173:443",
    "s": 60.0,
    "tier": 2,
    "tierTag": "cdn",
-   "lastOk": "2027-01-01T23:42:30Z",
+   "lastOk": "2027-01-02T06:19:14Z",
    "ir": true
   },
   {
@@ -131,7 +123,7 @@
    "s": 59.7,
    "tier": 2,
    "tierTag": "cdn",
-   "lastOk": "2027-01-01T23:51:06Z",
+   "lastOk": "2027-01-02T06:26:43Z",
    "ir": true
   },
   {
@@ -140,23 +132,15 @@
    "s": 59.4,
    "tier": 2,
    "tierTag": "cdn",
-   "lastOk": "2027-01-01T23:42:30Z"
+   "lastOk": "2027-01-02T06:19:14Z"
   },
   {
-   "u": "vless://90e2a611-00c9-48b5-b101-7e0fc7a77438@joyfuller-altruists.quick-cdn.net:443?encryption=none&security=tls&sni=joyfuller-altruists.quick-cdn.net&fp=chrome&type=ws&host=joyfuller-altruists.quick-cdn.net&path=%2Fws&insecure=0#%F0%9F%87%AF%F0%9F%87%B5%20%40happ_tmn",
-   "k": "joyfuller-altruists.quick-cdn.net:443",
+   "u": "vless://90e2a611-00c9-48b5-b101-7e0fc7a77438@151.101.21.242:443?encryption=none&security=tls&sni=barbered-mattocks.video-streams.org&fp=chrome&type=ws&host=barbered-mattocks.video-streams.org&path=%2Fws&insecure=0#%F0%9F%87%AF%F0%9F%87%B5%20%40happ_tmn",
+   "k": "151.101.21.242:443",
    "s": 59.1,
    "tier": 2,
    "tierTag": "cdn",
-   "lastOk": "2027-01-01T23:42:30Z"
-  },
-  {
-   "u": "vless://90e2a611-00c9-48b5-b101-7e0fc7a77438@barbered-mattocks.video-streams.org:443?encryption=none&security=tls&sni=barbered-mattocks.video-streams.org&fp=chrome&type=ws&host=barbered-mattocks.video-streams.org&path=%2Fws&insecure=0#%F0%9F%87%AF%F0%9F%87%B5%20%40happ_tmn",
-   "k": "barbered-mattocks.video-streams.org:443",
-   "s": 58.8,
-   "tier": 2,
-   "tierTag": "cdn",
-   "lastOk": "2027-01-01T23:42:30Z"
+   "lastOk": "2027-01-02T06:19:14Z"
   },
   {
    "u": "vless://525253ff-1c7d-4303-a11a-5de41ad00ae1@66.179.95.26:443?encryption=none&extra=%7B%22xmux%22:%7B%22hKeepAlivePeriod%22:0%2C%22hMaxReusableSecs%22:%221800-3000%22%2C%22maxConcurrency%22:%220%22%2C%22maxConnections%22:%223%22%7D%7D&fp=safari&host=us1.waspguard.ru&mode=auto&path=/api/geo/hjgkhjgkhjgk&pbk=HNG3LMuumgm0WC7-8cvvQseY0Iz-1jyQfY_S1RMEsw8&security=reality&sid=ae15116a1fb99374&sni=us1.waspguard.ru&type=xhttp#@Ariston_ch-280ms",
@@ -164,7 +148,7 @@
    "s": 40.0,
    "tier": 2,
    "tierTag": "reality",
-   "lastOk": "2027-01-01T23:42:30Z",
+   "lastOk": "2027-01-02T06:19:14Z",
    "ir": true
   },
   {
@@ -173,7 +157,7 @@
    "s": 39.7,
    "tier": 2,
    "tierTag": "reality",
-   "lastOk": "2027-01-01T23:42:30Z",
+   "lastOk": "2027-01-02T06:19:14Z",
    "ir": true
   },
   {
@@ -182,7 +166,7 @@
    "s": 39.4,
    "tier": 2,
    "tierTag": "reality",
-   "lastOk": "2027-01-01T23:42:30Z",
+   "lastOk": "2027-01-02T06:19:14Z",
    "ir": true
   },
   {
@@ -191,7 +175,7 @@
    "s": 39.1,
    "tier": 2,
    "tierTag": "reality",
-   "lastOk": "2027-01-01T23:42:30Z",
+   "lastOk": "2027-01-02T06:19:14Z",
    "ir": true
   },
   {
@@ -200,7 +184,7 @@
    "s": 38.8,
    "tier": 2,
    "tierTag": "reality",
-   "lastOk": "2027-01-01T23:51:06Z",
+   "lastOk": "2027-01-02T06:26:43Z",
    "ir": true
   },
   {
@@ -209,16 +193,16 @@
    "s": 38.5,
    "tier": 2,
    "tierTag": "reality",
-   "lastOk": "2027-01-01T23:51:06Z",
+   "lastOk": "2027-01-02T06:26:43Z",
    "ir": true
   },
   {
-   "u": "vless://67289a8d-0af5-40cb-84ba-8574bf65650e@de-tube-03.wl-hub.stre4m.net:443?&security=reality&flow=xtls-rprx-vision&pbk=SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc&fp=chrome&sni=mother-earth.fyi&type=tcp&headerType=none&host=de-tube-03.wl-hub.stre4m.net&path=%2F#%F0%9F%87%A9%F0%9F%87%AA%20DE%20reality-0149",
-   "k": "de-tube-03.wl-hub.stre4m.net:443",
+   "u": "vless://67289a8d-0af5-40cb-84ba-8574bf65650e@104.224.47.158:443?&security=reality&flow=xtls-rprx-vision&pbk=SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc&fp=chrome&sni=mother-earth.fyi&type=tcp&headerType=none&host=de-tube-03.wl-hub.stre4m.net&path=%2F#%F0%9F%87%A9%F0%9F%87%AA%20DE%20reality-0149",
+   "k": "104.224.47.158:443",
    "s": 38.2,
    "tier": 2,
    "tierTag": "reality",
-   "lastOk": "2027-01-01T23:51:06Z",
+   "lastOk": "2027-01-02T06:26:43Z",
    "ir": true
   },
   {
@@ -227,7 +211,7 @@
    "s": 37.9,
    "tier": 2,
    "tierTag": "reality",
-   "lastOk": "2027-01-01T23:51:06Z",
+   "lastOk": "2027-01-02T06:26:43Z",
    "ir": true
   },
   {
@@ -236,7 +220,7 @@
    "s": 37.6,
    "tier": 2,
    "tierTag": "reality",
-   "lastOk": "2027-01-01T23:51:06Z",
+   "lastOk": "2027-01-02T06:26:43Z",
    "ir": true
   },
   {
@@ -245,7 +229,7 @@
    "s": 37.3,
    "tier": 2,
    "tierTag": "reality",
-   "lastOk": "2027-01-01T23:51:06Z",
+   "lastOk": "2027-01-02T06:26:43Z",
    "ir": true
   },
   {
@@ -254,7 +238,7 @@
    "s": 37.0,
    "tier": 2,
    "tierTag": "reality",
-   "lastOk": "2027-01-01T23:51:06Z",
+   "lastOk": "2027-01-02T06:26:43Z",
    "ir": true
   },
   {
@@ -263,7 +247,7 @@
    "s": 36.7,
    "tier": 2,
    "tierTag": "reality",
-   "lastOk": "2027-01-01T23:51:06Z",
+   "lastOk": "2027-01-02T06:26:43Z",
    "ir": true
   },
   {
@@ -272,7 +256,7 @@
    "s": 36.4,
    "tier": 2,
    "tierTag": "reality",
-   "lastOk": "2027-01-01T23:51:06Z",
+   "lastOk": "2027-01-02T06:26:43Z",
    "ir": true
   },
   {
@@ -281,7 +265,7 @@
    "s": 36.1,
    "tier": 2,
    "tierTag": "reality",
-   "lastOk": "2027-01-01T23:51:06Z",
+   "lastOk": "2027-01-02T06:26:43Z",
    "ir": true
   },
   {
@@ -290,7 +274,7 @@
    "s": 35.8,
    "tier": 2,
    "tierTag": "reality",
-   "lastOk": "2027-01-01T23:51:06Z",
+   "lastOk": "2027-01-02T06:26:43Z",
    "ir": true
   },
   {
@@ -299,7 +283,7 @@
    "s": 35.5,
    "tier": 2,
    "tierTag": "reality",
-   "lastOk": "2027-01-01T23:51:06Z",
+   "lastOk": "2027-01-02T06:26:43Z",
    "ir": true
   },
   {
@@ -308,7 +292,7 @@
    "s": 35.2,
    "tier": 2,
    "tierTag": "reality",
-   "lastOk": "2027-01-01T23:51:06Z",
+   "lastOk": "2027-01-02T06:26:43Z",
    "ir": true
   },
   {
@@ -317,7 +301,7 @@
    "s": 34.9,
    "tier": 2,
    "tierTag": "reality",
-   "lastOk": "2027-01-01T23:51:06Z",
+   "lastOk": "2027-01-02T06:26:43Z",
    "ir": true
   },
   {
@@ -326,7 +310,7 @@
    "s": 34.6,
    "tier": 2,
    "tierTag": "reality",
-   "lastOk": "2027-01-01T23:51:06Z",
+   "lastOk": "2027-01-02T06:26:43Z",
    "ir": true
   },
   {
@@ -335,7 +319,7 @@
    "s": 34.3,
    "tier": 2,
    "tierTag": "reality",
-   "lastOk": "2027-01-01T23:51:06Z",
+   "lastOk": "2027-01-02T06:26:43Z",
    "ir": true
   },
   {
@@ -344,7 +328,7 @@
    "s": 34.0,
    "tier": 2,
    "tierTag": "reality",
-   "lastOk": "2027-01-01T23:51:06Z",
+   "lastOk": "2027-01-02T06:26:43Z",
    "ir": true
   },
   {
@@ -353,71 +337,71 @@
    "s": 33.7,
    "tier": 2,
    "tierTag": "reality",
-   "lastOk": "2027-01-01T23:42:30Z"
+   "lastOk": "2027-01-02T06:19:14Z"
+  },
+  {
+   "u": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@173.232.201.16:52014?security=reality&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&sid=d4b7e8c1a9f2b3e5&fp=random&sni=cloudflare.com&flow=xtls-rprx-vision&type=tcp#%F0%9F%87%BA%F0%9F%87%B8%20%5B221.8ms%20%2B%2F-4ms%5D%20vless-2212588338",
+   "k": "173.232.201.16:52014",
+   "s": 33.4,
+   "tier": 2,
+   "tierTag": "reality",
+   "lastOk": "2027-01-02T06:19:14Z"
+  },
+  {
+   "u": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@173.232.201.25:52014?flow=xtls-rprx-vision&fp=chrome&path=%2F&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&security=reality&sid=d4b7e8c1a9f2b3e5&sni=cloudflare.com&type=tcp#4Kian-8a11323087",
+   "k": "173.232.201.25:52014",
+   "s": 33.1,
+   "tier": 2,
+   "tierTag": "reality",
+   "lastOk": "2027-01-02T06:19:14Z"
+  },
+  {
+   "u": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@45.86.50.7:52014?security=reality&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&sid=d4b7e8c1a9f2b3e5&fp=random&sni=cloudflare.com&flow=xtls-rprx-vision&type=tcp#%F0%9F%87%BA%F0%9F%87%B8%20%5B232.7ms%20%2B%2F-2ms%5D%20vless-2199419168",
+   "k": "45.86.50.7:52014",
+   "s": 32.8,
+   "tier": 2,
+   "tierTag": "reality",
+   "lastOk": "2027-01-02T06:19:14Z"
   },
   {
    "u": "vless://308e77f3-497c-44e9-bdd7-fef91bde53ac@82.148.230.249:443?flow=xtls-rprx-vision&fp=chrome&pbk=zn1jAkO7M5Uxt0efmijQMBlhYEdiWbI-q-r98hn39U8&security=reality&sid=ae003b493b7cb759&sni=www.apple.com&type=tcp&encryption=none#🇺🇸",
    "k": "82.148.230.249:443",
-   "s": 33.4,
-   "tier": 2,
-   "tierTag": "reality",
-   "lastOk": "2027-01-01T23:42:30Z"
-  },
-  {
-   "u": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@173.232.182.124:52014?security=reality&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&sid=d4b7e8c1a9f2b3e5&fp=chrome&sni=cloudflare.com&flow=xtls-rprx-vision&type=tcp#%F0%9F%87%BA%F0%9F%87%B8%20%5B341.8ms%20%2B%2F-1ms%5D%20vless-2198262152",
-   "k": "173.232.182.124:52014",
-   "s": 33.1,
-   "tier": 2,
-   "tierTag": "reality",
-   "lastOk": "2027-01-01T23:42:30Z"
-  },
-  {
-   "u": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@173.232.182.43:52014?security=reality&type=tcp&sni=cloudflare.com&fp=random&flow=xtls-rprx-vision&sid=d4b7e8c1a9f2b3e5&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s#%5Bsource-claimed%5D%20%5Bsocket%3Apassed%5D%20%5B%F0%9F%87%BA%F0%9F%87%B8%20US%5D%20VLESS-Reality%20%7C%20src%3A0xradikal-all%20%7C%2053ms",
-   "k": "173.232.182.43:52014",
-   "s": 32.8,
-   "tier": 2,
-   "tierTag": "reality",
-   "lastOk": "2027-01-01T23:42:30Z"
-  },
-  {
-   "u": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@173.249.164.34:52014?flow=xtls-rprx-vision&fp=firefox&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&security=reality&sid=d4b7e8c1a9f2b3e5&sni=cloudflare.com&type=tcp#%5Bsource-claimed%5D%20%5Bsocket%3Apassed%5D%20%5B%F0%9F%87%BA%F0%9F%87%B8%20US%5D%20VLESS-Reality%20%7C%20src%3A0xradikal-all%20%7C%2056ms",
-   "k": "173.249.164.34:52014",
    "s": 32.5,
    "tier": 2,
    "tierTag": "reality",
-   "lastOk": "2027-01-01T23:42:30Z"
+   "lastOk": "2027-01-02T06:19:14Z"
   },
   {
-   "u": "vless://cdb5ab76-8610-45d9-b22d-dbb351e2b135@5.161.29.23:443?flow=xtls-rprx-vision&fp=firefox&pbk=IYPQm99cxRVVB_mrSBDHwfcuuCLBN0VtBmVf7Ad8Gjk&security=reality&sid=f79125b987dc2e81&sni=www.python.org&type=tcp#b31a6f04",
-   "k": "5.161.29.23:443",
+   "u": "vless://a061d5a3-c962-4d05-978d-b3e14d667165@15.204.73.189:443?fp=random&pbk=_dEVhyu4A7XiGfGIjw_OmIHQSGQOC1RkjqFGI1yinRc&security=reality&sid=c9&sni=hive.codes&type=tcp#vless-2215356613",
+   "k": "15.204.73.189:443",
    "s": 32.2,
    "tier": 2,
    "tierTag": "reality",
-   "lastOk": "2027-01-01T23:42:30Z"
+   "lastOk": "2027-01-02T06:19:14Z"
+  },
+  {
+   "u": "vless://46eb36a9-1ac0-4127-9c62-671c55e6f3da@15.204.73.189:80?fp=firefox&pbk=eNKogugQcLeYNThGzdlaD07Gc1aYyxnOUBRCAy6kaxs&security=reality&sid=badc3dc14ab0&sni=journalofbigdata.springeropen.com&type=tcp#%40yudievilla%20%F0%9F%87%BA%F0%9F%87%B8%20US-359",
+   "k": "15.204.73.189:80",
+   "s": 31.9,
+   "tier": 2,
+   "tierTag": "reality",
+   "lastOk": "2027-01-02T06:19:14Z"
   },
   {
    "u": "vless://052ff513-0ecd-42cd-b724-190fb42c67b4@23.238.110.6:443?security=reality&pbk=1_CSS7nA3U8kSSv58ByLZ00QiWviEabgHdH6KpjwBTs&sid=b53f8b8c&fp=chrome&sni=apple.com&flow=xtls-rprx-vision&type=tcp#%F0%9F%87%BA%F0%9F%87%B8%20%5B214.9ms%20%2B%2F-1ms%5D%20vless-2168930165",
    "k": "23.238.110.6:443",
-   "s": 31.9,
-   "tier": 2,
-   "tierTag": "reality",
-   "lastOk": "2027-01-01T23:42:30Z"
-  },
-  {
-   "u": "vless://d2147855-9cea-445e-9e04-16e29f5cdbdb@5.161.16.83:443?fp=chrome&pbk=LnZaCOjY8aYSxSHKUiXzZ7gOZPbl4QqDFsJ9KELcQC4&security=reality&sid=bec997b2f7&sni=www.oracle.com&type=tcp#98a6a588",
-   "k": "5.161.16.83:443",
    "s": 31.6,
    "tier": 2,
    "tierTag": "reality",
-   "lastOk": "2027-01-01T23:42:30Z"
+   "lastOk": "2027-01-02T06:19:14Z"
   },
   {
-   "u": "vless://65cce62b-c419-4c6b-9471-7f909217ac49@34.31.250.243:49202?security=reality&type=raw&packetEncoding=xudp&sni=apple.com&fp=chrome&flow=xtls-rprx-vision&sid=404101ae&pbk=2oShGm2uYyfEGfUYqWTrtH8XFVga6Q5K2COdR0GyXWI#%F0%9F%87%BA%F0%9F%87%B8%20USA-Vless-%5B%40BS1388%5D%20%2384",
-   "k": "34.31.250.243:49202",
+   "u": "vless://cdb5ab76-8610-45d9-b22d-dbb351e2b135@5.161.29.23:443?flow=xtls-rprx-vision&fp=firefox&pbk=IYPQm99cxRVVB_mrSBDHwfcuuCLBN0VtBmVf7Ad8Gjk&security=reality&sid=f79125b987dc2e81&sni=www.python.org&type=tcp#b31a6f04",
+   "k": "5.161.29.23:443",
    "s": 31.3,
    "tier": 2,
    "tierTag": "reality",
-   "lastOk": "2027-01-01T23:42:30Z"
+   "lastOk": "2027-01-02T06:19:14Z"
   }
  ],
  "families": {},

@@ -1,6 +1,6 @@
 # format: v1
-# top — 30 configs, generated 2027-01-01T23:42:32Z by harvest.py
-# The 30 fastest servers that opened real sites at 2027-01-01T23:42:30Z, best first. Refreshed every 3 hours.
+# top — 30 configs, generated 2027-01-02T06:19:15Z by harvest.py
+# The 30 fastest servers that opened real sites at 2027-01-02T06:19:14Z, best first. Refreshed every 3 hours.
 # Built from sources this project fetched, decoded and scored itself.
 # https://github.com/morpheusadam/v2ray-config
 
