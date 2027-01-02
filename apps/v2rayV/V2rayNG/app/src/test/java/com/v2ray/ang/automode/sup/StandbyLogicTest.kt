@@ -77,4 +77,13 @@ class StandbyLogicTest {
         assertTrue(StandbyLogic.withinBudget(true, 2_000_000))
         assertFalse(StandbyLogic.withinBudget(true, 2_800_000))
     }
+
+    @Test
+    fun ownServersComeFirstAlsoBlockedOrNextToTheLiveOne() {
+        fun c(g: String, tier: Int, subnet: String?, blocked: Boolean = false) =
+            StandbyCand(guid = g, fp = g, tier = tier, score = 0.0, subnet = subnet, demoted = false, blocked = blocked)
+        val all = listOf(c("gold", 0, "2.2.2"), c("near", 0, "1.1.1"), c("mine", 2, "1.1.1", blocked = true))
+        assertEquals(listOf("mine", "gold"), StandbyLogic.order(all, "live", "live", "1.1.1", emptySet(), setOf("mine")).map { it.guid })
+        assertEquals(listOf("gold"), StandbyLogic.order(all, "live", "live", "1.1.1", emptySet()).map { it.guid })
+    }
 }

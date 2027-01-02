@@ -130,19 +130,6 @@ class MainViewModel(
     @Volatile
     private var pendingAutoConnect: Boolean = false
 
-    /**
-     * The unmeasured server this run connected on to end the wait, while the tunnel is still
-     * running it. Null for a connection the user made themselves, which a background refresh
-     * must never tear down.
-     *
-     * The guid is held rather than a flag so the later measured winner can be compared
-     * against it directly. Comparing against the selected guid instead would race: the run
-     * writes its choice to the shared store before announcing it, so by the time the message
-     * arrives the selection can already be the new one.
-     */
-    @Volatile
-    private var provisionalGuid: String? = null
-
     private val initialPageReady = CompletableDeferred<Unit>()
 
     // ---------- Service events ----------
@@ -197,9 +184,6 @@ class MainViewModel(
             }
 
             MainServiceEvent.StateStopSuccess -> {
-                // The tunnel this run put up is gone, so there is nothing left for a
-                // measured server to replace.
-                provisionalGuid = null
                 endTunnelStart()
                 updateRunningState(false)
             }
@@ -233,6 +217,8 @@ class MainViewModel(
             is MainServiceEvent.AutoModeProgress -> {
                 // The run is winding down after the user stopped it; the screen already says so.
                 if (cancelling) return
+                // A screen opened during the run learns here that it ends in a connection.
+                if (event.running && event.connect && !uiState.value.isRunning) pendingAutoConnect = true
                 _uiState.update {
                     it.copy(
                         autoMode = AutoModeProgress(
@@ -294,30 +280,13 @@ class MainViewModel(
                 if (pendingAutoConnect && !cancelling && !uiState.value.isRunning) {
                     pendingAutoConnect = false
                     beginTunnelStart()
-                    provisionalGuid = event.guid
-                    dataSource.startTunnel(event.guid)
                     startPostConnectWatch(event.guid)
                 }
                 refreshSelectedGuid()
             }
 
+            // The run service itself moves the tunnel it started to the better server.
             is MainServiceEvent.AutoModeUpgrade -> {
-                // The run connected on the first server that worked so the user did not sit
-                // through the measuring. This is the measured replacement for it.
-                //
-                // Two conditions, both load-bearing. The tunnel has to be one this run put
-                // up, because the same run refreshes the reserve underneath connections the
-                // user made themselves and those must not be torn down. And it has to be a
-                // different server: the provisional pick goes into the speed test like any
-                // other, so the ordinary outcome is that it turns out fine and wins its own
-                // slot, and restarting then would drop every open connection to install the
-                // server already running.
-                val running = provisionalGuid
-                provisionalGuid = null
-
-                if (running != null && running != event.guid && uiState.value.isRunning) {
-                    dataSource.restartTunnel(event.guid)
-                }
                 refreshSelectedGuid()
             }
 
@@ -331,9 +300,6 @@ class MainViewModel(
                     }
                 }
                 pendingAutoConnect = false
-                // Scoped to the run that made the provisional connection. Left set, it would
-                // let some later refresh restart a tunnel it had nothing to do with.
-                provisionalGuid = null
                 _uiState.update {
                     it.copy(
                         autoMode = AutoModeProgress(),
@@ -427,6 +393,7 @@ class MainViewModel(
                 dataSource.initAssets()
                 dataSource.syncSubscriptions()
                 dataSource.scheduleAutoModeRefresh()
+                dataSource.queryAutoMode() // a run may be going on since before this screen
                 refreshMeasuredSpeeds()
                 refreshNotice()
             } catch (cancelled: CancellationException) {
@@ -1216,11 +1183,7 @@ class MainViewModel(
     fun trashSummary(): String = com.v2ray.ang.automode.ZombieGuard.trashSummary()
 
     fun connectViaAutoMode() {
-        if (uiState.value.autoMode.running) {
-            // A run is already in flight; just arm the connection for when it reports one.
-            pendingAutoConnect = true
-            return
-        }
+        // Also while a run is in flight: a press always starts afresh.
         pendingAutoConnect = true
         startAutoModeRun(recheckFirst = true)
     }
@@ -1270,7 +1233,7 @@ class MainViewModel(
         viewModelScope.launch(ioDispatcher) {
             // Ping tests and a run would fight over the same cores and the same radio.
             dataSource.cancelAllPing()
-            dataSource.startAutoMode(recheckFirst)
+            dataSource.startAutoMode(recheckFirst, pendingAutoConnect)
             watchAutoModeRun()
         }
     }

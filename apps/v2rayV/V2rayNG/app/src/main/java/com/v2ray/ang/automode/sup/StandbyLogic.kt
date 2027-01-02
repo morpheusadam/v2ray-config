@@ -48,14 +48,15 @@ object StandbyLogic {
 
     /**
      * Candidates in switch order: never the live guid or fingerprint, never blocked, never the same
-     * /24 as the live server, never in [skip]; demoted last, then tier, then score.
+     * /24 as the live server, never in [skip]; demoted last, then tier, then score. The user's [own] servers come
+     * before all others, also blocked ones and those next to the live server.
      */
-    fun order(cands: List<StandbyCand>, liveGuid: String?, liveFp: String?, liveSubnet: String?, skip: Set<String>): List<StandbyCand> =
+    fun order(cands: List<StandbyCand>, liveGuid: String?, liveFp: String?, liveSubnet: String?, skip: Set<String>, own: Set<String> = emptySet()): List<StandbyCand> =
         cands.asSequence()
             .filter { it.guid != liveGuid && (liveFp == null || it.fp != liveFp) }
-            .filter { !it.blocked && it.guid !in skip }
-            .filter { liveSubnet == null || it.subnet == null || it.subnet != liveSubnet }
-            .sortedWith(compareBy<StandbyCand> { it.demoted }.thenBy { it.tier }.thenByDescending { it.score })
+            .filter { (!it.blocked || it.guid in own) && it.guid !in skip }
+            .filter { liveSubnet == null || it.guid in own || it.subnet == null || it.subnet != liveSubnet }
+            .sortedWith(compareBy<StandbyCand> { it.guid !in own }.thenBy { it.demoted }.thenBy { it.tier }.thenByDescending { it.score })
             .toList()
 
     /** Best candidate to verify next (head of [order]). */

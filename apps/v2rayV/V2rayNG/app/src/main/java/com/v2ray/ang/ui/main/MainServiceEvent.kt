@@ -15,6 +15,7 @@ sealed class MainServiceEvent {
         val message: String,
         val remainingMillis: Long,
         val stage: String,
+        val connect: Boolean,
     ) : MainServiceEvent()
     data class AutoModeFinish(val message: String) : MainServiceEvent()
 

@@ -640,6 +640,10 @@
     <string name="stage_rechecking">تست دوبارهٔ سرور قبلی</string>
     <string name="stage_measuring">سنجش سرعت اینترنت شما</string>
     <string name="stage_routing">پیدا کردن مسیر</string>
+    <string name="stage_no_internet">این گوشی اینترنت ندارد. منتظر برگشتش هستم…</string>
+    <string name="stage_no_route">فعلاً فقط سایت‌های ایرانی باز می‌شوند. باز هم تلاش می‌کنم…</string>
+    <string name="stage_no_answer">هنوز سروری جواب نداده. باز هم تلاش می‌کنم…</string>
+    <string name="stage_next_try">تلاش بعدی تا %1$d ثانیهٔ دیگر</string>
     <string name="stage_fetching">دریافت فهرست سرورها</string>
     <string name="stage_importing">خواندن سرورها</string>
     <string name="stage_probing">بررسی سرورهای پاسخ‌گو</string>

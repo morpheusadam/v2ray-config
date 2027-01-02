@@ -67,6 +67,8 @@ class AutoModeEngine(
     private val context: Context,
     private val onProgress: (String) -> Unit = {},
     private val onEstimate: (Long) -> Unit = {},
+    /** The user waits for a connection: keep trying until there is one. */
+    private val keepTrying: Boolean = false,
     /** Which stage the run has reached, for the timeline on the dashboard. */
     private val onStage: (AutoModeStage) -> Unit = {},
     /**
@@ -128,6 +130,7 @@ class AutoModeEngine(
          * so it is the one that defers.
          */
         private val runInFlight = AtomicBoolean(false)
+        @Volatile private var owner: Any? = null
 
         /** Whether a run is happening right now, for anything that must not overlap one. */
         fun isRunInFlight(): Boolean = runInFlight.get()
@@ -229,10 +232,18 @@ class AutoModeEngine(
         /** From the tap: a cut with no way out is said by then. */
         private const val VERDICT_MS = 9_000L
         private const val CUT_SAVED_MAX = 60
-        private const val RETRY_FIRST_MS = 30_000L
-        private const val RETRY_MAX_MS 
-= 300_000L
+        private const val RETRY_FIRST_MS = 5_000L
+        private const val RETRY_MAX_MS = 60_000L
+        private const val LINE_ASK_MS = 5_000L
+        /** Own servers get the line to themselves for this long before the published list joins. */
+        private const val OWN_FIRST_MS = 2_500L
+        /** A stage that takes longer ends the attempt, as long as nothing is connected. */
+        private const val STAGE_MS = 90_000L
+        private const val ROUTE_MS = 25_000L
+        private const val OWN_AGAIN_S = 4
         private const val RETRY_FOR_MS = 3 * 3_600_000L
+        const val NO_INTERNET = "This phone has no internet right now: not even Iranian sites answer. Waiting for it; leave this on."
+        const val NO_ANSWER = "No server answered in time. Tap to try again."
         const val NO_WAY_OUT = "No way out right now: this line reaches nothing outside Iran. Still trying; leave this on."
         /** The hunt for a public proxy floods a weak line, so the race gets this long to make it unnecessary. */
         private const val HUNT_WAIT_MS = 10_000L
@@ -260,8 +271,11 @@ class AutoModeEngine(
         closeStage()
         currentStage = stage
         currentStageNanos = System.nanoTime()
-        onStage(stage)
+        stageSince = currentStageNanos
+        if (!quiet) showStage(stage)
     }
+
+    private fun showStage(stage: AutoModeStage) { if (!isStopped()) onStage(stage) }
 
     private fun closeStage() {
         val stage = currentStage ?: return
@@ -304,19 +318,74 @@ class AutoModeEngine(
         NationalFeed.refreshAsync(context)
         val giveUp = System.currentTimeMillis() + RETRY_FOR_MS
         var wait = RETRY_FIRST_MS
+        val network = { RunPolicy.networkKey(context) }
         while (true) {
-            val result = runOnce()
-            if (result.success || isStopped() || !lineCut || System.currentTimeMillis() > giveUp) return result
-            report(NO_WAY_OUT)
-            val until = System.currentTimeMillis() + wait
-            while (System.currentTimeMillis() < until && !isStopped()) kotlinx.coroutines.delay(500)
+            var result = AutoModeRunResult(success = false, message = NO_INTERNET)
+            if (network() == null) {
+                lineCut = true
+                noInternet = true
+            } else {
+                stageSince = System.nanoTime()
+                val (end, value) = RunPolicy.attempt(::isLive, ::isStopped, network, ::stageOverdue) { runOnce() }
+                LogUtil.i(AppConfig.TAG, "AutoMode: attempt ended: $end, connected=${isLive()}")
+                if (end != RunPolicy.End.DONE) release()
+                result = value ?: AutoModeRunResult(success = wentLive, topCount = if (wentLive) 1 else 0, message = if (wentLive) "Connected." else NO_ANSWER)
+                if (result.success || wentLive || isStopped()) return result
+                if (end == RunPolicy.End.NETWORK) { nextAttempt(); wait = RETRY_FIRST_MS; continue }
+            }
+            // A run nobody waits for (the schedule) tries once.
+            if (!keepTrying || isStopped() || System.currentTimeMillis() > giveUp) return result
+            val offline = noInternet
+            report(if (offline) NO_INTERNET else if (lineCut) NO_WAY_OUT else NO_ANSWER)
+            onEstimate(0)
+            showStage(if (offline) AutoModeStage.NO_INTERNET else if (lineCut) AutoModeStage.NO_ROUTE else AutoModeStage.NO_ANSWER)
+            // Without any internet no server can answer: only the line is asked, and no server until it is back.
+            val own = ownServers()
+            RunPolicy.waitForLine(
+                // Also offline the servers get a try every minute: the look at the line may be wrong.
+                if (offline) RETRY_MAX_MS else wait, LINE_ASK_MS, ::isStopped, network,
+                changed = { ownServers() != own }, onSecond = { left -> if (!offline) onEstimate(left) },
+            ) {
+                withContext(Dispatchers.IO) {
+                    if (offline) NetworkStateProbe.detect(context).state.also { NationalEnv.saveState(it) } != NetworkState.TOTAL
+                    else lineCut && NetworkStateProbe.plainOpens(context)
+                }
+            }
+            onEstimate(0)
             if (isStopped()) return result
-            wait = (wait * 2).coerceAtMost(RETRY_MAX_MS)
-            lineCut = false
-            quiet = false
-            viaTunnel = null
-            cutOff = kotlinx.coroutines.CompletableDeferred()
+            wait = if (offline) RETRY_FIRST_MS else (wait * 2).coerceAtMost(RETRY_MAX_MS)
+            nextAttempt()
         }
+    }
+
+    /** The user's own servers as they are now: a new or edited one changes this. */
+    private fun ownServers(): Map<String, ProfileItem> = manualConfigs().associate { it.guid to it.profile }
+
+    @Volatile private var stageSince = System.nanoTime()
+    private fun stageOverdue(): Boolean = (System.nanoTime() - stageSince) / 1_000_000 > STAGE_MS
+
+    private fun nextAttempt() {
+        lineCut = false
+        noInternet = false
+        quiet = false
+        viaTunnel = null
+        cutOff = kotlinx.coroutines.CompletableDeferred()
+    }
+
+    /** Set once a server went live in this run; nothing may restart the search after that. */
+    @Volatile private var wentLive = false
+    private fun isLive(): Boolean = wentLive
+
+    /** Not even Iranian sites answer: the phone itself is offline (no data, blocked SIM). */
+    @Volatile private var noInternet = false
+    /** Marks the attempt that owns the shared state; one that was left behind must not clean up after its successor. */
+    @Volatile private var ticket = Any()
+
+    private fun release() {
+        if (owner !== ticket) return
+        owner = null
+        runInFlight.set(false)
+        CoreNativeManager.limitDials(0)
     }
 
     /** One run; a cut line that gave no server ends it early, instead of after every download has timed out. */
@@ -327,7 +396,7 @@ class AutoModeEngine(
             job.await()
         } catch (e: CancellationException) {
             if (!cutOff.isCompleted) throw e
-            viaTunnel ?: AutoModeRunResult(success = false, message = NO_WAY_OUT)
+            viaTunnel ?: AutoModeRunResult(success = false, message = if (noInternet) NO_INTERNET else NO_WAY_OUT)
         } finally {
             cut.cancel()
         }
@@ -369,7 +438,9 @@ class AutoModeEngine(
         LogUtil.i(AppConfig.TAG, "AutoMode: line is cut: $state")
         if (connected.get()) { endOnLive(fc); return }
         if (state == NetworkState.TOTAL) {
-            report("This line has no internet at all right now.")
+            noInternet = true
+            report(NO_INTERNET)
+            showStage(AutoModeStage.NO_INTERNET)
             quiet = true
             cutOff.complete(Unit)
             return
@@ -384,14 +455,14 @@ class AutoModeEngine(
             }
             val verdict = launch {
                 waitUntil(start + VERDICT_MS)
-                if (!done()) { report(NO_WAY_OUT); quiet = true }
+                if (!done()) { report(NO_WAY_OUT); showStage(AutoModeStage.NO_ROUTE); quiet = true }
             }
             val tunnel = launch(Dispatchers.IO) {
                 val win = try { NationalRunner.tunnel(context, state, ::report) } catch (e: CancellationException) { throw e } catch (e: Exception) {
                     LogUtil.i(AppConfig.TAG, "AutoMode: national tunnel stage failed: ${e.message}")
                     null
                 } ?: return@launch
-                if (connected.compareAndSet(false, true)) quiet = false else return@launch
+                if (connected.compareAndSet(false, true)) { quiet = false; wentLive = true } else return@launch
                 viaTunnel = publishNational(win)
                 if (viaTunnel?.success == true) fc.liveAt = System.currentTimeMillis() // ends the race like any other win
             }
@@ -486,6 +557,7 @@ class AutoModeEngine(
         var leadJob: kotlinx.coroutines.Job? = null
         var raceJob: Deferred<Result<FastConnect.RaceResult>>? = null
         var lineJob: kotlinx.coroutines.Job? = null
+        var newOwnJob: kotlinx.coroutines.Job? = null
         var reserveJob: Deferred<FastConnect.Verified?>? = null
         var recheckJob: Deferred<FastConnect.Verified?>? = null
         var catalog: Deferred<String?>? = null
@@ -507,6 +579,9 @@ class AutoModeEngine(
          */
         var reachedNetwork = false
 
+        val mine = Any()
+        ticket = mine
+        owner = mine
         runInFlight.set(true)
         try {
             CoreNativeManager.limitDials(FastConnect.DIALS_PER_SECOND)
@@ -548,8 +623,9 @@ class AutoModeEngine(
             val fc = FastConnect(context, store.iranMode, { maxDelay(store.iranMode) }, ::report, ::isStopped)
             val connected = AtomicBoolean(false)
             fun goLive(ref: ServerRef, delays: Map<String, Long>) {
-                if (connected.compareAndSet(false, true)) {
+                if (!isStopped() && connected.compareAndSet(false, true)) {
                     quiet = false
+                    wentLive = true
                     fc.liveAt = System.currentTimeMillis()
                     CoreNativeManager.limitDials(FastConnect.DIALS_WHEN_LIVE)
                     RemoteFeed.noteOk(RemoteFeed.keyOf(ref.profile))
@@ -579,11 +655,36 @@ class AutoModeEngine(
                 manualRefs + goldenRefs, pinned,
                 AutoModeReserve.servers().mapNotNull { g -> MmkvManager.decodeServerConfig(g)?.let { ServerRef(g, it) } },
             ) { it.guid }
-            val manualGuids = (manualRefs + goldenRefs).map { it.guid }.toSet()
+            val manualGuids = manualRefs.map { it.guid }.toSet()
             reserveJob = async(Dispatchers.IO) {
                 try {
-                    fc.reserveRace(reserveRefs, manualGuids, speedGate)?.also { goLive(it.ref, mapOf(it.ref.guid to it.delayMs)) }
+                    fc.reserveRace(reserveRefs, manualGuids)?.also { goLive(it.ref, mapOf(it.ref.guid to it.delayMs)) }
                 } catch (e: CancellationException) { throw e } catch (_: Throwable) { null }
+            }
+
+            // A server the user adds or edits while this runs joins at once.
+            newOwnJob = launch(Dispatchers.IO) {
+                var known = manualRefs.associate { it.guid to it.profile }
+                var again: kotlinx.coroutines.Job? = reserveJob
+                var sinceAgain = 0
+                var wait = OWN_AGAIN_S
+                while (!connected.get() && !isStopped()) {
+                    kotlinx.coroutines.delay(1_000)
+                    val now = ownServers()
+                    val fresh = now.filter { (g, p) -> known[g] != p }.map { ServerRef(it.key, it.value) }
+                    known = now
+                    // His own servers get another chance while the search goes on: one may have come back.
+                    if (again?.isActive != true && ++sinceAgain >= wait && now.isNotEmpty()) {
+                        sinceAgain = 0
+                        wait = minOf(wait * 2, 16)
+                        again = launch {
+                            fc.reserveRace(now.map { ServerRef(it.key, it.value) }, now.keys)?.let { goLive(it.ref, mapOf(it.ref.guid to it.delayMs)) }
+                        }
+                    }
+                    if (fresh.isNotEmpty()) launch {
+                        fc.reserveRace(fresh, fresh.map { it.guid }.toSet())?.let { goLive(it.ref, mapOf(it.ref.guid to it.delayMs)) }
+                    }
+                }
             }
 
             // Phase B, also from the first second: the published list needs no route check and no catalog, so the
@@ -601,6 +702,10 @@ class AutoModeEngine(
                 fastPlan.pin(manualRefs)
                 // Detached like the producer: a blocked socket read must not hold the run open.
                 leadJob = kotlinx.coroutines.CoroutineScope(Dispatchers.IO + kotlinx.coroutines.SupervisorJob()).launch {
+                    // The user's own servers and the last good ones first: the list joins when they had their start.
+                    if (reserveRefs.isNotEmpty()) kotlinx.coroutines.withTimeoutOrNull(OWN_FIRST_MS) {
+                        while (!connected.get() && !isStopped() && reserveJob?.isCompleted != true) kotlinx.coroutines.delay(50)
+                    }
                     try { leadWithPublished(store, fastPlan, feed, feedLed) { while (fc.settling() && !isStopped()) kotlinx.coroutines.delay(200) } } finally { leadSpent = true }
                 }
                 // A Result: a failure belongs to the await below, not to the whole scope.
@@ -780,6 +885,13 @@ class AutoModeEngine(
                 result.tcpAlive = rr.working.size
                 working = rr.working
                 if (working.isEmpty()) {
+                    // A saved server went live beside the race: nothing else answered, but the user is connected.
+                    if (connected.get()) {
+                        result.success = true
+                        result.topCount = 1
+                        result.message = "Connected."
+                        return@withContext result
+                    }
                     result.message = if (result.fetched == 0 && pinned.isEmpty()) {
                         "No source could be downloaded. Check the connection."
                     } else "No endpoint answered."
@@ -891,16 +1003,18 @@ class AutoModeEngine(
             // Cleared first, and outside every other cleanup, because everything below can
             // throw and a flag left set would silence the reserve pulse for the lifetime of
             // the process.
-            runInFlight.set(false)
+            val current = owner === mine
+            if (current) { owner = null; runInFlight.set(false) }
 
             // A run that bailed out early leaves the baseline probe with nothing left to
             // be measured for, and it holds a socket for six seconds if left alone.
-            CoreNativeManager.limitDials(0)
+            if (current) CoreNativeManager.limitDials(0)
             pendingBaseline?.cancel()
             producer?.cancel()
             leadJob?.cancel()
             raceJob?.cancel()
             lineJob?.cancel()
+            newOwnJob?.cancel()
             reserveJob?.cancel()
             recheckJob?.cancel()
             catalog?.cancel()
@@ -922,7 +1036,7 @@ class AutoModeEngine(
                 )
                 catalog?.takeIf { it.isCompleted && !it.isCancelled }?.let { mergeCatalog(store = AutoModeSourceManager.getStore(), live = it.await()) }
                 AutoModeSourceManager.save()
-                cleanupPools()
+                if (current) cleanupPools()
             } catch (e: Exception) {
                 LogUtil.e(AppConfig.TAG, "AutoMode: cleanup failed", e)
             }
@@ -945,7 +1059,7 @@ class AutoModeEngine(
     }
 
     private fun List<String>.toRefs(): List<ServerRef> =
-        mapNotNull { g -> MmkvManager.decodeServerConfig(g)?.takeIf { !ZombieGuard.isBad(it) }?.let { ServerRef(g, it) } }
+        mapNotNull { g -> MmkvManager.decodeServerConfig(g)?.let { ServerRef(g, it) } }
 
     private fun cancelled(result: AutoModeRunResult): AutoModeRunResult {
         result.message = "Auto Mode stopped."
@@ -979,7 +1093,11 @@ class AutoModeEngine(
         if (connected() || isStopped()) return null
 
         report("Subscription host unreachable — looking for a proxy to fetch through.")
-        val found = AutoModeProxyFinder.ensureProxy(context, probeUrl, ::report)
+        // On its own scope: a stuck socket in there must not outlast the limit.
+        val hunt = kotlinx.coroutines.CoroutineScope(Dispatchers.IO + kotlinx.coroutines.SupervisorJob()).async {
+            AutoModeProxyFinder.ensureProxy(context, probeUrl, ::report)
+        }
+        val found = try { kotlinx.coroutines.withTimeoutOrNull(ROUTE_MS) { hunt.await() } } catch (e: CancellationException) { throw e } catch (_: Exception) { null } finally { hunt.cancel() }
         if (found == null) {
             // Not fatal: the bundled list and any source on a reachable host still work.
             report("No proxy found. Falling back to whatever can be reached directly.")
@@ -1211,8 +1329,8 @@ class AutoModeEngine(
     /** Configs the user added by hand (default group, no subscription), minus trashed ones. */
     private fun manualConfigs(): List<ServerRef> =
         MmkvManager.decodeServerList(AppConfig.DEFAULT_SUBSCRIPTION_ID).mapNotNull { g ->
-            MmkvManager.decodeServerConfig(g)?.takeIf { !ZombieGuard.isBad(it) }?.let { ServerRef(g, it) }
-        }
+            MmkvManager.decodeServerConfig(g)?.let { ServerRef(g, it) }
+        }.sortedBy { ZombieGuard.isBad(it.profile) } // never left out: the user put them there, and a bad mark may be a bad hour
 
     /** One watermarked download through a throwaway core: KB/s, 0 when it could not be measured. */
     private fun measureConfigKBps(ref: ServerRef): Double {

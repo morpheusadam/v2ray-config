@@ -12,7 +12,8 @@ object NetworkStateClassifier {
         val dnsPoisoned = p.systemDnsOk == false && publicDns
 
         val anyForeignHttp = fOk > 0
-        val anyForeignAny = anyForeignHttp || tOk > 0 || publicDns || p.systemDnsOk == true
+        // The system DNS does not count: the phone answers it from its cache, also without any internet.
+        val anyForeignAny = anyForeignHttp || tOk > 0 || publicDns
         val anyDomestic = dOk > 0
         // The filter of a cut completes the TCP handshake and then stays silent, so an open port proves nothing.
         val plain = p.foreign.filter { it.kind == ForeignKind.PLAIN }

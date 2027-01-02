@@ -607,6 +607,10 @@ IR is the exception, and it is the switch at the top of this screen: picking it 
     <string name="dashboard_reserve_exhausted">That was the last one — searching for fresh servers.</string>
     <string name="stage_measuring">Measuring your line</string>
     <string name="stage_routing">Finding a route</string>
+    <string name="stage_no_internet">This phone has no internet. Waiting for it…</string>
+    <string name="stage_no_route">Only Iranian sites open now. Still trying…</string>
+    <string name="stage_no_answer">No server answered yet. Still trying…</string>
+    <string name="stage_next_try">Next try in %1$d s</string>
     <string name="stage_fetching">Fetching sources</string>
     <string name="stage_importing">Reading servers</string>
     <string name="stage_probing">Checking which answer</string>

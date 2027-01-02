@@ -2,12 +2,14 @@ package com.v2ray.ang.automode.sup
 
 import android.content.Context
 import com.v2ray.ang.AppConfig
+import com.v2ray.ang.automode.FastConnect
 import com.v2ray.ang.automode.LastGoodPool
 import com.v2ray.ang.automode.V3Tuning
 import com.v2ray.ang.automode.ZombieGuard
 import com.v2ray.ang.automode.ZombieReason
 import com.v2ray.ang.core.CoreServiceManager
 import com.v2ray.ang.handler.MmkvManager
+import com.v2ray.ang.handler.SpeedtestManager
 import com.v2ray.ang.helper.MessageHelper
 import com.v2ray.ang.util.LogUtil
 import kotlinx.coroutines.CoroutineScope
@@ -17,9 +19,13 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.sync.withPermit
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicInteger
 
 /**
  * P3 Supervisor: the single owner of "replace the live config" in the core process
@@ -36,6 +42,13 @@ object Supervisor {
 
     private const val TAG = "Supervisor"
     private const val RACE_N = 3
+    private const val RACE_ALL = 80
+    private const val MAX_CHECKS = 12
+    private const val KNOCK_GAP_MS = 60L
+    private const val KNOCK_MS = 2_500
+    private const val OWN_LEAD_MS = 1_000L
+    private const val OWN_REST_MS = 15_000L
+    private const val RACE_CUT_MS = 45_000L
 
     private val governor = SwitchGovernor()
     /** Until when each one rests: fixed at the failure, so a cut that ends does not stretch it. */
@@ -153,13 +166,13 @@ object Supervisor {
         val subnet = StandbyLogic.subnet24(cur?.server)
         fun ordered(): List<StandbyCand> {
             val cands = StandbyManager.candidates()
-            val strict = StandbyLogic.order(cands, current, fp, subnet, skipped.keys)
-            return strict.ifEmpty { StandbyLogic.order(cands, current, fp, null, skipped.keys) }
+            val strict = StandbyLogic.order(cands, current, fp, subnet, skipped.keys, StandbyManager.manualGuids())
+            return strict.ifEmpty { StandbyLogic.order(cands, current, fp, null, skipped.keys, StandbyManager.manualGuids()) }
         }
         // On a cut line servers come back within minutes: when all of them rest, the longest rested are asked again.
         val first = ordered().ifEmpty {
             if (!StandbyManager.cut()) emptyList()
-            else StandbyLogic.order(StandbyManager.candidates(), current, fp, null, emptySet()).sortedBy { skipped[it.guid] ?: 0L }
+            else StandbyLogic.order(StandbyManager.candidates(), current, fp, null, emptySet()).sortedBy { skipped[it.guid] ?: 0L }.take(RACE_N)
         }
         if (first.isEmpty()) return null
         val spare = StandbyManager.ready(current)?.takeIf { !skipped.containsKey(it) }
@@ -172,7 +185,7 @@ object Supervisor {
 
     /** On a cut a server that passed a minute ago may be gone: the spare only gets the first place in the race. */
     private fun withSpare(spare: String?, rest: List<StandbyCand>): List<StandbyCand> =
-        (StandbyManager.candidates().filter { it.guid == spare } + rest).distinctBy { it.guid }.take(RACE_N)
+        (StandbyManager.candidates().filter { it.guid == spare } + rest).distinctBy { it.guid }.take(RACE_ALL)
 
     /** A server that works right now, for a live one that just missed a long wait on a cut line. Switches nothing. */
     suspend fun findVerified(ctx: Context, current: String, reason: SwitchReason): String? {
@@ -181,21 +194,40 @@ object Supervisor {
         val now = System.currentTimeMillis()
         skipped.entries.removeIf { now > it.value }
         val fp = runCatching { ZombieGuard.fingerprint(p) }.getOrNull()
-        val rest = StandbyLogic.order(StandbyManager.candidates(), current, fp, null, skipped.keys)
+        val rest = StandbyLogic.order(StandbyManager.candidates(), current, fp, null, skipped.keys, StandbyManager.manualGuids())
         return raceTop(ctx, current, withSpare(StandbyManager.ready(current)?.takeIf { !skipped.containsKey(it) }, rest))
     }
 
     /** The line itself was down: what the race saw says nothing about those servers. */
     fun forgiveLastRace() = lastRested.forEach { skipped.remove(it) }
 
+    /**
+     * All of [cands], in order: a cheap knock on the port for each, the full check (at most [RACE_N] at once) for
+     * those that answer. The first that passes wins; the next ones follow at once, without waiting for a new round.
+     */
     private suspend fun raceTop(ctx: Context, current: String, cands: List<StandbyCand>): String? {
         lastRested.clear()
         if (cands.isEmpty()) return null
-        val ch = Channel<Pair<String, Boolean>>(cands.size)
+        val own = StandbyManager.manualGuids()
+        val cut = StandbyManager.cut()
+        val ch = Channel<Pair<String, Boolean?>>(cands.size)
+        val sem = Semaphore(RACE_N)
+        val checks = AtomicInteger(0)
+        // His own servers get a short start: the others must not take the places first.
+        val lead = if (cands.any { it.guid in own }) OWN_LEAD_MS else 0L
         // In [scope], not a child: a dead loser sits in a blocking read and must not hold back the winner.
-        val jobs = cands.map { c -> scope.launch { ch.trySend(c.guid to StandbyManager.verify(ctx, c.guid).ok) } }
+        val jobs = cands.mapIndexed { i, c ->
+            scope.launch {
+                delay(i * KNOCK_GAP_MS + if (c.guid in own) 0L else lead)
+                val ok = if (!answers(c.guid)) null else sem.withPermit {
+                    if (c.guid !in own && checks.incrementAndGet() > MAX_CHECKS) null
+                    else StandbyManager.verify(ctx, c.guid, c.guid in own).ok
+                }
+                ch.trySend(c.guid to ok)
+            }
+        }
         var winner: String? = null
-        try { withTimeoutOrNull(StandbyManager.verifyCapMs() + 1_500L) {
+        try { withTimeoutOrNull(if (cut) RACE_CUT_MS else StandbyManager.verifyCapMs() * 2) {
             for (i in cands.indices) {
                 var got = ch.tryReceive().getOrNull()
                 while (got == null) {
@@ -204,13 +236,23 @@ object Supervisor {
                     got = ch.tryReceive().getOrNull()
                 }
                 val (g, ok) = got
-                if (ok) { winner = g; break }
-                skipped[g] = System.currentTimeMillis() + StandbyManager.restMs()
+                if (ok == true) { winner = g; break }
+                // A closed port costs next to nothing to ask again; on a cut it may be back in seconds.
+                if (ok == null && cut) continue
+                skipped[g] = System.currentTimeMillis() + if (g in own) OWN_REST_MS else StandbyManager.restMs()
                 lastRested += g
                 StandbyManager.consume(g)
             }
         } } finally { jobs.forEach { it.cancel() } }
         return winner
+    }
+
+    /** Does the port answer? UDP servers cannot be asked this way and count as yes. */
+    private suspend fun answers(guid: String): Boolean {
+        val p = MmkvManager.decodeServerConfig(guid) ?: return false
+        if (!FastConnect.needsKnock(p)) return true
+        val port = p.serverPort?.toIntOrNull() ?: return false
+        return withContext(Dispatchers.IO) { SpeedtestManager.socketConnectTime(p.server ?: return@withContext -1L, port, KNOCK_MS) } > -1L
     }
 
     /**

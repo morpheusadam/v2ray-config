@@ -7,6 +7,8 @@ data class AutoModeMessage(
     val key: Int,
     /** Start only: test the last server again first, and stop there when it still passes. */
     val recheckFirst: Boolean = false,
+    /** The user pressed connect: the service brings the tunnel up itself, with or without a screen. */
+    val connect: Boolean = false,
 ) : Serializable
 
 /**
@@ -19,6 +21,8 @@ data class AutoModeProgressMessage(
     val remainingMillis: Long,
     /** [com.v2ray.ang.automode.AutoModeStage] by name, for the timeline on the dashboard. */
     val stage: String = "",
+    /** The run ends in a connection that is not made yet. */
+    val connect: Boolean = false,
 ) : Serializable
 
 /**

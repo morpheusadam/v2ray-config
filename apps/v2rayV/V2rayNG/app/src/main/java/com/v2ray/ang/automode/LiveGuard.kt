@@ -317,9 +317,11 @@ object LiveGuard {
         // UDP config that connected and died within ~30 s: count it towards a pool demotion (bounded, 2 strikes).
         if (judged() && !dropNoted) try { dropNoted = true; MmkvManager.decodeServerConfig(guid)?.let { com.v2ray.ang.automode.ai.KeyOutcomes.fail(it); if (LiveTiming.countsAsEarlyDrop(verdict)) LastGoodPool.noteEarlyDrop(it, livedMs) } } catch (_: Throwable) {}
         var res = Supervisor.request(ctx, reason, why, guid, markAs(), forced = ready, markIfAlone = false)
+        var pause = 5_000L
         while (res.kind == Supervisor.Kind.NO_CANDIDATE) {
             LogUtil.i(AppConfig.TAG, "$TAG: no verified alternative yet, searching")
-            delay(HEALTH_MS)
+            delay(pause)
+            pause = minOf(pause * 2, HEALTH_MS)
             wasCut = StandbyManager.cut()
             if (mark) when (aliveButSlow(ctx)) {
                 true -> return leaveSlow(ctx, guid)

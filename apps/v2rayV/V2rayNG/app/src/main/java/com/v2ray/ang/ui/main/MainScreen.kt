@@ -117,6 +117,7 @@ fun MainScreen(
                 state = uiState.dashboard,
                 autoModeRunning = uiState.autoMode.running,
                 autoModeStage = uiState.autoMode.stage,
+                autoModeRemainingMillis = uiState.autoMode.remainingMillis,
                 onTogglePower = { onAction(MainAction.ToggleService) },
                 onNextConnection = { mainViewModel.nextConnection() },
                 onAutoModeSettings = { onNavigate(MainDestination.AutoMode) },

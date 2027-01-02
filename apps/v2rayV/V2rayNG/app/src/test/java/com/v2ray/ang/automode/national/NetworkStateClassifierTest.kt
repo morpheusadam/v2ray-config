@@ -58,6 +58,9 @@ class NetworkStateClassifierTest {
     @Test fun nothingDomesticEitherIsABadLineNotACut() {
         assertFalse(st(r(foreign(true, false) + plain(false), false, true, true, true)).state.cut)
     }
+    @Test fun aNameFromTheCacheIsNoInternet() {
+        assertEquals(NetworkState.TOTAL, st(ProbeResults(domestic = dom(false), publicDnsUdpOk = false, systemDnsOk = true, tcp = tcp(false))).state)
+    }
     @Test fun emptyInputIsTotal() { assertEquals(NetworkState.TOTAL, st(ProbeResults()).state) }
     @Test fun domesticOnlyIsNationalOnly() {
         val p = ProbeResults(domestic = dom(true), publicDnsUdpOk = false, systemDnsOk = false)

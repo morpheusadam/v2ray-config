@@ -89,7 +89,7 @@ class MainRepository(
                     )
                     progress?.let {
                         MainServiceEvent.AutoModeProgress(
-                            it.running, it.message, it.remainingMillis, it.stage
+                            it.running, it.message, it.remainingMillis, it.stage, it.connect
                         )
                     }
                 }
@@ -278,8 +278,8 @@ class MainRepository(
         sendMsg2Service(AppConfig.MSG_MEASURE_DELAY, "")
     }
 
-    override fun startAutoMode(recheckFirst: Boolean) {
-        MessageHelper.sendMsg2AutoModeService(app, AutoModeMessage(AppConfig.MSG_AUTOMODE_START, recheckFirst))
+    override fun startAutoMode(recheckFirst: Boolean, connect: Boolean) {
+        MessageHelper.sendMsg2AutoModeService(app, AutoModeMessage(AppConfig.MSG_AUTOMODE_START, recheckFirst, connect))
     }
 
     override fun cancelAutoMode() {

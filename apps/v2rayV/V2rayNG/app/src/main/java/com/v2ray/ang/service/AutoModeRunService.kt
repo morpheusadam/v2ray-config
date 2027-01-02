@@ -14,6 +14,7 @@ import com.v2ray.ang.automode.AutoModeScheduler
 import com.v2ray.ang.automode.AutoModeStage
 import com.v2ray.ang.core.CoreNativeManager
 import com.v2ray.ang.core.CoreServiceManager
+import com.v2ray.ang.core.LauncherManager
 import com.v2ray.ang.dto.AutoModeMessage
 import com.v2ray.ang.dto.AutoModeProgressMessage
 import com.v2ray.ang.dto.AutoModeSpeedMessage
@@ -56,6 +57,20 @@ class AutoModeRunService : Service() {
      */
     @Volatile
     private var connectedProvisionally = false
+
+    /** The user stopped the run: what it still finds while winding down connects nothing. */
+    @Volatile
+    private var stopRequested = false
+
+    /** This run ends in a connection and has not made it yet; a screen opened meanwhile has to know. */
+    @Volatile
+    private var willConnect = false
+
+    /** The server this run itself brought the tunnel up on. */
+    @Volatile
+    private var startedGuid: String? = null
+    private val OLD_RUN_MS = 6_000L
+    private var runJob: kotlinx.coroutines.Job? = null
 
     @Volatile
     private var lastMessage: String = ""
@@ -106,7 +121,7 @@ class AutoModeRunService : Service() {
         }
 
         when (message.key) {
-            AppConfig.MSG_AUTOMODE_START -> handleStart(message.recheckFirst)
+            AppConfig.MSG_AUTOMODE_START -> handleStart(message.recheckFirst, message.connect)
             AppConfig.MSG_AUTOMODE_REFRESH -> handleScheduledRefresh(startId)
             AppConfig.MSG_AUTOMODE_PULSE -> handlePulse(startId)
             AppConfig.MSG_AUTOMODE_CANCEL -> handleCancel(startId)
@@ -137,7 +152,8 @@ class AutoModeRunService : Service() {
         // in flight is holding a reference to the old one, writing its source health into
         // it for minutes before saving. Reloading underneath it means the run saves the
         // replacement instead and everything it learned is dropped, silently.
-        if (AutoModeEngine.isRunInFlight()) {
+        // `engine` is also set while the user's run waits for the line; no stopSelf, see handlePulse.
+        if (engine != null || AutoModeEngine.isRunInFlight()) {
             LogUtil.i(AppConfig.TAG, "AutoMode: a run is already in flight, skipping the scheduled refresh")
             return
         }
@@ -211,7 +227,7 @@ class AutoModeRunService : Service() {
         }
     }
 
-    private fun handleStart(recheckFirst: Boolean = false) {
+    private fun handleStart(recheckFirst: Boolean = false, connect: Boolean = false) {
         NotificationHelper.startForeground(
             this,
             NotificationChannelType.AUTO_MODE,
@@ -222,16 +238,30 @@ class AutoModeRunService : Service() {
 
         // A second tap while a run is in flight must not start a competing pipeline: the
         // two would import into the same scratch groups and delete each other's servers.
-        if (engine != null) {
-            LogUtil.i(AppConfig.TAG, "AutoMode: run already in progress, ignoring start")
-            publishProgress(true, lastMessage, lastRemainingMillis)
-            return
+        // A new press starts afresh: the old search may be waiting on a line that is long gone.
+        val old = engine
+        val oldJob = runJob
+        if (old != null) {
+            LogUtil.i(AppConfig.TAG, "AutoMode: new start, the old run is stopped")
+            old.stop()
         }
-
-        val runEngine = AutoModeEngine(
+        connectedProvisionally = false
+        stopRequested = false
+        willConnect = connect
+        startedGuid = null
+        lastMessage = getString(R.string.automode_running)
+        lastRemainingMillis = 0
+        lastStage = AutoModeStage.MEASURING
+        publishProgress(true, lastMessage, 0)
+        lateinit var runEngine: AutoModeEngine
+        // What a replaced run still says or finds is no longer wanted.
+        fun current() = engine === runEngine
+        runEngine = AutoModeEngine(
+            keepTrying = connect,
             context = this,
             recheckFirst = recheckFirst,
-            onProgress = { text ->
+            onProgress = onProgress@{ text ->
+                if (!current()) return@onProgress
                 lastMessage = text
                 publishProgress(true, text, lastRemainingMillis)
                 NotificationHelper.updateNotification(
@@ -241,11 +271,13 @@ class AutoModeRunService : Service() {
                     content = text
                 )
             },
-            onEstimate = { remaining ->
+            onEstimate = onEstimate@{ remaining ->
+                if (!current()) return@onEstimate
                 lastRemainingMillis = remaining
                 publishProgress(true, lastMessage, remaining)
             },
-            onStage = { stage ->
+            onStage = onStage@{ stage ->
+                if (!current()) return@onStage
                 lastStage = stage
                 publishProgress(true, lastMessage, lastRemainingMillis)
             },
@@ -256,7 +288,8 @@ class AutoModeRunService : Service() {
                     JsonUtil.toJson(AutoModeSpeedMessage(mbps, baseline))
                 )
             },
-            onFirstAcceptable = { guid ->
+            onFirstAcceptable = onFirstAcceptable@{ guid ->
+                if (!current() || stopRequested) return@onFirstAcceptable
                 // Selecting here rather than in the UI process: the run already owns this
                 // decision, and the store is multi-process, so a UI that is not on screen
                 // does not stop the tunnel from becoming connectable.
@@ -264,12 +297,20 @@ class AutoModeRunService : Service() {
                 // If the run already put the user on something unmeasured to end the wait,
                 // this is a replacement for it rather than a first connection, and the two
                 // mean opposite things to a tunnel that is already up.
+                val first = !connectedProvisionally
                 val what =
                     if (connectedProvisionally) AppConfig.MSG_AUTOMODE_UPGRADE
                     else AppConfig.MSG_AUTOMODE_READY
                 MessageHelper.sendMsg2UI(this, what, guid)
+                if (connect && first) connectTo(guid)
+                else if (startedGuid != null && startedGuid != guid && CoreServiceManager.isRunning()) {
+                    // Only a tunnel this run started itself moves on to the better server.
+                    startedGuid = guid
+                    com.v2ray.ang.automode.sup.Supervisor.sendSwitch(this, com.v2ray.ang.automode.sup.SwitchReason.MANUAL, "better server")
+                }
             },
-            onFirstUsable = { guid ->
+            onFirstUsable = onFirstUsable@{ guid ->
+                if (!current() || stopRequested) return@onFirstUsable
                 connectedProvisionally = true
                 // Same path as a measured winner on purpose. Whether the tunnel actually
                 // comes up is the UI's decision either way — it only connects unprompted for
@@ -277,18 +318,23 @@ class AutoModeRunService : Service() {
                 // a second mechanism would give that decision two places to be wrong.
                 MmkvManager.setSelectServer(guid)
                 MessageHelper.sendMsg2UI(this, AppConfig.MSG_AUTOMODE_READY, guid)
+                // From here and not from the screen: it may be closed by now. A scheduled run never connects.
+                if (connect) connectTo(guid)
             }
         )
         engine = runEngine
 
-        serviceScope.launch {
+        runJob = serviceScope.launch {
             val result = try {
+                oldJob?.cancel()
+                kotlinx.coroutines.withTimeoutOrNull(OLD_RUN_MS) { oldJob?.join() }
                 runEngine.run()
             } catch (e: Exception) {
                 LogUtil.e(AppConfig.TAG, "AutoMode: run threw", e)
                 null
             }
 
+            if (!current()) return@launch
             engine = null
             val finalMessage = result?.message?.takeIf { it.isNotBlank() }
                 ?: getString(R.string.automode_failed)
@@ -322,6 +368,7 @@ class AutoModeRunService : Service() {
             stopSelf(startId)
             return
         }
+        stopRequested = true
         running.stop()
         // The engine checks its stop flag between stages, so the run winds itself down and
         // still gets to clean up its scratch groups. Killing the service here would leave
@@ -329,12 +376,19 @@ class AutoModeRunService : Service() {
         publishProgress(true, getString(R.string.automode_stopping), 0)
     }
 
+    private fun connectTo(guid: String) {
+        willConnect = false
+        if (stopRequested || CoreServiceManager.isRunning()) return
+        startedGuid = guid
+        LauncherManager.startService(this, guid)
+    }
+
     private fun publishProgress(running: Boolean, message: String, remainingMillis: Long) {
         MessageHelper.sendMsg2UI(
             this,
             AppConfig.MSG_AUTOMODE_PROGRESS,
             JsonUtil.toJson(
-                AutoModeProgressMessage(running, message, remainingMillis, lastStage.name)
+                AutoModeProgressMessage(running, message, remainingMillis, lastStage.name, willConnect)
             )
         )
     }

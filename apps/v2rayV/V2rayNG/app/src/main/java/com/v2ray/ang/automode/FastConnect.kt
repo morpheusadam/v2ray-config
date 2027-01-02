@@ -239,8 +239,6 @@ class FastConnect(
     private val knockLock = Any()
     private var nextKnock = 0L
 
-    private fun needsKnock(p: ProfileItem) = !isUdpTransport(p) && !p.configType.isComplexType()
-
     /**
      * Does the server's port answer? One try, long enough for the second SYN (sent after 1 s): on a bad hour one
      * first SYN in five is lost, and then a good server answers after 1.2 to 1.4 s.
@@ -267,9 +265,9 @@ class FastConnect(
         return true
     }
 
-    private suspend fun probeOne(r: AutoModeEngine.ServerRef, knocked: Boolean = false): Probe? {
+    private suspend fun probeOne(r: AutoModeEngine.ServerRef, knocked: Boolean = false, counted: Boolean = true): Probe? {
         val p = r.profile
-        probes.incrementAndGet()
+        if (counted) probes.incrementAndGet()
         val net = AutoModeHistory.networkKey
         val tcpOk = needsKnock(p)
         if (tcpOk && !knocked && !knock(p)) return null
@@ -373,31 +371,37 @@ class FastConnect(
     suspend fun reserveRace(
         reserve: List<AutoModeEngine.ServerRef>,
         manual: Set<String> = emptySet(),
-        gate: (suspend (Verified) -> Boolean)? = null,
         limitMs: Long = RESERVE_MS,
     ): Verified? {
         if (reserve.isEmpty()) return null
         val byGuid = reserve.associateBy { it.guid }
         // The user's own configs go first (stable), then the history order.
-        val ordered = FirstWave.order(
-            reserve.filter { it.guid in manual },
+        val own = reserve.filter { it.guid in manual }
+        val last = MmkvManager.getSelectServer()
+        val ordered = RunPolicy.savedFirst(
+            own.filter { !ZombieGuard.isBad(it.profile) } + own.filter { ZombieGuard.isBad(it.profile) },
             AutoModeHistory.order(reserve.map { it.guid }).mapNotNull { byGuid[it] },
-            emptyList(),
-        ) { it.guid }.take(RESERVE_TOP)
+            last, RESERVE_TOP,
+        ) { it.guid }.take(RESERVE_ALL)
         val winner = CompletableDeferred<Verified?>()
         val v = coroutineScope {
             val sem = Semaphore(RESERVE_INFLIGHT)
             val jobs = ordered.mapIndexed { i, r ->
                 launch {
-                    delay(i * STAGGER_MS)
+                    delay(i * RESERVE_GAP_MS)
+                    // The knock is cheap and outside the slots: a list of dead servers must not hold back the live one.
+                    if (winner.isCompleted || isStopped()) return@launch
+                    val knocked = needsKnock(r.profile)
+                    if (knocked && !knock(r.profile)) { AutoModeHistory.record(r.guid, false, 0, false); return@launch }
                     sem.withPermit {
                         if (winner.isCompleted || isStopped()) return@launch
-                        val pr = probeOne(r)
-                        val ver = pr?.let { verifyAny(it) }
+                        val pr = probeOne(r, knocked, counted = false)
+                        // His own server or the last one used: a real page through it is enough. Speed is judged after the connect.
+                        val ver = if (pr != null && !iranMode && (r.guid in manual || r.guid == last)) Verified(r, pr.d1, scoreOf(r, pr.d1, 1.0))
+                            else pr?.let { verifyAny(it) }
                         AutoModeHistory.record(r.guid, ver != null, pr?.d1 ?: 0, ver != null)
                         if (pr != null) MmkvManager.encodeServerTestDelayMillis(r.guid, pr.d1)
-                        // A manual config must also be fast enough before it may go live.
-                        if (ver != null && (v3 || gate == null || r.guid !in manual || gate(ver))) winner.complete(ver)
+                        if (ver != null) winner.complete(ver)
                     }
                 }
             }
@@ -627,8 +631,12 @@ class FastConnect(
     }
 
     companion object {
-        const val RESERVE_TOP = 8
-        const val RESERVE_INFLIGHT = 5
+        fun needsKnock(p: ProfileItem) = !isUdpTransport(p) && !p.configType.isComplexType()
+
+        const val RESERVE_TOP = 16
+        const val RESERVE_ALL = 80
+        const val RESERVE_GAP_MS = 60L
+        const val RESERVE_INFLIGHT = 8
         const val STAGGER_MS = 250L
         const val RESERVE_MS = 12_000L
         // Measured on a pocket 4G modem: 32 knocks + 12 tests at once made the modem itself drop 30-50% of ALL new

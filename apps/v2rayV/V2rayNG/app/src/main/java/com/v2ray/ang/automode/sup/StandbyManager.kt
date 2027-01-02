@@ -217,13 +217,13 @@ object StandbyManager {
     data class Gate(val ok: Boolean, val kbps: Double, val bytes: Long)
 
     /** One go-live gate run on a throwaway core (same thresholds as the connect race). */
-    suspend fun verify(ctx: Context, guid: String): Gate {
+    suspend fun verify(ctx: Context, guid: String, own: Boolean = false): Gate {
         val p = MmkvManager.decodeServerConfig(guid) ?: return Gate(false, 0.0, 0)
         if (cut()) {
             val n = try { NationalGate.run(ctx, guid, needUpload = WhiteSni.isCdnFronted(p)) }
                 catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Throwable) { return Gate(false, 0.0, 0) }
             LogUtil.i(AppConfig.TAG, "$TAG cut gate ${guid.take(6)} ${n.verdict} ${n.ms} ms ${n.kbps.toInt()} KB/s")
-            return Gate(n.verdict == NVerdict.PASS, n.kbps, n.downBytes + n.upBytes + 20_000)
+            return Gate(n.verdict == NVerdict.PASS || own && n.verdict == NVerdict.SOFT, n.kbps, n.downBytes + n.upBytes + 20_000)
         }
         val iran = runCatching { AutoModeSourceManager.getStore().iranMode }.getOrDefault(false)
         val net = AutoModeHistory.networkKey
@@ -247,6 +247,6 @@ object StandbyManager {
             }
             GateVerdict.SOFT -> {}
         }
-        return Gate(o.verdict == GateVerdict.PASS, o.kbps, o.bytes + 20_000)
+        return Gate(o.verdict == GateVerdict.PASS || own && o.reason == GateFail.SLOW, o.kbps, o.bytes + 20_000)
     }
 }

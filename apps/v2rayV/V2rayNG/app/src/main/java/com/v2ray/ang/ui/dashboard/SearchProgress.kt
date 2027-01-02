@@ -15,19 +15,26 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.v2ray.ang.R
 import com.v2ray.ang.automode.AutoModeStage
 
 /** Stages drawn as steps, in order. [AutoModeStage.DONE] is the end, not a step. */
-private val STEPS = AutoModeStage.entries - AutoModeStage.DONE
+private val WAITING = setOf(AutoModeStage.NO_INTERNET, AutoModeStage.NO_ROUTE, AutoModeStage.NO_ANSWER)
+private val STEPS = AutoModeStage.entries - AutoModeStage.DONE - WAITING
 
 /** What the search is doing right now, in words, over a row of steps. */
 @Composable
-fun SearchProgress(stage: AutoModeStage, modifier: Modifier = Modifier) {
+fun SearchProgress(stage: AutoModeStage, remainingMillis: Long = 0, modifier: Modifier = Modifier) {
     val index = STEPS.indexOf(stage).let { if (it < 0) STEPS.lastIndex else it }
     Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(text = stringResource(stageLabel(stage)), style = Securo.Body, color = Securo.TextPrimary)
+        Text(text = stringResource(stageLabel(stage)), style = Securo.Body, color = Securo.TextPrimary, textAlign = TextAlign.Center)
+        if (stage in WAITING) {
+            val left = (remainingMillis + 999) / 1000
+            if (left > 0) Text(stringResource(R.string.stage_next_try, left.toInt()), style = Securo.Body, color = Securo.TextSecondary)
+            return@Column
+        }
         Spacer(Modifier.height(12.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             STEPS.indices.forEach { i ->
@@ -48,6 +55,9 @@ private fun stageLabel(stage: AutoModeStage): Int = when (stage) {
     AutoModeStage.MEASURING -> R.string.stage_measuring
     AutoModeStage.ROUTING -> R.string.stage_routing
     AutoModeStage.FETCHING -> R.string.stage_fetching
+    AutoModeStage.NO_INTERNET -> R.string.stage_no_internet
+    AutoModeStage.NO_ROUTE -> R.string.stage_no_route
+    AutoModeStage.NO_ANSWER -> R.string.stage_no_answer
     AutoModeStage.IMPORTING -> R.string.stage_importing
     AutoModeStage.PROBING -> R.string.stage_probing
     AutoModeStage.TUNNELING -> R.string.stage_tunneling

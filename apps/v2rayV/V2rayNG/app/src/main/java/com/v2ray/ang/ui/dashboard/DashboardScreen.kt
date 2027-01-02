@@ -57,6 +57,7 @@ fun DashboardScreen(
     state: DashboardState,
     autoModeRunning: Boolean,
     autoModeStage: AutoModeStage,
+    autoModeRemainingMillis: Long = 0,
     onTogglePower: () -> Unit,
     onNextConnection: () -> Unit,
     onAutoModeSettings: () -> Unit,
@@ -105,7 +106,7 @@ fun DashboardScreen(
             NoticeCard(notice = state.notice, onAction = onNoticeAction, onDismiss = onNoticeDismiss)
 
             // Searching with no run left means the server is chosen and its tunnel is coming up.
-            Hero(state, phase, if (autoModeRunning) autoModeStage else AutoModeStage.DONE, onTogglePower)
+            Hero(state, phase, if (autoModeRunning) autoModeStage else AutoModeStage.DONE, autoModeRemainingMillis, onTogglePower)
 
             if (state.connected) {
                 SpeedCard(state)
@@ -163,7 +164,7 @@ private fun BarIcon(icon: Int, description: Int, onClick: () -> Unit) {
 
 /** Status, the button with its clock, and one line under it: where you are, or what is happening. */
 @Composable
-private fun Hero(state: DashboardState, phase: PowerPhase, stage: AutoModeStage, onTogglePower: () -> Unit) {
+private fun Hero(state: DashboardState, phase: PowerPhase, stage: AutoModeStage, remainingMillis: Long, onTogglePower: () -> Unit) {
     val searched = rememberElapsedSince(state.searchStartedAt)
     Column(
         modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp),
@@ -191,7 +192,7 @@ private fun Hero(state: DashboardState, phase: PowerPhase, stage: AutoModeStage,
         // Fixed height, so the cards below do not jump as the phase changes.
         Box(Modifier.heightIn(min = 48.dp), contentAlignment = Alignment.TopCenter) {
             when (phase) {
-                PowerPhase.SEARCHING -> SearchProgress(stage)
+                PowerPhase.SEARCHING -> SearchProgress(stage, remainingMillis)
                 PowerPhase.CONNECTED -> ExitLine(state)
                 PowerPhase.IDLE -> Text(
                     stringResource(R.string.dashboard_tap_to_connect),

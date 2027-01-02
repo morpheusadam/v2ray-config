@@ -311,6 +311,15 @@ enum class AutoModeStage(
     /** Downloading the catalog and the source lists. */
     FETCHING("fetch"),
 
+    /** Not a step: the phone itself has no internet. */
+    NO_INTERNET("offline"),
+
+    /** Not a step: only Iranian sites open and no server got through yet. */
+    NO_ROUTE("cut"),
+
+    /** Not a step: nobody answered, the next try is near. */
+    NO_ANSWER("wait"),
+
     /** Turning the downloads into candidate servers. */
     IMPORTING("import"),
 

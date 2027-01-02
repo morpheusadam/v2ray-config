@@ -94,11 +94,14 @@ object NetworkStateProbe {
 
     private fun underlyingNetwork(context: Context): Network? = runCatching {
         val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
-        cm.allNetworks.firstOrNull {
-            val c = cm.getNetworkCapabilities(it)
-            c != null && c.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
-                !c.hasTransport(NetworkCapabilities.TRANSPORT_VPN)
-        }
+        fun real(n: Network): Boolean = cm.getNetworkCapabilities(n)?.let {
+            it.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) && !it.hasTransport(NetworkCapabilities.TRANSPORT_VPN)
+        } == true
+        // The one Android uses: a connected but dead Wi-Fi may stand first in the list while mobile data works.
+        val all = cm.allNetworks.filter(::real)
+        cm.activeNetwork?.takeIf(::real)
+            ?: all.firstOrNull { cm.getNetworkCapabilities(it)?.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED) == true }
+            ?: all.firstOrNull()
     }.getOrNull()
 
     /** 204 endpoints need 2xx/3xx; other pages count as reachable on any HTTP status. */

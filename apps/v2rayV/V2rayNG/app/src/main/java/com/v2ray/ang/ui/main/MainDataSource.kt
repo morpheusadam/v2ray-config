@@ -75,7 +75,7 @@ interface MainDataSource : Closeable {
     fun cancelAllPing()
     fun testCurrentServerRealPing()
 
-    fun startAutoMode(recheckFirst: Boolean)
+    fun startAutoMode(recheckFirst: Boolean, connect: Boolean)
     fun cancelAutoMode()
     fun queryAutoMode()
 
