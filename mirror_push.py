@@ -168,11 +168,16 @@ def age_check(now=None):
         if r.returncode not in (0, 22) and place != "iran":
             print(f"mirror {place}: not reachable from here, no verdict")       # abroad: normal during a cut
             continue
-        body = gzip.decompress(r.stdout) if r.stdout[:2] == b"\x1f\x8b" else r.stdout
+        seen = STATE / f"seen-{place}"
+        raw = b"" if r.returncode else r.stdout         # a broken off download is no answer
+        body = gzip.decompress(raw) if raw[:2] == b"\x1f\x8b" else raw
         try:
             at = when(json.loads(body))
+            seen.write_text(str(int(at)), encoding="utf-8")
         except ValueError:
             at = 0
+            if r.returncode not in (0, 22):     # the line was down for a moment: judge by the last answer
+                at = float(seen.read_text(encoding="utf-8")) if seen.exists() else now or time.time()
         hours = ((now or time.time()) - at) / 3600
         print(f"mirror {place}: " + (f"{hours:.1f} h old" if at else "no feed"))
         if hours > MAX_AGE_H:

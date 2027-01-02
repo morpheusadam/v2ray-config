@@ -48,6 +48,11 @@ assert M.age_check(at + 8 * 3600) == 1 and len(told) == 2        # once per even
 assert M.age_check(at + 3600) == 0 and not (tmp / "ALERT").exists()
 M.curl = lambda *a: subprocess.CompletedProcess(a, 22, b"") if "bineret" in a[-1] else subprocess.CompletedProcess(a, 0, feed)
 assert M.age_check(at + 3600) == 1 and (tmp / "ALERT").read_text() == "bineret no feed"
+# our own line is down for a moment: the last answer counts, so no false alarm, but a long silence is one
+(tmp / "ALERT").unlink(); told.clear(); online, M.curl = M.curl, lambda *a: subprocess.CompletedProcess(a, 28, b"\x1f\x8b")
+assert M.age_check(at + 3600) == 0 and not told
+assert M.age_check(at + 7 * 3600) == 1 and len(told) == 1
+M.curl = online
 
 # main: after the own way the servers that passed here lead, without a test
 (tmp / "r.jsonl").write_text(json.dumps({"u": e("9.9.9.1", "b")["u"], "st": "ok", "yt": "204", "at": 5}) + "\n"); os.environ["V2RV_RESULTS"] = str(tmp / "r.jsonl")
