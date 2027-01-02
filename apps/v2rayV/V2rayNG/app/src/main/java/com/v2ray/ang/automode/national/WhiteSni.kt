@@ -28,6 +28,8 @@ object WhiteSni {
     val ALLOWED_NAMES: List<String> = listOf(
         "google.com", "gstatic.com", "googleapis.com", "microsoft.com", "apple.com", "icloud.com", "bing.com",
         "cloudflare.com", "hcaptcha.com", "samsung.com",
+        // Iranian sites outside .ir
+        "aparat.com", "digikala.com", "digikala.net",
     )
 
     private fun clean(s: String?) = s?.trim().orEmpty()
@@ -86,6 +88,7 @@ object WhiteSni {
         val name = clean(p.sni).lowercase()
         return when {
             IranMode.isIranianAddress(p.server) -> 0
+            IranMode.isIranianHost(p.server) || IranMode.isIranianHost(name) -> 1
             ALLOWED_NAMES.any { name == it || name.endsWith(".$it") } -> 1
             else -> 2
         }

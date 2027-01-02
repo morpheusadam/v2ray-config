@@ -273,7 +273,7 @@ class FastConnect(
         if (!cfg.status) { mark(p, ZombieReason.NOT_TLS); return null }
         // A filtered site at once: a server that only opens allowed sites is no use. Its real page, past the point where
         // the filter cuts a connection it lets start (about 16 KB), so a server that passes may go live right away.
-        val page = !iranMode && !cut
+        val page = !iranMode
         val u1 = if (iranMode) VerifyTargets.list(true)[0] else if (page) VerifyTargets.PAGE else VerifyTargets.OPEN_WEB[0]
         // Read after the TCP check: this race's own handshakes say how slow the line is.
         val slow = LineLatency.factor()

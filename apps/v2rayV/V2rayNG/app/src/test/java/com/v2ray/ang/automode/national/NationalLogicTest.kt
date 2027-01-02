@@ -55,6 +55,8 @@ class WhiteSniTest {
     @Test fun cutRankPutsReachableServersFirst() {
         assertEquals(0, WhiteSni.cutRank(plain("185.143.233.120")))
         assertEquals(1, WhiteSni.cutRank(plain("203.0.113.5").also { it.sni = "www.microsoft.com" }))
+        assertEquals(1, WhiteSni.cutRank(plain("menu.example.ir")))
+        assertEquals(1, WhiteSni.cutRank(plain("203.0.113.5").also { it.sni = "www.aparat.com" }))
         assertEquals(2, WhiteSni.cutRank(plain("203.0.113.5").also { it.sni = "notgoogle.com" }))
     }
     @Test fun urgentCandidatesGoFirst() {
