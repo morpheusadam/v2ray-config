@@ -1,6 +1,6 @@
 # format: v1
-# wireguard — 575 configs, generated 2027-01-02T08:36:41Z by harvest.py
-# wireguard only, best source first. Verified first, dead/whitelist-only removed (2027-01-02T08:36:01Z).
+# wireguard — 574 configs, generated 2027-01-02T09:37:32Z by harvest.py
+# wireguard only, best source first. Verified first, dead/whitelist-only removed (2027-01-02T09:37:24Z).
 # Built from sources this project fetched, decoded and scored itself.
 # https://github.com/morpheusadam/v2ray-config
 
@@ -153,7 +153,6 @@ wireguard://kK%2FDhxAUbX%2FCr0n2sSEl%2FLEiZS8d4uXTMqMbea5OrUc%3D@8.39.125.178:71
 wireguard://kK%2FDhxAUbX%2FCr0n2sSEl%2FLEiZS8d4uXTMqMbea5OrUc%3D@[2606:4700:d0:0:fdc9:28cb:7c28:601e]:2408?publickey=bmXOC%2BF1FxEMF9dyiK2H5%2F1SUtzH0JuVo51h2wPfgyo%3D&address=2606%3A4700%3A110%3A84b5%3A5c59%3A34e5%3Ac03e%3A56bb%2F128&mtu=1420&persistent_keepalive=25&keepalive=25&jc=3&jmin=1&jmax=3&s1=0&s2=0&h1=1&h2=2&h3=3&h4=4&ifp=3&ifps=1-3#004-%E2%9C%82%EF%B8%8F%40GheychiAmoozesh
 wireguard://kK%2FDhxAUbX%2FCr0n2sSEl%2FLEiZS8d4uXTMqMbea5OrUc%3D@[2606:4700:d1:0:54f1:c00c:4a76:9fa6]:2408?publickey=bmXOC%2BF1FxEMF9dyiK2H5%2F1SUtzH0JuVo51h2wPfgyo%3D&address=2606%3A4700%3A110%3A84b5%3A5c59%3A34e5%3Ac03e%3A56bb%2F128&mtu=1420&persistent_keepalive=25&keepalive=25&jc=3&jmin=1&jmax=3&s1=0&s2=0&h1=1&h2=2&h3=3&h4=4&ifp=3&ifps=1-3#005-%E2%9C%82%EF%B8%8F%40GheychiAmoozesh
 wireguard://kK%2FDhxAUbX%2FCr0n2sSEl%2FLEiZS8d4uXTMqMbea5OrUc%3D@[2606:4700:d0:0:91b5:943:61ba:7922]:2408?publickey=bmXOC%2BF1FxEMF9dyiK2H5%2F1SUtzH0JuVo51h2wPfgyo%3D&address=2606%3A4700%3A110%3A84b5%3A5c59%3A34e5%3Ac03e%3A56bb%2F128&mtu=1420&persistent_keepalive=25&keepalive=25&jc=3&jmin=1&jmax=3&s1=0&s2=0&h1=1&h2=2&h3=3&h4=4&ifp=3&ifps=1-3#007-%E2%9C%82%EF%B8%8F%40GheychiAmoozesh
-wireguard://kK%2FDhxAUbX%2FCr0n2sSEl%2FLEiZS8d4uXTMqMbea5OrUc%3D@[2606:4700:d1:0:a9ed:7486:8a1:5e59]:2408?publickey=bmXOC%2BF1FxEMF9dyiK2H5%2F1SUtzH0JuVo51h2wPfgyo%3D&address=2606%3A4700%3A110%3A84b5%3A5c59%3A34e5%3Ac03e%3A56bb%2F128&mtu=1420&persistent_keepalive=25&keepalive=25&jc=3&jmin=1&jmax=3&s1=0&s2=0&h1=1&h2=2&h3=3&h4=4&ifp=3&ifps=1-3#009-%E2%9C%82%EF%B8%8F%40GheychiAmoozesh
 wireguard://kK%2FDhxAUbX%2FCr0n2sSEl%2FLEiZS8d4uXTMqMbea5OrUc%3D@[2606:4700:d0:0:4ef2:1547:2892:483d]:2408?publickey=bmXOC%2BF1FxEMF9dyiK2H5%2F1SUtzH0JuVo51h2wPfgyo%3D&address=2606%3A4700%3A110%3A84b5%3A5c59%3A34e5%3Ac03e%3A56bb%2F128&mtu=1420&persistent_keepalive=25&keepalive=25&jc=3&jmin=1&jmax=3&s1=0&s2=0&h1=1&h2=2&h3=3&h4=4&ifp=3&ifps=1-3#010-%E2%9C%82%EF%B8%8F%40GheychiAmoozesh
 wireguard://kK%2FDhxAUbX%2FCr0n2sSEl%2FLEiZS8d4uXTMqMbea5OrUc%3D@[2606:4700:d1:0:2b4a:8aed:84e9:79ef]:2408?publickey=bmXOC%2BF1FxEMF9dyiK2H5%2F1SUtzH0JuVo51h2wPfgyo%3D&address=2606%3A4700%3A110%3A84b5%3A5c59%3A34e5%3Ac03e%3A56bb%2F128&mtu=1420&persistent_keepalive=25&keepalive=25&jc=3&jmin=1&jmax=3&s1=0&s2=0&h1=1&h2=2&h3=3&h4=4&ifp=3&ifps=1-3#011-%E2%9C%82%EF%B8%8F%40GheychiAmoozesh
 wireguard://kK%2FDhxAUbX%2FCr0n2sSEl%2FLEiZS8d4uXTMqMbea5OrUc%3D@[2606:4700:d0:0:3553:790a:8d14:537e]:500?publickey=bmXOC%2BF1FxEMF9dyiK2H5%2F1SUtzH0JuVo51h2wPfgyo%3D&address=2606%3A4700%3A110%3A84b5%3A5c59%3A34e5%3Ac03e%3A56bb%2F128&mtu=1420&persistent_keepalive=25&keepalive=25&jc=3&jmin=1&jmax=3&s1=0&s2=0&h1=1&h2=2&h3=3&h4=4&ifp=3&ifps=1-3#012-%E2%9C%82%EF%B8%8F%40GheychiAmoozesh
