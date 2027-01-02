@@ -15,7 +15,7 @@ G.COVER = pathlib.Path(tempfile.mkdtemp()) / "secrets" / "cover.key"
 held = [G.held_back(f"h{i}.ir") for i in range(3000)]
 assert 200 < sum(held) < 400 and held == [G.held_back(f"h{i}.ir") for i in range(3000)]
 G.held_back = lambda host, share=0: False
-G.APPROVED, G.PRIVATE = tmp / "approved.json", tmp / "none.txt"
+G.APPROVED, G.PRIVATE, G.VALUES = tmp / "approved.json", tmp / "none.txt", tmp / "none2.txt"
 H.BUNDLE_DIR, V.HISTORY = tmp, tmp / "history.json"
 b64 = lambda s: base64.b64encode(s.encode()).decode()
 ss = lambda rest: "ss://" + b64("aes-256-gcm:SuperSecretPassw0rd") + rest
@@ -57,6 +57,7 @@ assert "5.22.0." not in everything and "hidden.com" not in everything
 # approval asks only whose server it is: cleared without a pass, by name too when nothing resolves; private ones never
 row = lambda u, at, st="ok": json.dumps({"u": u, "st": st, "yt": "204" if st == "ok" else "", "at": at}) + "\n"
 (tmp / "private.txt").write_text("\ufeffmine.com\n5.22.0.66\nunseen.com\n"); G.PRIVATE = tmp / "private.txt"
+(tmp / "values.txt").write_text("FAKE-id-0000-1111\nFakeKey_abc123\n"); G.VALUES = tmp / "values.txt"
 own = L("mine.com", "99999999-8888-7777-6666-555555555555"); twin = L("5.22.0.44", "99999999-8888-7777-6666-555555555555"); same = L("9.9.9.50", "0")
 fs = files(); (tmp / "all.txt").write_text("\n".join([*good, *bad, own, twin, same, L("5.22.0.66", "0"), L("mute.com"), L("5.22.0.50", "1"), L("alias.com", "2"),
     L("5.22.0.44", "3").replace(":443", ":8443"), ss("@mine.com:8388"), "ss://" + b64("aes-256-gcm:SuperSecretPassw0rd@5.22.0.70:8388")]) + "\n")
@@ -86,6 +87,17 @@ G.clean([px, tmp / "README.md"], own=True)
 assert px.read_text().split("\n") == ["# Format: scheme://host:port", "http://9.9.9.9:80 | DE | 9", ""] and read("README.md") == "works with `vless://`, `ss://`\n"
 # a record without a link is compared by address
 (tmp / "owners.tsv").write_text("5.22.0.50:80\t1\n9.9.9.50:9\t1\n9.9.9.9:80\t1\n"); G.clean([tmp / "owners.tsv"], own=True); assert read("owners.tsv") == "9.9.9.9:80\t1\n"
+# the second list holds ids, keys and passwords: found in the open, in a parameter, percent-written and inside base64
+hid = [L("7.7.7.1", "fake-ID-0000-1111"), L("7.7.7.2").replace("sni=", "pbk=FakeKey_abc123&sni="), "trojan://Fake%4Bey_abc123@7.7.7.3:443#t", vm("7.7.7.4"),
+       "vmess://" + b64(json.dumps({"add": "7.7.7.5", "port": "443", "id": "FAKE-id-0000-1111"})), "ss://" + b64("aes-256-gcm:FakeKey_abc123") + "@7.7.7.6:8388", "ss://" + b64("aes-256-gcm:FakeKey_abc123@7.7.7.7:8388")]
+f = G.owners_filter(hid); assert [f(u) for u in hid] == [True, True, True, False, True, True, True] and f.key("7.7.7.1:9") and not f.key("7.7.7.4:443")
+assert f(L("mine.com", "0"))                                    # and the first list still counts
+for p in (G.PRIVATE, G.VALUES):                                 # half of the knowledge is none
+    old = p.read_text(); p.write_text("\n")
+    for call in (lambda: G.owners_filter([]), lambda: G.approve([], [res]), lambda: G.for_mirror({"top": [], "dead": []}), lambda: G.clean([tmp / "owners.tsv"], own=True)):
+        try: call(); raise SystemExit("went on with an empty list")
+        except RuntimeError: pass
+    p.write_text(old)
 # an address of Cloudflare is everybody's
 assert not G.owners_filter([L("www.mine.com", "7" * 36)])(L("104.16.0.1", "8" * 36)) and G.owners_filter([])(L("www.mine.com", "7"))
 (tmp / "approved.json").write_text(json.dumps({"keys": [G.sha("hidden.com:443"), G.sha("5.22.0.1:443")], "passed": {G.sha("hidden.com:443"): 100, G.sha("5.22.0.1:443"): 50}}))

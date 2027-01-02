@@ -23,6 +23,7 @@ import verify as V
 
 APPROVED = V.VERIFY_DIR / "approved.json"
 PRIVATE = Path(os.environ.get("V2RV_PRIVATE") or os.path.expanduser("~/server/secrets/v2rv-private.txt"))
+VALUES = Path(os.environ.get("V2RV_VALUES") or os.path.expanduser("~/server/secrets/v2rv-private-values.txt"))
 MAX_UNSURE = 0.10       # more names than this without an answer = our resolver is broken, not the servers
 RETRY = [0.5, 2, None]   # seconds between tries of a name
 DNS = Path(os.environ.get("V2RV_DNS") or os.path.expanduser("~/.local/state/v2rv-mirror/dns.json"))     # answers kept between approvals
@@ -133,7 +134,12 @@ def secret_of(uri):
 
 
 def private_words():
-    return PRIVATE.read_text(encoding="utf-8-sig").lower().split()
+    """Both lists: names and addresses in the first, ids, keys and passwords in the second. One missing or empty = stop:
+    with half of the knowledge a private server looks like anyone's."""
+    lists = [f.read_text(encoding="utf-8-sig").lower().split() for f in (PRIVATE, VALUES)]
+    if not all(lists):
+        raise RuntimeError("a private list is empty: nothing may be published")
+    return sorted({w for ws in lists for w in ws})
 
 
 def private_hosts():

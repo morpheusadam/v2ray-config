@@ -139,6 +139,8 @@ def main():
     failed = False
     for n, d in docs.items():
         d = guard.for_mirror(d)         # raises without the private list: better an old mirror than a leaked server
+        if at := when(d):   # the host also pulls GitHub's own copy, unfiltered: ours must count as the newer one
+            d["updatedAt"] = datetime.fromtimestamp(at + 1, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         (STATE / f"{n}.json").write_text(json.dumps(d), encoding="utf-8")
         r = push(n, d, mirror)
         failed |= r.startswith("failed")

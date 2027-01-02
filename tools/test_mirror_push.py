@@ -27,7 +27,7 @@ assert M.when({}) == 0 and M.when({"updatedAt": "x", "top": [1]}) == 0
 # what goes to the mirror: nothing private, nothing Iranian without approval; a name that does not resolve in a cut stays
 import json, os, subprocess, tempfile, time
 tmp = Path(tempfile.mkdtemp()); G = M.guard
-(tmp / "p.txt").write_text("mine.com"); G.PRIVATE = tmp / "p.txt"
+(tmp / "p.txt").write_text("mine.com"); G.PRIVATE = tmp / "p.txt"; (tmp / "v.txt").write_text("Fake-id-1"); G.VALUES = tmp / "v.txt"
 G.DNS = tmp / "dns.json"; G.ask = lambda h: {"mine.com": ["9.9.9.50"], "in.com": ["2.144.0.5"]}.get(h)
 e = lambda host, i: {"k": f"{host}:443", "u": f"vless://{i * 36}@{host}:443?security=tls"}
 doc = {"top": [e("abroad.com", "a"), e("mine.com", "b"), e("9.9.9.50", "c"), e("9.9.9.1", "b"), e("2.144.0.1", "d"), e("2.144.0.2", "e"), e("in.com", "f"), e("x.ir", "g")],
@@ -59,4 +59,5 @@ M.curl = online
 sent = {}; M.push = lambda n, d, m: sent.update({n: d}) or "ok"; M.fetch = lambda n, proxy=None: None; M.cut_run = lambda: 1 / 0
 M.own_way = lambda: {"national": {"updatedAt": "2027-01-01T00:00:00Z", "top": [{**e("abroad.com", "a"), "s": 9}, {**e("9.9.9.1", "b"), "s": 3}]}}
 assert M.main() == 0 and [(x["k"], x["s"]) for x in sent["national"]["top"]] == [("9.9.9.1:443", 9), ("abroad.com:443", 3)]
+assert sent["national"]["updatedAt"] == "2027-01-01T00:00:01Z"        # newer than the copy the host pulls itself
 print("ok")
