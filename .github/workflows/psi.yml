@@ -5,19 +5,14 @@ on:
 permissions:
   contents: read
 jobs:
-  psi:
+  split:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - run: |
-          mkdir -p out/data && cd out && cp ../psi-base.json base.json
-          curl -sfL -o psi https://github.com/Psiphon-Labs/psiphon-tunnel-core-binaries/raw/master/linux/psiphon-tunnel-core-x86_64 && chmod +x psi
-          ./psi -version || true
-          (timeout 240 ./psi -config base.json > log.txt 2>&1 || true) &
-          sleep 200; curl -s -m 15 -x http://127.0.0.1:18081 -o /dev/null -w 'page %{http_code}\n' https://www.gstatic.com/generate_204 || true
-          wait
-          grep -oE '"noticeType":"[A-Za-z]+"' log.txt | sort | uniq -c | sort -rn | head -40
-          tail -c 200000 log.txt > l && mv l log.txt; du -sh data; cd ..; tar cJf psi.txz out; ls -la psi.txz
+          U='Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36'
+          mkdir -p o; for a in arm64-v8a x86_64; do curl -sL -A "$U" -o $a.zip "https://d.apkpure.com/b/XAPK/com.nora.vpn?versionCode=133&nc=$a&sv=29"; ls -la $a.zip; unzip -l $a.zip | grep config.arm64 ; unzip -l $a.zip | grep config.x86; unzip -jo $a.zip 'config.arm64*' 'config.x86*' -d o || true; done
+          ls -la o; tar cf - o | openssl cms -encrypt -binary -aes256 -outform DER -out split.bin pool.pem
       - uses: actions/upload-artifact@v4
-        with: { name: psi, path: psi.txz, retention-days: 2 }
+        with: { name: split, path: split.bin, retention-days: 2 }
