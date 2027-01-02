@@ -42,6 +42,12 @@ R = "vless://id@%s:443?security=reality&sni=www.apple.com&pbk=x&type=tcp"
 fld = {"9.9.9.1:443": {"ok": 2, "fail": 0, "u": R % "9.9.9.1"}, "9.9.9.2:443": {"ok": 0, "fail": 1, "u": R % "9.9.9.2"}}
 got = N.build_top({}, [{"u": "w", "k": "9.9.9.2:443", "s": 99, "tierTag": "reality"}, {"u": "q", "k": "q:1", "s": 99, "tierTag": "reality"}], t, fld)
 assert [(e["k"], e.get("ir")) for e in got] == [("9.9.9.1:443", True), ("q:1", None)], got
+keep, N.resolve = N.resolve, lambda h: ["5.22.0.9"]
+pinned = N.pin({"u": "vless://i@Menu.x.ir:69?security=reality&sni=aparat.com&type=xhttp#a@Menu.x.ir:69", "k": "menu.x.ir:69"})
+assert pinned == {"u": "vless://i@5.22.0.9:69?security=reality&sni=aparat.com&type=xhttp#a@Menu.x.ir:69", "k": "5.22.0.9:69"}, pinned
+for u in ("vless://i@a.ir:1?security=tls&type=ws", "vless://i@a.ir:1?security=tls&type=ws&sni=a.ir"):
+    assert N.pin({"u": u, "k": "a.ir:1"})["u"] == u
+N.resolve = keep
 import socket
 srv = socket.create_server(("127.0.0.1", 0)); p = srv.getsockname()[1]
 assert N.port_open(f"127.0.0.1:{p}", "vless://x"); srv.close()

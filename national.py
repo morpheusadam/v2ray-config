@@ -228,6 +228,23 @@ def build_top(archive: dict, feed: list[dict], t, field: dict | None = None) -> 
     return rows
 
 
+def pin(e: dict) -> dict:
+    """The entry with its server name replaced by the address: on a national line the resolver knows few foreign names
+    and a lost DNS packet costs 5 s. Only when the link itself still says which SNI and Host to use."""
+    uri, _, label = e["u"].partition("#")
+    scheme, (host, port) = uri.split("://", 1)[0], V.split_key(e["k"])
+    q = uri.lower()
+    named = scheme == "ss" or "sni=" in q and ("host=" in q or not re.search(r"type=(ws|xhttp|splithttp|httpupgrade|http|grpc)", q)
+                                              or "security=reality" in q)
+    if is_ip(host) or not named or scheme == "vmess":
+        return e
+    ip = next(iter(resolve(host)), None)
+    at = re.compile("@" + re.escape(host) + ":", re.I)
+    if not ip or not at.search(uri):
+        return e
+    return {**e, "u": at.sub(f"@{ip}:", uri, count=1) + (f"#{label}" if label else ""), "k": f"{ip}:{port}"}
+
+
 def cmd_apply(args) -> int:
     t = V.now()
     tested = {}
@@ -257,6 +274,8 @@ def cmd_apply(args) -> int:
     archive = update_archive(old, tested, verdicts, speeds, delays, t, tags)
     H.save_json(ARCHIVE, {"updatedAt": V.iso(t), "servers": archive})
     top = build_top(archive, H.load_json(V.FEED_PATH, {}).get("top", []), t, V.load_field(t=t))
+    with ThreadPoolExecutor(16) as ex:
+        top = list({e["k"]: e for e in reversed(list(ex.map(pin, top)))}.values())[::-1]
     if not top:
         H.log("national apply: nothing to publish, national.json left as it was")
         return 0
