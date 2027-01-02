@@ -8785,24 +8785,6 @@
    "score": 6.43,
    "country": "IN"
   },
-  "31.14.124.45:8080": {
-   "firstSeen": "2026-08-29T17:17:23Z",
-   "checks": 249,
-   "lastChecked": "2027-01-01T23:12:58Z",
-   "protocol": "http",
-   "latencyMs": 4595,
-   "successes": 44,
-   "streak": 0,
-   "fails": 11,
-   "lastAlive": "2026-12-27T18:47:24Z",
-   "scoreParts": {
-    "speed": 0.0,
-    "uptime": 0.177,
-    "streak": 0.0
-   },
-   "score": 7.07,
-   "country": "IR"
-  },
   "200.24.152.222:999": {
    "firstSeen": "2026-08-29T17:17:23Z",
    "checks": 249,
@@ -15786,24 +15768,6 @@
    },
    "score": 9.71,
    "country": "ID"
-  },
-  "94.183.6.226:9090": {
-   "firstSeen": "2026-09-19T21:44:09Z",
-   "checks": 206,
-   "lastChecked": "2027-01-01T23:12:58Z",
-   "protocol": "http",
-   "latencyMs": 5193,
-   "successes": 31,
-   "streak": 0,
-   "fails": 5,
-   "lastAlive": "2026-12-30T20:29:17Z",
-   "scoreParts": {
-    "speed": 0.0,
-    "uptime": 0.15,
-    "streak": 0.0
-   },
-   "score": 6.02,
-   "country": "IR"
   },
   "38.183.146.33:8080": {
    "firstSeen": "2026-09-19T21:44:09Z",
@@ -23635,24 +23599,6 @@
    "score": 7.07,
    "country": "ID"
   },
-  "81.31.234.70:80": {
-   "firstSeen": "2026-10-02T23:14:06Z",
-   "checks": 180,
-   "lastChecked": "2027-01-01T23:12:58Z",
-   "protocol": "http",
-   "latencyMs": 4384,
-   "successes": 26,
-   "streak": 0,
-   "fails": 4,
-   "lastAlive": "2026-12-30T23:12:00Z",
-   "scoreParts": {
-    "speed": 0.0,
-    "uptime": 0.144,
-    "streak": 0.0
-   },
-   "score": 5.78,
-   "country": "TH"
-  },
   "45.198.11.162:9191": {
    "firstSeen": "2026-10-02T23:14:06Z",
    "checks": 180,
@@ -30528,24 +30474,6 @@
    },
    "score": 10.86,
    "country": "ZA"
-  },
-  "185.142.156.203:80": {
-   "firstSeen": "2026-10-17T21:43:11Z",
-   "checks": 151,
-   "lastChecked": "2027-01-01T23:12:58Z",
-   "protocol": "http",
-   "latencyMs": 3544,
-   "successes": 61,
-   "streak": 0,
-   "fails": 6,
-   "lastAlive": "2026-12-29T23:07:52Z",
-   "scoreParts": {
-    "speed": 0.0,
-    "uptime": 0.404,
-    "streak": 0.0
-   },
-   "score": 16.16,
-   "country": "IR"
   },
   "1.4.141.42:80": {
    "firstSeen": "2026-10-17T21:43:11Z",
@@ -38286,24 +38214,6 @@
    },
    "score": 32.63,
    "country": "PH"
-  },
-  "185.100.45.93:8080": {
-   "firstSeen": "2026-10-30T23:11:52Z",
-   "checks": 125,
-   "lastChecked": "2027-01-01T23:12:58Z",
-   "protocol": "http",
-   "latencyMs": 4409,
-   "successes": 27,
-   "streak": 0,
-   "fails": 2,
-   "lastAlive": "2026-12-31T23:10:04Z",
-   "scoreParts": {
-    "speed": 0.0,
-    "uptime": 0.216,
-    "streak": 0.0
-   },
-   "score": 8.64,
-   "country": "IR"
   },
   "103.176.97.225:8082": {
    "firstSeen": "2026-10-30T23:11:52Z",
@@ -48007,24 +47917,6 @@
    "score": 7.14,
    "country": "IN"
   },
-  "2.188.229.150:7020": {
-   "firstSeen": "2026-11-06T20:17:08Z",
-   "checks": 112,
-   "lastChecked": "2027-01-01T23:12:58Z",
-   "protocol": "http",
-   "latencyMs": 6184,
-   "successes": 15,
-   "streak": 0,
-   "fails": 5,
-   "lastAlive": "2026-12-30T20:29:17Z",
-   "scoreParts": {
-    "speed": 0.0,
-    "uptime": 0.134,
-    "streak": 0.0
-   },
-   "score": 5.36,
-   "country": "IR"
-  },
   "45.164.64.116:999": {
    "firstSeen": "2026-11-06T20:17:08Z",
    "checks": 112,
@@ -53730,24 +53622,6 @@
    },
    "score": 8.0,
    "country": "VE"
-  },
-  "188.136.208.253:8080": {
-   "firstSeen": "2026-11-17T21:52:07Z",
-   "checks": 90,
-   "lastChecked": "2027-01-01T23:12:58Z",
-   "protocol": "http",
-   "latencyMs": 4684,
-   "successes": 12,
-   "streak": 0,
-   "fails": 6,
-   "lastAlive": "2026-12-29T23:07:52Z",
-   "scoreParts": {
-    "speed": 0.0,
-    "uptime": 0.133,
-    "streak": 0.0
-   },
-   "score": 5.33,
-   "country": "IR"
   },
   "103.210.35.183:8080": {
    "firstSeen": "2026-11-17T21:52:07Z",
@@ -59797,24 +59671,6 @@
    "score": 6.67,
    "country": "RU"
   },
-  "86.104.84.62:8080": {
-   "firstSeen": "2026-11-24T00:49:36Z",
-   "checks": 78,
-   "lastChecked": "2027-01-01T23:12:58Z",
-   "protocol": "http",
-   "latencyMs": 5662,
-   "successes": 8,
-   "streak": 0,
-   "fails": 7,
-   "lastAlive": "2026-12-29T21:01:21Z",
-   "scoreParts": {
-    "speed": 0.0,
-    "uptime": 0.103,
-    "streak": 0.0
-   },
-   "score": 4.1,
-   "country": "IR"
-  },
   "58.69.119.69:8080": {
    "firstSeen": "2026-11-24T00:49:36Z",
    "checks": 78,
@@ -61578,24 +61434,6 @@
    },
    "score": 8.11,
    "country": "ID"
-  },
-  "81.12.70.99:8080": {
-   "firstSeen": "2026-11-25T22:26:42Z",
-   "checks": 74,
-   "lastChecked": "2027-01-01T23:12:58Z",
-   "protocol": "http",
-   "latencyMs": 2599,
-   "successes": 19,
-   "streak": 0,
-   "fails": 4,
-   "lastAlive": "2026-12-30T23:12:00Z",
-   "scoreParts": {
-    "speed": 0.0,
-    "uptime": 0.257,
-    "streak": 0.0
-   },
-   "score": 10.27,
-   "country": "IR"
   },
   "190.12.95.170:47029": {
    "firstSeen": "2026-11-25T22:26:42Z",
@@ -63613,24 +63451,6 @@
    "score": 2.86,
    "country": "ID"
   },
-  "89.46.219.130:8080": {
-   "firstSeen": "2026-11-27T22:04:55Z",
-   "checks": 70,
-   "lastChecked": "2027-01-01T23:12:58Z",
-   "protocol": "http",
-   "latencyMs": 7367,
-   "successes": 5,
-   "streak": 0,
-   "fails": 4,
-   "lastAlive": "2026-12-30T23:12:00Z",
-   "scoreParts": {
-    "speed": 0.0,
-    "uptime": 0.071,
-    "streak": 0.0
-   },
-   "score": 2.86,
-   "country": "IR"
-  },
   "113.192.48.195:7777": {
    "firstSeen": "2026-11-28T02:09:15Z",
    "checks": 69,
@@ -64260,24 +64080,6 @@
    },
    "score": 6.57,
    "country": "BD"
-  },
-  "5.200.72.58:3128": {
-   "firstSeen": "2026-11-29T00:49:07Z",
-   "checks": 67,
-   "lastChecked": "2027-01-01T23:12:58Z",
-   "protocol": "http",
-   "latencyMs": 1441,
-   "successes": 8,
-   "streak": 0,
-   "fails": 4,
-   "lastAlive": "2026-12-30T23:12:00Z",
-   "scoreParts": {
-    "speed": 0.093,
-    "uptime": 0.119,
-    "streak": 0.0
-   },
-   "score": 5.71,
-   "country": "IR"
   },
   "131.222.244.75:8080": {
    "firstSeen": "2026-11-29T00:49:07Z",
@@ -65250,24 +65052,6 @@
    },
    "score": 11.69,
    "country": "PH"
-  },
-  "188.136.154.199:7060": {
-   "firstSeen": "2026-11-30T01:37:28Z",
-   "checks": 65,
-   "lastChecked": "2027-01-01T23:12:58Z",
-   "protocol": "http",
-   "latencyMs": 7099,
-   "successes": 7,
-   "streak": 0,
-   "fails": 4,
-   "lastAlive": "2026-12-30T23:12:00Z",
-   "scoreParts": {
-    "speed": 0.0,
-    "uptime": 0.108,
-    "streak": 0.0
-   },
-   "score": 4.31,
-   "country": "IR"
   },
   "190.109.126.24:1010": {
    "firstSeen": "2026-11-30T01:37:28Z",
@@ -66349,24 +66133,6 @@
    "score": 5.16,
    "country": "ID"
   },
-  "109.230.83.178:5060": {
-   "firstSeen": "2026-12-02T11:34:06Z",
-   "checks": 62,
-   "lastChecked": "2027-01-01T23:12:58Z",
-   "protocol": "http",
-   "latencyMs": 7471,
-   "successes": 7,
-   "streak": 0,
-   "fails": 15,
-   "lastAlive": "2026-12-25T19:43:42Z",
-   "scoreParts": {
-    "speed": 0.0,
-    "uptime": 0.113,
-    "streak": 0.0
-   },
-   "score": 4.52,
-   "country": "IR"
-  },
   "206.84.38.164:3128": {
    "firstSeen": "2026-12-02T11:34:06Z",
    "checks": 62,
@@ -67285,24 +67051,6 @@
    "score": 6.0,
    "country": "ID"
   },
-  "178.252.171.230:8080": {
-   "firstSeen": "2026-12-03T15:43:01Z",
-   "checks": 60,
-   "lastChecked": "2027-01-01T23:12:58Z",
-   "protocol": "http",
-   "latencyMs": 5498,
-   "successes": 10,
-   "streak": 0,
-   "fails": 12,
-   "lastAlive": "2026-12-26T21:22:38Z",
-   "scoreParts": {
-    "speed": 0.0,
-    "uptime": 0.167,
-    "streak": 0.0
-   },
-   "score": 6.67,
-   "country": "IR"
-  },
   "123.25.234.148:8090": {
    "firstSeen": "2026-12-03T15:43:01Z",
    "checks": 60,
@@ -67914,24 +67662,6 @@
    },
    "score": 8.81,
    "country": "BD"
-  },
-  "193.178.203.140:8080": {
-   "firstSeen": "2026-12-03T20:17:04Z",
-   "checks": 59,
-   "lastChecked": "2027-01-01T23:12:58Z",
-   "protocol": "http",
-   "latencyMs": 4669,
-   "successes": 5,
-   "streak": 0,
-   "fails": 11,
-   "lastAlive": "2026-12-27T18:47:24Z",
-   "scoreParts": {
-    "speed": 0.0,
-    "uptime": 0.085,
-    "streak": 0.0
-   },
-   "score": 3.39,
-   "country": "IR"
   },
   "201.4.68.81:8080": {
    "firstSeen": "2026-12-03T20:17:04Z",
@@ -77671,24 +77401,6 @@
    "score": 6.22,
    "country": "US"
   },
-  "5.200.72.61:3128": {
-   "firstSeen": "2026-12-12T06:31:50Z",
-   "checks": 44,
-   "lastChecked": "2027-01-01T23:12:58Z",
-   "protocol": "http",
-   "latencyMs": 1674,
-   "successes": 7,
-   "streak": 0,
-   "fails": 5,
-   "lastAlive": "2026-12-30T20:29:17Z",
-   "scoreParts": {
-    "speed": 0.051,
-    "uptime": 0.159,
-    "streak": 0.0
-   },
-   "score": 6.87,
-   "country": "IR"
-  },
   "38.63.117.68:999": {
    "firstSeen": "2026-12-12T06:31:50Z",
    "checks": 44,
@@ -83322,24 +83034,6 @@
    },
    "score": 6.32,
    "country": "BD"
-  },
-  "80.75.10.26:8080": {
-   "firstSeen": "2026-12-15T10:41:07Z",
-   "checks": 38,
-   "lastChecked": "2027-01-01T23:12:58Z",
-   "protocol": "http",
-   "latencyMs": 4633,
-   "successes": 10,
-   "streak": 0,
-   "fails": 9,
-   "lastAlive": "2026-12-28T23:37:05Z",
-   "scoreParts": {
-    "speed": 0.0,
-    "uptime": 0.263,
-    "streak": 0.0
-   },
-   "score": 10.53,
-   "country": "IR"
   },
   "110.38.234.221:8080": {
    "firstSeen": "2026-12-15T10:41:07Z",
@@ -92971,24 +92665,6 @@
    "score": 2.5,
    "country": "US"
   },
-  "5.200.77.186:1080": {
-   "firstSeen": "2026-12-17T18:26:13Z",
-   "checks": 32,
-   "lastChecked": "2027-01-01T23:12:58Z",
-   "protocol": "socks5",
-   "latencyMs": 6950,
-   "successes": 8,
-   "streak": 0,
-   "fails": 6,
-   "lastAlive": "2026-12-29T23:07:52Z",
-   "scoreParts": {
-    "speed": 0.0,
-    "uptime": 0.25,
-    "streak": 0.0
-   },
-   "score": 10.0,
-   "country": "IR"
-  },
   "200.125.44.242:1080": {
    "firstSeen": "2026-12-17T18:26:13Z",
    "checks": 32,
@@ -96283,24 +95959,6 @@
    "score": 9.33,
    "country": "MK"
   },
-  "84.241.16.13:1080": {
-   "firstSeen": "2026-12-18T18:12:44Z",
-   "checks": 30,
-   "lastChecked": "2027-01-01T23:12:58Z",
-   "protocol": "socks5",
-   "latencyMs": 6704,
-   "successes": 3,
-   "streak": 0,
-   "fails": 7,
-   "lastAlive": "2026-12-29T21:01:21Z",
-   "scoreParts": {
-    "speed": 0.0,
-    "uptime": 0.1,
-    "streak": 0.0
-   },
-   "score": 4.0,
-   "country": "IR"
-  },
   "223.25.110.121:1080": {
    "firstSeen": "2026-12-18T18:12:44Z",
    "checks": 30,
@@ -98263,24 +97921,6 @@
    "score": 16.8,
    "country": "CO"
   },
-  "79.127.99.82:8080": {
-   "firstSeen": "2026-12-18T23:04:30Z",
-   "checks": 29,
-   "lastChecked": "2027-01-01T23:12:58Z",
-   "protocol": "http",
-   "latencyMs": 4849,
-   "successes": 6,
-   "streak": 0,
-   "fails": 13,
-   "lastAlive": "2026-12-26T18:20:13Z",
-   "scoreParts": {
-    "speed": 0.0,
-    "uptime": 0.207,
-    "streak": 0.0
-   },
-   "score": 8.28,
-   "country": "IR"
-  },
   "103.147.135.16:8082": {
    "firstSeen": "2026-12-18T23:04:30Z",
    "checks": 29,
@@ -100207,24 +99847,6 @@
    "score": 5.52,
    "country": "KE"
   },
-  "85.185.48.55:1080": {
-   "firstSeen": "2026-12-18T23:04:30Z",
-   "checks": 29,
-   "lastChecked": "2027-01-01T23:12:58Z",
-   "protocol": "socks5",
-   "latencyMs": 1643,
-   "successes": 3,
-   "streak": 0,
-   "fails": 6,
-   "lastAlive": "2026-12-29T23:07:52Z",
-   "scoreParts": {
-    "speed": 0.056,
-    "uptime": 0.103,
-    "streak": 0.0
-   },
-   "score": 4.7,
-   "country": "IR"
-  },
   "43.247.36.82:1080": {
    "firstSeen": "2026-12-18T23:04:30Z",
    "checks": 29,
@@ -100242,24 +99864,6 @@
    },
    "score": 14.94,
    "country": "ID"
-  },
-  "93.118.160.1:1080": {
-   "firstSeen": "2026-12-18T23:04:30Z",
-   "checks": 29,
-   "lastChecked": "2027-01-01T23:12:58Z",
-   "protocol": "socks5",
-   "latencyMs": 6756,
-   "successes": 4,
-   "streak": 0,
-   "fails": 22,
-   "lastAlive": "2026-12-22T01:51:21Z",
-   "scoreParts": {
-    "speed": 0.0,
-    "uptime": 0.138,
-    "streak": 0.0
-   },
-   "score": 5.52,
-   "country": "IR"
   },
   "101.99.23.101:1080": {
    "firstSeen": "2026-12-18T23:04:30Z",
@@ -105319,24 +104923,6 @@
    "score": 8.89,
    "country": "BD"
   },
-  "93.118.165.134:1080": {
-   "firstSeen": "2026-12-19T22:31:13Z",
-   "checks": 27,
-   "lastChecked": "2027-01-01T23:12:58Z",
-   "protocol": "socks5",
-   "latencyMs": 1666,
-   "successes": 4,
-   "streak": 0,
-   "fails": 4,
-   "lastAlive": "2026-12-30T23:12:00Z",
-   "scoreParts": {
-    "speed": 0.052,
-    "uptime": 0.148,
-    "streak": 0.0
-   },
-   "score": 6.45,
-   "country": "IR"
-  },
   "103.138.145.102:1999": {
    "firstSeen": "2026-12-19T22:31:13Z",
    "checks": 27,
@@ -106524,24 +106110,6 @@
    },
    "score": 3.08,
    "country": "US"
-  },
-  "84.241.3.63:8080": {
-   "firstSeen": "2026-12-20T17:45:06Z",
-   "checks": 26,
-   "lastChecked": "2027-01-01T23:12:58Z",
-   "protocol": "http",
-   "latencyMs": 5318,
-   "successes": 3,
-   "streak": 0,
-   "fails": 14,
-   "lastAlive": "2026-12-25T22:36:30Z",
-   "scoreParts": {
-    "speed": 0.0,
-    "uptime": 0.115,
-    "streak": 0.0
-   },
-   "score": 4.62,
-   "country": "IR"
   },
   "103.160.202.18:8080": {
    "firstSeen": "2026-12-20T17:45:06Z",
@@ -113743,24 +113311,6 @@
    "score": 9.99,
    "country": "US"
   },
-  "94.183.51.134:8080": {
-   "firstSeen": "2026-12-22T01:51:21Z",
-   "checks": 23,
-   "lastChecked": "2027-01-01T23:12:58Z",
-   "protocol": "http",
-   "latencyMs": 6685,
-   "successes": 5,
-   "streak": 0,
-   "fails": 11,
-   "lastAlive": "2026-12-27T18:47:24Z",
-   "scoreParts": {
-    "speed": 0.0,
-    "uptime": 0.217,
-    "streak": 0.0
-   },
-   "score": 8.7,
-   "country": "IR"
-  },
   "153.72.224.216:8081": {
    "firstSeen": "2026-12-22T01:51:21Z",
    "checks": 23,
@@ -114768,24 +114318,6 @@
    },
    "score": 1.74,
    "country": "TH"
-  },
-  "93.118.106.103:1080": {
-   "firstSeen": "2026-12-22T01:51:21Z",
-   "checks": 23,
-   "lastChecked": "2027-01-01T23:12:58Z",
-   "protocol": "socks5",
-   "latencyMs": 1569,
-   "successes": 6,
-   "streak": 0,
-   "fails": 4,
-   "lastAlive": "2026-12-30T23:12:00Z",
-   "scoreParts": {
-    "speed": 0.069,
-    "uptime": 0.261,
-    "streak": 0.0
-   },
-   "score": 11.13,
-   "country": "IR"
   },
   "123.253.63.211:1106": {
    "firstSeen": "2026-12-22T01:51:21Z",
@@ -127266,24 +126798,6 @@
    },
    "score": 12.86,
    "country": "ZA"
-  },
-  "185.84.160.139:3128": {
-   "firstSeen": "2026-12-22T23:57:02Z",
-   "checks": 21,
-   "lastChecked": "2027-01-01T23:12:58Z",
-   "protocol": "http",
-   "latencyMs": 4949,
-   "successes": 2,
-   "streak": 0,
-   "fails": 9,
-   "lastAlive": "2026-12-28T23:37:05Z",
-   "scoreParts": {
-    "speed": 0.0,
-    "uptime": 0.095,
-    "streak": 0.0
-   },
-   "score": 3.81,
-   "country": "TH"
   },
   "114.246.192.130:8888": {
    "firstSeen": "2026-12-22T23:57:02Z",
@@ -149073,23 +148587,6 @@
    },
    "score": 5.33,
    "country": "PH"
-  },
-  "45.94.213.189:1080": {
-   "firstSeen": "2026-12-25T22:36:30Z",
-   "checks": 15,
-   "lastChecked": "2027-01-01T23:12:58Z",
-   "protocol": "http",
-   "latencyMs": 4271,
-   "successes": 1,
-   "streak": 0,
-   "fails": 14,
-   "lastAlive": "2026-12-25T22:36:30Z",
-   "scoreParts": {
-    "speed": 0.0,
-    "uptime": 0.067,
-    "streak": 0.0
-   },
-   "score": 2.67
   },
   "146.196.110.102:8080": {
    "firstSeen": "2026-12-25T22:36:30Z",
@@ -174556,23 +174053,6 @@
    "score": 20.0,
    "country": "PK"
   },
-  "93.118.160.109:1080": {
-   "firstSeen": "2026-12-31T20:50:41Z",
-   "checks": 4,
-   "lastChecked": "2027-01-01T23:12:58Z",
-   "protocol": "socks5",
-   "latencyMs": 4288,
-   "successes": 1,
-   "streak": 0,
-   "fails": 3,
-   "lastAlive": "2026-12-31T20:50:41Z",
-   "scoreParts": {
-    "speed": 0.0,
-    "uptime": 0.25,
-    "streak": 0.0
-   },
-   "score": 10.0
-  },
   "41.220.242.217:1080": {
    "firstSeen": "2026-12-31T20:50:41Z",
    "checks": 4,
@@ -179517,23 +178997,6 @@
     "streak": 0.286
    },
    "score": 54.29
-  },
-  "93.118.150.83:1080": {
-   "firstSeen": "2027-01-01T21:09:00Z",
-   "checks": 2,
-   "lastChecked": "2027-01-01T23:12:58Z",
-   "protocol": "socks5",
-   "latencyMs": 4933,
-   "successes": 1,
-   "streak": 0,
-   "fails": 1,
-   "lastAlive": "2027-01-01T21:09:00Z",
-   "scoreParts": {
-    "speed": 0.0,
-    "uptime": 0.5,
-    "streak": 0.0
-   },
-   "score": 20.0
   },
   "187.251.159.174:1080": {
    "firstSeen": "2027-01-01T21:09:00Z",

@@ -94,34 +94,34 @@ https://cdn.jsdelivr.net/gh/morpheusadam/v2ray-config@main/subs/bundles/verified
 ## 🏆 Топ-10 конфигов: скопируйте все сразу
 
 <!-- BEST:START -->
-<sub>🕒 Last test <b>2027-01-02T06:19:14Z</b> · only fast servers (ping &lt; 2.5 s, &gt; 40 kB/s) · 🇮🇷 10 also opened from inside Iran</sub>
+<sub>🕒 Last test <b>2027-01-02T08:36:01Z</b> · only fast servers (ping &lt; 2.5 s, &gt; 40 kB/s)</sub>
 
-| Rank | Protocol | Security | Transport | Server | Ping | Speed | Iran |
-|:-:|:--|:--|:--|:-:|--:|--:|:-:|
-| 🥇 1 | **Shadowsocks** | — | TCP | 🇺🇸 US | 242 ms | 429 kB/s | ✅ |
-| 🥈 2 | **Shadowsocks** | — | TCP | 🇺🇸 US | 120 ms | 1.1 MB/s | ✅ |
-| 🥉 3 | **VLESS** | 🔒 TLS | XHTTP | 🇩🇪 DE | 929 ms | 759 kB/s | ✅ |
-| 🏅 4 | **Shadowsocks** | — | TCP | 🇺🇸 US | 119 ms | 1.5 MB/s | ✅ |
-| 🏅 5 | **Shadowsocks** | — | TCP | 🇺🇸 US | 182 ms | 613 kB/s | ✅ |
-| 🏅 6 | **Shadowsocks** | — | TCP | 🇺🇸 US | 123 ms | 1.4 MB/s | ✅ |
-| 🏅 7 | **Shadowsocks** | — | TCP | 🇺🇸 US | 524 ms | 863 kB/s | ✅ |
-| 🏅 8 | **Shadowsocks** | — | TCP | 🇺🇸 US | 134 ms | 2.1 MB/s | ✅ |
-| 🏅 9 | **Shadowsocks** | — | TCP | 🇺🇸 US | 152 ms | 1.6 MB/s | ✅ |
-| 🏅 10 | **VLESS** | 🛡️ Reality | XHTTP | 🌐 | 222 ms | 2.2 MB/s | ✅ |
+| Rank | Protocol | Security | Transport | Server | Ping | Speed |
+|:-:|:--|:--|:--|:-:|--:|--:|
+| 🥇 1 | **VLESS** | 🛡️ Reality | TCP | 🇺🇸 US | 168 ms | 2.2 MB/s |
+| 🥈 2 | **VLESS** | 🛡️ Reality | TCP | 🇺🇸 US | 371 ms | 919 kB/s |
+| 🥉 3 | **VLESS** | 🛡️ Reality | TCP | 🇺🇸 US | 130 ms | 2.8 MB/s |
+| 🏅 4 | **VLESS** | 🔒 TLS | WebSocket | 🇺🇸 US | 227 ms | 1.5 MB/s |
+| 🏅 5 | **VLESS** | 🔒 TLS | XHTTP | 🇩🇪 DE | 879 ms | 800 kB/s |
+| 🏅 6 | **VLESS** | 🔒 TLS | WebSocket | 🇺🇸 US | 224 ms | 1.1 MB/s |
+| 🏅 7 | **VLESS** | 🔒 TLS | WebSocket | 🇨🇦 CA | 234 ms | 1.1 MB/s |
+| 🏅 8 | **VLESS** | 🔒 TLS | XHTTP | 🇳🇱 NL | 503 ms | 664 kB/s |
+| 🏅 9 | **Trojan** | 🔒 TLS | gRPC | 🇱🇻 LV | 779 ms | 294 kB/s |
+| 🏅 10 | **VMess** | 🔒 TLS | TCP | 🇺🇸 US | 157 ms | 3.3 MB/s |
 
 **📋 All 10 in one box.** Press the copy icon at the top right of the box, then in your app choose **Import from clipboard**: every line becomes one server.
 
 ```text
-ss://YWVzLTI1Ni1nY206a0RXdlhZWm9UQmNHa0M0@15.204.246.108:8881
-ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@79.110.54.178:19999#US
+vless://48b0e993-c3a4-4f7e-a771-36c64095fb0e@154.40.137.87:443?&security=reality&flow=xtls-rprx-vision&pbk=6f45-R8BVMbqU6BUjTTw-edUuD-Ec3IFVu9jlL-f-ng&sid=93923204863bd5bd&fp=chrome&sni=www.apple.com&type=tcp&headerType=none&path=%2F
+vless://308e77f3-497c-44e9-bdd7-fef91bde53ac@82.148.230.249:443?flow=xtls-rprx-vision&fp=chrome&pbk=zn1jAkO7M5Uxt0efmijQMBlhYEdiWbI-q-r98hn39U8&security=reality&sid=ae003b493b7cb759&sni=www.apple.com&type=tcp&encryption=none#🇺🇸
+vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@216.106.178.238:52014?security=reality&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&sid=d4b7e8c1a9f2b3e5&fp=chrome&sni=cloudflare.com&flow=xtls-rprx-vision&type=tcp#%F0%9F%87%BA%F0%9F%87%B8%20%5B338.6ms%20%2B%2F-2ms%5D%204Mohsen-ecb9d9f99e
+vless://61d7b154-0477-475c-9a3c-bb5947ffad55@aws26-31bb.ir-learn.com:443?alpn=http/1.1&fp=chrome&host=aws26-31bb.ir-learn.com&packetEncoding=xudp&path=%2FCpanel%2FApi%2FLogs%2Fkey%3Dliodfjh5z6sct8q5vtfstmyphcbpugn4luykgiyf4c9sah378e4egolt19xu3o5g&security=tls&sni=aws26-31bb.ir-learn.com&type=ws#aad53564
 vless://e09c2ee4-ccec-47b9-fe5c-9d3a3de10a8a@kala.fortresshost.ir:443?type=xhttp&encryption=mlkem768x25519plus.native.0rtt.0Vh97j6xS7KWSt0KJUlPGDqvOnB6YEWo0xWQ3HQgYm4&path=%2FMeh%3Fdi%3D443&host=kala.fortresshost.ir&mode=auto&extra=%7B%22scMaxBufferedPosts%22%3A30%2C%22scMaxEachPostBytes%22%3A%221000000%22%2C%22scStreamUpServerSecs%22%3A%2220-80%22%2C%22xPaddingBytes%22%3A%22100-1000%22%2C%22scMinPostsIntervalMs%22%3A%2230%22%2C%22xmux%22%3A%7B%22maxConcurrency%22%3A%2216-32%22%2C%22hMaxRequestTimes%22%3A%22600-900%22%2C%22hMaxReusableSecs%22%3A%221800-3000%22%7D%7D&security=tls&fp=chrome&alpn=h2&sni=kala.fortresshost.ir#%F0%9F%87%A9%F0%9F%87%AA%20DE%20tls-0130
-ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@82.102.31.194:19999#%F0%9F%87%BA%F0%9F%87%B8%20Las%20Vegas
-ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@67.220.67.58:19999#US
-ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@82.102.30.34:19999#US
-ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@142.202.48.52:19999#3d03ed00
-ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0=@15.204.106.185:19999#@v2FreeHub
-ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@15.204.108.134:19999#%5Bsource-claimed%5D%20%5Bsocket%3Apassed%5D%20%5B%F0%9F%87%BA%F0%9F%87%B8%20US%5D%20SS%20%7C%20src%3A0xradikal-all%20%7C%2011ms
-vless://525253ff-1c7d-4303-a11a-5de41ad00ae1@66.179.95.26:443/?type=xhttp&encryption=none&flow=&sni=us1.waspguard.ru&fp=safari&security=reality&pbk=HNG3LMuumgm0WC7-8cvvQseY0Iz-1jyQfY_S1RMEsw8&sid=ae15116a1fb99374
+vless://61d7b154-0477-475c-9a3c-bb5947ffad55@100.62.176.71:443?encryption=none&security=tls&sni=aws26-31bb.ir-learn.com&fp=chrome&alpn=http%2F1.1&type=ws&path=%2FCpanel%2FApi%2FLogs%2Fkey%3Dliodfjh5z6sct8q5vtfstmyphcbpugn4luykgiyf4c9sah378e4egolt19xu3o5g#%5Bsource-claimed%5D%20%5Bsocket%3Apassed%5D%20%5B%F0%9F%87%BA%F0%9F%87%B8%20US%5D%20VLESS-ws%20%7C%20src%3A0xradikal-all%20%7C%2060ms
+vless://f08dd7d5-13d4-4bfa-9796-248feb4d1796@3.97.54.16:443?alpn=http%2F1.1&encryption=none&fp=chrome&path=%2FCpanel%2FApi%2FLogs%2Fkey%3D42hmzzz2v1kyfm8bfyhl8vmo8g4969y3upt3qkqvxzbv7lots91lap980apo24b2&security=tls&sni=aws21-d83b.ir-learn.com&type=ws#%5Bsource-claimed%5D%20%5Bsocket%3Apassed%5D%20%5B%F0%9F%87%A8%F0%9F%87%A6%20CA%5D%20VLESS-ws%20%7C%20src%3A0xradikal-all%20%7C%2064ms
+vless://65844f14-b9b4-4c2f-9565-66bda6266ff7@gcgliii.figlimigli.ink:8443?mode=stream-up&path=%2Forbit%2Facb41978d52a339771d00d9337ae4402&security=tls&alpn=h2&encryption=none&insecure=0&type=xhttp&allowInsecure=0&sni=gcgliii.figlimigli.ink#NL
+trojan://YDMXZS3EHN7wJLMC_ZKF6URu9gBpNMbm@lv.bloody-vpn.fun:443?type=grpc&security=tls&serviceName=reserve&sni=lv.bloody-vpn.fun&fp=chrome&alpn=h2#%F0%9F%94%92Pr0xySh4rk%F0%9F%A6%88%5BTROJAN%5D%5B01%5D%5B%F0%9F%87%B1%F0%9F%87%BB%5D%5B52.3Mbps%5D%5B566ms%5D
+vmess://eyJhZGQiOiIxNjIuMjUxLjYxLjYyIiwiYWlkIjoiMCIsImFscG4iOm51bGwsImZwIjpudWxsLCJob3N0IjoiIiwiaWQiOiI1YzA0MGYxZC00NWRiLTQzYmQtOGQ0Ni1lNDk1MGU0MzM3MzUiLCJuYW1lIjoiVVMg8J+HuvCfh7ggfCBAam9qb19jb25maWcgfCAxQ0E3MEUiLCJuZXQiOiJ0Y3AiLCJwYXRoIjoiLyIsInBvcnQiOjEyNzAsInBzIjoiVVMg8J+HuvCfh7ggfCBAam9qb19jb25maWcgfCAxQ0E3MEUiLCJzY3kiOiJhdXRvIiwic25pIjoieG1maGxweS5jb20iLCJ0bHMiOiJ0bHMiLCJ0eXBlIjpudWxsLCJ2IjpudWxsfQ==
 ```
 <!-- BEST:END -->
 
