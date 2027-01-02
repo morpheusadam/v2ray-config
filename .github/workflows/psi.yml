@@ -1,0 +1,23 @@
+name: Psi
+on:
+  push:
+    branches: [psi]
+permissions:
+  contents: read
+jobs:
+  psi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p out/data && cd out && cp ../psi-base.json base.json
+          curl -sfL -o psi https://github.com/Psiphon-Labs/psiphon-tunnel-core-binaries/raw/master/linux/psiphon-tunnel-core-x86_64 && chmod +x psi
+          ./psi -version || true
+          (timeout 240 ./psi -config base.json > log.txt 2>&1 || true) &
+          sleep 200; curl -s -m 15 -x http://127.0.0.1:18081 -o /dev/null -w 'page %{http_code}\n' https://www.gstatic.com/generate_204 || true
+          wait
+          grep -oE '"noticeType":"[A-Za-z]+"' log.txt | sort | uniq -c | sort -rn | head -40
+          tail -c 200000 log.txt > l && mv l log.txt; du -sh data; cd ..; tar cJf psi.txz out; ls -la psi.txz
+      - uses: actions/upload-artifact@v4
+        with: { name: psi, path: psi.txz, retention-days: 2 }
