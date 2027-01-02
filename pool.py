@@ -47,18 +47,30 @@ def main():
         try: k = V.key_of(u)
         except Exception: k = None
         if k: by[k].append((u, s))
-    iran = G.load_iran(); ks = list(by); inside = set()
-    def check(k):
-        h = V.split_key(k)[0].rstrip(".")
-        if h.endswith(".ir"): return k
-        ips = [h] if G.N.is_ip(h) else (G.resolve(h) if time.time() - T0 < LIMIT + 300 else None)
-        return k if ips and any(G.inside(i, iran) for i in ips) else None
-    G.RETRY = (0,)
-    with ThreadPoolExecutor(200) as ex:
-        for r in ex.map(check, ks):
-            if r: inside.add(r)
+    iran = G.load_iran(); G.RETRY = (0,)
+    def typ(u):
+        """links a CDN can carry: ws, grpc, httpupgrade, xhttp, not reality -> the names in them"""
+        q = {k.lower(): v[0] for k, v in urllib.parse.parse_qs(urllib.parse.urlsplit(u).query).items()}
+        if u.startswith("vmess://"):
+            try: j = json.loads(H.try_base64(u[8:]))
+            except Exception: return ()
+            net, sec, hs = str(j.get("net")), str(j.get("tls")), (j.get("sni"), j.get("host"), j.get("add"))
+        else: net, sec, hs = q.get("type", ""), q.get("security", ""), (q.get("sni"), q.get("host"), V.split_key(V.key_of(u))[0])
+        if sec == "reality" or net not in ("ws", "grpc", "httpupgrade", "xhttp", "splithttp", "http", "h2"): return ()
+        return [str(h).lower().rstrip(".") for h in hs if h and re.fullmatch(r"[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}", str(h)) and not re.search(r"(workers|pages)\.dev$", str(h), re.I)]
+    X = {}
+    for k, L in by.items():
+        for u, s in L[:6]:
+            try: hs = typ(u)
+            except Exception: hs = ()
+            if hs: X[u] = (s, hs)
+    names = list({h for s, hs in X.values() for h in hs})
+    with ThreadPoolExecutor(200) as ex: A = dict(zip(names, ex.map(lambda h: G.resolve(h) or [], names)))
+    home = {h: a for h, a in A.items() if any(G.inside(i, iran) for i in a)}; inside = set()
     with open("pool.jsonl", "w") as f:
-        for k in inside:
-            for u, s in by[k][:4]: f.write(json.dumps({"u": u, "s": s}) + "\n")
+        for u, (s, hs) in X.items():
+            at = {h: home[h] for h in hs if h in home}
+            if at: inside.add(V.key_of(u)); f.write(json.dumps({"u": u, "s": s, "at": at}) + "\n")
+    print("cdn-type links", len(X), "names", len(names), "no address", sum(not a for a in A.values()), "names in Iran", len(home), flush=True)
     print(dict(n), "servers", len(by), "inside Iran", len(inside), "took", int(time.time() - T0), flush=True)
 main()
