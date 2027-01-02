@@ -169,7 +169,10 @@ class AutoModeRunService : Service() {
         // `engine` is also set while the user's run waits for the line; no stopSelf, see handlePulse.
         if (engine != null || AutoModeEngine.isRunInFlight()) {
             LogUtil.i(AppConfig.TAG, "AutoMode: a run is already in flight, skipping the scheduled refresh")
-            if (engine == null) NotificationHelper.stopForeground(this)
+            if (engine == null) {
+                NotificationHelper.stopForeground(this)
+                if (pulseJob?.isActive != true) stopSelf(startId)
+            }
             return
         }
         if (CoreServiceManager.isRunning()) {
@@ -251,7 +254,7 @@ class AutoModeRunService : Service() {
             this,
             NotificationChannelType.AUTO_MODE,
             getString(R.string.app_name),
-            getString(R.string.automode_running),
+            lastMessage.takeIf { engine != null && it.isNotBlank() } ?: getString(R.string.automode_running),
             cancelAction
         )
     }
