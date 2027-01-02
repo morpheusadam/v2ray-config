@@ -217,8 +217,8 @@ class MainViewModel(
             is MainServiceEvent.AutoModeProgress -> {
                 // The run is winding down after the user stopped it; the screen already says so.
                 if (cancelling) return
-                // A screen opened during the run learns here that it ends in a connection.
-                if (event.running && event.connect && !uiState.value.isRunning) pendingAutoConnect = true
+                // A screen opened during the run learns here that it ends in a connection, or no longer does.
+                if (event.running && !uiState.value.isRunning) pendingAutoConnect = event.connect
                 _uiState.update {
                     it.copy(
                         autoMode = AutoModeProgress(
@@ -1230,10 +1230,11 @@ class MainViewModel(
     }
 
     private fun launchRun(recheckFirst: Boolean) {
+        val connect = pendingAutoConnect // now: a late report of an older run may still clear it
         viewModelScope.launch(ioDispatcher) {
             // Ping tests and a run would fight over the same cores and the same radio.
             dataSource.cancelAllPing()
-            dataSource.startAutoMode(recheckFirst, pendingAutoConnect)
+            dataSource.startAutoMode(recheckFirst, connect)
             watchAutoModeRun()
         }
     }

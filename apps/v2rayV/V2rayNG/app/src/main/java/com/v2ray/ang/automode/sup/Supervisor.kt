@@ -42,17 +42,24 @@ object Supervisor {
 
     private const val TAG = "Supervisor"
     private const val RACE_N = 3
+
+    /** The last race found no open port at all: the line was down. */
+    @Volatile
+    private var nobodyAnswered = false
     private const val RACE_ALL = 80
     private const val MAX_CHECKS = 12
     private const val KNOCK_GAP_MS = 60L
     private const val KNOCK_MS = 2_500
     private const val OWN_LEAD_MS = 1_000L
-    private const val OWN_REST_MS = 15_000L
+    private const val SHORT_REST_MS = 15_000L
     private const val RACE_CUT_MS = 45_000L
 
     private val governor = SwitchGovernor()
     /** Until when each one rests: fixed at the failure, so a cut that ends does not stretch it. */
     private val skipped = ConcurrentHashMap<String, Long>()
+
+    /** Of the [skipped] ones, those that failed the full check: asking again costs data, not just a knock. */
+    private val failedCheck = ConcurrentHashMap.newKeySet<String>()
     /** Put to rest by the latest race. */
     private val lastRested = java.util.concurrent.CopyOnWriteArrayList<String>()
     private val lock = Mutex()
@@ -169,18 +176,19 @@ object Supervisor {
             val strict = StandbyLogic.order(cands, current, fp, subnet, skipped.keys, StandbyManager.manualGuids())
             return strict.ifEmpty { StandbyLogic.order(cands, current, fp, null, skipped.keys, StandbyManager.manualGuids()) }
         }
-        // On a cut line servers come back within minutes: when all of them rest, the longest rested are asked again.
-        val first = ordered().ifEmpty {
-            if (!StandbyManager.cut()) emptyList()
-            else StandbyLogic.order(StandbyManager.candidates(), current, fp, null, emptySet()).sortedBy { skipped[it.guid] ?: 0L }.take(RACE_N)
-        }
+        // The rested ones follow, the longest rested first: a closed port may be open again and a knock is cheap.
+        // One that failed the full check waits out its rest, or every round would download again; on a cut a few may try.
+        failedCheck.retainAll(skipped.keys)
+        val (costly, cheap) = StandbyLogic.order(StandbyManager.candidates(), current, fp, null, emptySet())
+            .sortedBy { skipped[it.guid] ?: 0L }.partition { it.guid in failedCheck }
+        val first = (ordered() + cheap + costly.take(if (StandbyManager.cut()) RACE_N else 0)).distinctBy { it.guid }
         if (first.isEmpty()) return null
         val spare = StandbyManager.ready(current)?.takeIf { !skipped.containsKey(it) }
         if (spare != null && !StandbyManager.cut()) { log("using hot standby ${spare.take(6)}"); return spare }
         val winner = raceTop(ctx, current, withSpare(spare, first))
         if (winner != null) return winner
         // On a cut an untested server is no better than one that may be back in a minute: keep asking both.
-        return if (StandbyManager.cut()) null else ordered().firstOrNull()?.guid
+        return if (StandbyManager.cut() || nobodyAnswered) null else ordered().firstOrNull()?.guid
     }
 
     /** On a cut a server that passed a minute ago may be gone: the spare only gets the first place in the race. */
@@ -213,14 +221,24 @@ object Supervisor {
         val ch = Channel<Pair<String, Boolean?>>(cands.size)
         val sem = Semaphore(RACE_N)
         val checks = AtomicInteger(0)
+        val asked = AtomicInteger(0)
+        val open = AtomicInteger(0)
+        val untested = ConcurrentHashMap.newKeySet<String>()
+        val shut = ArrayList<String>()
+        nobodyAnswered = false
+        fun rest(g: String, brief: Boolean = false) {
+            skipped[g] = System.currentTimeMillis() + if (brief || g in own) SHORT_REST_MS else StandbyManager.restMs()
+            lastRested += g
+            StandbyManager.consume(g)
+        }
         // His own servers get a short start: the others must not take the places first.
         val lead = if (cands.any { it.guid in own }) OWN_LEAD_MS else 0L
         // In [scope], not a child: a dead loser sits in a blocking read and must not hold back the winner.
         val jobs = cands.mapIndexed { i, c ->
             scope.launch {
                 delay(i * KNOCK_GAP_MS + if (c.guid in own) 0L else lead)
-                val ok = if (!answers(c.guid)) null else sem.withPermit {
-                    if (c.guid !in own && checks.incrementAndGet() > MAX_CHECKS) null
+                val ok = if (!answers(c.guid, asked, open)) null else sem.withPermit {
+                    if (c.guid !in own && checks.incrementAndGet() > MAX_CHECKS) { untested += c.guid; null }
                     else StandbyManager.verify(ctx, c.guid, c.guid in own).ok
                 }
                 ch.trySend(c.guid to ok)
@@ -237,22 +255,27 @@ object Supervisor {
                 }
                 val (g, ok) = got
                 if (ok == true) { winner = g; break }
-                // A closed port costs next to nothing to ask again; on a cut it may be back in seconds.
-                if (ok == null && cut) continue
-                skipped[g] = System.currentTimeMillis() + if (g in own) OWN_REST_MS else StandbyManager.restMs()
-                lastRested += g
-                StandbyManager.consume(g)
+                if (g in untested) continue // over this round's budget: its turn comes in the next one
+                if (ok == null) { shut += g; continue }
+                rest(g)
+                failedCheck += g
             }
         } } finally { jobs.forEach { it.cancel() } }
+        // Not one door open: that is the line, not the servers.
+        nobodyAnswered = winner == null && asked.get() > 0 && open.get() == 0
+        // On a cut a closed port may be open again in seconds.
+        if (!nobodyAnswered) shut.forEach { rest(it, brief = cut) }
         return winner
     }
 
     /** Does the port answer? UDP servers cannot be asked this way and count as yes. */
-    private suspend fun answers(guid: String): Boolean {
+    private suspend fun answers(guid: String, asked: AtomicInteger, open: AtomicInteger): Boolean {
         val p = MmkvManager.decodeServerConfig(guid) ?: return false
         if (!FastConnect.needsKnock(p)) return true
         val port = p.serverPort?.toIntOrNull() ?: return false
-        return withContext(Dispatchers.IO) { SpeedtestManager.socketConnectTime(p.server ?: return@withContext -1L, port, KNOCK_MS) } > -1L
+        asked.incrementAndGet()
+        val ms = withContext(Dispatchers.IO) { SpeedtestManager.socketConnectTime(p.server ?: return@withContext -1L, port, KNOCK_MS) }
+        return (ms > -1L).also { if (it) open.incrementAndGet() }
     }
 
     /**

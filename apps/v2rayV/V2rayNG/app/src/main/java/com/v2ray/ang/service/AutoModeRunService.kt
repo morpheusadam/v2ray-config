@@ -69,6 +69,16 @@ class AutoModeRunService : Service() {
     /** The server this run itself brought the tunnel up on. */
     @Volatile
     private var startedGuid: String? = null
+
+    /** The selection when the run began: another one now means the user picked a server meanwhile. */
+    private var selectedAtStart: String? = null
+
+    /** A pulse at work and the newest start id: whoever stops the service must not cut the other off. */
+    @Volatile
+    private var pulseJob: kotlinx.coroutines.Job? = null
+
+    @Volatile
+    private var lastStartId = 0
     private val OLD_RUN_MS = 6_000L
     private var runJob: kotlinx.coroutines.Job? = null
 
@@ -114,6 +124,7 @@ class AutoModeRunService : Service() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        lastStartId = startId
         val message = intent?.serializable<AutoModeMessage>("content")
         if (message == null) {
             stopSelf(startId)
@@ -213,7 +224,7 @@ class AutoModeRunService : Service() {
             LogUtil.i(AppConfig.TAG, "AutoMode: a run is in flight, skipping the pulse")
             return
         }
-        serviceScope.launch {
+        pulseJob = serviceScope.launch {
             try {
                 AutoModePulse.run(this@AutoModeRunService)
             } catch (e: Exception) {
@@ -222,7 +233,9 @@ class AutoModeRunService : Service() {
                 // one would reach.
                 LogUtil.w(AppConfig.TAG, "AutoMode: pulse failed: ${e.message}")
             } finally {
-                stopSelf(startId)
+                pulseJob = null
+                // On the main thread, where a new start is handled: never under a run that is just being set up.
+                android.os.Handler(mainLooper).post { if (engine == null) stopSelf(lastStartId) }
             }
         }
     }
@@ -247,8 +260,11 @@ class AutoModeRunService : Service() {
         }
         connectedProvisionally = false
         stopRequested = false
-        willConnect = connect
+        // "Next" with the VPN on: this run moves that tunnel, and never brings back one the user has closed meanwhile.
+        val wasUp = connect && CoreServiceManager.isRunning()
+        willConnect = connect && !wasUp
         startedGuid = null
+        selectedAtStart = MmkvManager.getSelectServer()
         lastMessage = getString(R.string.automode_running)
         lastRemainingMillis = 0
         lastStage = AutoModeStage.MEASURING
@@ -293,7 +309,8 @@ class AutoModeRunService : Service() {
                 // Selecting here rather than in the UI process: the run already owns this
                 // decision, and the store is multi-process, so a UI that is not on screen
                 // does not stop the tunnel from becoming connectable.
-                MmkvManager.setSelectServer(guid)
+                val may = mayMove(wasUp && !connectedProvisionally)
+                if (may) MmkvManager.setSelectServer(guid)
                 // If the run already put the user on something unmeasured to end the wait,
                 // this is a replacement for it rather than a first connection, and the two
                 // mean opposite things to a tunnel that is already up.
@@ -302,12 +319,9 @@ class AutoModeRunService : Service() {
                     if (connectedProvisionally) AppConfig.MSG_AUTOMODE_UPGRADE
                     else AppConfig.MSG_AUTOMODE_READY
                 MessageHelper.sendMsg2UI(this, what, guid)
-                if (connect && first) connectTo(guid)
-                else if (startedGuid != null && startedGuid != guid && CoreServiceManager.isRunning()) {
-                    // Only a tunnel this run started itself moves on to the better server.
-                    startedGuid = guid
-                    com.v2ray.ang.automode.sup.Supervisor.sendSwitch(this, com.v2ray.ang.automode.sup.SwitchReason.MANUAL, "better server")
-                }
+                if (connect && first) { if (may || !wasUp) connectTo(guid, wasUp) }
+                // Only a tunnel still on the server this run put it on moves to the better one.
+                else if (startedGuid != null && com.v2ray.ang.automode.sup.Supervisor.liveGuid == startedGuid) moveTo(guid, "better server")
             },
             onFirstUsable = onFirstUsable@{ guid ->
                 if (!current() || stopRequested) return@onFirstUsable
@@ -316,10 +330,11 @@ class AutoModeRunService : Service() {
                 // comes up is the UI's decision either way — it only connects unprompted for
                 // a run the power button started — and routing the unmeasured server through
                 // a second mechanism would give that decision two places to be wrong.
-                MmkvManager.setSelectServer(guid)
+                val may = mayMove(wasUp)
+                if (may) MmkvManager.setSelectServer(guid)
                 MessageHelper.sendMsg2UI(this, AppConfig.MSG_AUTOMODE_READY, guid)
                 // From here and not from the screen: it may be closed by now. A scheduled run never connects.
-                if (connect) connectTo(guid)
+                if (connect && (may || !wasUp)) connectTo(guid, wasUp)
             }
         )
         engine = runEngine
@@ -355,7 +370,7 @@ class AutoModeRunService : Service() {
             return
         }
         publishFinish("")
-        stopSelf(startId)
+        if (pulseJob?.isActive != true) stopSelf(startId)
     }
 
     private fun handleCancel(startId: Int) {
@@ -365,10 +380,11 @@ class AutoModeRunService : Service() {
             // Nothing to stop (the run already ended, or died with its process): say so,
             // or the screen would wait for a finish that can never come.
             publishFinish("")
-            stopSelf(startId)
+            if (pulseJob?.isActive != true) stopSelf(startId)
             return
         }
         stopRequested = true
+        willConnect = false
         running.stop()
         // The engine checks its stop flag between stages, so the run winds itself down and
         // still gets to clean up its scratch groups. Killing the service here would leave
@@ -376,8 +392,21 @@ class AutoModeRunService : Service() {
         publishProgress(true, getString(R.string.automode_stopping), 0)
     }
 
-    private fun connectTo(guid: String) {
+    /** The selection names the server in use: with the VPN up it changes only when the tunnel will follow. */
+    private fun mayMove(firstPick: Boolean): Boolean = !CoreServiceManager.isRunning() ||
+        (firstPick && MmkvManager.getSelectServer() == selectedAtStart) ||
+        (startedGuid != null && com.v2ray.ang.automode.sup.Supervisor.liveGuid == startedGuid)
+
+    private fun moveTo(guid: String, why: String) {
+        if (stopRequested || !CoreServiceManager.isRunning()) return
+        startedGuid = guid
+        if (com.v2ray.ang.automode.sup.Supervisor.liveGuid == guid) return // there already; a better one may still follow
+        com.v2ray.ang.automode.sup.Supervisor.sendSwitch(this, com.v2ray.ang.automode.sup.SwitchReason.MANUAL, why)
+    }
+
+    private fun connectTo(guid: String, wasUp: Boolean) {
         willConnect = false
+        if (wasUp) return moveTo(guid, "next server")
         if (stopRequested || CoreServiceManager.isRunning()) return
         startedGuid = guid
         LauncherManager.startService(this, guid)
