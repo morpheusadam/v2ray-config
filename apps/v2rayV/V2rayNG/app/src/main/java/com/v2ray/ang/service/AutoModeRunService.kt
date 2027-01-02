@@ -349,13 +349,17 @@ class AutoModeRunService : Service() {
                 null
             }
 
-            if (!current()) return@launch
-            engine = null
             val finalMessage = result?.message?.takeIf { it.isNotBlank() }
                 ?: getString(R.string.automode_failed)
-            publishFinish(finalMessage)
-            NotificationHelper.stopForeground(this@AutoModeRunService)
-            stopSelf()
+            // On the main thread, where starts are handled, and by id: the screen may answer this finish with a
+            // new start at once, and a plain stopSelf() would take that start down with it (the system then crashes the app).
+            android.os.Handler(mainLooper).post {
+                if (!current()) return@post
+                engine = null
+                NotificationHelper.stopForeground(this@AutoModeRunService)
+                publishFinish(finalMessage)
+                stopSelf(lastStartId)
+            }
         }
     }
 
