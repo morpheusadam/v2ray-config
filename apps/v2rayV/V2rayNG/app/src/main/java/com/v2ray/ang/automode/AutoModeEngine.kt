@@ -234,7 +234,7 @@ class AutoModeEngine(
         private const val CUT_SAVED_MAX = 60
         private const val RETRY_FIRST_MS = 5_000L
         private const val RETRY_MAX_MS = 60_000L
-        private const val LINE_ASK_MS = 5_000L
+        private const val LINE_ASK_MS = 3_000L
         /** Own servers get the line to themselves for this long before the published list joins. */
         private const val OWN_FIRST_MS = 2_500L
         /** A stage that takes longer ends the attempt, as long as nothing is connected. */
