@@ -1,0 +1,24 @@
+name: Pool
+on:
+  push:
+    branches: [natpool]
+permissions:
+  contents: read
+jobs:
+  pool:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python pool.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: xz -9 pool.jsonl && openssl cms -encrypt -binary -aes256 -outform DER -in pool.jsonl.xz -out pool.bin pool.pem
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pool
+          path: pool.bin
+          retention-days: 1
