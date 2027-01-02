@@ -1138,6 +1138,11 @@ class MainViewModel(
                     fails++
                 }
                 firstCheck = false
+                // On a cut line slow is normal and LiveGuard alone judges, with the patience that needs.
+                if (fails >= 2) {
+                    com.v2ray.ang.automode.sup.StandbyManager.refreshLine(getApplication())
+                    if (com.v2ray.ang.automode.sup.StandbyManager.cut()) fails = 0
+                }
                 if (fails >= 2) {
                     stabilityDrop(current, startedAt)
                     MmkvManager.decodeServerConfig(current)?.let {

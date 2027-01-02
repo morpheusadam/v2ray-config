@@ -14,7 +14,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
@@ -36,11 +35,13 @@ object Supervisor {
     data class Result(val kind: Kind, val untilMs: Long = 0L, val target: String? = null)
 
     private const val TAG = "Supervisor"
-    private const val SKIP_MS = 600_000L
     private const val RACE_N = 3
 
     private val governor = SwitchGovernor()
+    /** Until when each one rests: fixed at the failure, so a cut that ends does not stretch it. */
     private val skipped = ConcurrentHashMap<String, Long>()
+    /** Put to rest by the latest race. */
+    private val lastRested = java.util.concurrent.CopyOnWriteArrayList<String>()
     private val lock = Mutex()
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
@@ -81,6 +82,8 @@ object Supervisor {
         current: String,
         markAs: ZombieReason? = null,
         forced: String? = null,
+        /** False: [markAs] applies only when there is a config to switch to; the only way out is never trashed. */
+        markIfAlone: Boolean = true,
     ): Result = lock.withLock {
         val now = System.currentTimeMillis()
         if (enabled()) {
@@ -90,16 +93,22 @@ object Supervisor {
                 SwitchDecision.Allow -> {}
             }
         }
-        if (reason != SwitchReason.PREFER) {
-            skipped[current] = now
+        fun trash() {
             val profile = MmkvManager.decodeServerConfig(current)
-            if (markAs != null && profile != null && current !in StandbyManager.manualGuids()) {
+            if (markAs != null && profile != null && !StandbyManager.isManual(current)) {
                 try { ZombieGuard.markZombie(profile, markAs) } catch (_: Throwable) {}
                 LastGoodPool.drop(current)
             }
         }
+        if (reason != SwitchReason.PREFER) {
+            skipped[current] = now + StandbyManager.restMs()
+            if (markIfAlone) trash()
+        }
         val target = if (forced != null) forced.takeIf { SwitchPlan.usable(it, current) } else chooseTarget(ctx, current)
         if (target == null) { log("no alternative for ${current.take(6)} ($reason: $why)"); return@withLock Result(Kind.NO_CANDIDATE) }
+        // The user picked another server while the candidates were tested: that pick wins.
+        if (MmkvManager.getSelectServer() != current) { log("selection changed meanwhile, leaving it"); return@withLock Result(Kind.DEFERRED, System.currentTimeMillis()) }
+        if (reason != SwitchReason.PREFER && !markIfAlone) trash()
         log("$reason: ${current.take(6)} -> ${target.take(6)} ($why)")
         apply(ctx, reason, why, target)
         Result(Kind.SWITCHED, 0L, target)
@@ -138,7 +147,7 @@ object Supervisor {
      */
     private suspend fun chooseTarget(ctx: Context, current: String): String? {
         val now = System.currentTimeMillis()
-        skipped.entries.removeIf { now - it.value > SKIP_MS }
+        skipped.entries.removeIf { now > it.value }
         val cur = MmkvManager.decodeServerConfig(current)
         val fp = cur?.let { runCatching { ZombieGuard.fingerprint(it) }.getOrNull() }
         val subnet = StandbyLogic.subnet24(cur?.server)
@@ -147,28 +156,60 @@ object Supervisor {
             val strict = StandbyLogic.order(cands, current, fp, subnet, skipped.keys)
             return strict.ifEmpty { StandbyLogic.order(cands, current, fp, null, skipped.keys) }
         }
-        val first = ordered()
+        // On a cut line servers come back within minutes: when all of them rest, the longest rested are asked again.
+        val first = ordered().ifEmpty {
+            if (!StandbyManager.cut()) emptyList()
+            else StandbyLogic.order(StandbyManager.candidates(), current, fp, null, emptySet()).sortedBy { skipped[it.guid] ?: 0L }
+        }
         if (first.isEmpty()) return null
-        StandbyManager.take(current)?.let { g -> if (!skipped.containsKey(g)) { log("using hot standby ${g.take(6)}"); return g } }
-        val winner = raceTop(ctx, first.take(RACE_N))
+        val spare = StandbyManager.ready(current)?.takeIf { !skipped.containsKey(it) }
+        if (spare != null && !StandbyManager.cut()) { log("using hot standby ${spare.take(6)}"); return spare }
+        val winner = raceTop(ctx, current, withSpare(spare, first))
         if (winner != null) return winner
         return ordered().firstOrNull()?.guid
     }
 
-    private suspend fun raceTop(ctx: Context, cands: List<StandbyCand>): String? = coroutineScope {
-        if (cands.isEmpty()) return@coroutineScope null
+    /** On a cut a server that passed a minute ago may be gone: the spare only gets the first place in the race. */
+    private fun withSpare(spare: String?, rest: List<StandbyCand>): List<StandbyCand> =
+        (StandbyManager.candidates().filter { it.guid == spare } + rest).distinctBy { it.guid }.take(RACE_N)
+
+    /** A server that works right now, for a live one that just missed a long wait on a cut line. Switches nothing. */
+    suspend fun findVerified(ctx: Context, current: String, reason: SwitchReason): String? {
+        if (enabled() && governor.decide(reason, System.currentTimeMillis()) != SwitchDecision.Allow) return null
+        val p = MmkvManager.decodeServerConfig(current) ?: return null
+        val now = System.currentTimeMillis()
+        skipped.entries.removeIf { now > it.value }
+        val fp = runCatching { ZombieGuard.fingerprint(p) }.getOrNull()
+        val rest = StandbyLogic.order(StandbyManager.candidates(), current, fp, null, skipped.keys)
+        return raceTop(ctx, current, withSpare(StandbyManager.ready(current)?.takeIf { !skipped.containsKey(it) }, rest))
+    }
+
+    /** The line itself was down: what the race saw says nothing about those servers. */
+    fun forgiveLastRace() = lastRested.forEach { skipped.remove(it) }
+
+    private suspend fun raceTop(ctx: Context, current: String, cands: List<StandbyCand>): String? {
+        lastRested.clear()
+        if (cands.isEmpty()) return null
         val ch = Channel<Pair<String, Boolean>>(cands.size)
-        val jobs = cands.map { c -> launch { ch.trySend(c.guid to StandbyManager.verify(ctx, c.guid).ok) } }
+        // In [scope], not a child: a dead loser sits in a blocking read and must not hold back the winner.
+        val jobs = cands.map { c -> scope.launch { ch.trySend(c.guid to StandbyManager.verify(ctx, c.guid).ok) } }
         var winner: String? = null
-        withTimeoutOrNull(V3Tuning.GATE_CAP_MS + 1_500L) {
+        try { withTimeoutOrNull(StandbyManager.verifyCapMs() + 1_500L) {
             for (i in cands.indices) {
-                val (g, ok) = ch.receive()
+                var got = ch.tryReceive().getOrNull()
+                while (got == null) {
+                    if (MmkvManager.getSelectServer() != current) return@withTimeoutOrNull // the user picked one: make way
+                    delay(50)
+                    got = ch.tryReceive().getOrNull()
+                }
+                val (g, ok) = got
                 if (ok) { winner = g; break }
-                skipped[g] = System.currentTimeMillis()
+                skipped[g] = System.currentTimeMillis() + StandbyManager.restMs()
+                lastRested += g
+                StandbyManager.consume(g)
             }
-        }
-        jobs.forEach { it.cancel() }
-        winner
+        } } finally { jobs.forEach { it.cancel() } }
+        return winner
     }
 
     /**

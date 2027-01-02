@@ -8,7 +8,7 @@ enum class NVerdict { PASS, SOFT, FAIL }
  * end of a stage when nothing better turned up), nothing is FAIL. The Cloudflare trace check (G3) is ignored.
  */
 object NationalGateLogic {
-    const val CAP_MS = 10_000L
+    const val CAP_MS = 24_000L
     const val PASS_BYTES = 64 * 1024L
     const val UPLOAD_BYTES = 16 * 1024
     const val UPLOAD_MIN_OK = 8 * 1024L

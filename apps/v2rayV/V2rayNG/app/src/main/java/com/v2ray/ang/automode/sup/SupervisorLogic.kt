@@ -71,6 +71,18 @@ object LiveTiming {
     const val HEALTH_MS = 30_000L
     const val HARD_RECHECK_MS = 6_000L
     const val BAD_RECHECK_MS = 45_000L
+    /** A slow server on a cut line took 3.6 to 8.5 s per page (2 Jan 2027); this long before the only way out counts as dead. */
+    const val PATIENT_MS = 20_000
+    /** This much real data counts as alive; filters that stall a stream let about 16 KB through. */
+    const val ALIVE_BYTES = 32 * 1024
+    /** This many "the line itself is down" looks in a row are believed. */
+    const val MAX_DOWN_LOOKS = 3
+    /** Pause between searches while that slow server still works: each search shares the line with the user. */
+    const val ALONE_HOLD_MS = 180_000L
+    /** A speed sample on a cut line: the least [LiveCheck.judge] accepts, not the usual 2 MB. */
+    const val CUT_SAMPLE_BYTES = 256 * 1024
+    /** A working server is left only for one measured at least this many times faster. */
+    const val CLEARLY_FASTER = 2.0
     /** Early probes (network change, failing-host burst) at most this often. */
     const val NUDGE_MIN_GAP_MS = 10_000L
 

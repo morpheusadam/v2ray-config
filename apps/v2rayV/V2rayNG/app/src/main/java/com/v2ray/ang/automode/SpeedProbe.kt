@@ -58,6 +58,8 @@ object SpeedProbe {
         proxy: Proxy?,
         maxBytes: Int = SpeedTargets.MAX_BYTES,
         maxMs: Long = SpeedTargets.MAX_MS,
+        /** How long one connect or one silent read may take. */
+        waitMs: Int = 4000,
     ): SpeedResult {
         val start = System.currentTimeMillis()
         var conn: HttpURLConnection? = null
@@ -67,8 +69,8 @@ object SpeedProbe {
         try {
             val u = URL(url)
             conn = (if (proxy != null) u.openConnection(proxy) else u.openConnection()) as HttpURLConnection
-            conn.connectTimeout = 5000
-            conn.readTimeout = 4000
+            conn.connectTimeout = maxOf(5000, waitMs)
+            conn.readTimeout = waitMs
             conn.instanceFollowRedirects = false
             conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 14) v2rayV")
             code = conn.responseCode
@@ -95,10 +97,10 @@ object SpeedProbe {
     }
 
     /** First foreign target that yields at least [minBytes]; null when none does. */
-    fun foreign(proxy: Proxy?, minBytes: Int = SpeedTargets.FOREIGN_MIN_BYTES): SpeedResult? {
+    fun foreign(proxy: Proxy?, minBytes: Int = SpeedTargets.FOREIGN_MIN_BYTES, maxBytes: Int = SpeedTargets.MAX_BYTES): SpeedResult? {
         var last: SpeedResult? = null
         for (url in SpeedTargets.FOREIGN) {
-            val r = download(url, proxy)
+            val r = download(url, proxy, maxBytes)
             last = r
             if (r.bytes >= minBytes) return r
         }

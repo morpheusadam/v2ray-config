@@ -14,6 +14,7 @@ import com.v2ray.ang.automode.gate.VerifyQueue
 import com.v2ray.ang.automode.health.Health
 import com.v2ray.ang.automode.health.HealthGuard
 import com.v2ray.ang.automode.national.NVerdict
+import com.v2ray.ang.automode.national.NationalEnv
 import com.v2ray.ang.automode.national.NationalGate
 import com.v2ray.ang.automode.national.WhiteSni
 import com.v2ray.ang.core.CoreConfigManager
@@ -127,7 +128,10 @@ class FastConnect(
      * The line is cut (national internet): few servers can work and nothing else uses the line, so test wide, and
      * accept what moves data at all ([NationalGate]).
      */
-    @Volatile var cut = false
+    @Volatile var cut = NationalEnv.freshState()?.cut == true // the last look, until this run has its own
+
+    /** This run itself saw the cut; only then is the race widened, which cannot be undone. */
+    @Volatile var cutSeen = false
 
     /** When a server went live, from here or from elsewhere. The line then belongs to the user's first page for [SETTLE_MS]. */
     @Volatile var liveAt = 0L
@@ -277,12 +281,16 @@ class FastConnect(
         val u1 = if (iranMode) VerifyTargets.list(true)[0] else if (page) VerifyTargets.PAGE else VerifyTargets.OPEN_WEB[0]
         // Read after the TCP check: this race's own handshakes say how slow the line is.
         val slow = LineLatency.factor()
-        val probeMs = if (slow > 1.0) maxOf(learnedProbeMs, (PROBE_MS * slow).toLong()) else learnedProbeMs
+        val probeMs = when {
+            cut -> CUT_PROBE_MS
+            slow > 1.0 -> maxOf(learnedProbeMs, (PROBE_MS * slow).toLong())
+            else -> learnedProbeMs
+        }
         // No retry: the core itself redials a silent first flight (core-patch/hedge.go) inside this one probe.
         val d1 = NativeProbe.measure(cfg.content, u1, probeMs, if (page) PAGE_BYTES else 0)
         if (d1 <= 0) return failedProbe(r, cfg.content, u1, tcpOk, NativeProbe.takeReason(cfg.content) ?: ZombieReason.TIMEOUT)
-        if (d1 > maxDelayMs()) return null
-        Timeouts.recordProbe(net, d1)
+        if (!cut && d1 > maxDelayMs()) return null
+        if (!cut) Timeouts.recordProbe(net, d1)
         allDelays.add(d1)
         lineProven()
         if (page && liveAt == 0L) keepSoft(Verified(r, d1, scoreOf(r, d1, 0.5)), System.currentTimeMillis())
@@ -549,7 +557,7 @@ class FastConnect(
             }
 
             val wide = launch {
-                while (!cut) delay(FEED_POLL_MS)
+                while (!cutSeen) delay(FEED_POLL_MS)
                 val likely = { r: AutoModeEngine.ServerRef -> WhiteSni.cutRank(r.profile) < 2 }
                 feed?.offer(queue.filter { likely(it) && queue.remove(it) }.sortedBy { WhiteSni.cutRank(it.profile) }, first = true)
                 feed?.promote(likely)
@@ -664,6 +672,8 @@ class FastConnect(
         const val CUT_GATES = 2
         const val CUT_READY_MAX = 60
         const val PROBE_MS = 5_000L
+        /** Working servers needed up to 8.5 s on the cut of 2 Jan 2027; 5 s threw them away. */
+        const val CUT_PROBE_MS = 12_000L
         const val PAGE_BYTES = 20_000L
         const val MAX_PROBES = 200
 

@@ -29,10 +29,10 @@ object NationalGate {
     private const val DOWN_URL = "https://speed.cloudflare.com/__down?bytes=262144"
     private const val DOWN_URL_B = "https://cachefly.cachefly.net/1mb.test"
     private const val UP_URL = "https://speed.cloudflare.com/__up"
-    private const val STEP_MS = 4_000
+    private const val STEP_MS = 10_000
     private const val DOH_URL = "https://cloudflare-dns.com/dns-query?name=www.gstatic.com&type=A"
 
-    data class Outcome(val verdict: NVerdict, val downBytes: Long, val upBytes: Long, val ms: Long, val dnsFallback: Boolean = false)
+    data class Outcome(val verdict: NVerdict, val downBytes: Long, val upBytes: Long, val ms: Long, val dnsFallback: Boolean = false, val kbps: Double = 0.0)
 
     suspend fun run(context: Context, guid: String, needUpload: Boolean): Outcome = withContext(Dispatchers.IO) {
         val t0 = System.currentTimeMillis()
@@ -62,13 +62,14 @@ object NationalGate {
             if (!g1) return@withContext fail()
             val down = AtomicLong(0)
             val up = AtomicLong(0)
-            val dl = scope.async { download(proxy, down, deadline) }
+            val downMs = AtomicLong(0)
+            val dl = scope.async { download(proxy, down, downMs, deadline) }
             val ul = scope.async { if (needUpload) upload(proxy, up, deadline) }
             withTimeoutOrNull(left()) { dl.await() }
             withTimeoutOrNull(left()) { ul.await() }
             val d = down.get()
             val u = up.get()
-            Outcome(NationalGateLogic.verdict(true, d, u, needUpload, viaDoh), d, u, elapsed(), viaDoh)
+            Outcome(NationalGateLogic.verdict(true, d, u, needUpload, viaDoh), d, u, elapsed(), viaDoh, d / 1024.0 / (downMs.get().coerceAtLeast(1) / 1000.0))
         } finally {
             scope.cancel()
             warm.stop()
@@ -106,7 +107,8 @@ object NationalGate {
         } catch (_: Throwable) { false } finally { try { c?.disconnect() } catch (_: Throwable) {} }
     }
 
-    private fun download(proxy: Proxy, bytes: AtomicLong, deadline: Long) {
+    /** [ms] = time from the answer's headers to the last byte, so [Outcome.kbps] compares with SpeedProbe's. */
+    private fun download(proxy: Proxy, bytes: AtomicLong, ms: AtomicLong, deadline: Long) {
         for (url in listOf(DOWN_URL, DOWN_URL_B)) {
             if (bytes.get() > 0) return
             val budget = deadline - System.currentTimeMillis()
@@ -115,6 +117,7 @@ object NationalGate {
             try {
                 c = open(proxy, url, minOf(budget, STEP_MS.toLong()).toInt())
                 if (c.responseCode != 200) continue
+                val t0 = System.currentTimeMillis()
                 val buf = ByteArray(16 * 1024)
                 c.inputStream.use { ins ->
                     // Slow is fine; the only limits are the byte target and the wall-clock cap.
@@ -122,7 +125,9 @@ object NationalGate {
                         val n = try { ins.read(buf) } catch (_: SocketTimeoutException) { -1 }
                         if (n < 0) break
                         bytes.addAndGet(n.toLong())
+                        ms.set(System.currentTimeMillis() - t0)
                     }
+                    ms.set(System.currentTimeMillis() - t0) // a stall at the end counts too, as in SpeedProbe
                 }
                 return
             } catch (e: Throwable) {

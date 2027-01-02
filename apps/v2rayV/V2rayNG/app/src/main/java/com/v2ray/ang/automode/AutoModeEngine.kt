@@ -314,6 +314,7 @@ class AutoModeEngine(
             wait = (wait * 2).coerceAtMost(RETRY_MAX_MS)
             lineCut = false
             quiet = false
+            viaTunnel = null
             cutOff = kotlinx.coroutines.CompletableDeferred()
         }
     }
@@ -354,16 +355,19 @@ class AutoModeEngine(
 
         val before = NationalEnv.freshState()
         if (before?.cut != true && !NationalMode.isEnabled(context)) waitUntil(start + LINE_CHECK_AFTER_MS)
-        if (done()) return
+        if (isStopped()) return
         if (NetworkStateProbe.plainOpens(context)) {
+            fc.cut = false
             if (before?.cut == true) NationalEnv.saveState(NetworkState.FILTERED)
             return
         }
-        if (done()) return
+        if (isStopped()) return
         val state = look()
-        if (!state.cut || done()) return
+        if (!state.cut) { fc.cut = false; return } // the saved state was old: judge servers by the ordinary rules
+        if (isStopped()) return
         lineCut = true
         LogUtil.i(AppConfig.TAG, "AutoMode: line is cut: $state")
+        if (connected.get()) { endOnLive(fc); return }
         if (state == NetworkState.TOTAL) {
             report("This line has no internet at all right now.")
             quiet = true
@@ -371,6 +375,7 @@ class AutoModeEngine(
             return
         }
         fc.cut = true
+        fc.cutSeen = true
         report("Nothing outside Iran answers. Trying the servers kept for this.")
         coroutineScope {
             val offers = launch(Dispatchers.IO) {
@@ -388,13 +393,25 @@ class AutoModeEngine(
                 } ?: return@launch
                 if (connected.compareAndSet(false, true)) quiet = false else return@launch
                 viaTunnel = publishNational(win)
+                if (viaTunnel?.success == true) fc.liveAt = System.currentTimeMillis() // ends the race like any other win
             }
+            val ender = launch { endOnLive(fc) }
             offers.join()
             race.join()
             tunnel.join()
             verdict.cancel()
+            if (fc.liveAt == 0L) ender.cancel()
         }
         if (!connected.get() || viaTunnel != null) cutOff.complete(Unit)
+    }
+
+    /** Connected on a cut line: the thin line belongs to the user now, so the rest of the race and every download stop. */
+    private suspend fun endOnLive(fc: FastConnect) {
+        while (!isStopped() && (fc.liveAt == 0L || fc.settling())) kotlinx.coroutines.delay(50)
+        if (isStopped()) viaTunnel = AutoModeRunResult(success = false, message = "Auto Mode stopped.")
+        else if (viaTunnel == null) viaTunnel = AutoModeRunResult(success = true, topCount = 1, message = "Connected. The line is cut, so the search stops here.")
+        LogUtil.i(AppConfig.TAG, "AutoMode: connected on a cut line, ending the run")
+        cutOff.complete(Unit)
     }
 
     /** What may still work on a cut line, best first: servers that passed in an earlier cut, the national list, every saved one, and clean-address variants. */
@@ -414,9 +431,13 @@ class AutoModeEngine(
             feed.offer(refs, first = true)
         }
         offer(NationalLadder.archiveCandidates(data.entries, data.profiles, now, NationalEnv.carrier(context), net).map { it.profile })
+        // The user's own and last-good servers were tried before the cut was known, with limits too short for it.
+        val own = runCatching { manualConfigs() + LastGoodPool.refs() }.getOrDefault(emptyList()).distinctBy { it.guid }
+        feed.offer(own, first = true)
+        val offered = own.mapTo(HashSet()) { it.guid }
         val saved = NationalRunner.loadPool()
         leadFeed(NationalFeed.load(context), "national", store, plan, feed, urgent = true)
-        feed.offer(saved.sortedBy { WhiteSni.cutRank(it.second) }.take(CUT_SAVED_MAX).map { ServerRef(it.first, it.second) }, first = true)
+        feed.offer(saved.filter { it.first !in offered }.sortedBy { WhiteSni.cutRank(it.second) }.take(CUT_SAVED_MAX).map { ServerRef(it.first, it.second) }, first = true)
         offer(NationalRunner.whiteSni(NationalFeed.split(NationalFeed.load(context)).second + saved.map { it.second }, net, now, data).map { it.profile })
     }
 

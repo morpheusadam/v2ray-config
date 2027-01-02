@@ -31,6 +31,13 @@ object StandbyLogic {
     const val FIRST_DELAY_MS = 120_000L
     /** A failed candidate is not retried for this long. */
     const val FAIL_SKIP_MS = 600_000L
+    /** On a cut line the same server flips within minutes: it is asked again sooner, and the spare is made sooner. */
+    const val CUT_SKIP_MS = 120_000L
+    const val CUT_FIRST_DELAY_MS = 30_000L
+    const val CUT_GAP_MS = 60_000L
+    /** ...and a verdict about it ages faster. */
+    const val CUT_TTL_MS = 300_000L
+    const val CUT_REFRESH_AGE_MS = 180_000L
 
     /** /24 of "a.b.c.d", null otherwise. */
     fun subnet24(host: String?): String? {
@@ -55,14 +62,14 @@ object StandbyLogic {
     fun pick(cands: List<StandbyCand>, liveGuid: String?, liveFp: String?, liveSubnet: String?, skip: Set<String>): StandbyCand? =
         order(cands, liveGuid, liveFp, liveSubnet, skip).firstOrNull()
 
-    fun isValid(s: Standby?, now: Long, liveGuid: String?, liveFp: String?): Boolean =
-        s != null && now - s.verifiedAt in 0..TTL_MS && s.guid != liveGuid && (liveFp == null || s.fp != liveFp)
+    fun isValid(s: Standby?, now: Long, liveGuid: String?, liveFp: String?, cut: Boolean = false): Boolean =
+        s != null && now - s.verifiedAt in 0..(if (cut) CUT_TTL_MS else TTL_MS) && s.guid != liveGuid && (liveFp == null || s.fp != liveFp)
 
     /** Time to (re)verify: nothing valid yet, or the verdict is getting old; never faster than [MIN_GAP_MS]. */
-    fun due(s: Standby?, now: Long, lastAttemptAt: Long, connectedAt: Long, liveGuid: String?, liveFp: String?): Boolean {
-        if (now - connectedAt < FIRST_DELAY_MS) return false
-        if (lastAttemptAt > 0 && now - lastAttemptAt < MIN_GAP_MS) return false
-        return !isValid(s, now, liveGuid, liveFp) || now - (s?.verifiedAt ?: 0L) >= REFRESH_AGE_MS
+    fun due(s: Standby?, now: Long, lastAttemptAt: Long, connectedAt: Long, liveGuid: String?, liveFp: String?, cut: Boolean = false): Boolean {
+        if (now - connectedAt < if (cut) CUT_FIRST_DELAY_MS else FIRST_DELAY_MS) return false
+        if (lastAttemptAt > 0 && now - lastAttemptAt < if (cut) CUT_GAP_MS else MIN_GAP_MS) return false
+        return !isValid(s, now, liveGuid, liveFp, cut) || now - (s?.verifiedAt ?: 0L) >= if (cut) CUT_REFRESH_AGE_MS else REFRESH_AGE_MS
     }
 
     /** Background traffic is fine on an unmetered network, or on a metered one while the battery is not low. */

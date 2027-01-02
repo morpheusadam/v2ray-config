@@ -344,10 +344,16 @@ object CoreServiceManager {
         return if (reloadCore()) Switch.DONE else Switch.FAILED
     }
 
+    /** Bytes received through the proxy so far. The core's counters reset on every read, so this is their sum. */
+    @Volatile private var proxyDown = 0L
+
+    fun proxyDownBytes(): Long { queryAllOutboundTrafficStats(); return proxyDown }
+
     /**
      * Queries and resets all outbound traffic counters in one core call.
      * Go side format: tag,direction,value;tag,direction,value;
      */
+    @Synchronized // two readers, and every read resets the counters
     fun queryAllOutboundTrafficStats(): List<OutboundTrafficStat> {
         // The stats manager is gone once the core stops, querying it then reaches into freed state.
         if (!isRunning()) return emptyList()
@@ -372,6 +378,7 @@ object CoreServiceManager {
                 )
             )
         }
+        proxyDown += result.filter { it.direction == AppConfig.DOWNLINK && it.tag != AppConfig.TAG_DIRECT && it.tag != AppConfig.TAG_BLOCKED }.sumOf { it.value }
 //        LogUtil.d(AppConfig.TAG, "Queried outbound traffic stats: $result")
         return result
     }
