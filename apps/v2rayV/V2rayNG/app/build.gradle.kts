@@ -1,3 +1,4 @@
+import java.util.Base64
 import java.util.Properties
 
 plugins {
@@ -51,6 +52,8 @@ android {
         applicationId = "com.v2rayv.app"
         // Mirror inside Iran for the published lists: set at build time only, never in the repo.
         buildConfigField("String", "NATIONAL_MIRROR", "\"${System.getenv("V2RV_NATIONAL_MIRROR").orEmpty()}\"")
+        // Set for a release build only, so that other builds stay repeatable.
+        buildConfigField("String", "BUILD_TIME", "\"${System.getenv("V2RV_BUILD_TIME").orEmpty()}\"")
         minSdk = 24
         targetSdk = 37
         // 2.4.0 adds Iran mode — connecting *into* Iran so an Iranian bank sees an Iranian
@@ -229,20 +232,30 @@ android {
 
 }
 
-// Hesam's own servers must never ship. The values live only in ~/server/secrets on the build machine; elsewhere
-// there is no list and nothing to check. A hit names the file and the list line, never the value.
+// Private servers must never ship. Their names and keys live only in ~/server/secrets on the build machine, where both
+// files have to exist; elsewhere there is no such folder and nothing to check. A hit names the file and the list line,
+// never the value. V2RV_PRIVATE_DIR points the check at another folder to test it.
 val checkPrivateAssets by tasks.registering {
     val assets = fileTree("src/main/assets") { include("**/*.json", "**/*.txt") }
-    val lists = fileTree(File(System.getProperty("user.home"), "server/secrets")) { include("v2rv-private*.txt") }
+    val dir = System.getenv("V2RV_PRIVATE_DIR")?.let(::File) ?: File(System.getProperty("user.home"), "server/secrets")
+    val lists = listOf("v2rv-private.txt", "v2rv-private-values.txt").map { File(dir, it) }
     inputs.files(assets, lists)
+    onlyIf { dir.isDirectory }
     doLast {
-        val hits = lists.files.flatMap { list ->
-            val values = list.readLines().map { it.substringBefore('#').trim().lowercase() }
-            assets.files.flatMap { asset ->
-                val text = asset.readText().lowercase()
-                values.withIndex().filter { it.value.length >= 6 && it.value in text }
-                    .map { "${asset.name}: line ${it.index + 1} of ${list.name}" }
-            }
+        lists.firstOrNull { !it.isFile }?.let { throw GradleException("Private list missing: ${it.name}") }
+        val base64 = Regex("[A-Za-z0-9+/_-]{16,}")
+        val texts = assets.files.associate { f ->
+            val raw = f.readText()
+            // A slash or word in front shifts base64, so every run is read from each of the four starts.
+            f.name to (sequenceOf(raw) + base64.findAll(raw).flatMap { m ->
+                val run = m.value.replace('-', '+').replace('_', '/')
+                (0..3).asSequence().map { run.drop(it) }.map { if (it.length % 4 == 1) it.dropLast(1) else it }
+                    .map { String(Base64.getDecoder().decode(it), Charsets.ISO_8859_1) }
+            }).joinToString("\n").lowercase()
+        }
+        val hits = lists.flatMap { list ->
+            val values = list.readLines().map { it.substringBefore('#').trim().lowercase() }.withIndex().filter { it.value.length >= 6 }
+            texts.flatMap { (name, text) -> values.filter { it.value in text }.map { "$name: line ${it.index + 1} of ${list.name}" } }
         }
         if (hits.isNotEmpty()) throw GradleException("Private server in the assets:\n" + hits.joinToString("\n"))
     }
