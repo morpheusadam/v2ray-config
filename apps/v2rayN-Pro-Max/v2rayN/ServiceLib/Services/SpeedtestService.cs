@@ -21,6 +21,9 @@ public class SpeedtestService(Config config, Func<SpeedTestResult, Task> updateF
         });
     }
 
+    /// <summary>Longer limits for a cut line, where a working server often needs 5-10 s for its first answer.</summary>
+    public bool Patient { get; set; }
+
     /// <summary>
     /// Same work as <see cref="RunLoop"/> but awaitable, for callers that chain stages
     /// and need to know when one finished before choosing the input to the next.
@@ -456,7 +459,9 @@ public class SpeedtestService(Config config, Func<SpeedTestResult, Task> updateF
     private async Task<int> DoRealPing(ServerTestItem it)
     {
         var webProxy = new WebProxy($"socks5://{Global.Loopback}:{it.Port}");
-        var responseTime = await ConnectionHandler.GetRealPingTime(webProxy);
+        var responseTime = Patient
+            ? await ConnectionHandler.GetRealPingTime(webProxy, 15, 12)
+            : await ConnectionHandler.GetRealPingTime(webProxy);
 
         ProfileExManager.Instance.SetTestDelay(it.IndexId, responseTime);
         await UpdateFunc(it.IndexId, responseTime.ToString());

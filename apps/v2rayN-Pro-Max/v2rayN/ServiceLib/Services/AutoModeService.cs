@@ -67,12 +67,19 @@ public class AutoModeService
     private readonly Action<TimeSpan>? _estimate;
     private SpeedtestService? _speedtest;
     private bool _stopped;
+    private LineState _line = LineState.Open;
+    private readonly Func<List<ProfileItem>, Task>? _ready;
 
-    public AutoModeService(Config config, Func<string, Task>? progress = null, Action<TimeSpan>? estimate = null)
+    /// <summary>The live guard judges nobody while a run fills the line with tests.</summary>
+    public static bool IsRunning { get; private set; }
+
+    public AutoModeService(Config config, Func<string, Task>? progress = null, Action<TimeSpan>? estimate = null,
+        Func<List<ProfileItem>, Task>? ready = null)
     {
         _config = config;
         _progress = progress;
         _estimate = estimate;
+        _ready = ready;
     }
 
     /// <summary>
@@ -101,6 +108,7 @@ public class AutoModeService
         var workingIds = new HashSet<string>();
         var winnerIds = new HashSet<string>();
 
+        IsRunning = true;
         try
         {
             // Every stage of a run is a core-backed test, so without a core the run cannot
@@ -130,9 +138,20 @@ public class AutoModeService
             await Report($"Auto Mode: run #{store.RunCount}, trying {sources.Count} of {store.Sources.Count} sources.");
 
             // ---- fetch -----------------------------------------------------------
-            fetched = await FetchSources(sources);
+            var national = ImportNational();
+            _line = await LineLook.LookAsync(_config) == LineState.Open ? LineState.Open : LineState.Cut;
+            if (_line == LineState.Cut)
+            {
+                await Report("No site abroad answers directly: using the national list.");
+                GetSpeedtest().Patient = true;
+            }
+            // On a cut the sources are only reachable through a server that already works.
+            fetched = _line == LineState.Open || CoreManager.Instance.IsCoreRunning
+                ? await FetchSources(sources, _line == LineState.Cut)
+                : sources.ToDictionary(s => s, _ => new FetchResult(string.Empty, null, true));
             result.Fetched = fetched.Count(t => !t.Value.Failed);
-            if (result.Fetched == 0)
+            var nationalItems = await national;
+            if (result.Fetched == 0 && nationalItems.Count == 0)
             {
                 result.Message = "No source could be downloaded. Check the connection.";
                 await Report(result.Message);
@@ -156,7 +175,7 @@ public class AutoModeService
                 fetched[key] = fetched[key] with { Text = string.Empty };
             }
 
-            var candidates = poolBySource.Values.SelectMany(t => t).ToList();
+            var candidates = nationalItems.Concat(poolBySource.Values.SelectMany(t => t)).ToList();
             var beforeFilter = candidates.Count;
             candidates = ApplyFilters(candidates, store);
             var guard = store.Guard;
@@ -199,7 +218,8 @@ public class AutoModeService
                 + (RealPingBatch * MaxRealPingRounds / 3.0)
                 + (MaxSpeedTest * 3.0)));
 
-            var live = await TcpingStage(candidates);
+            // A closed port is quick to see in the tunnel test too, and the national list is short.
+            var live = _line == LineState.Cut ? candidates : await TcpingStage(candidates);
             result.TcpAlive = live.Count;
             await Report($"{live.Count} of {Math.Min(candidates.Count, MaxTcping)} endpoints answered.");
             if (live.Count == 0)
@@ -253,6 +273,7 @@ public class AutoModeService
             {
                 LearnWinners(winners, guard);
             }
+            await Ready(winners);
             AutoModeSourceManager.AdaptSourceCount(store, working.Count, target);
 
             result.Success = winners.Count > 0;
@@ -273,6 +294,7 @@ public class AutoModeService
         {
             // Runs even when a stage bailed out, so the scratch groups never survive a
             // run and the source health always reflects what actually happened.
+            IsRunning = false;
             try
             {
                 await FinishSources(sources, fetched, poolBySource, realPingTested, workingIds, winnerIds);
@@ -331,7 +353,7 @@ public class AutoModeService
 
     private sealed record FetchResult(string Text, string? Hash, bool Failed);
 
-    private async Task<Dictionary<AutoModeSource, FetchResult>> FetchSources(List<AutoModeSource> sources)
+    private async Task<Dictionary<AutoModeSource, FetchResult>> FetchSources(List<AutoModeSource> sources, bool viaCore)
     {
         var results = new ConcurrentDictionary<AutoModeSource, FetchResult>();
         using var gate = new SemaphoreSlim(8);
@@ -342,7 +364,7 @@ public class AutoModeService
             try
             {
                 var downloader = new DownloadService();
-                var text = await downloader.TryDownloadString(Utils.GetPunycode(source.Url), false, string.Empty);
+                var text = await downloader.TryDownloadString(Utils.GetPunycode(source.Url), viaCore, string.Empty);
                 results[source] = text.IsNullOrEmpty()
                     ? new FetchResult(string.Empty, null, true)
                     : new FetchResult(text!, Utils.GetMd5(text!), false);
@@ -523,7 +545,7 @@ public class AutoModeService
             }
 
             var delays = await GetDelays(batch.Select(t => t.IndexId));
-            var passed = batch.Where(t => delays.TryGetValue(t.IndexId, out var d) && d is > 0 and <= MaxAcceptableDelay).ToList();
+            var passed = batch.Where(t => delays.TryGetValue(t.IndexId, out var d) && d > 0 && d <= MaxDelay).ToList();
             working.AddRange(passed);
             MarkZombies(batch, passed, delays);
 
@@ -609,7 +631,7 @@ public class AutoModeService
                     Country = CountryHint.FromIpInfo(ex?.IpInfo) ?? CountryHint.FromRemark(item.Remarks),
                 };
             })
-            .Where(t => t.Speed > 0 && t.Delay is > 0 and <= MaxAcceptableDelay)
+            .Where(t => (t.Speed > 0 || _line == LineState.Cut) && t.Delay > 0 && t.Delay <= MaxDelay)
             .OrderByDescending(t => t.Speed)
             .ThenBy(t => t.Delay)
             .ToList();
@@ -710,8 +732,8 @@ public class AutoModeService
         _feed = g.UseFeed ? await ConnectState.LoadFeedAsync(u => new DownloadService().TryDownloadString(u, false, string.Empty)) : null;
         var now = ConnectState.NowMs;
         var before = candidates.Count;
-        var kept = _zombies.Prefilter(candidates, p => (p.Address, p.Port, p.Sni, p.Password));
-        if (_feed is not null)
+        var kept = _line != LineState.Open ? candidates : _zombies.Prefilter(candidates, p => (p.Address, p.Port, p.Sni, p.Password));
+        if (_feed is not null && _line == LineState.Open)
         {
             kept = kept.Where(p => !RemoteFeed.IsDead(KeyOf(p), now, _lastOk.GetValueOrDefault(KeyOf(p)), _feed)).ToList();
         }
@@ -736,7 +758,7 @@ public class AutoModeService
     /// <summary>Race the best-looking candidates through the real tunnel (generate_204) and publish the first pool fast.</summary>
     private async Task ConnectFirst(List<ProfileItem> candidates, LiveGuardSettings g)
     {
-        var ordered = OrderByPriority(candidates).Take(120).ToList();
+        var ordered = OrderByPriority(candidates).OrderBy(p => _line != LineState.Open && p.Subid == NationalFeed.GroupId ? 0 : 1).Take(120).ToList();
         var byId = ordered.ToDictionary(p => p.IndexId);
         var cands = ordered.Select(p => new FastConnectRace.Cand(p.IndexId,
             new PoolItem(p.IndexId, p.ConfigType.ToString(), p.Network ?? "", p.StreamSecurity ?? ""), ZombieBook.Net24(p.Address))).ToList();
@@ -764,7 +786,42 @@ public class AutoModeService
         var winners = res.Verified.OrderBy(v => v.DelayMs).Select(v => byId[v.Cand.Id]).ToList();
         await PublishWinners(winners, prune: false);
         LearnWinners(winners, g);
+        await Ready(winners);
         await Report($"Connect-first: {winners.Count} verified server(s) ready in {(DateTime.UtcNow - started).TotalSeconds:0.0}s (first after {res.FirstMs / 1000.0:0.0}s).");
+    }
+
+    private int MaxDelay => _line == LineState.Cut ? 15_000 : MaxAcceptableDelay;
+
+    private async Task Ready(List<ProfileItem> winners)
+    {
+        if (_ready is not null && winners.Count > 0)
+        {
+            await _ready(winners);
+        }
+    }
+
+    /// <summary>The published national list in a group of its own; on an open line it is a few more candidates.</summary>
+    private async Task<List<ProfileItem>> ImportNational()
+    {
+        try
+        {
+            var feed = await NationalFeed.RefreshAsync(async u =>
+                await new DownloadService().TryDownloadString(u, false, string.Empty)
+                ?? (CoreManager.Instance.IsCoreRunning ? await new DownloadService().TryDownloadString(u, true, string.Empty) : null));
+            if (feed is null)
+            {
+                return [];
+            }
+            await EnsureGroup(NationalFeed.GroupId, NationalFeed.GroupRemarks, 1);
+            await ConfigHandler.AddBatchServers(_config, string.Join(Environment.NewLine, feed.Top.Select(t => t.Uri)), NationalFeed.GroupId, true);
+            var items = await AppManager.Instance.ProfileItems(NationalFeed.GroupId) ?? [];
+            return items.Where(t => t.ConfigType != EConfigType.Custom && t.Port > 0).ToList();
+        }
+        catch (Exception ex)
+        {
+            Logging.SaveLog(_tag, ex);
+            return [];
+        }
     }
 
     private void LearnWinners(List<ProfileItem> winners, LiveGuardSettings g)
@@ -785,7 +842,7 @@ public class AutoModeService
     /// <summary>A server that answered TCP but failed the tunnel test while the batch had survivors is a timeout zombie.</summary>
     private void MarkZombies(List<ProfileItem> batch, List<ProfileItem> passed, Dictionary<string, int> delays)
     {
-        if (_zombies is null || passed.Count == 0)
+        if (_zombies is null || passed.Count == 0 || _line != LineState.Open)
         {
             return;
         }
@@ -845,6 +902,10 @@ public class AutoModeService
         HashSet<string> workingIds,
         HashSet<string> winnerIds)
     {
+        if (_stopped || fetched.Values.All(t => t.Failed))
+        {
+            return; // the line failed or the user stopped the run: that says nothing about the sources
+        }
         foreach (var source in sources)
         {
             if (!fetched.TryGetValue(source, out var fetch) || fetch.Failed)

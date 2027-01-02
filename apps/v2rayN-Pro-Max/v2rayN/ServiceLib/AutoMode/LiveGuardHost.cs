@@ -14,6 +14,8 @@ public sealed class LiveGuardHost
     private CancellationTokenSource? _cts;
     private LiveGuardSettings _g = new();
     private NetworkAddressChangedEventHandler? _net;
+    private long _down;
+    private SpeedtestService? _speedtest;
 
     public LiveGuardHost(Config config, Func<Task> reload, Action<string> status)
     {
@@ -33,7 +35,7 @@ public sealed class LiveGuardHost
         var zombies = ConnectState.Zombies(_g);
         _runner = new LiveGuardRunner(new LiveGuardHooks
         {
-            Enabled = () => _g.Enabled && CoreManager.Instance.IsCoreRunning,
+            Enabled = () => _g.Enabled && CoreManager.Instance.IsCoreRunning && !AutoModeService.IsRunning && !StableLineHost.IsSelected(_config),
             HealthProbe = Probe,
             SpeedSample = SpeedSample,
             CurrentGuid = () => _config.IndexId.IsNullOrEmpty() ? null : _config.IndexId,
@@ -45,6 +47,9 @@ public sealed class LiveGuardHost
                 _ = _reload();
                 return true;
             },
+            Confirm = Confirm,
+            Verify = Verify,
+            Line = () => LineLook.LookAsync(_config).GetAwaiter().GetResult(),
             OnDrop = (guid, dead, ms) => Drop(pool, zombies, guid, dead, ms),
             Status = _status,
         });
@@ -54,6 +59,9 @@ public sealed class LiveGuardHost
         NetworkChange.NetworkAddressChanged += _net;
         _ = _runner.RunAsync(_cts.Token);
     }
+
+    /// <summary>Bytes the user's own traffic just received through the proxy (only when statistics are on).</summary>
+    public void OnTraffic(long down) => Interlocked.Add(ref _down, down);
 
     public void OnCoreLog(string line) => _runner?.OnCoreLogLine(line);
 
@@ -69,8 +77,53 @@ public sealed class LiveGuardHost
     private static WebProxy LocalProxy() =>
         new($"socks5://{Global.Loopback}:{AppManager.Instance.GetLocalPort(EInboundProtocol.socks)}");
 
+    public static bool IsAlive() => Probe() || Probe();
+
     private static bool Probe() =>
         ConnectionHandler.GetRealPingTime(LocalProxy(), 6).GetAwaiter().GetResult() > 0;
+
+    /// <summary>Two failed probes are not death: data that still arrives, for the user or for a test download, is life.</summary>
+    private bool Confirm()
+    {
+        var cut = LineLook.LookAsync(_config).GetAwaiter().GetResult() == LineState.Cut;
+        var before = Interlocked.Read(ref _down);
+        var got = Receives(SpeedUrl, 32 * 1024, TimeSpan.FromSeconds(cut ? 20 : 4)).GetAwaiter().GetResult();
+        return got || (cut && Interlocked.Read(ref _down) - before >= 96 * 1024);
+    }
+
+    private static async Task<bool> Receives(string url, int bytes, TimeSpan limit)
+    {
+        try
+        {
+            using var cts = new CancellationTokenSource(limit);
+            using var client = new HttpClient(new SocketsHttpHandler { Proxy = LocalProxy(), UseProxy = true });
+            using var r = await client.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, cts.Token);
+            await using var s = await r.Content.ReadAsStreamAsync(cts.Token);
+            var buf = new byte[8192];
+            int n;
+            while (r.IsSuccessStatusCode && bytes > 0 && (n = await s.ReadAsync(buf, cts.Token)) > 0)
+            {
+                bytes -= n;
+            }
+            return bytes <= 0;
+        }
+        catch (Exception)
+        {
+            return false;
+        }
+    }
+
+    private bool Verify(string guid)
+    {
+        var p = AppManager.Instance.GetProfileItem(guid).GetAwaiter().GetResult();
+        if (p is null)
+        {
+            return false;
+        }
+        _speedtest ??= new SpeedtestService(_config, _ => Task.CompletedTask);
+        _speedtest.RunAwaitableAsync(ESpeedActionType.Realping, [p]).GetAwaiter().GetResult();
+        return ProfileExManager.Instance.GetProfileExs().GetAwaiter().GetResult().Any(t => t.IndexId == guid && t.Delay > 0);
+    }
 
     private static double? SpeedSample()
     {

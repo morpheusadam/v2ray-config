@@ -34,6 +34,7 @@
 		<EmbeddedResource Include="Sample\kill_as_sudo_linux_sh" />
 		<EmbeddedResource Include="Sample\kill_as_sudo_osx_sh" />
         <EmbeddedResource Include="Sample\mozilla_roots_pem" />
+		<EmbeddedResource Include="Sample\national_json" />
 		<EmbeddedResource Include="Sample\pac" />
 		<EmbeddedResource Include="Sample\proxy_set_linux_sh" /> 
 		<EmbeddedResource Include="Sample\proxy_set_osx_sh" />
@@ -90,6 +91,10 @@
 			<Generator>PublicResXFileCodeGenerator</Generator>
 		</EmbeddedResource>
 	</ItemGroup>
+
+    <ItemGroup Condition="'$(NationalMirror)' != ''">
+        <AssemblyMetadata Include="NationalMirror" Value="$(NationalMirror)" />
+    </ItemGroup>
 
     <ItemGroup>
         <ProjectReference Include="..\ServiceLib.UdpTest\ServiceLib.UdpTest.csproj" />

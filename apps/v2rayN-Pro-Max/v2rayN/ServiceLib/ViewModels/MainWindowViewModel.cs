@@ -52,6 +52,7 @@ public class MainWindowViewModel : MyReactiveObject
 
     //Auto mode
     public ReactiveCommand<Unit, Unit> AutoModeCmd { get; }
+    public ReactiveCommand<Unit, Unit> StableLineCmd { get; }
 
     public ReactiveCommand<Unit, Unit> AutoModeSourcesCmd { get; }
 
@@ -83,6 +84,9 @@ public class MainWindowViewModel : MyReactiveObject
     public string LiveGuardStatus { get; set; } = string.Empty;
 
     private LiveGuardHost? _liveGuard;
+
+    [Reactive]
+    public bool BlStableLine { get; set; }
 
     /// <summary>False while an Auto Mode run is in flight, so the button cannot re-enter.</summary>
     [Reactive]
@@ -215,6 +219,7 @@ public class MainWindowViewModel : MyReactiveObject
 
         //Auto mode
         AutoModeCmd = ReactiveCommand.CreateFromTask(AutoModeRun);
+        StableLineCmd = ReactiveCommand.CreateFromTask(StableLineToggle);
         AutoModeSourcesCmd = ReactiveCommand.CreateFromTask(AutoModeSourcesAsync);
 
         //Setting
@@ -414,6 +419,7 @@ public class MainWindowViewModel : MyReactiveObject
 
     private async Task UpdateStatisticsHandler(ServerSpeedItem update)
     {
+        _liveGuard?.OnTraffic(update.ProxyDown);
         if (!AppManager.Instance.ShowInTaskbar)
         {
             return;
@@ -604,7 +610,7 @@ public class MainWindowViewModel : MyReactiveObject
 
         try
         {
-            _autoModeService = new AutoModeService(_config, estimate: SetAutoModeEstimate);
+            _autoModeService = new AutoModeService(_config, estimate: SetAutoModeEstimate, ready: OnServersReady);
             var result = await Task.Run(async () => await _autoModeService.RunAsync());
 
             await RefreshServersDispatcherAsync();
@@ -617,6 +623,55 @@ public class MainWindowViewModel : MyReactiveObject
             _autoModeService = null;
             BlAutoModeEnabled = true;
         }
+    }
+
+    /// <summary>Verified servers are in: feed the stable line, or connect when nothing works right now. A working connection is left alone.</summary>
+    private async Task OnServersReady(List<ProfileItem> winners)
+    {
+        if (StableLineHost.IsSelected(_config))
+        {
+            await StableLineHost.Instance.StartAsync(_config);
+            if (!CoreManager.Instance.IsCoreRunning)
+            {
+                await Reload();
+            }
+            return;
+        }
+        if (CoreManager.Instance.IsCoreRunning && await Task.Run(LiveGuardHost.IsAlive))
+        {
+            return;
+        }
+        await ConfigHandler.SetDefaultServerIndex(_config, winners[0].IndexId);
+        await RefreshServersDispatcherAsync();
+        await Reload();
+    }
+
+    /// <summary>One button: put the stable line in front of the core, or go back to the server used before.</summary>
+    public async Task StableLineToggle()
+    {
+        if (StableLineHost.IsSelected(_config))
+        {
+            var back = (await AppManager.Instance.GetProfileItem(_config.BeforeStableLine ?? ""))?.IndexId
+                ?? (await AppManager.Instance.ProfileItems(AutoModeService.TopGroupId))?.FirstOrDefault()?.IndexId;
+            if (back is null)
+            {
+                NoticeManager.Instance.Enqueue("Choose a server first, then turn the stable line off.");
+                return;
+            }
+            await ConfigHandler.SetDefaultServerIndex(_config, back);
+        }
+        else
+        {
+            if (!await StableLineHost.Instance.StartAsync(_config))
+            {
+                NoticeManager.Instance.Enqueue("No server for the stable line yet. Press Auto Connect first.");
+                return;
+            }
+            _config.BeforeStableLine = _config.IndexId;
+            await ConfigHandler.SetDefaultServerIndex(_config, StableLineHost.ProfileId);
+        }
+        await RefreshServersDispatcherAsync();
+        await Reload();
     }
 
     /// <summary>
@@ -785,6 +840,8 @@ public class MainWindowViewModel : MyReactiveObject
         try
         {
             SetReloadEnabled(false);
+            await StableLineHost.Instance.SyncAsync(_config);
+            BlStableLine = StableLineHost.IsSelected(_config);
 
             var profileItem = await ConfigHandler.GetDefaultServer(_config);
             if (profileItem == null)

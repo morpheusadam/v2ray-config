@@ -10,6 +10,11 @@ public sealed class LiveGuardHooks
     /// <summary>Candidate profile ids, best first (last-good pool minus zombies); the runner skips the current and recently left ones.</summary>
     public required Func<IReadOnlyList<string>> Candidates { get; init; }
     public required Func<string, bool> SwitchTo { get; init; }
+    /// <summary>A longer look at a server that failed its probes; true = it still carries data.</summary>
+    public Func<bool>? Confirm { get; init; }
+    /// <summary>A real request through a candidate before moving to it.</summary>
+    public Func<string, bool>? Verify { get; init; }
+    public Func<LineState> Line { get; init; } = () => LineState.Open;
     /// <summary>Called when the live server is judged dead or slow (feeds early-drop demotion and the trash book).</summary>
     public Action<string, bool, long>? OnDrop { get; init; }
     public Action<string>? Status { get; init; }
@@ -100,19 +105,27 @@ public sealed class LiveGuardRunner
 
         // probes run outside the lock (they block on the network)
         double? sample = null;
-        var act = _loop.Tick(_h.HealthProbe, () => sample = Sample(), Gate);
+        // Everything that excuses the server is asked before the governor counts a switch.
+        var act = _loop.Tick(
+            () => _h.HealthProbe() || (_hyst.ConsecutiveFails > 0 && Excused()),
+            () => (sample = Sample()) < Gate && _h.Line() != LineState.Open ? null : sample,
+            Gate);
         if (act == LiveGuardLoop.Action.None) { Learn(sample); return act; }
         if (act == LiveGuardLoop.Action.Deferred) { Say("switch deferred by governor"); return act; }
+
+        var leaving = _guid;
+        var next = _h.Candidates().Where(g => g != leaving && !Avoided(g)).Take(3).FirstOrDefault(g => _h.Verify?.Invoke(g) ?? true);
 
         lock (_lock)
         {
             var now = _h.Clock();
             var from = _guid!;
+            if (from != leaving || _h.CurrentGuid() != from) return LiveGuardLoop.Action.None; // the user moved meanwhile
+            if (next is null) { Say("no candidate to switch to"); return act; }
             _avoid.RemoveAll(a => now - a.At > AvoidMs);
             _avoid.Add((from, now));
-            _h.OnDrop?.Invoke(from, act == LiveGuardLoop.Action.SwitchDead, now - _connectedAt);
-            var next = _h.Candidates().FirstOrDefault(g => g != from && _avoid.All(a => a.Guid != g));
-            if (next is null) { Say("no candidate to switch to"); return act; }
+            // On a cut most failures are the line's: rest the server, do not put it in the trash book.
+            if (_h.Line() == LineState.Open) _h.OnDrop?.Invoke(from, act == LiveGuardLoop.Action.SwitchDead, now - _connectedAt);
             if (_h.SwitchTo(next))
             {
                 Say($"{(act == LiveGuardLoop.Action.SwitchDead ? "dead" : "slow")}: switched");
@@ -120,6 +133,24 @@ public sealed class LiveGuardRunner
             }
             return act;
         }
+    }
+
+    /// <summary>A dead line kills every server alike, and a server that still carries data is not dead.</summary>
+    private bool Excused()
+    {
+        if (_h.Line() == LineState.Offline)
+        {
+            Say("no internet: waiting");
+            return true;
+        }
+        if (_h.Confirm?.Invoke() != true) return false;
+        Say("slow answer, still working");
+        return true;
+    }
+
+    private bool Avoided(string guid)
+    {
+        lock (_lock) return _avoid.Any(a => a.Guid == guid && _h.Clock() - a.At <= AvoidMs);
     }
 
     private double? Sample()

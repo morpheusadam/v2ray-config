@@ -297,6 +297,9 @@
     FontSize="18" FontWeight="SemiBold" Content="Auto Connect"
     Style="{StaticResource MaterialDesignRaisedButton}"
     ToolTip="One click: find servers that really work here, keep the best pool, connect. Press again to stop." />
+<Button x:Name="btnStableLine" Width="230" Margin="0,12,0,0" Content="Stable line: off"
+    Style="{StaticResource MaterialDesignOutlinedButton}"
+    ToolTip="Every new connection is offered to several servers a moment apart and the first answer carries it, so one dying server does not stop you. Press again for a single server." />
 <TextBlock x:Name="txtAutoModeCountdown" Margin="0,10,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource MaterialDesignBodyLight}" Visibility="Collapsed" />
 </StackPanel>
 <StackPanel Grid.Column="1" VerticalAlignment="Center">

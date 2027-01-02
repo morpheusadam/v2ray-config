@@ -94,6 +94,11 @@ public partial class MainWindow
 
             //auto mode
             this.BindCommand(ViewModel, vm => vm.AutoModeCmd, v => v.btnAutoMode).DisposeWith(disposables);
+            this.BindCommand(ViewModel, vm => vm.StableLineCmd, v => v.btnStableLine).DisposeWith(disposables);
+            this.WhenAnyValue(v => v.ViewModel.BlStableLine)
+                .ObserveOn(RxSchedulers.MainThreadScheduler)
+                .Subscribe(on => btnStableLine.Content = on ? "Stable line: on" : "Stable line: off")
+                .DisposeWith(disposables);
             this.BindCommand(ViewModel, vm => vm.AutoModeSourcesCmd, v => v.btnAutoModeSources).DisposeWith(disposables);
 
             this.BindCommand(ViewModel, vm => vm.ReloadCmd, v => v.menuReload).DisposeWith(disposables);

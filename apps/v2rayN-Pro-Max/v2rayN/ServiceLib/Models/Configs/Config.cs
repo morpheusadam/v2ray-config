@@ -8,6 +8,9 @@ public class Config
     public string IndexId { get; set; }
     public string SubIndexId { get; set; }
 
+    /// <summary>The server the user had before the stable line; kept in the file so a restart does not lose it.</summary>
+    public string? BeforeStableLine { get; set; }
+
     #endregion property
 
     #region other entities

@@ -15,6 +15,9 @@ public class LiveGuardRunnerTests
         public List<string> Cands = ["A", "B", "C"];
         public List<string> Switched = [];
         public List<(string, bool)> Drops = [];
+        public LineState Line = LineState.Open;
+        public bool StillCarries;
+        public HashSet<string> Works = ["A", "B", "C"];
         public LiveGuardRunner R;
 
         public Rig()
@@ -28,6 +31,9 @@ public class LiveGuardRunnerTests
                 Candidates = () => Cands,
                 SwitchTo = g => { Switched.Add(g); Cur = g; return true; },
                 OnDrop = (g, dead, _) => Drops.Add((g, dead)),
+                Confirm = () => StillCarries,
+                Verify = g => Works.Contains(g),
+                Line = () => Line,
                 Clock = () => Now,
             });
             R.OnConnected();
@@ -147,5 +153,60 @@ public class LiveGuardRunnerTests
         t.Run(31_000); // strike 1
         t.Cur = "C"; // user picked another server
         t.Run(7_000).Should().Be(LiveGuardLoop.Action.None); // fresh schedule, no stale strike
+    }
+
+    private static void Fail(Rig t)
+    {
+        t.Healthy = false;
+        t.Run(31_000);
+        t.Run(31_000);
+    }
+
+    [Fact]
+    public void A_server_that_still_carries_data_is_not_dead()
+    {
+        var t = new Rig { StillCarries = true };
+        Fail(t);
+        Fail(t);
+        t.Switched.Should().BeEmpty();
+        t.Drops.Should().BeEmpty();
+        t.StillCarries = false; // the excuses did not use up the governor's allowance
+        Fail(t);
+        t.Switched.Should().Equal("B");
+    }
+
+    [Fact]
+    public void Nobody_is_judged_while_the_line_is_down()
+    {
+        var t = new Rig { Line = LineState.Offline };
+        Fail(t);
+        Fail(t);
+        t.Switched.Should().BeEmpty();
+        t.Drops.Should().BeEmpty();
+    }
+
+    [Fact]
+    public void Moves_only_to_a_server_that_works_now()
+    {
+        var t = new Rig { Works = ["C"] };
+        Fail(t);
+        t.Switched.Should().Equal("C");
+        var u = new Rig { Works = [] };
+        Fail(u);
+        u.Switched.Should().BeEmpty();
+        u.Drops.Should().BeEmpty();
+    }
+
+    [Fact]
+    public void A_cut_keeps_a_slow_server_and_trashes_nobody()
+    {
+        var t = new Rig { Line = LineState.Cut };
+        for (var i = 0; i < 12; i++) t.Run(31_000);
+        t.Speed = 1;
+        for (var i = 0; i < 12; i++) t.Run(31_000);
+        t.Switched.Should().BeEmpty();
+        Fail(t);
+        t.Switched.Should().Equal("B");
+        t.Drops.Should().BeEmpty();
     }
 }
