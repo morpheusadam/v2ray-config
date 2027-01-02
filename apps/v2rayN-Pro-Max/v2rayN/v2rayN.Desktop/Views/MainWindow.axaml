@@ -110,6 +110,11 @@
 <TextBlock x:Name="txtHomePool" Foreground="{DynamicResource RayPulse.TextSecondary}" Text="Pool is empty: it fills after the first Auto Mode run." TextWrapping="Wrap" /></StackPanel>
 <Button x:Name="btnAutoModeSources" Grid.Column="1" VerticalAlignment="Center" Content="Sources and options" ToolTip.Tip="Auto Mode settings: sources, how many to keep, protocol and country" />
 </Grid></Border>
+<Border Classes="PageCard"><Grid ColumnDefinitions="*,Auto">
+<StackPanel><TextBlock Classes="CardTitle" Text="Telegram proxies" />
+<TextBlock Foreground="{DynamicResource RayPulse.TextSecondary}" Text="Telegram can run without the VPN through one of these. Every proxy is tested from this line first." TextWrapping="Wrap" /></StackPanel>
+<Button x:Name="btnTelegram" Grid.Column="1" VerticalAlignment="Center" Content="Find proxies" />
+</Grid></Border>
 <Border x:Name="cardUpdate" Classes="PageCard" IsVisible="False"><Grid ColumnDefinitions="*,Auto">
 <TextBlock VerticalAlignment="Center" Text="A new version is available." />
 <Button x:Name="btnNewUpdate" Grid.Column="1" Content="{x:Static resx:ResUI.menuNewUpdate}" />

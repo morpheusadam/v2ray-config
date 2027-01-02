@@ -12,6 +12,7 @@ public class SimpleViewLocator : IViewLocator
     {
         Register<AddGroupServerViewModel, AddGroupServerWindow>();
         Register<AutoModeSourcesViewModel, AutoModeSourcesWindow>();
+        Register<TelegramProxyViewModel, TelegramProxyWindow>();
         Register<AddServer2ViewModel, AddServer2Window>();
         Register<AddServerViewModel, AddServerWindow>();
         Register<BackupAndRestoreViewModel, BackupAndRestoreView>();

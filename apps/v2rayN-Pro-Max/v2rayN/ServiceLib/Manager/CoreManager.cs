@@ -18,6 +18,22 @@ public class CoreManager
 
     /// <summary>True while the main core process is up (used by the Auto Mode live guard).</summary>
     public bool IsCoreRunning => _processService != null;
+
+    /// <summary>The core process itself is still there, not only started once.</summary>
+    public bool IsCoreAlive
+    {
+        get
+        {
+            try
+            {
+                return _processService is { HasExited: false };
+            }
+            catch (InvalidOperationException) // stopped at this moment
+            {
+                return false;
+            }
+        }
+    }
     private Func<bool, string, Task>? _updateFunc;
     private const string _tag = "CoreHandler";
 

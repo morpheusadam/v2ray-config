@@ -101,7 +101,7 @@ public sealed class LiveGuardRunner
             if (!_h.Enabled()) return LiveGuardLoop.Action.None;
             var cur = _h.CurrentGuid();
             if (cur is null) return LiveGuardLoop.Action.None;
-            if (cur != _guid) { _guid = cur; _connectedAt = _h.Clock(); _baseline = 0; _loop.Rearm(); }
+            if (cur != _guid) { _guid = cur; _failed.Clear(); _connectedAt = _h.Clock(); _baseline = 0; _loop.Rearm(); }
         }
 
         // probes run outside the lock (they block on the network)

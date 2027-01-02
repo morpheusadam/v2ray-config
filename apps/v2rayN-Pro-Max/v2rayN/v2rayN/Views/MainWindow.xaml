@@ -322,6 +322,12 @@
 <TextBlock x:Name="txtHomePool" Foreground="{DynamicResource MaterialDesignBodyLight}" Text="Pool is empty: it fills after the first Auto Mode run." TextWrapping="Wrap" /></StackPanel>
 <Button x:Name="btnAutoModeSources" Grid.Column="1" VerticalAlignment="Center" Style="{StaticResource MaterialDesignOutlinedButton}" Content="Sources and options" ToolTip="Edit the subscription source list" />
 </Grid></Border>
+<Border Style="{StaticResource PageCard}"><Grid>
+<Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+<StackPanel><TextBlock Style="{StaticResource CardTitle}" Text="Telegram proxies" />
+<TextBlock Foreground="{DynamicResource MaterialDesignBodyLight}" Text="Telegram can run without the VPN through one of these. Every proxy is tested from this line first." TextWrapping="Wrap" /></StackPanel>
+<Button x:Name="btnTelegram" Grid.Column="1" VerticalAlignment="Center" Style="{StaticResource MaterialDesignOutlinedButton}" Content="Find proxies" />
+</Grid></Border>
 <Border x:Name="cardUpdate" Style="{StaticResource PageCard}" Visibility="Collapsed"><Grid>
 <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
 <TextBlock VerticalAlignment="Center" Text="A new version is available." />

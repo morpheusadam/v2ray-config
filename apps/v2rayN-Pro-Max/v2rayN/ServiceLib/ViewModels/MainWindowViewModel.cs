@@ -56,6 +56,7 @@ public class MainWindowViewModel : MyReactiveObject
     public ReactiveCommand<Unit, Unit> StableLineCmd { get; }
 
     public ReactiveCommand<Unit, Unit> AutoModeSourcesCmd { get; }
+    public ReactiveCommand<Unit, Unit> TelegramProxyCmd { get; }
 
     //Setting
     public ReactiveCommand<Unit, Unit> OptionSettingCmd { get; }
@@ -224,6 +225,7 @@ public class MainWindowViewModel : MyReactiveObject
         AutoModeStopCmd = ReactiveCommand.Create(() => { _autoModeService?.Stop(); });
         StableLineCmd = ReactiveCommand.CreateFromTask(StableLineToggle);
         AutoModeSourcesCmd = ReactiveCommand.CreateFromTask(AutoModeSourcesAsync);
+        TelegramProxyCmd = ReactiveCommand.CreateFromTask(async () => { await AppManager.Instance.WindowDialog.ShowDialogAsync(new TelegramProxyViewModel()); });
 
         //Setting
         OptionSettingCmd = ReactiveCommand.CreateFromTask(async () =>
@@ -634,12 +636,16 @@ public class MainWindowViewModel : MyReactiveObject
     }
 
     /// <summary>Verified servers are in: feed the stable line, or connect when nothing works right now. A working connection is left alone.</summary>
-    private async Task OnServersReady(List<ProfileItem> winners, bool inUseIsDead)
+    private async Task OnServersReady(List<ProfileItem> winners, bool inUseIsDead, CancellationToken stopped)
     {
         if (StableLineHost.IsSelected(_config))
         {
             var (wasOn, known) = (StableLineHost.Instance.IsOn, StableLineHost.Instance.Names);
             await StableLineHost.Instance.StartAsync(_config);
+            if (stopped.IsCancellationRequested && wasOn)
+            {
+                return;
+            }
             // A line that starts now has a new port; TUN learns the names of new servers only when the core loads.
             if (!CoreManager.Instance.IsCoreRunning || (!wasOn && StableLineHost.Instance.IsOn)
                 || (_config.TunModeItem.EnableTun && !StableLineHost.Instance.Names.IsSubsetOf(known)))
@@ -649,6 +655,10 @@ public class MainWindowViewModel : MyReactiveObject
             return;
         }
         if (!inUseIsDead && CoreManager.Instance.IsCoreRunning && await Task.Run(LiveGuardHost.IsAlive))
+        {
+            return;
+        }
+        if (stopped.IsCancellationRequested)
         {
             return;
         }

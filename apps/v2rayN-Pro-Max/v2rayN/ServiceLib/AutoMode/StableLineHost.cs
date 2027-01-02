@@ -125,7 +125,11 @@ public sealed class StableLineHost
             {
                 return;
             }
-            if (all.Any(s => s.Alive))
+            if (!CoreManager.Instance.IsCoreAlive)
+            {
+                LinkStatus.Set(LinkState.NoAnswer);
+            }
+            else if (all.Any(s => s.Alive))
             {
                 LinkStatus.Report((int)(1000 * all.Where(s => s.Alive).Min(s => s.Seconds)));
             }

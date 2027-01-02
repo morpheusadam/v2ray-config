@@ -14,7 +14,7 @@ public sealed class LiveGuardHost
     private CancellationTokenSource? _cts;
     private LiveGuardSettings _g = new();
     private NetworkAddressChangedEventHandler? _net;
-    private long _down;
+    private static long _down;
     private SpeedtestService? _speedtest;
 
     public LiveGuardHost(Config config, Func<Task> reload, Action<string> status)
@@ -84,8 +84,11 @@ public sealed class LiveGuardHost
         return cut ? Probe(15, 12) || Probe(15, 12) : Probe() || Probe();
     }
 
+    /// <summary>Bytes that came in through the server in use since the program started.</summary>
+    public static long Received => Interlocked.Read(ref _down);
+
     /// <summary>One short look, for a moment when a working server is already at hand.</summary>
-    public static bool AnswersNow() => Probe();
+    public static bool AnswersNow() => Probe(6, 5);
 
     private static bool Probe(int total = 6, int connect = 3)
     {

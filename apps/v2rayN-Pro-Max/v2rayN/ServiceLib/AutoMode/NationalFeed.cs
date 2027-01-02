@@ -53,10 +53,13 @@ public static class NationalFeed
     /// <summary>A list with a wrong date would stay the newest for ever.</summary>
     private static bool FromTheFuture(RemoteFeed.Parsed f, long? now = null) => f.UpdatedMs > (now ?? ConnectState.NowMs) + 86_400_000;
 
-    public static List<string> Routes(string? mirrorsJson, string? builtIn) =>
+    /// <summary>The same places for another published file.</summary>
+    public static List<string> Routes(string name) => Routes(ConnectState.Kv.Get(MirrorsKey), BuiltInMirror, name);
+
+    public static List<string> Routes(string? mirrorsJson, string? builtIn, string name = Name) =>
         new[] { Raw }.Concat(ParseMirrors(mirrorsJson)).Append(builtIn).Append(Cdn)
             .Where(u => u?.StartsWith("https://", StringComparison.Ordinal) == true)
-            .Select(u => u!.TrimEnd('/') + "/" + Name).Distinct().ToList();
+            .Select(u => u!.TrimEnd('/') + "/" + name).Distinct().ToList();
 
     /// <summary>`{"v":1,"national":["https://host/dir/"]}`; https only.</summary>
     public static List<string> ParseMirrors(string? json)

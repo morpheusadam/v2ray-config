@@ -78,13 +78,13 @@ public class AutoModeService
     private bool _stopped => _stop.IsCancellationRequested;
     private static AutoModeService? _current;
     private LineState _line = LineState.Open;
-    private readonly Func<List<ProfileItem>, bool, Task>? _ready;
+    private readonly Func<List<ProfileItem>, bool, CancellationToken, Task>? _ready;
 
     /// <summary>The live guard judges nobody while a run fills the line with tests.</summary>
     public static bool IsRunning => _current is not null;
 
     public AutoModeService(Config config, Func<string, Task>? progress = null, Action<TimeSpan>? estimate = null,
-        Func<List<ProfileItem>, bool, Task>? ready = null)
+        Func<List<ProfileItem>, bool, CancellationToken, Task>? ready = null)
     {
         _config = config;
         _progress = progress;
@@ -105,6 +105,10 @@ public class AutoModeService
     /// </summary>
     private void Estimate(TimeSpan remaining)
     {
+        if (_stopped)
+        {
+            return;
+        }
         _estimate?.Invoke(remaining < TimeSpan.Zero ? TimeSpan.Zero : remaining);
     }
 
@@ -869,6 +873,7 @@ public class AutoModeService
     {
         var started = Environment.TickCount64;
         var items = SavedOrder(await AppManager.Instance.ProfileItems("") ?? [], _config.IndexId, ConnectState.Pool(g).Snapshot().Select(t => t.Guid));
+        var received = LiveGuardHost.Received;
         var first = new TaskCompletionSource<string?>(TaskCreationOptions.RunContinuationsAsynchronously);
         var inUse = CoreManager.Instance.IsCoreRunning ? Task.Run(LiveGuardHost.AnswersNow) : Task.FromResult(false);
         _ = inUse.ContinueWith(t => t.Result && first.TrySetResult(""), TaskContinuationOptions.OnlyOnRanToCompletion);
@@ -903,7 +908,8 @@ public class AutoModeService
         {
             return false;
         }
-        if (id == "" || (await Task.WhenAny(inUse, Task.Delay(1500)) == inUse && await inUse))
+        // A working connection is cut by a change of server, so it gets the whole time of its probe, and data that still arrives counts too.
+        if (id == "" || await inUse || LiveGuardHost.Received - received >= 96 * 1024)
         {
             await Report("The connection in use works: it stays.");
             return true;
@@ -921,7 +927,7 @@ public class AutoModeService
     {
         if (_ready is not null && winners.Count > 0 && !_stopped)
         {
-            await _ready(winners, inUseIsDead);
+            await _ready(winners, inUseIsDead, _stop.Token);
         }
     }
 
@@ -933,9 +939,16 @@ public class AutoModeService
             var feed = await NationalFeed.RefreshAsync(async u => offline ? null :
                 await new DownloadService().TryDownloadString(u, false, string.Empty)
                 ?? (CoreManager.Instance.IsCoreRunning ? await new DownloadService().TryDownloadString(u, true, string.Empty) : null));
-            if (feed is null)
+            if (feed is null || _stopped)
             {
                 return [];
+            }
+            // The import replaces the whole group: the server in use moves out of it first.
+            if (await AppManager.Instance.GetProfileItem(_config.IndexId ?? "") is { } used && used.Subid == NationalFeed.GroupId)
+            {
+                await EnsureGroup(TopGroupId, TopGroupRemarks, 0);
+                used.Subid = TopGroupId;
+                await SQLiteHelper.Instance.UpdateAsync(used);
             }
             await EnsureGroup(NationalFeed.GroupId, NationalFeed.GroupRemarks, 1);
             // share links only: a whole core config from a mirror would be imported as it is
@@ -1078,6 +1091,10 @@ public class AutoModeService
 
     private async Task Report(string message)
     {
+        if (_stopped)
+        {
+            return;
+        }
         NoticeManager.Instance.SendMessageEx(message);
         if (_progress is not null)
         {

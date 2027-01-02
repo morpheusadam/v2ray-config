@@ -14,6 +14,7 @@ public class SimpleViewLocator : IDataTemplate
     {
         RegisterViewFactory<AddGroupServerViewModel, AddGroupServerWindow>();
         RegisterViewFactory<AutoModeSourcesViewModel, AutoModeSourcesWindow>();
+        RegisterViewFactory<TelegramProxyViewModel, TelegramProxyWindow>();
         RegisterViewFactory<AddServer2ViewModel, AddServer2Window>();
         RegisterViewFactory<AddServerViewModel, AddServerWindow>();
         RegisterViewFactory<BackupAndRestoreViewModel, BackupAndRestoreView>();

@@ -102,6 +102,7 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
             //auto mode
             this.BindCommand(ViewModel, vm => vm.AutoModeCmd, v => v.btnAutoMode).DisposeWith(disposables);
             this.BindCommand(ViewModel, vm => vm.StableLineCmd, v => v.btnStableLine).DisposeWith(disposables);
+            this.BindCommand(ViewModel, vm => vm.TelegramProxyCmd, v => v.btnTelegram).DisposeWith(disposables);
             this.WhenAnyValue(v => v.ViewModel.BlStableLine)
                 .ObserveOn(RxSchedulers.MainThreadScheduler)
                 .Subscribe(on => btnStableLine.Content = on ? "Stable line: on" : "Stable line: off")

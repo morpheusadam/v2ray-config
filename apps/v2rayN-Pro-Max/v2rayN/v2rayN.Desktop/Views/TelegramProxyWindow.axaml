@@ -1,0 +1,35 @@
+<Window
+    x:Class="v2rayN.Desktop.Views.TelegramProxyWindow"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
+    Title="Telegram proxies"
+    Width="620"
+    Height="640"
+    x:DataType="vms:TelegramProxyViewModel"
+    Icon="/Assets/v2rayN.ico"
+    ShowInTaskbar="False"
+    WindowStartupLocation="CenterScreen">
+    <DockPanel Margin="16">
+        <TextBlock DockPanel.Dock="Top" TextWrapping="Wrap" Text="Each one just brought an answer from Telegram itself, on this line and without the VPN. Copy a link and open it in Telegram." />
+        <TextBlock x:Name="txtSummary" Margin="0,8" DockPanel.Dock="Top" FontWeight="SemiBold" />
+        <StackPanel Margin="0,12,0,0" DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="8">
+            <Button x:Name="btnCopyAll" Content="Copy all" />
+            <Button x:Name="btnTest" Content="Test again" />
+            <TextBlock x:Name="txtCopied" VerticalAlignment="Center" />
+        </StackPanel>
+        <ListBox x:Name="lstRows">
+            <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="vms:TgRow">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackPanel>
+                            <TextBlock Text="{Binding Server}" TextTrimming="CharacterEllipsis" />
+                            <TextBlock FontSize="12" Opacity="0.7" Text="{Binding Detail}" />
+                        </StackPanel>
+                        <Button Grid.Column="1" VerticalAlignment="Center" Click="Copy_Click" Content="Copy" />
+                    </Grid>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </DockPanel>
+</Window>
