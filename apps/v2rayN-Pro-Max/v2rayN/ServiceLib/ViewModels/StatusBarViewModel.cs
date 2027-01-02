@@ -1,3 +1,5 @@
+using System.Reactive.Concurrency;
+using ServiceLib.AutoMode;
 namespace ServiceLib.ViewModels;
 
 public class StatusBarViewModel : MyReactiveObject
@@ -90,6 +92,12 @@ public class StatusBarViewModel : MyReactiveObject
     public string RunningInfoDisplay { get; set; }
 
     [Reactive]
+    public LinkState Link { get; set; }
+
+    [Reactive]
+    public string LinkText { get; set; } = LinkStatus.Text(LinkState.None, default);
+
+    [Reactive]
     public string SpeedProxyDisplay { get; set; }
 
     [Reactive]
@@ -108,6 +116,11 @@ public class StatusBarViewModel : MyReactiveObject
         _config = AppManager.Instance.Config;
         SelectedRouting = new();
         SelectedServer = new();
+        LinkStatus.Changed += () => RxSchedulers.MainThreadScheduler.Schedule(() =>
+        {
+            Link = LinkStatus.State;
+            LinkText = LinkStatus.Text(LinkStatus.State, LinkStatus.At);
+        });
         RunningServerToolTipText = GetRunningServerToolTipText("-");
         BlSystemProxyPacVisible = Utils.IsWindows();
         BlIsNonWindows = Utils.IsNonWindows();
@@ -277,6 +290,7 @@ public class StatusBarViewModel : MyReactiveObject
         }
         else
         {
+            LinkStatus.Set(LinkState.None);
             RunningServerDisplay = ResUI.CheckServerSettings;
             RunningServerToolTipText = GetRunningServerToolTipText(RunningServerDisplay);
         }
@@ -339,6 +353,7 @@ public class StatusBarViewModel : MyReactiveObject
             return;
         }
 
+        LinkStatus.Set(LinkState.Checking);
         await TestServerAvailabilitySub(ResUI.Speedtesting);
 
         var msg = await Task.Run(ConnectionHandler.RunAvailabilityCheck);

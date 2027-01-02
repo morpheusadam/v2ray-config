@@ -32,6 +32,7 @@ public class AutoModeService
     /// are deleted once the run picks its winners.
     /// </summary>
     private const string PoolGroupPrefix = "automode-pool-";
+    private readonly string _poolPrefix; // a stopped run may still be importing while the next one starts
 
     public const string TopGroupRemarks = "⚡ Auto Mode";
 
@@ -62,24 +63,39 @@ public class AutoModeService
     /// <summary>Beyond this a server is unusable however fast it downloads.</summary>
     private const int MaxAcceptableDelay = 2500;
 
+    /// <summary>Saved servers tried before anything is downloaded.</summary>
+    private const int MaxSaved = 60;
+
+    private static readonly TimeSpan MaxRunTime = TimeSpan.FromMinutes(15);
+    private const string NoInternet = "No internet on this line: no Iranian and no foreign site answers. Press again when it is back.";
+
     private readonly Config _config;
     private readonly Func<string, Task>? _progress;
     private readonly Action<TimeSpan>? _estimate;
     private SpeedtestService? _speedtest;
-    private bool _stopped;
+    private SpeedtestService? _saved;
+    private readonly CancellationTokenSource _stop = new();
+    private bool _stopped => _stop.IsCancellationRequested;
+    private static AutoModeService? _current;
     private LineState _line = LineState.Open;
-    private readonly Func<List<ProfileItem>, Task>? _ready;
+    private readonly Func<List<ProfileItem>, bool, Task>? _ready;
 
     /// <summary>The live guard judges nobody while a run fills the line with tests.</summary>
-    public static bool IsRunning { get; private set; }
+    public static bool IsRunning => _current is not null;
 
     public AutoModeService(Config config, Func<string, Task>? progress = null, Action<TimeSpan>? estimate = null,
-        Func<List<ProfileItem>, Task>? ready = null)
+        Func<List<ProfileItem>, bool, Task>? ready = null)
     {
         _config = config;
         _progress = progress;
         _estimate = estimate;
         _ready = ready;
+        _poolPrefix = $"{PoolGroupPrefix}{Utils.GetGuid(false)[..8]}-";
+        _stop.Token.Register(() =>
+        {
+            _speedtest?.ExitLoop();
+            _saved?.ExitLoop();
+        });
     }
 
     /// <summary>
@@ -92,13 +108,31 @@ public class AutoModeService
         _estimate?.Invoke(remaining < TimeSpan.Zero ? TimeSpan.Zero : remaining);
     }
 
-    public void Stop()
+    public void Stop() => _stop.Cancel();
+
+    /// <summary>
+    /// Returns at once when stopped, and after <see cref="MaxRunTime"/> at the latest, whatever a stage is waiting for.
+    /// The stage left behind ends by its own time limit and changes nothing any more.
+    /// </summary>
+    public async Task<AutoModeRunResult> RunAsync()
     {
-        _stopped = true;
-        _speedtest?.ExitLoop();
+        _current = this;
+        _stop.CancelAfter(MaxRunTime);
+        try
+        {
+            return await Task.Run(RunStagesAsync).WaitAsync(_stop.Token);
+        }
+        catch (OperationCanceledException)
+        {
+            return Cancelled(new AutoModeRunResult());
+        }
+        finally
+        {
+            Interlocked.CompareExchange(ref _current, null, this);
+        }
     }
 
-    public async Task<AutoModeRunResult> RunAsync()
+    private async Task<AutoModeRunResult> RunStagesAsync()
     {
         var result = new AutoModeRunResult();
         var sources = new List<AutoModeSource>();
@@ -108,7 +142,6 @@ public class AutoModeService
         var workingIds = new HashSet<string>();
         var winnerIds = new HashSet<string>();
 
-        IsRunning = true;
         try
         {
             // Every stage of a run is a core-backed test, so without a core the run cannot
@@ -123,9 +156,15 @@ public class AutoModeService
             }
 
             var store = await AutoModeSourceManager.Instance.GetStore();
+            var look = LineLook.LookAsync(_config);
+            var connected = await SavedFirst(store.Guard, look);
+            if (_stopped)
+            {
+                return Cancelled(result);
+            }
             if (store.Sources.Count == 0)
             {
-                result.Message = "No subscription sources. Open the list beside the button and paste some links.";
+                result.Message = (connected ? "Connected. " : "") + "No subscription sources. Open the list beside the button and paste some links.";
                 await Report(result.Message);
                 return result;
             }
@@ -138,22 +177,24 @@ public class AutoModeService
             await Report($"Auto Mode: run #{store.RunCount}, trying {sources.Count} of {store.Sources.Count} sources.");
 
             // ---- fetch -----------------------------------------------------------
-            var national = ImportNational();
-            _line = await LineLook.LookAsync(_config) == LineState.Open ? LineState.Open : LineState.Cut;
-            if (_line == LineState.Cut)
+            var offline = await look == LineState.Offline;
+            var national = ImportNational(offline);
+            _line = await look == LineState.Open ? LineState.Open : LineState.Cut;
+            if (_line == LineState.Cut && !offline)
             {
                 await Report("No site abroad answers directly: using the national list.");
-                GetSpeedtest().Patient = true;
             }
+            GetSpeedtest().Patient = _line == LineState.Cut;
             // On a cut the sources are only reachable through a server that already works.
-            fetched = _line == LineState.Open || CoreManager.Instance.IsCoreRunning
+            fetched = _line == LineState.Open || connected
                 ? await FetchSources(sources, _line == LineState.Cut)
                 : sources.ToDictionary(s => s, _ => new FetchResult(string.Empty, null, true));
             result.Fetched = fetched.Count(t => !t.Value.Failed);
             var nationalItems = await national;
             if (result.Fetched == 0 && nationalItems.Count == 0)
             {
-                result.Message = "No source could be downloaded. Check the connection.";
+                result.Message = connected ? "Connected. No source could be downloaded, so the list stays as it was."
+                    : offline ? NoInternet : "No source could be downloaded. Check the connection.";
                 await Report(result.Message);
                 return result;
             }
@@ -203,9 +244,15 @@ public class AutoModeService
             // ---- liveness (drop dead endpoints; never used for ranking) ----------
             // First projection, from the work now known to be ahead. The later stages
             // replace it with figures measured from this machine and this network.
-            if (guard.Enabled && guard.ConnectFirst)
+            if (guard.Enabled && guard.ConnectFirst && !connected)
             {
-                await ConnectFirst(candidates, guard);
+                connected = await ConnectFirst(candidates, guard);
+            }
+            if (offline && !connected)
+            {
+                result.Message = NoInternet; // the saved list was worth one try, hundreds of tests are not
+                await Report(result.Message);
+                return result;
             }
 
             if (_stopped)
@@ -283,6 +330,10 @@ public class AutoModeService
             await Report(result.Message);
             return result;
         }
+        catch (OperationCanceledException) when (_stopped)
+        {
+            return Cancelled(result);
+        }
         catch (Exception ex)
         {
             Logging.SaveLog(_tag, ex);
@@ -294,12 +345,14 @@ public class AutoModeService
         {
             // Runs even when a stage bailed out, so the scratch groups never survive a
             // run and the source health always reflects what actually happened.
-            IsRunning = false;
             try
             {
                 await FinishSources(sources, fetched, poolBySource, realPingTested, workingIds, winnerIds);
                 await AutoModeSourceManager.Instance.Save();
-                await CleanupPools();
+                if (_current is null || _current == this) // otherwise the next run clears both
+                {
+                    await CleanupPools();
+                }
             }
             catch (Exception ex)
             {
@@ -404,7 +457,11 @@ public class AutoModeService
 
         foreach (var (source, fetch) in usable)
         {
-            var poolId = $"{PoolGroupPrefix}{index++}";
+            if (_stopped)
+            {
+                break;
+            }
+            var poolId = $"{_poolPrefix}{index++}";
             await EnsureGroup(poolId, $"pool {index}", int.MaxValue);
 
             var body = Utils.IsBase64String(fetch.Text) ? Utils.Base64Decode(fetch.Text) : fetch.Text;
@@ -661,7 +718,7 @@ public class AutoModeService
     /// </summary>
     private async Task PublishWinners(List<ProfileItem> winners, bool prune = true)
     {
-        if (winners.Count == 0)
+        if (winners.Count == 0 || _stopped)
         {
             return;
         }
@@ -670,7 +727,7 @@ public class AutoModeService
         var keep = winners.Select(t => t.IndexId).ToHashSet();
 
         var previous = await AppManager.Instance.ProfileItems(TopGroupId) ?? [];
-        var stale = previous.Where(t => !keep.Contains(t.IndexId)).ToList();
+        var stale = previous.Where(t => !keep.Contains(t.IndexId) && t.IndexId != _config.IndexId).ToList(); // never the server in use
         if (prune && stale.Count > 0)
         {
             await ConfigHandler.RemoveServers(_config, stale);
@@ -756,7 +813,7 @@ public class AutoModeService
     }
 
     /// <summary>Race the best-looking candidates through the real tunnel (generate_204) and publish the first pool fast.</summary>
-    private async Task ConnectFirst(List<ProfileItem> candidates, LiveGuardSettings g)
+    private async Task<bool> ConnectFirst(List<ProfileItem> candidates, LiveGuardSettings g)
     {
         var ordered = OrderByPriority(candidates).OrderBy(p => _line != LineState.Open && p.Subid == NationalFeed.GroupId ? 0 : 1).Take(120).ToList();
         var byId = ordered.ToDictionary(p => p.IndexId);
@@ -781,31 +838,99 @@ public class AutoModeService
         if (res.Verified.Count == 0)
         {
             await Report("Connect-first: nothing verified in the budget, continuing with the full search.");
-            return;
+            return false;
         }
         var winners = res.Verified.OrderBy(v => v.DelayMs).Select(v => byId[v.Cand.Id]).ToList();
         await PublishWinners(winners, prune: false);
         LearnWinners(winners, g);
         await Ready(winners);
         await Report($"Connect-first: {winners.Count} verified server(s) ready in {(DateTime.UtcNow - started).TotalSeconds:0.0}s (first after {res.FirstMs / 1000.0:0.0}s).");
+        return true;
+    }
+
+    /// <summary>The server in use, the last good ones, then everything else the user saved; lists that a run made itself come last.</summary>
+    public static List<ProfileItem> SavedOrder(IEnumerable<ProfileItem> all, string? selected, IEnumerable<string> lastGood)
+    {
+        var good = lastGood.Distinct().Select((id, i) => (id, i)).ToDictionary(t => t.id, t => t.i);
+        return all
+            .Where(p => p.ConfigType != EConfigType.Custom && (p.Port > 0 || p.ConfigType.IsComplexType())
+                && p.IndexId != StableLineHost.ProfileId && p.Subid?.StartsWith(PoolGroupPrefix, StringComparison.Ordinal) != true)
+            .OrderBy(p => p.IndexId == selected ? 0
+                : good.ContainsKey(p.IndexId) ? 1
+                : p.Subid == NationalFeed.GroupId ? 4
+                : p.Subid == TopGroupId ? 3 : 2)
+            .ThenBy(p => good.GetValueOrDefault(p.IndexId))
+            .Take(MaxSaved)
+            .ToList();
+    }
+
+    /// <summary>Connect through what is already here before anything is downloaded. The first answer wins; dead servers are not waited for.</summary>
+    private async Task<bool> SavedFirst(LiveGuardSettings g, Task<LineState> look)
+    {
+        var started = Environment.TickCount64;
+        var items = SavedOrder(await AppManager.Instance.ProfileItems("") ?? [], _config.IndexId, ConnectState.Pool(g).Snapshot().Select(t => t.Guid));
+        var first = new TaskCompletionSource<string?>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var inUse = CoreManager.Instance.IsCoreRunning ? Task.Run(LiveGuardHost.AnswersNow) : Task.FromResult(false);
+        _ = inUse.ContinueWith(t => t.Result && first.TrySetResult(""), TaskContinuationOptions.OnlyOnRanToCompletion);
+        if (items.Count > 0)
+        {
+            await Report($"Trying {items.Count} saved servers first...");
+            _saved = new SpeedtestService(_config, r =>
+            {
+                if (r.IndexId.IsNotEmpty() && int.TryParse(r.Delay, out var ms) && ms > 0)
+                {
+                    first.TrySetResult(r.IndexId);
+                }
+                return Task.CompletedTask;
+            }) { Patient = true };
+            _ = _saved.RunAwaitableAsync(ESpeedActionType.Realping, items).ContinueWith(_ => inUse).Unwrap().ContinueWith(_ => first.TrySetResult(null));
+        }
+        else
+        {
+            _ = inUse.ContinueWith(_ => first.TrySetResult(null));
+        }
+
+        string? id = null;
+        try
+        {
+            id = await first.Task.WaitAsync(TimeSpan.FromSeconds(await look == LineState.Open ? 8 : 20), _stop.Token);
+        }
+        catch (TimeoutException)
+        {
+        }
+        _saved?.ExitLoop();
+        if (id is null)
+        {
+            return false;
+        }
+        if (id == "" || (await Task.WhenAny(inUse, Task.Delay(1500)) == inUse && await inUse))
+        {
+            await Report("The connection in use works: it stays.");
+            return true;
+        }
+        var winner = items.First(p => p.IndexId == id);
+        LearnWinners([winner], g);
+        await Ready([winner], true);
+        await Report($"Connected through a saved server in {(Environment.TickCount64 - started) / 1000.0:0.0}s.");
+        return true;
     }
 
     private int MaxDelay => _line == LineState.Cut ? 15_000 : MaxAcceptableDelay;
 
-    private async Task Ready(List<ProfileItem> winners)
+    private async Task Ready(List<ProfileItem> winners, bool inUseIsDead = false)
     {
-        if (_ready is not null && winners.Count > 0)
+        if (_ready is not null && winners.Count > 0 && !_stopped)
         {
-            await _ready(winners);
+            await _ready(winners, inUseIsDead);
         }
     }
 
     /// <summary>The published national list in a group of its own; on an open line it is a few more candidates.</summary>
-    private async Task<List<ProfileItem>> ImportNational()
+    private async Task<List<ProfileItem>> ImportNational(bool offline)
     {
         try
         {
-            var feed = await NationalFeed.RefreshAsync(async u =>
+            var feed = await NationalFeed.RefreshAsync(async u => offline ? null :
                 await new DownloadService().TryDownloadString(u, false, string.Empty)
                 ?? (CoreManager.Instance.IsCoreRunning ? await new DownloadService().TryDownloadString(u, true, string.Empty) : null));
             if (feed is null)
@@ -813,7 +938,9 @@ public class AutoModeService
                 return [];
             }
             await EnsureGroup(NationalFeed.GroupId, NationalFeed.GroupRemarks, 1);
-            await ConfigHandler.AddBatchServers(_config, string.Join(Environment.NewLine, feed.Top.Select(t => t.Uri)), NationalFeed.GroupId, true);
+            // share links only: a whole core config from a mirror would be imported as it is
+            var links = feed.Top.Select(t => t.Uri).Where(u => FmtHandler.ResolveConfig(u, out _) is not null);
+            await ConfigHandler.AddBatchServers(_config, string.Join(Environment.NewLine, links), NationalFeed.GroupId, true);
             var items = await AppManager.Instance.ProfileItems(NationalFeed.GroupId) ?? [];
             return items.Where(t => t.ConfigType != EConfigType.Custom && t.Port > 0).ToList();
         }

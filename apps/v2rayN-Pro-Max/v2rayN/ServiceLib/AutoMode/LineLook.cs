@@ -11,7 +11,7 @@ public static class LineLook
     private static readonly string[] _home = ["https://www.aparat.com/", "https://www.digikala.com/", "https://soft98.ir/"];
     private static (LineState State, long At)? _last;
 
-    /// <summary>Direct requests only; the answer is kept for a minute. In TUN mode "direct" still goes through the tunnel, so: Open.</summary>
+    /// <summary>Direct requests only; the answer is kept for a minute, "offline" for a moment only: the line may be back at the next press. In TUN mode "direct" still goes through the tunnel, so: Open.</summary>
     public static async Task<LineState> LookAsync(Config config)
     {
         if (!NetworkInterface.GetIsNetworkAvailable())
@@ -22,7 +22,7 @@ public static class LineLook
         {
             return LineState.Open;
         }
-        if (_last is { } l && Environment.TickCount64 - l.At < 60_000)
+        if (_last is { } l && Environment.TickCount64 - l.At < (l.State == LineState.Offline ? 3_000 : 60_000))
         {
             return l.State;
         }

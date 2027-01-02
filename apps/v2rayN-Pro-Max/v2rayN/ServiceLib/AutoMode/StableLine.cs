@@ -143,18 +143,20 @@ public sealed class StableLine : IDisposable
             {
                 return;
             }
-            var first = await ReadFirst(u, done.Token);
-            if (first is { Length: 0 })
+            // shortcut: on other ports a program that waits over 600 ms with its first bytes is taken for one that
+            // listens first; race and read at once when such a program turns up
+            var clientFirst = (target[^2] << 8 | target[^1]) is 80 or 443;
+            var first = await ReadFirst(u, clientFirst ? 300_000 : 600, done.Token);
+            if (first is { Length: 0 } || (first is null && clientFirst))
             {
                 return;
             }
 
             (Server Server, NetworkStream Stream, byte[] Data) won;
+            var once = first is not null && !MayRepeat(first);
             try
             {
-                won = first is null || MayRepeat(first)
-                    ? await Race(target, first ?? [], done.Token)
-                    : await Offer(Rank(_servers).FirstOrDefault() ?? throw new IOException("no server"), target, first, TimeSpan.FromSeconds(30), done.Token);
+                won = once ? await SendOnce(target, first!, done.Token) : await Race(target, first ?? [], done.Token);
             }
             catch (Exception)
             {
@@ -165,6 +167,10 @@ public sealed class StableLine : IDisposable
             await using var s = won.Stream;
             Interlocked.Increment(ref won.Server.Wins);
             var pipe = new Pipe(won.Server, user);
+            if (once)
+            {
+                (pipe.Up, pipe.Down) = (Now, 0); // waiting for its first answer
+            }
             _pipes[pipe] = 0;
             try
             {
@@ -174,6 +180,10 @@ public sealed class StableLine : IDisposable
             finally
             {
                 _pipes.TryRemove(pipe, out var _);
+                if (pipe.Down == 0)
+                {
+                    Interlocked.Increment(ref _lost);
+                }
             }
         }
         catch (Exception)
@@ -227,13 +237,13 @@ public sealed class StableLine : IDisposable
     }
 
     /// <summary>The program's opening bytes, a TLS hello whole. Null: the far side speaks first. Empty: closed.</summary>
-    private static async Task<byte[]?> ReadFirst(NetworkStream u, CancellationToken ct)
+    private static async Task<byte[]?> ReadFirst(NetworkStream u, int waitMs, CancellationToken ct)
     {
         var buf = new byte[65536];
         int n;
         using (var wait = CancellationTokenSource.CreateLinkedTokenSource(ct))
         {
-            wait.CancelAfter(600);
+            wait.CancelAfter(waitMs);
             try
             {
                 n = await u.ReadAsync(buf, wait.Token);
@@ -259,6 +269,26 @@ public sealed class StableLine : IDisposable
             }
         }
         return buf[..n];
+    }
+
+    /// <summary>A request that must not reach a site twice goes to the best server alone; the rest of its body follows at once.</summary>
+    private async Task<(Server, NetworkStream, byte[])> SendOnce(byte[] target, byte[] first, CancellationToken ct)
+    {
+        var s = Rank(_servers).FirstOrDefault() ?? throw new IOException("no server");
+        using var limit = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        limit.CancelAfter(AnswerTimeout);
+        s.Doubt = true; // a probe tells soon whether it still works
+        var stream = await Open(s.Port, target, limit.Token);
+        try
+        {
+            await stream.WriteAsync(first, limit.Token);
+            return (s, stream, []);
+        }
+        catch (Exception)
+        {
+            stream.Dispose();
+            throw;
+        }
     }
 
     /// <summary>Opens host:port through one server and waits for real bytes back. The core accepts at once, so only an answer proves anything.</summary>
@@ -411,7 +441,8 @@ public sealed class StableLine : IDisposable
         using var gate = new SemaphoreSlim(4);
         while (!_cts.IsCancellationRequested)
         {
-            foreach (var s in _servers)
+            // also the servers of a former list, as long as a connection is still on them
+            foreach (var s in _servers.Concat(_pipes.Keys.Select(p => p.Server)).Distinct())
             {
                 if (ProbeDue(s, Now) && Interlocked.Exchange(ref s.Probing, 1) == 0)
                 {

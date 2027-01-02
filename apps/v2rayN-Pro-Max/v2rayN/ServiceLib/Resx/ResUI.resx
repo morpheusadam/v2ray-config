@@ -294,6 +294,24 @@
   <data name="TestMeOutput" xml:space="preserve">
     <value>The delay: {0} ms, {1}</value>
   </data>
+  <data name="LinkNone" xml:space="preserve">
+    <value>Not connected</value>
+  </data>
+  <data name="LinkChecking" xml:space="preserve">
+    <value>Checking...</value>
+  </data>
+  <data name="LinkWorking" xml:space="preserve">
+    <value>Working</value>
+  </data>
+  <data name="LinkSlow" xml:space="preserve">
+    <value>Slow</value>
+  </data>
+  <data name="LinkNoAnswer" xml:space="preserve">
+    <value>No answer</value>
+  </data>
+  <data name="LinkCheckedAt" xml:space="preserve">
+    <value>{0} (checked {1})</value>
+  </data>
   <data name="OperationSuccess" xml:space="preserve">
     <value>Operation successful</value>
   </data>

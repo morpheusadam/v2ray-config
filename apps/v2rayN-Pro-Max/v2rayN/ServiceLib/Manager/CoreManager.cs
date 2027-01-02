@@ -467,6 +467,7 @@ public class CoreManager
             throw new Exception(ResUI.FailedToRunCore);
         }
         AddProcessJob(procService.Handle);
+        CoreLeftovers.Add(procService.Id);
 
         return procService;
     }

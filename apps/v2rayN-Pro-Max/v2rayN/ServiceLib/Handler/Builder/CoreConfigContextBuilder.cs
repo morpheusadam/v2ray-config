@@ -1,3 +1,5 @@
+using ServiceLib.AutoMode;
+
 namespace ServiceLib.Handler.Builder;
 
 public record CoreConfigContextBuilderResult(CoreConfigContext Context, NodeValidatorResult ValidatorResult)
@@ -58,6 +60,10 @@ public class CoreConfigContextBuilder
             return new CoreConfigContextBuilderResult(context, nodeValidatorResult);
         }
         context = context with { Node = actNode };
+        if (node.IndexId == StableLineHost.ProfileId)
+        {
+            context.ProtectDomainList.UnionWith(StableLineHost.Instance.Names);
+        }
         validatorResult.Warnings.AddRange(nodeValidatorResult.Warnings);
         if (!(context.RoutingItem?.RuleSet.IsNullOrEmpty() ?? true))
         {

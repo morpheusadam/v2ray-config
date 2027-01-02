@@ -1,3 +1,5 @@
+using ServiceLib.AutoMode;
+
 namespace ServiceLib.ViewModels;
 
 public class CheckUpdateViewModel : MyReactiveObject
@@ -305,6 +307,7 @@ public class CheckUpdateViewModel : MyReactiveObject
         else
         {
             await CoreManager.Instance.CoreStop();
+            await StableLineHost.Instance.StopAsync(); // its helper core runs from the same file
         }
     }
 

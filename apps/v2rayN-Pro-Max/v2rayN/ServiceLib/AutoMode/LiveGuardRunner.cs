@@ -28,6 +28,7 @@ public sealed class LiveGuardHooks
 public sealed class LiveGuardRunner
 {
     public const long AvoidMs = 300_000;
+    private readonly HashSet<string> _failed = []; // did not answer in this search for a new server
     private readonly LiveGuardHooks _h;
     private readonly HealthHysteresis _hyst = new();
     private readonly SwitchGovernor _gov = new();
@@ -114,7 +115,11 @@ public sealed class LiveGuardRunner
         if (act == LiveGuardLoop.Action.Deferred) { Say("switch deferred by governor"); return act; }
 
         var leaving = _guid;
-        var next = _h.Candidates().Where(g => g != leaving && !Avoided(g)).Take(3).FirstOrDefault(g => _h.Verify?.Invoke(g) ?? true);
+        var tries = _h.Candidates().Where(g => g != leaving && !Avoided(g) && !_failed.Contains(g)).Take(3).ToList();
+        var next = tries.FirstOrDefault(g => _h.Verify?.Invoke(g) ?? true);
+        // The next round goes on with the candidates after these; at the end of the list it starts over.
+        if (next is null && tries.Count == 3) _failed.UnionWith(tries);
+        else _failed.Clear();
 
         lock (_lock)
         {
@@ -141,6 +146,7 @@ public sealed class LiveGuardRunner
         if (_h.Line() == LineState.Offline)
         {
             Say("no internet: waiting");
+            LinkStatus.Set(LinkState.NoAnswer);
             return true;
         }
         if (_h.Confirm?.Invoke() != true) return false;

@@ -23,6 +23,10 @@ public class NationalTests
         NationalFeed.IsNewer(Feed("2027-01-01T12:00:00Z"), have).Should().BeFalse();
         NationalFeed.IsNewer(Feed("2027-01-03T00:00:00Z", 0), have).Should().BeFalse();
         NationalFeed.IsNewer("blocked page", have).Should().BeFalse();
+        var today = DateTimeOffset.Parse("2027-01-03T00:00:00Z").ToUnixTimeMilliseconds();
+        NationalFeed.IsNewer(Feed("2036-01-01T00:00:00Z"), have, today).Should().BeFalse(); // would stay the newest for ever
+        NationalFeed.Dated(Feed("2036-01-01T00:00:00Z"), today).Should().BeNull();
+        NationalFeed.Dated(Feed("2027-01-03T12:00:00Z"), today).Should().NotBeNull();
         NationalFeed.IsNewer(Feed("2027-01-03T00:00:00Z"), have).Should().BeTrue();
         NationalFeed.IsNewer(Feed("2020-01-01T00:00:00Z"), null).Should().BeTrue();
     }

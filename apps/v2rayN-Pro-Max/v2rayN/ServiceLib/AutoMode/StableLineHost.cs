@@ -16,6 +16,12 @@ public sealed class StableLineHost
     private StableLine? _line;
     private List<ProcessService> _cores = [];
     private HashSet<string> _keys = [];
+    private readonly List<List<ProcessService>> _retiring = []; // old cores that still carry open connections
+
+    public bool IsOn => _line is not null;
+
+    /// <summary>Server names the helper cores look up; TUN must not send those lookups through the line itself.</summary>
+    public HashSet<string> Names { get; private set; } = [];
 
     public static bool IsSelected(Config config) => config.IndexId == ProfileId;
 
@@ -55,15 +61,21 @@ public sealed class StableLineHost
             var oldCores = _cores;
             var oldPorts = _line?.Servers.Select(s => s.Port).ToHashSet() ?? [];
             (_cores, _keys) = (cores, keys);
+            Names = servers.Select(p => p.Address).Where(Utils.IsDomain).ToHashSet();
             if (_line is null)
             {
                 _line = new StableLine();
                 _line.SetServers(ports);
                 await SaveProfileAsync(config, _line.Start());
+                _ = WatchAsync(_line);
             }
             else
             {
                 _line.SetServers(ports);
+                lock (_retiring)
+                {
+                    _retiring.Add(oldCores);
+                }
                 _ = RetireAsync(_line, oldCores, oldPorts);
             }
             NoticeManager.Instance.SendMessageEx($"Stable line: {ports.Count} servers behind one local port.");
@@ -85,6 +97,16 @@ public sealed class StableLineHost
             _keys = [];
             await StopCoresAsync(_cores);
             _cores = [];
+            List<List<ProcessService>> old;
+            lock (_retiring)
+            {
+                old = [.. _retiring];
+                _retiring.Clear();
+            }
+            foreach (var cores in old)
+            {
+                await StopCoresAsync(cores);
+            }
         }
         finally
         {
@@ -92,12 +114,36 @@ public sealed class StableLineHost
         }
     }
 
-    /// <summary>The verified servers first, then the national list; the same server under two names counts once.</summary>
+    /// <summary>The line probes its servers itself; the live guard, which reports for a single server, rests meanwhile.</summary>
+    private async Task WatchAsync(StableLine line)
+    {
+        while (ReferenceEquals(_line, line))
+        {
+            await Task.Delay(10_000);
+            var all = line.Servers;
+            if (!ReferenceEquals(_line, line))
+            {
+                return;
+            }
+            if (all.Any(s => s.Alive))
+            {
+                LinkStatus.Report((int)(1000 * all.Where(s => s.Alive).Min(s => s.Seconds)));
+            }
+            else if (all.All(s => s.Fails > 0))
+            {
+                LinkStatus.Set(LinkState.NoAnswer);
+            }
+        }
+    }
+
+    /// <summary>The last good servers and the verified ones first, then the national list; the same server under two names counts once.</summary>
     private static async Task<List<ProfileItem>> PickAsync()
     {
         var top = await AppManager.Instance.ProfileItems(AutoModeService.TopGroupId) ?? [];
         var national = await AppManager.Instance.ProfileItems(NationalFeed.GroupId) ?? [];
-        return top.Concat(national)
+        var good = ConnectState.Pool((await AutoModeSourceManager.Instance.GetStore()).Guard).Snapshot().Select(t => t.Guid).ToList();
+        var saved = await AppManager.Instance.GetProfileItemsByIndexIdsAsMap(good);
+        return good.Where(saved.ContainsKey).Select(id => saved[id]).Concat(top).Concat(national)
             .Where(p => p.ConfigType != EConfigType.Custom && !p.ConfigType.IsComplexType() && p.Port > 0)
             .DistinctBy(KeyOf).Take(MaxServers).ToList();
     }
@@ -128,16 +174,23 @@ public sealed class StableLineHost
             }
             cores.Add(core);
             ports.AddRange(list.Where(t => t.AllowTest).Select(t => (KeyOf(t.Profile), t.Port)));
+            await Task.Delay(1000); // the wait the speed test gives a fresh core; the next core then sees these ports as taken
         }
-        await Task.Delay(1000); // the same wait the speed test gives a fresh core
         return (cores, ports);
     }
 
-    private static async Task RetireAsync(StableLine line, List<ProcessService> cores, HashSet<int> ports)
+    private async Task RetireAsync(StableLine line, List<ProcessService> cores, HashSet<int> ports)
     {
         for (var i = 0; i < 600 && line.Uses(ports); i++)
         {
             await Task.Delay(1000);
+        }
+        lock (_retiring)
+        {
+            if (!_retiring.Remove(cores))
+            {
+                return; // StopAsync took them
+            }
         }
         await StopCoresAsync(cores);
     }

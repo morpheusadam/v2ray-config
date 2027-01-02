@@ -1,3 +1,4 @@
+using ServiceLib.AutoMode;
 using System.Reactive.Disposables;
 using Avalonia.Controls.Notifications;
 using DialogHostAvalonia;
@@ -107,16 +108,18 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
                 .DisposeWith(disposables);
             this.OneWayBind(ViewModel, vm => vm.AutoModeCountdown, v => v.txtAutoModeCountdown.Text).DisposeWith(disposables);
             this.OneWayBind(ViewModel, vm => vm.BlAutoModeCountdownVisible, v => v.txtAutoModeCountdown.IsVisible).DisposeWith(disposables);
+            this.OneWayBind(ViewModel, vm => vm.BlAutoModeCountdownVisible, v => v.btnAutoModeStop.IsVisible).DisposeWith(disposables);
+            this.BindCommand(ViewModel, vm => vm.AutoModeStopCmd, v => v.btnAutoModeStop).DisposeWith(disposables);
 
             this.BindCommand(ViewModel, vm => vm.ReloadCmd, v => v.menuReload).DisposeWith(disposables);
             this.OneWayBind(ViewModel, vm => vm.BlReloadEnabled, v => v.menuReload.IsEnabled).DisposeWith(disposables);
             this.OneWayBind(ViewModel, vm => vm.BlNewUpdate, v => v.cardUpdate.IsVisible).DisposeWith(disposables);
-            this.OneWayBind(ViewModel, vm => vm.BlAutoModeEnabled, v => v.btnAutoMode.Content, enabled => enabled ? "Auto Connect" : "Stop").DisposeWith(disposables);
+            this.OneWayBind(ViewModel, vm => vm.BlAutoModeEnabled, v => v.btnAutoMode.Content, enabled => enabled ? "Auto Connect" : "Start again").DisposeWith(disposables);
             this.OneWayBind(ViewModel, vm => vm.LiveGuardStatus, v => v.txtHomeGuard.Text).DisposeWith(disposables);
             this.OneWayBind(ViewModel, vm => vm.LiveGuardStatus, v => v.txtHomeGuard.IsVisible, g => !string.IsNullOrWhiteSpace(g)).DisposeWith(disposables);
             this.OneWayBind(ViewModel, vm => vm.StatusBarViewModel.RunningServerDisplay, v => v.txtHomeServer.Text).DisposeWith(disposables);
-            this.OneWayBind(ViewModel, vm => vm.StatusBarViewModel.RunningServerDisplay, v => v.txtHomeStatus.Text, d => HasServer(d) ? "Connected" : "Not connected").DisposeWith(disposables);
-            this.OneWayBind(ViewModel, vm => vm.StatusBarViewModel.RunningServerDisplay, v => v.dotHomeStatus.Fill, d => HasServer(d) ? Brushes.SeaGreen : Brushes.Gray).DisposeWith(disposables);
+            this.OneWayBind(ViewModel, vm => vm.StatusBarViewModel.LinkText, v => v.txtHomeStatus.Text).DisposeWith(disposables);
+            this.OneWayBind(ViewModel, vm => vm.StatusBarViewModel.Link, v => v.dotHomeStatus.Fill, s => s switch { LinkState.Working => Brushes.SeaGreen, LinkState.Slow => Brushes.Orange, LinkState.NoAnswer => Brushes.Crimson, _ => Brushes.Gray }).DisposeWith(disposables);
             this.OneWayBind(ViewModel, vm => vm.StatusBarViewModel.RunningInfoDisplay, v => v.txtHomeInfo.Text).DisposeWith(disposables);
             this.WhenAnyValue(v => v.ViewModel.StatusBarViewModel.SpeedProxyDisplay, v => v.ViewModel.StatusBarViewModel.SpeedDirectDisplay, (a, b) => $"{a}    {b}".Trim())
                 .ObserveOn(RxSchedulers.MainThreadScheduler)

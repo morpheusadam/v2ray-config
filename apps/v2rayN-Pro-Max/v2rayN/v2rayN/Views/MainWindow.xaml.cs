@@ -1,3 +1,4 @@
+using ServiceLib.AutoMode;
 using System.Reactive.Disposables;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -108,9 +109,11 @@ public partial class MainWindow
 
             this.OneWayBind(ViewModel, vm => vm.AutoModeCountdown, v => v.txtAutoModeCountdown.Text).DisposeWith(disposables);
             this.OneWayBind(ViewModel, vm => vm.BlAutoModeCountdownVisible, v => v.txtAutoModeCountdown.Visibility).DisposeWith(disposables);
+            this.OneWayBind(ViewModel, vm => vm.BlAutoModeCountdownVisible, v => v.btnAutoModeStop.Visibility).DisposeWith(disposables);
+            this.BindCommand(ViewModel, vm => vm.AutoModeStopCmd, v => v.btnAutoModeStop).DisposeWith(disposables);
             this.WhenAnyValue(v => v.ViewModel.BlAutoModeEnabled)
                 .ObserveOn(RxSchedulers.MainThreadScheduler)
-                .Subscribe(idle => btnAutoMode.Content = idle ? "Auto Connect" : "Stop")
+                .Subscribe(idle => btnAutoMode.Content = idle ? "Auto Connect" : "Start again")
                 .DisposeWith(disposables);
             this.WhenAnyValue(v => v.ViewModel.LiveGuardStatus)
                 .ObserveOn(RxSchedulers.MainThreadScheduler)
@@ -126,8 +129,14 @@ public partial class MainWindow
                 {
                     var on = t.IsNotEmpty() && t != ResUI.CheckServerSettings;
                     txtHomeServer.Text = on ? t : "-";
-                    txtHomeStatus.Text = on ? "Connected" : "Not connected";
-                    dotHomeStatus.Fill = on ? Brushes.LimeGreen : Brushes.Gray;
+                })
+                .DisposeWith(disposables);
+            this.WhenAnyValue(v => v.ViewModel.StatusBarViewModel.LinkText, v => v.ViewModel.StatusBarViewModel.Link)
+                .ObserveOn(RxSchedulers.MainThreadScheduler)
+                .Subscribe(t =>
+                {
+                    txtHomeStatus.Text = t.Item1;
+                    dotHomeStatus.Fill = t.Item2 switch { LinkState.Working => Brushes.LimeGreen, LinkState.Slow => Brushes.Orange, LinkState.NoAnswer => Brushes.Crimson, _ => Brushes.Gray };
                 })
                 .DisposeWith(disposables);
             this.OneWayBind(ViewModel, vm => vm.StatusBarViewModel.RunningInfoDisplay, v => v.txtHomeInfo.Text).DisposeWith(disposables);

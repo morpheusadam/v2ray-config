@@ -209,4 +209,17 @@ public class LiveGuardRunnerTests
         t.Switched.Should().Equal("B");
         t.Drops.Should().BeEmpty();
     }
+
+    [Fact]
+    public void The_search_goes_past_three_dead_candidates_and_starts_over_at_the_end()
+    {
+        var t = new Rig { Cands = ["A", "B", "C", "D", "E"], Works = ["E"] };
+        for (var i = 0; i < 20 && t.Switched.Count == 0; i++) Fail(t);
+        t.Switched.Should().Equal("E");
+        var u = new Rig { Cands = ["A", "B", "C", "D"], Works = [] };
+        for (var i = 0; i < 20; i++) Fail(u);
+        u.Works = ["B"]; // the first one tried is back
+        for (var i = 0; i < 40 && u.Switched.Count == 0; i++) Fail(u);
+        u.Switched.Should().Equal("B");
+    }
 }

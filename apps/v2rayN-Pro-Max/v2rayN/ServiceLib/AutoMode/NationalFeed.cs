@@ -16,7 +16,11 @@ public static class NationalFeed
 
     /// <summary>The newest copy on this PC: the last download or the one shipped with the app.</summary>
     public static RemoteFeed.Parsed? Load() =>
-        Newest(ConnectState.Kv.Get(CacheKey), EmbedUtils.GetEmbedText("ServiceLib.Sample.national_json"));
+        Newest(Dated(ConnectState.Kv.Get(CacheKey)), EmbedUtils.GetEmbedText("ServiceLib.Sample.national_json"));
+
+    /// <summary>A stored copy dated in the future is dropped; the shipped one always counts, whatever the clock says.</summary>
+    public static string? Dated(string? body, long? now = null) =>
+        RemoteFeed.Parse(body) is { } f && FromTheFuture(f, now) ? null : body;
 
     public static RemoteFeed.Parsed? Newest(params string?[] copies) =>
         copies.Select(RemoteFeed.Parse).Where(f => f?.Top.Count > 0).MaxBy(f => f!.UpdatedMs);
@@ -43,8 +47,11 @@ public static class NationalFeed
     }
 
     /// <summary>A mirror that stopped updating must not replace a newer copy.</summary>
-    public static bool IsNewer(string? body, RemoteFeed.Parsed? have) =>
-        RemoteFeed.Parse(body) is { Top.Count: > 0 } f && f.UpdatedMs > (have?.UpdatedMs ?? 0);
+    public static bool IsNewer(string? body, RemoteFeed.Parsed? have, long? now = null) =>
+        RemoteFeed.Parse(body) is { Top.Count: > 0 } f && f.UpdatedMs > (have?.UpdatedMs ?? 0) && !FromTheFuture(f, now);
+
+    /// <summary>A list with a wrong date would stay the newest for ever.</summary>
+    private static bool FromTheFuture(RemoteFeed.Parsed f, long? now = null) => f.UpdatedMs > (now ?? ConnectState.NowMs) + 86_400_000;
 
     public static List<string> Routes(string? mirrorsJson, string? builtIn) =>
         new[] { Raw }.Concat(ParseMirrors(mirrorsJson)).Append(builtIn).Append(Cdn)

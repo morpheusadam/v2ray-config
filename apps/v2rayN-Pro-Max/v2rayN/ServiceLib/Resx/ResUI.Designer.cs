@@ -5014,6 +5014,60 @@ namespace ServiceLib.Resx {
         }
         
         /// <summary>
+        ///   查找类似 Not connected 的本地化字符串。
+        /// </summary>
+        public static string LinkNone {
+            get {
+                return ResourceManager.GetString("LinkNone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Checking... 的本地化字符串。
+        /// </summary>
+        public static string LinkChecking {
+            get {
+                return ResourceManager.GetString("LinkChecking", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Working 的本地化字符串。
+        /// </summary>
+        public static string LinkWorking {
+            get {
+                return ResourceManager.GetString("LinkWorking", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Slow 的本地化字符串。
+        /// </summary>
+        public static string LinkSlow {
+            get {
+                return ResourceManager.GetString("LinkSlow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 No answer 的本地化字符串。
+        /// </summary>
+        public static string LinkNoAnswer {
+            get {
+                return ResourceManager.GetString("LinkNoAnswer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 {0} (checked {1}) 的本地化字符串。
+        /// </summary>
+        public static string LinkCheckedAt {
+            get {
+                return ResourceManager.GetString("LinkCheckedAt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Advanced DNS Settings 的本地化字符串。
         /// </summary>
         public static string ThAdvancedDNSSettings {

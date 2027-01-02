@@ -100,6 +100,8 @@ public sealed class AppManager
         Logging.SaveLog($"v2rayN start up | {Utils.GetRuntimeInfo()}");
         Logging.LoggingEnabled(_config.GuiItem.EnableLog);
 
+        CoreLeftovers.Clean();
+
         //First determine the port value
         _ = StatePort;
         _ = StatePort2;

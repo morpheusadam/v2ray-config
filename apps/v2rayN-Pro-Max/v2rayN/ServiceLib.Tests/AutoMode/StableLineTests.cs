@@ -14,6 +14,7 @@ public class StableLineTests
 
         public volatile Mode Now;
         public int Asked;
+        public int Needs; // bytes it wants before it answers
         public int Port { get; }
         private readonly TcpListener _l = new(IPAddress.Loopback, 0);
         private readonly string _name;
@@ -45,6 +46,10 @@ public class StableLineTests
                 await s.ReadExactlyAsync(b.AsMemory(5, b[4] + 2));
                 await s.WriteAsync(new byte[] { 5, 0, 0, 1, 0, 0, 0, 0, 0, 0 });
                 var n = await s.ReadAsync(b);
+                for (var got = n; n > 0 && got < Needs; got += n)
+                {
+                    n = await s.ReadAsync(b);
+                }
                 Interlocked.Increment(ref Asked);
                 if (Now == Mode.HangUp)
                 {
@@ -136,7 +141,37 @@ public class StableLineTests
         using var line = Line(a, b);
         (await Ask(line, "POST /pay HTTP/1.1\r\n\r\n")).Should().Be("");
         (a.Asked + b.Asked).Should().Be(1);
+        for (var i = 0; i < 50 && line.Lost == 0; i++)
+        {
+            await Task.Delay(100);
+        }
         line.Lost.Should().Be(1);
+    }
+
+    [Fact]
+    public async Task The_rest_of_an_unsafe_request_follows_at_once()
+    {
+        using var a = new Fake("a", Fake.Mode.Answer) { Needs = 100_000 };
+        using var line = Line(a);
+        var (c, s) = await Connect(line);
+        using var _ = c;
+        await s.WriteAsync("POST /up HTTP/1.1\r\n\r\n"u8.ToArray());
+        await Task.Delay(300);
+        await s.WriteAsync(new byte[100_000]);
+        (await s.ReadAsync(new byte[1]).AsTask().WaitAsync(TimeSpan.FromSeconds(5))).Should().Be(1);
+    }
+
+    [Fact]
+    public async Task A_program_that_starts_late_is_still_served()
+    {
+        using var a = new Fake("a", Fake.Mode.Answer);
+        using var line = Line(a);
+        var (c, s) = await Connect(line);
+        using var _ = c;
+        await Task.Delay(1500);
+        a.Asked.Should().Be(0);
+        await s.WriteAsync("GET / HTTP/1.1\r\n\r\n"u8.ToArray());
+        (await s.ReadAsync(new byte[1]).AsTask().WaitAsync(TimeSpan.FromSeconds(5))).Should().Be(1);
     }
 
     [Fact]

@@ -52,6 +52,7 @@ public class MainWindowViewModel : MyReactiveObject
 
     //Auto mode
     public ReactiveCommand<Unit, Unit> AutoModeCmd { get; }
+    public ReactiveCommand<Unit, Unit> AutoModeStopCmd { get; }
     public ReactiveCommand<Unit, Unit> StableLineCmd { get; }
 
     public ReactiveCommand<Unit, Unit> AutoModeSourcesCmd { get; }
@@ -218,7 +219,9 @@ public class MainWindowViewModel : MyReactiveObject
         });
 
         //Auto mode
-        AutoModeCmd = ReactiveCommand.CreateFromTask(AutoModeRun);
+        // Not CreateFromTask: such a command is switched off while it runs, so a second press could neither stop nor replace a run.
+        AutoModeCmd = ReactiveCommand.Create(() => { _ = AutoModeRun(); });
+        AutoModeStopCmd = ReactiveCommand.Create(() => { _autoModeService?.Stop(); });
         StableLineCmd = ReactiveCommand.CreateFromTask(StableLineToggle);
         AutoModeSourcesCmd = ReactiveCommand.CreateFromTask(AutoModeSourcesAsync);
 
@@ -595,49 +598,57 @@ public class MainWindowViewModel : MyReactiveObject
     /// <summary>
     /// Sample a few subscription sources, find the servers that actually tunnel, and
     /// leave the fastest ones in the Auto Mode group. Pressing the button while a run is
-    /// in flight stops that run instead of starting a second one.
+    /// in flight drops that run and starts again; it never waits for the old one.
     /// </summary>
     public async Task AutoModeRun()
     {
-        if (!BlAutoModeEnabled)
-        {
-            _autoModeService?.Stop();
-            return;
-        }
-
+        _autoModeService?.Stop();
+        var run = _autoModeService = new AutoModeService(_config, estimate: SetAutoModeEstimate, ready: OnServersReady);
         BlAutoModeEnabled = false;
         StartAutoModeCountdown();
 
         try
         {
-            _autoModeService = new AutoModeService(_config, estimate: SetAutoModeEstimate, ready: OnServersReady);
-            var result = await Task.Run(async () => await _autoModeService.RunAsync());
-
+            var result = await Task.Run(run.RunAsync);
+            if (run != _autoModeService)
+            {
+                return;
+            }
             await RefreshServersDispatcherAsync();
             await RefreshSubscriptions();
             NoticeManager.Instance.Enqueue(result.Message);
         }
+        catch (Exception ex)
+        {
+            Logging.SaveLog("AutoModeRun", ex);
+        }
         finally
         {
-            StopAutoModeCountdown();
-            _autoModeService = null;
-            BlAutoModeEnabled = true;
+            if (run == _autoModeService)
+            {
+                StopAutoModeCountdown();
+                _autoModeService = null;
+                BlAutoModeEnabled = true;
+            }
         }
     }
 
     /// <summary>Verified servers are in: feed the stable line, or connect when nothing works right now. A working connection is left alone.</summary>
-    private async Task OnServersReady(List<ProfileItem> winners)
+    private async Task OnServersReady(List<ProfileItem> winners, bool inUseIsDead)
     {
         if (StableLineHost.IsSelected(_config))
         {
+            var (wasOn, known) = (StableLineHost.Instance.IsOn, StableLineHost.Instance.Names);
             await StableLineHost.Instance.StartAsync(_config);
-            if (!CoreManager.Instance.IsCoreRunning)
+            // A line that starts now has a new port; TUN learns the names of new servers only when the core loads.
+            if (!CoreManager.Instance.IsCoreRunning || (!wasOn && StableLineHost.Instance.IsOn)
+                || (_config.TunModeItem.EnableTun && !StableLineHost.Instance.Names.IsSubsetOf(known)))
             {
                 await Reload();
             }
             return;
         }
-        if (CoreManager.Instance.IsCoreRunning && await Task.Run(LiveGuardHost.IsAlive))
+        if (!inUseIsDead && CoreManager.Instance.IsCoreRunning && await Task.Run(LiveGuardHost.IsAlive))
         {
             return;
         }

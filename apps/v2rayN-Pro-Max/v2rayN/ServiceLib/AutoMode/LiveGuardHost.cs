@@ -36,7 +36,7 @@ public sealed class LiveGuardHost
         _runner = new LiveGuardRunner(new LiveGuardHooks
         {
             Enabled = () => _g.Enabled && CoreManager.Instance.IsCoreRunning && !AutoModeService.IsRunning && !StableLineHost.IsSelected(_config),
-            HealthProbe = Probe,
+            HealthProbe = () => Probe(),
             SpeedSample = SpeedSample,
             CurrentGuid = () => _config.IndexId.IsNullOrEmpty() ? null : _config.IndexId,
             Candidates = () => pool.Fresh().Select(i => i.Guid)
@@ -77,10 +77,25 @@ public sealed class LiveGuardHost
     private static WebProxy LocalProxy() =>
         new($"socks5://{Global.Loopback}:{AppManager.Instance.GetLocalPort(EInboundProtocol.socks)}");
 
-    public static bool IsAlive() => Probe() || Probe();
+    /// <summary>On a cut a working server may need many seconds for its first answer.</summary>
+    public static bool IsAlive()
+    {
+        var cut = LineLook.LookAsync(AppManager.Instance.Config).GetAwaiter().GetResult() == LineState.Cut;
+        return cut ? Probe(15, 12) || Probe(15, 12) : Probe() || Probe();
+    }
 
-    private static bool Probe() =>
-        ConnectionHandler.GetRealPingTime(LocalProxy(), 6).GetAwaiter().GetResult() > 0;
+    /// <summary>One short look, for a moment when a working server is already at hand.</summary>
+    public static bool AnswersNow() => Probe();
+
+    private static bool Probe(int total = 6, int connect = 3)
+    {
+        var ms = ConnectionHandler.GetRealPingTime(LocalProxy(), total, connect).GetAwaiter().GetResult();
+        if (ms > 0)
+        {
+            LinkStatus.Report(ms);
+        }
+        return ms > 0;
+    }
 
     /// <summary>Two failed probes are not death: data that still arrives, for the user or for a test download, is life.</summary>
     private bool Confirm()
@@ -88,7 +103,9 @@ public sealed class LiveGuardHost
         var cut = LineLook.LookAsync(_config).GetAwaiter().GetResult() == LineState.Cut;
         var before = Interlocked.Read(ref _down);
         var got = Receives(SpeedUrl, 32 * 1024, TimeSpan.FromSeconds(cut ? 20 : 4)).GetAwaiter().GetResult();
-        return got || (cut && Interlocked.Read(ref _down) - before >= 96 * 1024);
+        var alive = got || (cut && Interlocked.Read(ref _down) - before >= 96 * 1024);
+        LinkStatus.Set(alive ? LinkState.Slow : LinkState.NoAnswer);
+        return alive;
     }
 
     private static async Task<bool> Receives(string url, int bytes, TimeSpan limit)
@@ -121,6 +138,7 @@ public sealed class LiveGuardHost
             return false;
         }
         _speedtest ??= new SpeedtestService(_config, _ => Task.CompletedTask);
+        _speedtest.Patient = LineLook.LookAsync(_config).GetAwaiter().GetResult() == LineState.Cut;
         _speedtest.RunAwaitableAsync(ESpeedActionType.Realping, [p]).GetAwaiter().GetResult();
         return ProfileExManager.Instance.GetProfileExs().GetAwaiter().GetResult().Any(t => t.IndexId == guid && t.Delay > 0);
     }
