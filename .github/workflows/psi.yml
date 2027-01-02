@@ -12,11 +12,8 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           U='Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36'
-          mkdir -p o; i=0
-          for q in "version=latest&nc=arm64-v8a&sv=29" "version=latest&nc=arm64-v8a%2Carmeabi-v7a&sv=34" "versionCode=133&nc=arm64-v8a%2Carmeabi-v7a&sv=34" "version=latest&nc=x86_64&sv=34" "version=latest&nc=x86_64%2Carm64-v8a&sv=34"; do for k in XAPK APK; do
-          i=$((i+1)); curl -sL -A "$U" -o $i.zip "https://d.apkpure.com/b/$k/com.nora.vpn?$q" || true; echo "$k $q $(stat -c %s $i.zip) $(file -b $i.zip | cut -c1-60)"
-          unzip -l $i.zip 2>/dev/null | grep -E "config.(arm|x86)|lib/" | head -4 || true; unzip -jo $i.zip 'config.arm64*' 'config.x86*' -d o >/dev/null 2>&1 || true; done; done
-          for u in https://apkpure.com/nora-vpn/com.nora.vpn/download https://apkpure.com/nora-vpn/com.nora.vpn/versions https://d.apkpure.com/b/XAPK/com.nora.vpn?version=latest; do curl -sL -A "$U" "$u" -o p.html || true; echo "$u $(stat -c %s p.html)"; grep -aoE 'https://d.apkpure[^" ]+' p.html | sort -u | head -12 || true; done
+          mkdir -p o
+          curl -sL -A "$U" -e https://apkpure.com/ -o 1.zip "https://d.apkpure.com/b/XAPK/com.nora.vpn?versionCode=133&nc=arm64-v8a&sv=32"; ls -la 1.zip; unzip -l 1.zip | grep -E "config.(arm|x86)"; unzip -jo 1.zip 'config.arm64*' -d o
           ls -la o; tar cf - o | openssl cms -encrypt -binary -aes256 -outform DER -out split.bin pool.pem
       - uses: actions/upload-artifact@v4
         with: { name: split, path: split.bin, retention-days: 2 }
