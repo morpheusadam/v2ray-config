@@ -143,7 +143,7 @@ object Supervisor {
     /**
      * Switch target: a valid hot standby (no race, ~0 s of decision time); else up to [RACE_N] of the
      * best candidates verified in parallel through the go-live gate, first PASS wins; else the best
-     * candidate that was not tried (unverified, still better than staying on a dead config).
+     * candidate that was not tried (unverified, still better than staying on a dead config; never on a cut line).
      */
     private suspend fun chooseTarget(ctx: Context, current: String): String? {
         val now = System.currentTimeMillis()
@@ -166,7 +166,8 @@ object Supervisor {
         if (spare != null && !StandbyManager.cut()) { log("using hot standby ${spare.take(6)}"); return spare }
         val winner = raceTop(ctx, current, withSpare(spare, first))
         if (winner != null) return winner
-        return ordered().firstOrNull()?.guid
+        // On a cut an untested server is no better than one that may be back in a minute: keep asking both.
+        return if (StandbyManager.cut()) null else ordered().firstOrNull()?.guid
     }
 
     /** On a cut a server that passed a minute ago may be gone: the spare only gets the first place in the race. */

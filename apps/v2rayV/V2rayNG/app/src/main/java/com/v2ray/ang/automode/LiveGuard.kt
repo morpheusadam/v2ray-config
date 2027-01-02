@@ -154,6 +154,7 @@ object LiveGuard {
             val ok = fetchOk()
             if (ok) downLooks = 0
             if (ok && StandbyManager.cut() && slow && now >= slowSearchAt) {
+                hysteresis.onHealth(true) // it answered: a spare may be prepared
                 if (leaveSlow(ctx, guid)) return // kept for want of a better one: look again
                 nextHealthAt = holdUntil
                 continue
@@ -290,8 +291,9 @@ object LiveGuard {
     private suspend fun fail(ctx: Context, guid: String, verdict: LiveVerdict, why: String, reason: SwitchReason, mark: Boolean = true): Boolean {
         LogUtil.i(AppConfig.TAG, "$TAG: $guid $verdict ($why)")
         val livedMs = System.currentTimeMillis() - connectedAt
-        // Blocked by another process: nothing to ask, it has to go.
         var ready: String? = null
+        // The silence began on a cut line: its end a second later does not make the server dead.
+        var wasCut = StandbyManager.cut()
         if (mark && verdict == LiveVerdict.ZOMBIE && StandbyManager.cut()) {
             // It missed one long wait already: the last look at it and the search for another run side by side.
             val other = scope.async { Supervisor.findVerified(ctx, guid, reason) }
@@ -304,9 +306,12 @@ object LiveGuard {
                     false -> ready = other.await()
                 }
             } finally { other.cancel(); look.cancel() }
-        } else if (mark) when (aliveButSlow(ctx)) { true -> return leaveSlow(ctx, guid); null -> return lineDown(); false -> {} }
+        }
+        // Off a cut a slow server is replaced at once, as before; a silent one gets its last look. Blocked by another
+        // process (no mark): nothing to ask, it has to go.
+        else if (mark && (wasCut || verdict == LiveVerdict.ZOMBIE)) when (aliveButSlow(ctx)) { true -> return leaveSlow(ctx, guid); null -> return lineDown(); false -> {} }
         // Foreign servers flip within minutes on a cut line: there a failed one only rests. Asked after the look at the line.
-        fun judged() = mark && ready == null && !StandbyManager.cut()
+        fun judged() = mark && ready == null && !wasCut && !StandbyManager.cut()
         fun markAs() = if (!judged()) null else if (verdict == LiveVerdict.SLOW) ZombieReason.FLAKY
             else if (lastWhitelist) ZombieReason.WHITELIST else ZombieReason.DEAD_AFTER_CONNECT
         // UDP config that connected and died within ~30 s: count it towards a pool demotion (bounded, 2 strikes).
@@ -315,7 +320,12 @@ object LiveGuard {
         while (res.kind == Supervisor.Kind.NO_CANDIDATE) {
             LogUtil.i(AppConfig.TAG, "$TAG: no verified alternative yet, searching")
             delay(HEALTH_MS)
-            if (mark) when (aliveButSlow(ctx)) { true -> return leaveSlow(ctx, guid); null -> continue; false -> {} }
+            wasCut = StandbyManager.cut()
+            if (mark) when (aliveButSlow(ctx)) {
+                true -> return leaveSlow(ctx, guid)
+                null -> { Supervisor.forgiveLastRace(); continue }
+                false -> {}
+            }
             res = Supervisor.request(ctx, reason, "found an alternative", guid, markAs(), markIfAlone = false)
         }
         return when (res.kind) {
@@ -334,7 +344,10 @@ object LiveGuard {
         slow = true
         if (System.currentTimeMillis() < slowSearchAt) return false
         // Hold or hourly cap in force: no result could lead to a switch, so measure nothing.
-        if (!hysteresis.mayPrefer(0.0, 1.0, System.currentTimeMillis(), LiveTiming.CLEARLY_FASTER)) return false
+        if (!hysteresis.mayPrefer(0.0, 1.0, System.currentTimeMillis(), LiveTiming.CLEARLY_FASTER)) {
+            slowSearchAt = System.currentTimeMillis() + 2 * HEALTH_MS // the checks in between still run
+            return false
+        }
         LogUtil.i(AppConfig.TAG, "$TAG: slow but alive, keeping it unless another is clearly faster")
         // Each round that finds nothing waits longer: what it measures is the user's data.
         slowSearchAt = System.currentTimeMillis() + LiveTiming.ALONE_HOLD_MS * ++slowRounds

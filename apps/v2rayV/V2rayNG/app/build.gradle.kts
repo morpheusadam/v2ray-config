@@ -229,6 +229,26 @@ android {
 
 }
 
+// Hesam's own servers must never ship. The values live only in ~/server/secrets on the build machine; elsewhere
+// there is no list and nothing to check. A hit names the file and the list line, never the value.
+val checkPrivateAssets by tasks.registering {
+    val assets = fileTree("src/main/assets") { include("**/*.json", "**/*.txt") }
+    val lists = fileTree(File(System.getProperty("user.home"), "server/secrets")) { include("v2rv-private*.txt") }
+    inputs.files(assets, lists)
+    doLast {
+        val hits = lists.files.flatMap { list ->
+            val values = list.readLines().map { it.substringBefore('#').trim().lowercase() }
+            assets.files.flatMap { asset ->
+                val text = asset.readText().lowercase()
+                values.withIndex().filter { it.value.length >= 6 && it.value in text }
+                    .map { "${asset.name}: line ${it.index + 1} of ${list.name}" }
+            }
+        }
+        if (hits.isNotEmpty()) throw GradleException("Private server in the assets:\n" + hits.joinToString("\n"))
+    }
+}
+tasks.named("preBuild") { dependsOn(checkPrivateAssets) }
+
 dependencies {
     // Core Libraries
     implementation(fileTree(mapOf("dir" to "libs", "include" to listOf("*.aar", "*.jar"))))
