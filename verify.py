@@ -750,6 +750,10 @@ def cmd_apply(args) -> int:
             if key:
                 results[key] = res
 
+    import guard                # imports this module
+    hidden = guard.denied(results.keys() | set(cand))
+    results = {k: r for k, r in results.items() if k not in hidden}
+    cand = [k for k in cand if k not in hidden]
     verdicts = {k: classify(r) for k, r in results.items()}
     responded = sum(1 for v in verdicts.values() if v != "d")
     if responded == 0:

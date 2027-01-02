@@ -41,6 +41,11 @@ jobs:
       - name: National-internet pool (Starlink first)
         run: bash .github/national.sh
 
+      - name: Hold back servers inside Iran that nobody approved
+        run: |
+          git fetch -q origin main && git checkout -q origin/main -- subs/verify/approved.json
+          python guard.py clean
+
       - name: Commit results
         run: |
           git config user.name  "github-actions[bot]"
@@ -53,7 +58,10 @@ jobs:
           ok=$(grep -cE '^[a-z0-9]+://' subs/bundles/verified.txt || true)
           git commit -m "Verify: ${ok:-0} configs open real sites"
           for i in 1 2 3; do
-            git pull --rebase -X theirs && git push && exit 0
+            git pull --rebase -X theirs || exit 1
+            python guard.py clean || exit 1       # the clearance list may be newer now, and the merge may have brought lines back
+            git add subs app proxies README*.md && { git diff --cached --quiet || git commit -q --amend --no-edit; }
+            git push && exit 0
             sleep 10
           done
           exit 1

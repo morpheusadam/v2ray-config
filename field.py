@@ -12,7 +12,7 @@ app/feed.json (verify.iran_first), without waiting for the next verify.yml run.
 usage: field.py [--push] [--full] [--max N] [--workers N] [--timeout S]
   default: only servers that opened from here lately. --full: the whole pool, closed ports dropped first.
 """
-import sys, random, json, base64, subprocess, tempfile, os, time, socket, argparse, contextlib, urllib.parse as up
+import sys, glob, random, json, base64, subprocess, tempfile, os, time, socket, argparse, contextlib, urllib.parse as up
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
@@ -264,6 +264,9 @@ def main():
         if keys[k]["ok"] > 0:
             keys[k]["u"] = u
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    import guard        # a test result must not be the way a private server gets in
+    private = guard.owners_filter([u for _, u in cand])
+    keys = {k: v for k, v in keys.items() if not private.key(k) and not (v.get("u") and private(v["u"]))}
     report = json.dumps({"v": 2, "ranAt": stamp, "where": "IR", "baselineKBs": round(base),
                          "tested": len(todo), "ok": n_ok, "keys": keys}, separators=(",", ":"), sort_keys=True) + "\n"
     print(f"field: {n_ok} of {len(todo)} open ports ({len(cand)} servers) opened YouTube from Iran, baseline {base:.0f} kB/s")
@@ -271,14 +274,17 @@ def main():
     for _ in range(4 if a.push else 1):
         if a.push:      # verify.yml rewrites the same feed: always rank on top of its newest version
             git("fetch", "-q")
-            git("checkout", "-q", "--", "subs", "app")
+            git("checkout", "-q", "--", "subs", "app", "proxies", "README*.md")
             git("reset", "-q", "--keep", "@{u}")
         OUT.parent.mkdir(parents=True, exist_ok=True)
         OUT.write_text(report, encoding="utf-8")
         V.iran_refresh()
+        pools = glob.glob(os.environ.get("V2RV_POOLS", ""))      # what this machine collected and tested itself
+        guard.approve([p for p in pools if p.endswith(".txt")], [p for p in pools if p.endswith(".jsonl")])
+        guard.clean()       # raises = nothing is pushed
         if not a.push:
             break
-        git("add", "subs", "app")
+        git("add", "subs", "app", "proxies", "README*.md")
         git("-c", "user.name=morpheusadam", "-c", "user.email=morpheusadam@users.noreply.github.com",
             "commit", "-q", "-m", f"Field: {n_ok}/{len(todo)} open from inside Iran")
         if git("push", "-q").returncode == 0:

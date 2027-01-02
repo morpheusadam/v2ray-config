@@ -64,6 +64,8 @@ def load_iran() -> list[tuple[int, int]]:
     live = parse_iran(r.text()) if r and r.ok else []
     if len(live) >= 1000:
         return live
+    return builtin_iran()
+def builtin_iran() -> list[tuple[int, int]]:
     cidrs = re.findall(r"\d+\.\d+\.\d+\.\d+/\d+", IRAN_KT.read_text(encoding="utf-8").split("CIDRS", 1)[1])
     return parse_ranges("\n".join(cidrs))
 def label_of(uri: str) -> str:
@@ -198,7 +200,7 @@ def update_archive(old: dict, tested: dict[str, str], verdicts: dict[str, str],
     return {k: r for k, r in out.items() if keep(r)}
 
 
-def build_top(archive: dict, feed: list[dict], t, field: dict | None = None) -> list[dict]:
+def build_top(archive: dict, feed: list[dict], t, field: dict | None = None, passed=lambda key: 0) -> list[dict]:
     """Relays and Starlink servers that ever worked, latest first, then the feed's CDN and Reality."""
     rows = []
     proven = sorted((k for k, r in archive.items() if r.get("lastOk")),
@@ -206,7 +208,7 @@ def build_top(archive: dict, feed: list[dict], t, field: dict | None = None) -> 
     for tag in ("relay", "starlink"):
         mine = [k for k in proven if archive[k].get("tag", "starlink") == tag]
         # Opened from inside Iran first; a failure there only moves a server back, never out.
-        mine.sort(key=lambda k: -V.field_factor(k, field or {}))
+        mine.sort(key=lambda k: (-passed(k), -V.field_factor(k, field or {})))
         for i, k in enumerate(mine[:CAPS[tag]]):
             rows.append({"u": archive[k]["u"], "k": k, "s": round(BASE[tag] - i * 0.3, 1),
                          "tier": 1, "tierTag": tag, "lastOk": archive[k]["lastOk"]})
@@ -273,9 +275,18 @@ def cmd_apply(args) -> int:
             verdicts[key] = "x"      # it works, but it is not what this pool is for
     archive = update_archive(old, tested, verdicts, speeds, delays, t, tags)
     H.save_json(ARCHIVE, {"updatedAt": V.iso(t), "servers": archive})
-    top = build_top(archive, H.load_json(V.FEED_PATH, {}).get("top", []), t, V.load_field(t=t))
+    import guard        # it imports this module
+    feed, field, last = H.load_json(V.FEED_PATH, {}).get("top", []), V.load_field(t=t), guard.passed()
+    # Before the caps: a server nobody cleared must not take the place of one that is published.
+    no = guard.denied({*archive, *field, *(e["k"] for e in feed)})
+    top = build_top({k: r for k, r in archive.items() if k not in no}, [e for e in feed if e["k"] not in no], t,
+                    {k: f for k, f in field.items() if k not in no}, lambda k: last.get(guard.sha(k), 0))
     with ThreadPoolExecutor(16) as ex:
-        top = list({e["k"]: e for e in reversed(list(ex.map(pin, top)))}.values())[::-1]
+        pinned = list(ex.map(pin, top))
+    # The name may lead this runner to an address the machine in Iran never saw: then the name stays.
+    no = guard.denied({e["k"] for e in pinned})
+    top = list({e["k"]: e for e in reversed([e if p["k"] in no else p for e, p in zip(top, pinned)])}.values())[::-1]
+    top = guard.order(top, last)
     if not top:
         H.log("national apply: nothing to publish, national.json left as it was")
         return 0

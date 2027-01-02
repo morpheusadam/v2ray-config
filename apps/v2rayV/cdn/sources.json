@@ -18,6 +18,10 @@
       "prefixes": ["v2ray"],
       "files": [
         "subs/bundles/best.txt",
+        "subs/bundles/verified.txt",
+        "app/feed.json",
+        "app/national.json",
+        "app/mirrors.json",
         "subs/all.txt",
         "proxies/all.txt",
         "app/notice.json"
