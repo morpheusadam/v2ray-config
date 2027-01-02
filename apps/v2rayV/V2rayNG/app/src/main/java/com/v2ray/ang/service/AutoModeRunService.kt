@@ -158,6 +158,9 @@ class AutoModeRunService : Service() {
      * into the UI.
      */
     private fun handleScheduledRefresh(startId: Int) {
+        // It is sent as a foreground start, and the system crashes this process, tunnel included, when the
+        // service leaves without having been in the foreground: so also before a decline.
+        goForeground()
         // Before anything that reads the store. isRefreshDue() calls reload(), which
         // replaces the process-wide cached store with a fresh object off disk — and a run
         // in flight is holding a reference to the old one, writing its source health into
@@ -166,11 +169,13 @@ class AutoModeRunService : Service() {
         // `engine` is also set while the user's run waits for the line; no stopSelf, see handlePulse.
         if (engine != null || AutoModeEngine.isRunInFlight()) {
             LogUtil.i(AppConfig.TAG, "AutoMode: a run is already in flight, skipping the scheduled refresh")
+            if (engine == null) NotificationHelper.stopForeground(this)
             return
         }
         if (CoreServiceManager.isRunning()) {
             LogUtil.i(AppConfig.TAG, "AutoMode: tunnel is up, deferring scheduled refresh")
-            stopSelf(startId)
+            NotificationHelper.stopForeground(this)
+            if (pulseJob?.isActive != true) stopSelf(startId)
             return
         }
         if (!AutoModeScheduler.isRefreshDue()) {
@@ -178,7 +183,8 @@ class AutoModeRunService : Service() {
                 AppConfig.TAG,
                 "AutoMode: reserve holds ${AutoModeScheduler.reserveSize()} and is current, skipping scheduled refresh"
             )
-            stopSelf(startId)
+            NotificationHelper.stopForeground(this)
+            if (pulseJob?.isActive != true) stopSelf(startId)
             return
         }
         handleStart()
@@ -240,7 +246,7 @@ class AutoModeRunService : Service() {
         }
     }
 
-    private fun handleStart(recheckFirst: Boolean = false, connect: Boolean = false) {
+    private fun goForeground() {
         NotificationHelper.startForeground(
             this,
             NotificationChannelType.AUTO_MODE,
@@ -248,6 +254,10 @@ class AutoModeRunService : Service() {
             getString(R.string.automode_running),
             cancelAction
         )
+    }
+
+    private fun handleStart(recheckFirst: Boolean = false, connect: Boolean = false) {
+        goForeground()
 
         // A second tap while a run is in flight must not start a competing pipeline: the
         // two would import into the same scratch groups and delete each other's servers.

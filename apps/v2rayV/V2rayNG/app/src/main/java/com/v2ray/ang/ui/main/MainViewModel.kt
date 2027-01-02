@@ -970,7 +970,8 @@ class MainViewModel(
             pendingAutoConnect = false
             cancelling = true
             restartAfterCancel = false
-            dataSource.cancelAutoMode()
+            // After the start it stops: sent first, it would find nothing to stop and the run would go on.
+            viewModelScope.launch(ioDispatcher) { launching?.join(); dataSource.cancelAutoMode() }
             // The run needs a few seconds to unwind; the press itself is answered now.
             _uiState.update {
                 it.copy(
@@ -1229,9 +1230,11 @@ class MainViewModel(
         launchRun(recheckFirst)
     }
 
+    private var launching: Job? = null
+
     private fun launchRun(recheckFirst: Boolean) {
         val connect = pendingAutoConnect // now: a late report of an older run may still clear it
-        viewModelScope.launch(ioDispatcher) {
+        launching = viewModelScope.launch(ioDispatcher) {
             // Ping tests and a run would fight over the same cores and the same radio.
             dataSource.cancelAllPing()
             dataSource.startAutoMode(recheckFirst, connect)
