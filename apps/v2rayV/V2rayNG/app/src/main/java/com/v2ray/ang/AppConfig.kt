@@ -61,6 +61,7 @@ object AppConfig {
     const val PREF_PROXY_SHARING = "pref_proxy_sharing_enabled"
     /** National-internet toggle (dashboard tile); read by NationalMode and the engine. */
     const val PREF_NATIONAL_MODE = "pref_national_mode"
+    const val PREF_SMART_LINE = "pref_smart_line"
     /** Experimental dnstt fallback for the national DNS-tunnel stage (default off). */
     const val PREF_NATIONAL_DNSTT = "pref_national_dnstt"
     const val PREF_ENABLE_LOCAL_PROXY = "pref_enable_local_proxy"

@@ -38,6 +38,7 @@ import com.v2ray.ang.ui.dashboard.Securo
 
 enum class MainDestination(@DrawableRes val iconRes: Int, @StringRes val labelRes: Int) {
     AutoMode(R.drawable.ic_check_update_24dp, R.string.automode_settings_title),
+    Telegram(R.drawable.ic_telegram_24dp, R.string.title_telegram_proxy),
     Subscriptions(R.drawable.ic_subscriptions_24dp, R.string.title_sub_setting),
     Routing(R.drawable.ic_routing_24dp, R.string.routing_settings_title),
     UserAssets(R.drawable.ic_file_24dp, R.string.title_user_asset_setting),
@@ -52,7 +53,7 @@ enum class MainDestination(@DrawableRes val iconRes: Int, @StringRes val labelRe
  * What the app is for, in the order someone reaches for it. Auto Mode is the app; the
  * server list is where you go to look at what it found; the rest is configuration.
  */
-private val runItems = listOf(MainDestination.AutoMode)
+private val runItems = listOf(MainDestination.AutoMode, MainDestination.Telegram)
 
 private val configItems = listOf(
     MainDestination.Subscriptions,

@@ -133,6 +133,7 @@ fun MainScreen(
                     if (uiState.isRunning) onAction(MainAction.RestartService)
                 },
                 onNationalToggle = { on -> mainViewModel.setNationalMode(on) },
+                onSmartLineToggle = mainViewModel::setSmartLine,
             )
         }
     }

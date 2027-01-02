@@ -110,6 +110,7 @@ object CoreServiceManager {
             LogUtil.e(AppConfig.TAG, "StartCore-Manager: $message", e)
             MessageHelper.sendMsg2UI(service, AppConfig.MSG_STATE_START_FAILURE, message)
             NotificationManager.cancelNotification()
+            com.v2ray.ang.automode.smart.SmartMode.stop()
             com.v2ray.ang.automode.LiveGuard.stop()
             com.v2ray.ang.automode.sup.Supervisor.onCoreStopped()
             return false
@@ -159,7 +160,7 @@ object CoreServiceManager {
         if (dialerAddr.isNotNullEmpty()) {
             CoreNativeManager.reconcileBrowserDialer(dialerAddr)
         }
-        coreController.startLoop(result.content, tunFd)
+        coreController.startLoop(com.v2ray.ang.automode.smart.SmartMode.start(service, guid, result.content), tunFd)
 
         if (!isRunning()) {
             error("Core failed to start")
@@ -187,8 +188,14 @@ object CoreServiceManager {
             MessageHelper.sendMsg2UI(service, AppConfig.MSG_STATE_START_SUCCESS, "")
         }
         NotificationManager.startSpeedNotification()
-        com.v2ray.ang.automode.LiveGuard.start(service)
-        com.v2ray.ang.automode.sup.Supervisor.onCoreStarted(service, guid)
+        if (com.v2ray.ang.automode.smart.SmartMode.active) {
+            // The stable line watches every server itself; a second judge would restart the core under it.
+            com.v2ray.ang.automode.LiveGuard.stop()
+            com.v2ray.ang.automode.sup.Supervisor.onCoreStopped()
+        } else {
+            com.v2ray.ang.automode.LiveGuard.start(service)
+            com.v2ray.ang.automode.sup.Supervisor.onCoreStarted(service, guid)
+        }
         LogUtil.i(AppConfig.TAG, "StartCore-Manager: Core started successfully")
     }
 
@@ -223,6 +230,7 @@ object CoreServiceManager {
 
         MessageHelper.sendMsg2UI(service, AppConfig.MSG_STATE_STOP_SUCCESS, "")
         NotificationManager.cancelNotification()
+        com.v2ray.ang.automode.smart.SmartMode.stop()
         com.v2ray.ang.automode.LiveGuard.stop()
         com.v2ray.ang.automode.sup.Supervisor.onCoreStopped()
 
@@ -272,7 +280,7 @@ object CoreServiceManager {
      * one request; not asking costs the user a tunnel that says connected and carries nothing.
      */
     private fun onUpstreamChanged(reason: String) {
-        if (!reloadCore()) return
+        if (!reloadCore() || com.v2ray.ang.automode.smart.SmartMode.active) return
         // Re-test the live config 2 s after the network moved (rate limited, normal hysteresis applies).
         try { com.v2ray.ang.automode.LiveGuard.nudge(2_000L) } catch (_: Throwable) {}
 
@@ -321,6 +329,7 @@ object CoreServiceManager {
         } catch (e: Exception) {
             val message = e.message?.takeUnless { it.isBlank() } ?: e.javaClass.simpleName
             LogUtil.e(AppConfig.TAG, "StartCore-Manager: Failed to reload core: $message", e)
+            com.v2ray.ang.automode.smart.SmartMode.stop()
             MessageHelper.sendMsg2UI(service, AppConfig.MSG_STATE_START_FAILURE, message)
             false
         } finally {

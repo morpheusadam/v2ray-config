@@ -242,6 +242,9 @@
             android:name=".ui.backup.BackupActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.telegram.TelegramProxyActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.AboutActivity"
             android:exported="false" />
 

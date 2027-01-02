@@ -18,7 +18,8 @@ import field as F
 HERE = Path(__file__).resolve().parent
 RAW = "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/app/"
 STATE = Path(os.environ.get("V2RV_STATE") or os.path.expanduser("~/.local/state/v2rv-mirror"))
-NAMES = ("national", "feed")
+SERVERS = ("national", "feed")
+NAMES = (*SERVERS, "telegram")      # Telegram proxies are only carried, never tried as servers
 UA = "Mozilla/5.0 (Linux) v2rayV"
 
 
@@ -78,7 +79,7 @@ def push(name, doc, mirror):
 def cut_run():
     """GitHub is unreachable: what works from here, and fresher files if anything does."""
     docs = {n: newest(n) for n in NAMES}
-    pool = {e["k"]: e["u"] for n in NAMES for e in docs[n].get("top", [])}
+    pool = {e["k"]: e["u"] for n in SERVERS for e in docs[n].get("top", [])}
     with ThreadPoolExecutor(24) as ex:
         res = dict(zip(pool, ex.map(lambda u: F.test(u, 10)[0], pool.values())))
     ok = {k for k, v in res.items() if v == "OK"}
@@ -93,14 +94,14 @@ def cut_run():
             print("mirror: fetched through a tunnel")
             break
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    return {n: {**d, "updatedAt": stamp, "top": reorder(d["top"], ok)} for n, d in docs.items() if d.get("top")}
+    return {n: {**d, "updatedAt": stamp, "top": reorder(d["top"], ok)} if n in SERVERS else d for n, d in docs.items() if d.get("top")}
 
 
 def main():
     path = os.environ.get("V2RV_MIRROR") or os.path.expanduser("~/server/secrets/v2rv-mirror.json")
     mirror = json.loads(Path(path).read_text(encoding="utf-8"))
     STATE.mkdir(parents=True, exist_ok=True)
-    with ThreadPoolExecutor(2) as ex:
+    with ThreadPoolExecutor(len(NAMES)) as ex:
         docs = {n: d for n, d in zip(NAMES, ex.map(fetch, NAMES)) if d}
     cut = not docs
     if cut and curl("-m", "20", "-o", os.devnull, mirror["url"] + "national.json").returncode not in (0, 22):

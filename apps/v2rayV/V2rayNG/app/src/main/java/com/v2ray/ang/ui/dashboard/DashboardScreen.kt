@@ -64,6 +64,7 @@ fun DashboardScreen(
     onOpenMenu: () -> Unit,
     onShareToggle: (Boolean) -> Unit = {},
     onNationalToggle: (Boolean) -> Unit = {},
+    onSmartLineToggle: (Boolean) -> Unit = {},
     onNoticeAction: () -> Unit = {},
     onNoticeDismiss: () -> Unit = {},
     golden: List<GoldenRow> = emptyList(),
@@ -129,6 +130,8 @@ fun DashboardScreen(
                 nationalEnabled = state.nationalEnabled,
                 nationalState = state.nationalState,
                 onNationalToggle = onNationalToggle,
+                smartLine = state.smartLine,
+                onSmartLineToggle = onSmartLineToggle,
             )
             if (state.shareEnabled) ShareDetailsCard()
 

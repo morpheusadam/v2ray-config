@@ -608,6 +608,9 @@
     <string name="dashboard_share_hint">روی گوشی/لپ‌تاپ دیگه، پراکسی رو روی این آدرس بذار</string>
     <string name="dashboard_share_no_ip">به وای‌فای وصل شو یا هات‌اسپات را روشن کن</string>
     <string name="dashboard_share_qr">کد QR آدرس پراکسی</string>
+    <string name="dashboard_smart_title">خط پایدار</string>
+    <string name="dashboard_smart_on">چند سرور هم‌زمان؛ سریع‌ترین جواب استفاده می‌شود</string>
+    <string name="dashboard_smart_off">برای اینترنت ناپایدار، چند سرور هم‌زمان کار می‌کنند</string>
     <string name="dashboard_national_title">فعال‌سازی اینترنت ملی</string>
     <string name="dashboard_national_soon">به‌زودی</string>
     <string name="dashboard_national_detecting">در حال بررسی خط…</string>
@@ -655,4 +658,13 @@
     <string name="dashboard_vpn_speed">از طریق VPN</string>
     <string name="dashboard_reserve_exhausted">سرورهای ذخیره تمام شد؛ در حال جستجوی سرور تازه</string>
     <string name="acc_stop_scan">توقف جستجو</string>
+    <string name="title_telegram_proxy">پروکسی‌های تلگرام</string>
+    <string name="telegram_proxy_again">تست دوباره</string>
+    <string name="telegram_proxy_testing">تست از روی همین گوشی: %1$d از %2$d، سالم: %3$d</string>
+    <string name="telegram_proxy_none">هیچ‌کدام از این خط جواب نداد. چند دقیقه دیگر دوباره امتحان کنید.</string>
+    <string name="telegram_proxy_hint">همهٔ این‌ها همین الان از تلگرام جواب گرفتند. روی یکی بزنید تا فعال شود، یا کپی کنید و در «پیام‌های ذخیره‌شده» بفرستید. فقط برای تلگرام کار می‌کنند.</string>
+    <string name="telegram_proxy_copy_all">کپی همه (%1$d)</string>
+    <string name="telegram_proxy_copy">کپی</string>
+    <string name="telegram_proxy_ms">%1$d م‌ث</string>
+    <string name="telegram_proxy_no_app">تلگرام نصب نیست</string>
 </resources>

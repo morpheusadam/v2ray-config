@@ -39,6 +39,7 @@ data class DashboardState(
 
     /** Mirrors the national-internet pref (set by the dashboard tile). */
     val nationalEnabled: Boolean = false,
+    val smartLine: Boolean = false,
 
     /** What the detector last saw on the real (non-VPN) line; null until the first answer. */
     val nationalState: com.v2ray.ang.automode.national.NetworkState? = null,

@@ -304,7 +304,7 @@ object NotificationManager {
 
         // The only place in the app where live proxied throughput is known — the core's
         // counters reset when read, so there is exactly one reader and this is it.
-        getService()?.let { service ->
+        if (!com.v2ray.ang.automode.smart.SmartMode.active) getService()?.let { service ->
             SmartSwitchController.onTrafficSample(
                 context = service,
                 upBytesPerSec = (proxyUplink / sinceLastQueryInSeconds).toLong(),

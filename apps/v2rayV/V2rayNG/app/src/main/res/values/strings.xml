@@ -649,6 +649,9 @@ A mirror serves the same files from somewhere else — but whoever runs it then 
     <string name="dashboard_share_hint">On another phone or laptop, set the proxy to this address</string>
     <string name="dashboard_share_no_ip">Connect to Wi-Fi or turn on hotspot</string>
     <string name="dashboard_share_qr">QR code of the proxy address</string>
+    <string name="dashboard_smart_title">Stable line</string>
+    <string name="dashboard_smart_on">Several servers at once; the fastest answer wins</string>
+    <string name="dashboard_smart_off">Use several servers at once for an unsteady line</string>
     <string name="dashboard_national_title">National internet</string>
     <string name="dashboard_national_soon">Coming soon</string>
     <string name="dashboard_national_detecting">Checking the line…</string>
@@ -682,4 +685,13 @@ A mirror serves the same files from somewhere else — but whoever runs it then 
     <string name="dashboard_tap_to_connect">Tap to connect</string>
     <string name="dashboard_more">More details</string>
     <string name="dashboard_footer" translatable="false">For The Victory</string>
+    <string name="title_telegram_proxy">Telegram proxies</string>
+    <string name="telegram_proxy_again">Test again</string>
+    <string name="telegram_proxy_testing">Testing from this phone: %1$d of %2$d, %3$d work</string>
+    <string name="telegram_proxy_none">None of them answered from this line. Try again in a few minutes.</string>
+    <string name="telegram_proxy_hint">All of these got an answer from Telegram just now. Tap one to use it, or copy them and send them to your Saved Messages. They work in Telegram only.</string>
+    <string name="telegram_proxy_copy_all">Copy all (%1$d)</string>
+    <string name="telegram_proxy_copy">Copy</string>
+    <string name="telegram_proxy_ms">%1$d ms</string>
+    <string name="telegram_proxy_no_app">Telegram is not installed</string>
 </resources>

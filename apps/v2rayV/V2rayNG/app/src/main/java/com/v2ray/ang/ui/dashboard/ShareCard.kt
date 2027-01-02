@@ -104,7 +104,7 @@ fun nationalSubtitleRes(
 }
 
 /**
- * Two switches in one card: sharing, and national internet. The second persists
+ * Three switches in one card: sharing, national internet, and the stable line. The second persists
  * the national pref and shows the state the detector saw on the real line.
  */
 @Composable
@@ -114,6 +114,8 @@ fun TogglesCard(
     nationalEnabled: Boolean = false,
     nationalState: com.v2ray.ang.automode.national.NetworkState? = null,
     onNationalToggle: (Boolean) -> Unit = {},
+    smartLine: Boolean = false,
+    onSmartLineToggle: (Boolean) -> Unit = {},
 ) {
     SecuroCard(Modifier.fillMaxWidth()) {
       Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
@@ -130,6 +132,12 @@ fun TogglesCard(
             subtitle = stringResource(nationalSubtitleRes(nationalEnabled, nationalState)),
             checked = nationalEnabled,
             onCheckedChange = onNationalToggle,
+        )
+        SwitchRow(
+            title = stringResource(R.string.dashboard_smart_title),
+            subtitle = stringResource(if (smartLine) R.string.dashboard_smart_on else R.string.dashboard_smart_off),
+            checked = smartLine,
+            onCheckedChange = onSmartLineToggle,
         )
       }
     }

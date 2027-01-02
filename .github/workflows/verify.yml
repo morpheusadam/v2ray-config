@@ -40,6 +40,8 @@ jobs:
         run: bash .github/verify.sh
       - name: National-internet pool (Starlink first)
         run: bash .github/national.sh
+      - name: Telegram proxies from public channels
+        run: python telegram.py || echo "kept the last list"
 
       - name: Commit results
         run: |

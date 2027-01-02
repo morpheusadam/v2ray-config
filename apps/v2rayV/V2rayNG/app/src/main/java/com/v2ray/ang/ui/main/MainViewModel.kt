@@ -152,6 +152,7 @@ class MainViewModel(
                 dashboard = it.dashboard.copy(
                     shareEnabled = MmkvManager.decodeSettingsBool(AppConfig.PREF_PROXY_SHARING),
                     nationalEnabled = com.v2ray.ang.automode.national.NationalMode.isEnabled(application),
+                    smartLine = com.v2ray.ang.automode.smart.SmartMode.enabled(),
                     nationalState = com.v2ray.ang.automode.national.NationalEnv.freshState(),
                 )
             )
@@ -517,6 +518,13 @@ class MainViewModel(
         MmkvManager.encodeSettings(com.v2ray.ang.automode.national.NationalMode.PREF_KEY, enabled)
         _uiState.update { it.copy(dashboard = it.dashboard.copy(nationalEnabled = enabled)) }
         com.v2ray.ang.automode.national.NationalMonitor.refresh(appContext)
+    }
+
+    /** The stable line lives inside the core's config, so a running tunnel is restarted with or without it. */
+    fun setSmartLine(enabled: Boolean) {
+        com.v2ray.ang.automode.smart.SmartMode.setEnabled(enabled)
+        _uiState.update { it.copy(dashboard = it.dashboard.copy(smartLine = enabled)) }
+        if (uiState.value.isRunning) MmkvManager.getSelectServer()?.let(dataSource::restartTunnel)
     }
 
     // ---------- Group & server loading ----------
@@ -1117,6 +1125,7 @@ class MainViewModel(
      * again at once: two in a row mark the config a zombie and switch to the next one.
      */
     private fun startPostConnectWatch(first: String) {
+        if (com.v2ray.ang.automode.smart.SmartMode.enabled()) return
         watchJob?.cancel()
         watchJob = viewModelScope.launch(ioDispatcher) {
             var current = first
@@ -1377,6 +1386,7 @@ class MainViewModel(
                         vpnMbps = state.dashboard.vpnMbps,
                         shareEnabled = state.dashboard.shareEnabled,
                         nationalEnabled = state.dashboard.nationalEnabled,
+                        smartLine = state.dashboard.smartLine,
                         nationalState = state.dashboard.nationalState,
                         notice = state.dashboard.notice,
                     )

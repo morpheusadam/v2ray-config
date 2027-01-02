@@ -56,7 +56,7 @@ object NationalFeed {
     private suspend fun refresh(context: Context, restricted: Boolean) {
         val have = load(context)
         if (!RemoteFeed.shouldRefetch(have, System.currentTimeMillis())) return
-        val listed = if (restricted) parseMirrors(AutoModeCache.get(context, MIRRORS_CACHE)) else emptyList()
+        val listed = if (restricted) mirrors(context) else emptyList()
         val body = fetch(CACHE, null, listed) { newer(it, have) }
         if (body != null && newer(body, have)) {
             AutoModeCache.put(context, CACHE, body)
@@ -80,6 +80,9 @@ object NationalFeed {
         return RouteRace.first(routes) { url -> ProxiedFetch.get(url)?.takeIf { it.isSuccess }?.text()?.takeIf(good) }
             ?: proxy?.let { AutoModeNetwork.fetchText(RAW + name, it)?.takeIf(good) }
     }
+
+    /** The mirrors inside Iran this phone has heard of. */
+    internal fun mirrors(context: Context): List<String> = parseMirrors(AutoModeCache.get(context, MIRRORS_CACHE))
 
     /** Built in at release time and kept out of the public repo; empty in a plain build. */
     private fun mirrorUrl(name: String): String? =
