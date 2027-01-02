@@ -1,5 +1,5 @@
 # format: v1
-# hysteria2 — 1875 configs, generated 2027-01-02T08:36:37Z by harvest.py
+# hysteria2 — 1874 configs, generated 2027-01-02T08:36:37Z by harvest.py
 # hysteria2 only, best source first. Verified first, dead/whitelist-only removed (2027-01-02T08:36:01Z).
 # Built from sources this project fetched, decoded and scored itself.
 # https://github.com/morpheusadam/v2ray-config
@@ -548,7 +548,6 @@ hysteria2://f5c0eda2-4b97-11ed-bd7c-f23c913c8d2b@5af305e9-tmm5c0-ttyjoe-ieln.hk3
 hysteria2://f609abb4-ed17-11ee-9fa2-f23c9164ca5d@a6edadd7-tmm5c0-txfm0f-1qxa1.hk3.hyhuawei.com:443?sni=a6edadd7-tmm5c0-txfm0f-1qxa1.hk3.hyhuawei.com#%40happ_tmn
 hysteria2://aed1cc24-351d-11ef-ba52-f23c9164ca5d@311648fa-tm3mo0-0-1rfon.hk3.hyhuawei.com:443?sni=311648fa-tm3mo0-0-1rfon.hk3.hyhuawei.com#%40happ_tmn
 hysteria2://cba11bd8-5b5f-436b-a006-3df053b31a83@146.59.71.125:443?sni=arena-pl.lalibobi.online#%F0%9F%87%B5%F0%9F%87%B1%20%40happ_tmn
-hysteria2://bd515574-3b10-11ee-ac14-f23c9164ca5d@b08d347f-tmm5c0-tu0ezx-1m7l4.hk3.hyhuawei.com:443?sni=b08d347f-tmm5c0-tu0ezx-1m7l4.hk3.hyhuawei.com#%40happ_tmn
 hysteria2://fcd39788-ca23-11ed-86e2-f23c913c8d2b@29e91103-tpneo0-u2e9xs-2b2n.nw4.hyhuawei.com:443?sni=29e91103-tpneo0-u2e9xs-2b2n.nw4.hyhuawei.com#%40happ_tmn
 hysteria2://6ddb6a68-d5f5-ca30-3943-cf0c9876d50c@bff4b219-tmkao0-tnnrly-g43g.hk3.hyhuawei.com:443?sni=bff4b219-tmkao0-tnnrly-g43g.hk3.hyhuawei.com#%40happ_tmn
 hysteria://137.175.82.41:25674?alpn=h3&auth=dongtaiwang.com&downmbps=20&protocol=udp&upmbps=20&x_toolall-mihomo=true&udp=true#%F0%9F%87%BA%F0%9F%87%B8%20%40happ_tmn

@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-02T08:44:22Z",
+ "updatedAt": "2027-01-02T09:30:04Z",
  "servers": {
   "212.16.92.54:443": {
    "u": "vless://6cf23cdc-8797-473d-9fc6-634a76439cf9@212.16.92.54:443?encryption=none&security=tls&sni=mother-earth.fyi&fp=firefox&alpn=h2&type=xhttp&host=mother-earth.fyi&path=%2Fapi%2Fv1%2FuploadFile&mode=packet-up&extra=%7B%22xPaddingBytes%22%3A%22100-1000%22%2C%22xPaddingObfsMode%22%3Atrue%2C%22xPaddingKey%22%3A%22_dc%22%2C%22xPaddingPlacement%22%3A%22query%22%2C%22xPaddingMethod%22%3A%22tokenish%22%2C%22xmux%22%3A%7B%22maxConnections%22%3A%2232-64%22%2C%22cMaxReuseTimes%22%3A%2216-32%22%2C%22hMaxRequestTimes%22%3A%2230-60%22%2C%22hMaxReusableSecs%22%3A%2260-180%22%2C%22hKeepAlivePeriod%22%3A300%7D%7D#%5Bsource-claimed%5D%20%5B%F0%9F%8C%90%20XX%5D%20VLESS-xhttp%20%7C%20src%3A0xradikal-all",
@@ -61,16 +61,6 @@
    "d": 844,
    "sp": 254
   },
-  "nl1.shemrongold.com:443": {
-   "u": "vless://85443204-3ffb-4b46-8bee-c1c1125c5941@nl1.shemrongold.com:443?allowInsecure=1&encryption=none&flow=xtls-rprx-vision&fp=chrome&headerType=none&insecure=1&pbk=hmlIR-wKRjKr4fkO1DVyZqkAdARn3AWnl-CUxcOYGDo&security=reality&sid=f0c4279ba5770be1&sni=www.microsoft.com&spx=/&type=tcp#@Ariston_ch-601ms",
-   "first": "2026-12-31T23:49:23Z",
-   "n": 7,
-   "ok": 2,
-   "lastOk": "2027-01-02T06:26:43Z",
-   "tag": "relay",
-   "d": 757,
-   "sp": 295
-  },
   "tanel.gafegep.ir:8080": {
    "u": "vmess://eyJuZXQiOiAidGNwIiwgInNjeSI6ICJhdXRvIiwgInR5cGUiOiAibm9uZSIsICJwcyI6ICJb8J+HrvCfh7cgSVJdIFZNZXNzLXRjcCB8IHNyYzpzaGFiYW5lLW1lcmdlZCIsICJhZGQiOiAidGFuZWwuZ2FmZWdlcC5pciIsICJwb3J0IjogODA4MCwgImlkIjogImM3NDMwMDQ5LTYxNmYtNGQwNS04MjdkLTk2ZWM4YTEyNTg0NiJ9",
    "first": "2027-01-01T17:37:13Z",
@@ -120,16 +110,6 @@
    "tag": "relay",
    "d": 401,
    "sp": 509
-  },
-  "176.117.107.152:443": {
-   "u": "vless://85443204-3ffb-4b46-8bee-c1c1125c5941@176.117.107.152:443?security=reality&encryption=none&pbk=hmlIR-wKRjKr4fkO1DVyZqkAdARn3AWnl-CUxcOYGDo&headerType=none&fp=chrome&spx=%2F&type=tcp&flow=xtls-rprx-vision&sni=www.microsoft.com&sid=f0c4279ba5770be1#IR",
-   "first": "2027-01-02T06:26:43Z",
-   "n": 2,
-   "ok": 1,
-   "lastOk": "2027-01-02T06:26:43Z",
-   "tag": "relay",
-   "d": 711,
-   "sp": 315
   }
  }
 }

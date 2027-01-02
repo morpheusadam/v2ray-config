@@ -1,5 +1,5 @@
 # format: v1
-# trojan — 7984 configs, generated 2027-01-02T08:36:39Z by harvest.py
+# trojan — 7978 configs, generated 2027-01-02T08:36:39Z by harvest.py
 # trojan only, best source first. Verified first, dead/whitelist-only removed (2027-01-02T08:36:01Z).
 # Built from sources this project fetched, decoded and scored itself.
 # https://github.com/morpheusadam/v2ray-config
@@ -2649,7 +2649,6 @@ trojan://f441a2b0-31ef-490d-bd91-9b1cd960f4ce@gzdx01.jcnode.top:19682?security=t
 trojan://f441a2b0-31ef-490d-bd91-9b1cd960f4ce@gzdx01.jcnode.top:28033?security=tls&sni=rctw02.ckcloud.info#4Sarina-5000
 trojan://f441a2b0-31ef-490d-bd91-9b1cd960f4ce@gzdx01.jcnode.top:28606?security=tls&sni=rctw01.ckcloud.info#4Sarina-5001
 trojan://f441a2b0-31ef-490d-bd91-9b1cd960f4ce@gzdx01.jcnode.top:32631?security=tls&sni=hk04.ckcloud.info#4Sarina-5002
-trojan://f441a2b0-31ef-490d-bd91-9b1cd960f4ce@gzdx01.jcnode.top:34472?security=tls&sni=sg03.ckcloud.info#4Sarina-5003
 trojan://f441a2b0-31ef-490d-bd91-9b1cd960f4ce@gzdx01.jcnode.top:40027?security=tls&sni=hk02.ckcloud.info#4Sarina-5004
 trojan://f441a2b0-31ef-490d-bd91-9b1cd960f4ce@gzdx01.jcnode.top:40716?security=tls&sni=jp01.ckcloud.info#4Sarina-5005
 trojan://f441a2b0-31ef-490d-bd91-9b1cd960f4ce@gzdx01.jcnode.top:43686?security=tls&sni=vn01.ckcloud.info#4Sarina-5006
@@ -2848,7 +2847,6 @@ trojan://f441a2b0-31ef-490d-bd91-9b1cd960f4ce@gzyd.jcnode.top:29679?allowInsecur
 trojan://f441a2b0-31ef-490d-bd91-9b1cd960f4ce@gzdx.jcnode.top:16614?allowInsecure=0&sni=rctw02.ckcloud.info#%F0%9F%87%A8%F0%9F%87%B3%20%F0%9F%87%A8%F0%9F%87%B3CN-183.56.247.206-024
 trojan://f441a2b0-31ef-490d-bd91-9b1cd960f4ce@gzdx01.jcnode.top:28033?allowInsecure=0&sni=rctw02.ckcloud.info#%F0%9F%87%A8%F0%9F%87%B3%20%F0%9F%87%A8%F0%9F%87%B3CN-183.56.229.236-025
 trojan://f441a2b0-31ef-490d-bd91-9b1cd960f4ce@gzyd.jcnode.top:53826?allowInsecure=0&sni=rctw02.ckcloud.info#%F0%9F%87%A8%F0%9F%87%B3%20%F0%9F%87%A8%F0%9F%87%B3CN-125.88.210.67-026
-trojan://f441a2b0-31ef-490d-bd91-9b1cd960f4ce@gzdx01.jcnode.top:34472?allowInsecure=0&sni=sg03.ckcloud.info#%F0%9F%87%A8%F0%9F%87%B3%20%F0%9F%87%A8%F0%9F%87%B3CN-183.56.229.236-028
 trojan://f441a2b0-31ef-490d-bd91-9b1cd960f4ce@gzyd.jcnode.top:28474?allowInsecure=0&sni=sg01.ckcloud.info#%F0%9F%87%A8%F0%9F%87%B3%20%F0%9F%87%A8%F0%9F%87%B3CN-125.88.210.67-030
 trojan://f441a2b0-31ef-490d-bd91-9b1cd960f4ce@gzdx.jcnode.top:27880?allowInsecure=0&sni=sg01.ckcloud.info#%F0%9F%87%A8%F0%9F%87%B3%20%F0%9F%87%A8%F0%9F%87%B3CN-183.56.247.206-031
 trojan://f441a2b0-31ef-490d-bd91-9b1cd960f4ce@gzdx01.jcnode.top:45920?allowInsecure=0&sni=sg01.ckcloud.info#%F0%9F%87%A8%F0%9F%87%B3%20%F0%9F%87%A8%F0%9F%87%B3CN-183.56.229.236-032
@@ -3115,7 +3113,6 @@ trojan://telegram-id-privatevpns@15.236.173.146:22222?sni=trojan.burgerip.co.uk&
 trojan://2a7fdc9d-5811-464d-b30d-50e831c12a3f@london.artunnel57.host:80?security=none#XX
 trojan://sle8my39-1jns-1i6k-xx6z-3k4rylao9neu@127.0.0.1:8081?security=tls&type=tcp#
 trojan://u.0c3S2V328E6hb8DVhZTNaIzFZX1+aY1J@38.60.226.48:443/?type=tcp&security=tls#Cairo%20%28Egypt%29
-trojan://UX82473651@pure-kodiak.rooster465.autos:443?security=tls&sni=pure-kodiak.rooster465.autos#%F0%9F%87%B0%F0%9F%87%B7KR-3.36.50.213-0208
 trojan://UX82473651@pretty-rat.rooster465.autos:443?security=tls&sni=pretty-rat.rooster465.autos#%F0%9F%87%B0%F0%9F%87%B7KR-3.34.131.153-0178
 trojan://UX82473651@main-fawn.rooster465.autos:443?security=tls&sni=main-fawn.rooster465.autos#%F0%9F%87%B0%F0%9F%87%B7KR-3.35.207.188-0180
 trojan://UX82473651@normal-macaque.rooster465.autos:443?security=tls&sni=normal-macaque.rooster465.autos#%F0%9F%87%AF%F0%9F%87%B5JP-18.183.212.83-0162
@@ -3306,7 +3303,6 @@ trojan://humanity@2.144.20.152:40443?allowInsecure=1&fp=chrome&host=www.creation
 trojan://humanity@2.144.20.16:40443?allowInsecure=1&fp=chrome&host=www.creationlong.org&insecure=1&path=/assignment&security=tls&sni=www.creationlong.org&type=ws#@Ariston_ch
 trojan://humanity@2.144.20.221:40443?allowInsecure=0&host=www.ignitelimit.com&insecure=0&path=/assignment&security=tls&sni=www.ignitelimit.com&type=ws#@Ariston_ch
 trojan://humanity@2.144.20.59:40443?allowInsecure=0&host=www.ignitelimit.com&insecure=0&path=/assignment&security=tls&sni=www.ignitelimit.com&type=ws#@Ariston_ch
-trojan://humanity@2.144.22.122:40443?allowInsecure=1&fp=chrome&host=www.creationlong.org&insecure=1&path=/assignment&security=tls&sni=www.creationlong.org&type=ws#@Ariston_ch
 trojan://humanity@2.144.22.83:40443?allowInsecure=0&host=www.ignitelimit.com&insecure=0&path=/assignment&security=tls&sni=www.ignitelimit.com&type=ws#@Ariston_ch
 trojan://humanity@2.144.22.94:40443?allowInsecure=1&host=www.ignitelimit.com&insecure=1&path=/assignment&security=tls&sni=www.ignitelimit.com&type=ws#@Ariston_ch
 trojan://humanity@2.144.23.105:40443?allowInsecure=1&host=www.ignitelimit.com&insecure=1&path=/assignment&security=tls&sni=www.ignitelimit.com&type=ws#@Ariston_ch
@@ -4062,7 +4058,6 @@ trojan://c983a532-d8ee-4074-991c-c4a721178fdc@533d2911a003cddf55c5bdd7adaf1d6c.v
 trojan://968685ca-7ba9-4197-9ac6-e6dfd67dc9ee@f6c048e5cf99138441bf8302a4f9b298.v1.cac.node-is.green:47017?sni=li.cacnord.bilibili.com&allowInsecure=1#307
 trojan://c983a532-d8ee-4074-991c-c4a721178fdc@5619340c8c3adb941bccccc1de4171dc.v1.cac.node-is.green:43815?sni=co.cacnord.bilibili.com&allowInsecure=1#308
 trojan://c983a532-d8ee-4074-991c-c4a721178fdc@ac0e478bc6af709b55e4d34e8a2558ec.v1.cac.node-is.green:46019?sni=ao.cacnord.bilibili.com&allowInsecure=1#309
-trojan://ce71384b-7966-4139-a2f5-5d2ef263afb3@a61465c8743b94b55292e67c566d2fda.v1.cac.node-is.green:45481?sni=ke.cacnord.bilibili.com&allowInsecure=1#310
 trojan://ce71384b-7966-4139-a2f5-5d2ef263afb3@4e6b4548a5a05d1ca4ad65fbbd07cf68.v1.cac.node-is.green:42026?sni=kw.cacnord.bilibili.com&allowInsecure=1#313
 trojan://968685ca-7ba9-4197-9ac6-e6dfd67dc9ee@6641a426194f4e3b364515382de4489e.v1.cac.node-is.green:47491?sni=ba.cacnord.bilibili.com&allowInsecure=1#315
 trojan://968685ca-7ba9-4197-9ac6-e6dfd67dc9ee@ed0e9b1729f380cc75fcdc7f463120d8.v1.cac.node-is.green:48651?sni=mt.cacnord.bilibili.com&allowInsecure=1#316
@@ -7214,7 +7209,6 @@ trojan://telegram-id-privatevpns@35.181.17.181:22222?allowInsecure=0&sni=trojan.
 trojan://telegram-id-privatevpns@35.181.0.113:22222?allowInsecure=0&sni=trojan.burgerip.co.uk#%40vpnclashfa%20-%20431
 trojan://telegram-id-privatevpns@35.180.81.252:22222?allowInsecure=0&sni=trojan.burgerip.co.uk#%40vpnclashfa%20-%20430
 trojan://telegram-id-privatevpns@35.180.248.132:22222?allowInsecure=0&sni=trojan.burgerip.co.uk#%40vpnclashfa%20-%20429
-trojan://telegram-id-privatevpns@35.179.220.249:22222?allowInsecure=0&sni=trojan.burgerip.co.uk#%40vpnclashfa%20-%20427
 trojan://telegram-id-privatevpns@35.157.98.83:22222?allowInsecure=0&sni=trojan.burgerip.co.uk#%40vpnclashfa%20-%20426
 trojan://telegram-id-privatevpns@35.156.39.96:22222?allowInsecure=0&sni=trojan.burgerip.co.uk#%40vpnclashfa%20-%20424
 trojan://telegram-id-privatevpns@3.78.115.47:22222?allowInsecure=0&sni=trojan.burgerip.co.uk#%40vpnclashfa%20-%20421

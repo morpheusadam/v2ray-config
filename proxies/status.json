@@ -37603,24 +37603,6 @@
    "score": 10.48,
    "country": "ID"
   },
-  "103.98.117.94:8080": {
-   "firstSeen": "2026-10-30T18:44:53Z",
-   "checks": 126,
-   "lastChecked": "2027-01-01T23:12:58Z",
-   "protocol": "http",
-   "latencyMs": 6027,
-   "successes": 38,
-   "streak": 2,
-   "fails": 0,
-   "lastAlive": "2027-01-01T23:12:58Z",
-   "scoreParts": {
-    "speed": 0.0,
-    "uptime": 0.302,
-    "streak": 0.286
-   },
-   "score": 26.35,
-   "country": "ID"
-  },
   "152.69.202.88:1080": {
    "firstSeen": "2026-10-30T18:44:53Z",
    "checks": 126,
@@ -102925,24 +102907,6 @@
    "score": 4.29,
    "country": "ID"
   },
-  "200.110.106.86:999": {
-   "firstSeen": "2026-12-19T17:39:57Z",
-   "checks": 28,
-   "lastChecked": "2027-01-01T23:12:58Z",
-   "protocol": "http",
-   "latencyMs": 6356,
-   "successes": 7,
-   "streak": 0,
-   "fails": 1,
-   "lastAlive": "2027-01-01T21:09:00Z",
-   "scoreParts": {
-    "speed": 0.0,
-    "uptime": 0.25,
-    "streak": 0.0
-   },
-   "score": 10.0,
-   "country": "MX"
-  },
   "170.80.203.28:999": {
    "firstSeen": "2026-12-19T17:39:57Z",
    "checks": 28,
@@ -118207,24 +118171,6 @@
    "score": 3.64,
    "country": "CN"
   },
-  "190.202.111.206:8080": {
-   "firstSeen": "2026-12-22T19:56:28Z",
-   "checks": 22,
-   "lastChecked": "2027-01-01T23:12:58Z",
-   "protocol": "http",
-   "latencyMs": 2957,
-   "successes": 1,
-   "streak": 0,
-   "fails": 21,
-   "lastAlive": "2026-12-22T19:56:28Z",
-   "scoreParts": {
-    "speed": 0.0,
-    "uptime": 0.045,
-    "streak": 0.0
-   },
-   "score": 1.82,
-   "country": "VE"
-  },
   "103.171.83.123:3125": {
    "firstSeen": "2026-12-22T19:56:28Z",
    "checks": 22,
@@ -118728,24 +118674,6 @@
    },
    "score": 5.45,
    "country": "CN"
-  },
-  "180.191.98.117:8080": {
-   "firstSeen": "2026-12-22T19:56:28Z",
-   "checks": 22,
-   "lastChecked": "2027-01-01T23:12:58Z",
-   "protocol": "http",
-   "latencyMs": 5144,
-   "successes": 10,
-   "streak": 0,
-   "fails": 2,
-   "lastAlive": "2026-12-31T23:10:04Z",
-   "scoreParts": {
-    "speed": 0.0,
-    "uptime": 0.455,
-    "streak": 0.0
-   },
-   "score": 18.18,
-   "country": "PH"
   },
   "103.53.79.115:8050": {
    "firstSeen": "2026-12-22T19:56:28Z",
@@ -124534,24 +124462,6 @@
    },
    "score": 13.33,
    "country": "NP"
-  },
-  "91.139.81.211:1080": {
-   "firstSeen": "2026-12-22T23:57:02Z",
-   "checks": 21,
-   "lastChecked": "2027-01-01T23:12:58Z",
-   "protocol": "socks5",
-   "latencyMs": 790,
-   "successes": 3,
-   "streak": 0,
-   "fails": 8,
-   "lastAlive": "2026-12-29T01:35:41Z",
-   "scoreParts": {
-    "speed": 0.265,
-    "uptime": 0.143,
-    "streak": 0.0
-   },
-   "score": 8.36,
-   "country": "CZ"
   },
   "102.209.18.158:1080": {
    "firstSeen": "2026-12-22T23:57:02Z",
@@ -132180,23 +132090,6 @@
    },
    "score": 14.0,
    "country": "CO"
-  },
-  "167.172.250.185:999": {
-   "firstSeen": "2026-12-23T19:36:26Z",
-   "checks": 20,
-   "lastChecked": "2027-01-01T23:12:58Z",
-   "protocol": "http",
-   "latencyMs": 5449,
-   "successes": 1,
-   "streak": 0,
-   "fails": 19,
-   "lastAlive": "2026-12-23T19:36:26Z",
-   "scoreParts": {
-    "speed": 0.0,
-    "uptime": 0.05,
-    "streak": 0.0
-   },
-   "score": 2.0
   },
   "103.1.50.248:3125": {
    "firstSeen": "2026-12-23T19:36:26Z",
@@ -160969,24 +160862,6 @@
    },
    "score": 4.0
   },
-  "87.205.17.45:1080": {
-   "firstSeen": "2026-12-28T23:37:05Z",
-   "checks": 10,
-   "lastChecked": "2027-01-01T23:12:58Z",
-   "protocol": "socks5",
-   "latencyMs": 3946,
-   "successes": 3,
-   "streak": 0,
-   "fails": 2,
-   "lastAlive": "2026-12-31T23:10:04Z",
-   "scoreParts": {
-    "speed": 0.0,
-    "uptime": 0.3,
-    "streak": 0.0
-   },
-   "score": 12.0,
-   "country": "PL"
-  },
   "42.114.227.241:1080": {
    "firstSeen": "2026-12-28T23:37:05Z",
    "checks": 10,
@@ -167637,24 +167512,6 @@
     "streak": 0.0
    },
    "score": 5.0
-  },
-  "195.87.136.2:5331": {
-   "firstSeen": "2026-12-29T21:01:21Z",
-   "checks": 8,
-   "lastChecked": "2027-01-01T23:12:58Z",
-   "protocol": "http",
-   "latencyMs": 2434,
-   "successes": 5,
-   "streak": 0,
-   "fails": 1,
-   "lastAlive": "2027-01-01T21:09:00Z",
-   "scoreParts": {
-    "speed": 0.0,
-    "uptime": 0.625,
-    "streak": 0.0
-   },
-   "score": 25.0,
-   "country": "TR"
   },
   "152.32.68.171:65535": {
    "firstSeen": "2026-12-29T21:01:21Z",

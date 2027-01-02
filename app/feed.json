@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updatedAt": "2027-01-02T08:36:01Z",
+ "updatedAt": "2027-01-02T09:30:21Z",
  "nextAt": "2027-01-02T11:36:01Z",
  "ttlHours": 12,
  "note": "Ranked servers that opened real sites (YouTube, Wikipedia, BBC) from GitHub Actions in this run; slow ones (ping > 2.5 s or < 40 kB/s) left out.",
@@ -330,25 +330,6 @@
    "new": true
   },
   {
-   "u": "vless://7580c96e-6597-431b-97ae-6fd9e165c2c4@38.54.116.85:443?security=reality&sni=www.ubuntu.com&fp=chrome&pbk=MwvejApw98risDNwqhXXIR9_REWhoHaAVv9RoLr5s2w&sid=352359a4d52e0dd0&type=tcp&flow=xtls-rprx-vision&packetEncoding=xudp&encryption=none#%F0%9F%87%B4%F0%9F%87%B2%20OM%20%7C%20vless%20%7C%201016ms",
-   "k": "38.54.116.85:443",
-   "s": 71.1,
-   "d": 1114,
-   "sp": 232,
-   "ok": 10,
-   "n": 10,
-   "st": 10,
-   "lastOk": "2027-01-02T08:36:01Z",
-   "p": "vless",
-   "net": "tcp",
-   "sec": "reality",
-   "tier": 2,
-   "cdn": false,
-   "tierTag": "reality",
-   "loc": "OM",
-   "new": true
-  },
-  {
    "u": "vless://f3fc37d0-262c-4545-bfb6-89905405ed14@135.126.72.14:443?encryption=none&flow=xtls-rprx-vision&fp=chrome&headerType=none&pbk=dY1BlEfqsT3LNPjCkXoPL81jXjR3Pw7x0d6V4J-_bzk&security=reality&sid=8c2a1950542261ea&sni=www.wikipedia.org&type=tcp",
    "k": "135.126.72.14:443",
    "s": 70.9,
@@ -555,25 +536,6 @@
    "cdn": false,
    "tierTag": "reality",
    "loc": "PL",
-   "new": true
-  },
-  {
-   "u": "vless://495b36e0-5743-4223-bf64-c910c5d41a45@95.174.68.18:443?security=reality&sni=www.ubuntu.com&fp=chrome&pbk=xTLGeZ8bGEyKrtZayhufEZL3jnmmD6XQTkjL7A3TiGs&sid=c074ddac9d44e25d&type=tcp&flow=xtls-rprx-vision&packetEncoding=xudp&encryption=none#%F0%9F%87%A6%F0%9F%87%AA%20AE%20%7C%20vless%20%7C%201116ms",
-   "k": "95.174.68.18:443",
-   "s": 70.1,
-   "d": 1269,
-   "sp": 234,
-   "ok": 12,
-   "n": 12,
-   "st": 12,
-   "lastOk": "2027-01-02T08:36:01Z",
-   "p": "vless",
-   "net": "tcp",
-   "sec": "reality",
-   "tier": 2,
-   "cdn": false,
-   "tierTag": "reality",
-   "loc": "AE",
    "new": true
   },
   {

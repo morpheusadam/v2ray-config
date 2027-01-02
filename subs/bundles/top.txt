@@ -1,5 +1,5 @@
 # format: v1
-# top — 30 configs, generated 2027-01-02T08:36:37Z by harvest.py
+# top — 28 configs, generated 2027-01-02T08:36:37Z by harvest.py
 # The 30 fastest servers that opened real sites at 2027-01-02T08:36:01Z, best first. Refreshed every 3 hours.
 # Built from sources this project fetched, decoded and scored itself.
 # https://github.com/morpheusadam/v2ray-config
@@ -21,7 +21,6 @@ vless://37f94147-a4ba-4fa8-b799-d7a81950942f@72.56.97.48:2066?encryption=none&fl
 vless://a5073f2f-980e-4692-9228-2a9b9612641a@45.194.66.124:9443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=sirnichki.online&fp=firefox&pbk=WQhZMnljsxHuDLtQARxRT3PfjeUWeyGagb3iNpaEF0g&sid=5df35bd583ca9bb0&type=tcp&headerType=none#%F0%9F%87%BA%F0%9F%87%B8%20%5BVL%5D%20%D0%A1%D0%A8%D0%90%20%231303%20%7C%20%D0%A0%D0%BE%D1%81%D0%A2%D1%83%D0%BD%D0%BD%D0%B5%D0%BB%D1%8C%20t.me%2Frjsxrd
 vless://22b84ed8-729d-4adf-9eda-034a3a695451@48.102.246.83:443?flow=xtls-rprx-vision&security=reality&sni=watch.step2freedom.com&fp=firefox&pbk=p2EglrQp-8eb4DTjpQQmt7NDMV1nq6O4-gzEHuWSlik&sid=1e58d6d449e22949#%F0%9F%87%B3%F0%9F%87%B1%20NL%20%7C%20vless%20%7C%20658ms
 vmess://eyJhZGQiOiIzOC4xMjguNjYuMjQyIiwiYWlkIjoiMCIsImFscG4iOm51bGwsImZwIjpudWxsLCJob3N0IjoiIiwiaWQiOiI1YzA0MGYxZC00NWRiLTQzYmQtOGQ0Ni1lNDk1MGU0MzM3MzUiLCJuYW1lIjoiVVMg8J+HuvCfh7ggfCBAam9qb19jb25maWcgfCA3RjAzMDgiLCJuZXQiOiJ0Y3AiLCJwYXRoIjoiLyIsInBvcnQiOjEyNzAsInBzIjoiVVMg8J+HuvCfh7ggfCBAam9qb19jb25maWcgfCA3RjAzMDgiLCJzY3kiOiJhdXRvIiwic25pIjoieG1maGxweS5jb20iLCJ0bHMiOiJ0bHMiLCJ0eXBlIjpudWxsLCJ2IjpudWxsfQ==
-vless://7580c96e-6597-431b-97ae-6fd9e165c2c4@38.54.116.85:443?security=reality&sni=www.ubuntu.com&fp=chrome&pbk=MwvejApw98risDNwqhXXIR9_REWhoHaAVv9RoLr5s2w&sid=352359a4d52e0dd0&type=tcp&flow=xtls-rprx-vision&packetEncoding=xudp&encryption=none#%F0%9F%87%B4%F0%9F%87%B2%20OM%20%7C%20vless%20%7C%201016ms
 vless://f3fc37d0-262c-4545-bfb6-89905405ed14@135.126.72.14:443?encryption=none&flow=xtls-rprx-vision&fp=chrome&headerType=none&pbk=dY1BlEfqsT3LNPjCkXoPL81jXjR3Pw7x0d6V4J-_bzk&security=reality&sid=8c2a1950542261ea&sni=www.wikipedia.org&type=tcp
 vless://6bdc8320-7eae-46fc-be08-f5f54e65dfc8@178.212.35.198:443?security=reality&sni=www.cloudflare.com&fp=chrome&pbk=3LbVuwKpQv55GngyRhvGl9KyAHIDAgvJx_VRM5mUD2Q&sid=6bdc8320&type=tcp&packetEncoding=xudp&encryption=none#%F0%9F%87%AE%F0%9F%87%B3%20IN%20%7C%20vless%20%7C%20762ms
 vless://a44e64bc-72fb-41e6-97ac-54ab1b97d7b9@es1.efv.me:443?encryption=none&fp=chrome&mode=stream-one&path=/api/v2/upload/3fbb8f8682ada65ff65a0ae3&security=tls&sni=es1.efv.me&type=xhttp#ES
@@ -33,4 +32,3 @@ vmess://eyJ2IjogIjIiLCAiYWlkIjogIjAiLCAic2N5IjogImF1dG8iLCAibmV0IjogInJhdyIsICJ0
 vless://2fdf0aa3-2133-471b-a20e-c1abcf3fee74@109.66.98.77:443?flow=xtls-rprx-vision&fp=firefox&pbk=3NaCOBUb50z09hFJyI2X3RyW-FNEiC2PDxP8BssY-2c&security=reality&sid=ba451acdec853fb8&sni=3635cct.nl20.h1clayd.shop&encryption=none&type=tcp#ProxyRift%20031
 vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@202.50.253.43:52014?flow=xtls-rprx-vision&security=reality&sni=cloudflare.com&fp=firefox&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&sid=d4b7e8c1a9f2b3e5#IT
 vless://8bb9eb74-b75c-42a5-8679-eec47e8169ec@82.41.162.99:443?security=reality&type=xhttp&path=/b8781628721c&host=19636dx.pl15.hollins.pics&packetEncoding=none&sni=19636dx.pl15.hollins.pics&fp=chrome&sid=466cbc3ae8aac71c&pbk=ildGPZpxpu1jNk2WeZS5_pOU_z5UkiaxIXEO7GdpazM#068-%F0%9F%87%B5%F0%9F%87%B1%20PL%20xhttp-reality%20%E2%9C%82%EF%B8%8F@GheychiAmoozesh
-vless://495b36e0-5743-4223-bf64-c910c5d41a45@95.174.68.18:443?security=reality&sni=www.ubuntu.com&fp=chrome&pbk=xTLGeZ8bGEyKrtZayhufEZL3jnmmD6XQTkjL7A3TiGs&sid=c074ddac9d44e25d&type=tcp&flow=xtls-rprx-vision&packetEncoding=xudp&encryption=none#%F0%9F%87%A6%F0%9F%87%AA%20AE%20%7C%20vless%20%7C%201116ms
